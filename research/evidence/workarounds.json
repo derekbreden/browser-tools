@@ -1,0 +1,362 @@
+[
+  {
+    "id": "shirt-tally",
+    "lane": "spreadsheet",
+    "title": "Count shirts and print pickup slips",
+    "who": "A club volunteer has closed the order form. The printer needs quantities and volunteers need to know who gets what.",
+    "input": "Paste just size and quantity. Optional order ID, name, item and color enable pickup slips.",
+    "output": "Supplier totals without names and a separate set of pickup slips keyed by order.",
+    "signal": "An organizer counted matching rows, then hit an order for three shirts of one size. Another needed different combinations of shirts and sweatshirts.",
+    "sources": [
+      [
+        "Three mediums in one response",
+        "https://support.google.com/docs/thread/161348812/t-shirt-order-tracking-using-google-forms-sheets-quantity-shirt-size-totals?hl=en"
+      ],
+      [
+        "Mixed apparel order",
+        "https://support.google.com/docs/thread/401785231/need-help-generating-formulas-conditional-formatting-to-count-within-spreadsheet?hl=en"
+      ],
+      [
+        "DataHacks pivot",
+        "https://datahacks.dev/tools/pivot-table-builder"
+      ],
+      [
+        "Capra order form",
+        "https://caprasport.com/t-shirt-order-form/"
+      ]
+    ],
+    "rival": "The recommended Sheets formula sums by size. DataHacks does this free from pasted rows. Capra offers a form for groups starting from scratch.",
+    "bet": "Start after collection. Catch missing quantities, split youth from adult sizes and reconcile the slips with the supplier total.",
+    "test": "Three adult M, one youth M and two adult M should give 5 and 1. Add a row with missing quantity and require review. Reconcile pickup slips to totals with no customer names on the supplier copy.",
+    "again": "Each fundraiser, team or merchandise run.",
+    "query": "how to total t shirt orders by size and quantity",
+    "state": "try",
+    "cost": "Group 2,000 order lines and paginate 300 slips."
+  },
+  {
+    "id": "thread-pairs",
+    "lane": "spreadsheet",
+    "title": "Pick two patterns that share thread",
+    "who": "A stitcher has a pile of library patterns and wants to choose two before buying floss.",
+    "input": "Paste a thread-code list per pattern and optionally a list of colors on hand.",
+    "output": "Pairs ranked by new colors needed, with a combined shopping list to copy.",
+    "signal": "One reader considered building a sheet to find which charts shared the most colors. Other stitchers already maintain inventory sheets.",
+    "sources": [
+      [
+        "Choosing between library patterns",
+        "https://www.reddit.com/r/CrossStitch/comments/1vv1zam/chat_question_about_coordinatingcomparing_thread/"
+      ],
+      [
+        "Home-built inventory",
+        "https://www.reddit.com/r/CrossStitch/comments/1n1j7zk"
+      ],
+      [
+        "Stitchmate",
+        "https://stitchmate.app/thread-inventory-tracker"
+      ],
+      [
+        "Thread Index",
+        "https://undergroundstack.pages.dev/guides/combine-cross-stitch-floss-lists/"
+      ]
+    ],
+    "rival": "Stitchmate checks a pattern against existing thread for free. Thread Index combines quantities for two chosen charts in a paid desktop editor.",
+    "bet": "Compare every possible pair before choosing. Distinguish new colors from skeins required when quantities are unknown.",
+    "test": "A uses 310 and 321, B uses 310 and 444, C uses 444 and 699. With 321 and 310 on hand, A plus B should win with only 444 to buy.",
+    "again": "Each shortlist of patterns or trip to the craft store.",
+    "query": "compare dmc floss lists across patterns",
+    "state": "try",
+    "cost": "Compare the 190 pairs from 20 charts of 150 codes each."
+  },
+  {
+    "id": "quilt-labels",
+    "lane": "spreadsheet",
+    "title": "Turn quilt blocks into labeled piles",
+    "who": "A quilter has the instructions for one block and wants to cut all fabrics before assembling the quilt.",
+    "input": "Paste fabric, cut dimensions and quantities per block. Enter how many blocks use each fabric.",
+    "output": "One cutting checklist per fabric with matching labels for stacks of pieces.",
+    "signal": "A quilter describes entering cut and finished sizes in a spreadsheet, multiplying pieces by repeats and labeling each fabric and shape.",
+    "sources": [
+      [
+        "Quilter’s spreadsheet",
+        "https://www.reddit.com/r/quilting/comments/zqqmup"
+      ],
+      [
+        "Made Good Designs",
+        "https://madegooddesigns.com/tools/quilt-pattern-maker/"
+      ]
+    ],
+    "rival": "Made Good Designs generates free cutting lists and diagrams from a quilt designed in its tool.",
+    "bet": "Let someone use the pattern they already bought and carry each original piece code onto the labels.",
+    "test": "Four blue pieces per block over three repeats should yield 12. Keep cut and finished sizes apart, even when two pieces share a finished size.",
+    "again": "A new pattern, different fabric or larger quilt.",
+    "query": "quilt cutting list by fabric and block labels",
+    "state": "look",
+    "cost": "Multiply 300 cut rows and lay out labels for 80 piles."
+  },
+  {
+    "id": "gear-rollover",
+    "lane": "spreadsheet",
+    "title": "Reassign shared gear for the next trip",
+    "who": "A returning paddling group has last year’s gear sheet. Two people have dropped out.",
+    "input": "Last trip’s item, owner and quantity columns plus this trip’s roster and required quantities.",
+    "output": "Missing and excess items to review, then per-person checklists and a reusable CSV.",
+    "signal": "Paddlers describe copying their trip spreadsheet and reconciling what everyone will bring or share.",
+    "sources": [
+      [
+        "Paddlers’ planning habits",
+        "https://www.reddit.com/r/algonquinpark/comments/1rwn9wq/how_do_you_actually_coordinate_gear_and_food_for/"
+      ],
+      [
+        "CampMate",
+        "https://campmateapp.com/packing-list"
+      ]
+    ],
+    "rival": "CampMate offers a printable list and lets groups assign quantities in a live list.",
+    "bet": "Compare the team change against existing assignments without inviting everyone into another service.",
+    "test": "Drop the only owner of a coffee pot and one of three chairs. With two chairs requested, flag only the pot and leave unrelated personal items alone.",
+    "again": "Each trip or last-minute cancellation.",
+    "query": "group camping gear spreadsheet who brings what",
+    "state": "look",
+    "cost": "Reconcile 500 items and 25 names."
+  },
+  {
+    "id": "gig-curfew",
+    "lane": "spreadsheet",
+    "title": "Fit a setlist around breaks",
+    "who": "A bandleader has a list of songs and a hard stop at tonight’s venue.",
+    "input": "Paste songs with durations, the start time and scheduled breaks.",
+    "output": "Large-print stage list and a running order with clock times.",
+    "signal": "A musician used a spreadsheet to combine song lengths, order and breaks for a four-hour show.",
+    "sources": [
+      [
+        "Band’s time sheet",
+        "https://www.reddit.com/r/musicians/comments/1ozue0h/number_of_songs_for_3_hr_gig/"
+      ],
+      [
+        "MakeAudio",
+        "https://makeaudio.app/setlist-maker"
+      ],
+      [
+        "QuestLoops",
+        "https://questloops.com/setlist-maker"
+      ]
+    ],
+    "rival": "MakeAudio already accepts pasted songs, times breaks and prints two versions. QuestLoops lets bands set time targets.",
+    "bet": "Only revisit if automatically suggesting cuts while protecting the encore saves real rehearsal time.",
+    "test": "With 50 minutes of music and a 10-minute break in a 55-minute slot, show a 5-minute overrun. Never remove a protected finale.",
+    "again": "Each new booking and each change in slot length.",
+    "query": "band setlist time calculator with breaks",
+    "state": "served",
+    "cost": "Sum 80 songs, then compare optional cuts against a time budget."
+  },
+  {
+    "id": "pickleball-rotation",
+    "lane": "spreadsheet",
+    "title": "Rotate doubles partners on fewer courts",
+    "who": "A weekly pickleball organizer gets a different turnout each time.",
+    "input": "Paste players and enter court and round counts.",
+    "output": "Printable rounds, rest assignments and a list of repeat pairings.",
+    "signal": "One organizer sought a reusable Excel file for 12–20 players on three to five courts with changing partners.",
+    "sources": [
+      [
+        "Weekly organizer’s request",
+        "https://www.reddit.com/r/Pickleball/comments/1mhkdm5/round_robin_generator_in_excel/"
+      ],
+      [
+        "Pickleball Generator",
+        "https://pickleballgenerator.com/faq/"
+      ]
+    ],
+    "rival": "Pickleball Generator already handles odd counts, late arrivals, departures, fairness checks and printing for free without sign-up.",
+    "bet": "Test whether carrying partner history across weeks matters before building another organizer.",
+    "test": "Start 13 players on three courts. One sits each round. Remove a player after round two and verify the first two rounds never change.",
+    "again": "Weekly club nights.",
+    "query": "pickleball rotating partners unequal players courts excel",
+    "state": "served",
+    "cost": "Bound the rearrangement search to two seconds for 20 players and ten rounds."
+  },
+  {
+    "id": "zoom-vocabulary",
+    "lane": "complaint",
+    "title": "Pull vocabulary out of class chat",
+    "who": "A language teacher used chat as a whiteboard. Students now need a clean list of today’s words.",
+    "input": "Paste a saved Zoom chat and choose which teacher’s public messages to include.",
+    "output": "Words and phrases in order, ready to paste into a class document.",
+    "signal": "After an upgrade, a teacher found sender labels getting between each new word and the shared class document. They asked for the old format back.",
+    "sources": [
+      [
+        "Teacher’s request",
+        "https://community.zoom.com/chat-3/zoom-chats-saving-is-frustrating-50362"
+      ],
+      [
+        "Recordmover",
+        "https://recordmover.com/zoom-chat-log-cleaner"
+      ]
+    ],
+    "rival": "Recordmover already removes timestamps and private messages locally and offers several export formats.",
+    "bet": "Select only the teacher’s public posts. Preview the actual handout, preserve accents and split phrases into cards only on request.",
+    "test": "Mix two public teacher phrases, a student reply, an unknown line and a private message. Only the two phrases can pass through automatically. Hold uncertain lines for review.",
+    "again": "After each class.",
+    "query": "zoom chat remove timestamps names copy words only",
+    "state": "try",
+    "cost": "Parse a 2 MB chat log locally and preview selected lines."
+  },
+  {
+    "id": "measurement-comments",
+    "lane": "complaint",
+    "title": "Collect measurements from drawing comments",
+    "who": "A reviewer marked up several plans in Acrobat. A colleague wants the measurement list in a spreadsheet.",
+    "input": "An XFDF annotation export containing readable measurement values.",
+    "output": "CSV with page, label, value, unit and source text plus a list of marks to inspect.",
+    "signal": "An Acrobat user wanted lengths and areas in Excel but found only FDF and XFDF export choices. Others also requested CSV from standalone comments.",
+    "sources": [
+      [
+        "Plan reviewer’s export",
+        "https://community.adobe.com/questions-9/collating-measurement-comments-1300745"
+      ],
+      [
+        "Second request",
+        "https://community.adobe.com/questions-9/converting-comments-only-comments-exported-as-fdf-into-excel-or-csv-1252325"
+      ],
+      [
+        "Xodo",
+        "https://feedback.xodo.com/support/solutions/articles/35000251330-exporting-comments"
+      ],
+      [
+        "PDFToolz",
+        "https://pdftoolz.com/extract-pdf-annotations"
+      ]
+    ],
+    "rival": "Xodo documents CSV export from the original document. PDFToolz extracts ordinary PDF annotations locally for free.",
+    "bet": "Work directly from the supplied XFDF. Check real exports for usable values first. Never infer dimensions from drawn geometry.",
+    "test": "Feed a 12 ft line, a 12 ft² region and a mark with no units. Keep the values separate, flag the third and account for all three source marks.",
+    "again": "Each set of marked-up plans or new revision.",
+    "query": "acrobat export measurement comments xfdf to excel",
+    "state": "try",
+    "cost": "Parse up to 5 MB of annotation XML. No full plan rendering."
+  },
+  {
+    "id": "album-selection",
+    "lane": "complaint",
+    "title": "Check client picks against photo originals",
+    "who": "A photographer receives a favorites list from a client and wants to start editing the correct originals.",
+    "input": "Client filenames and a pasted file list or selected local folder. Only filenames are needed.",
+    "output": "A clean list for the editor plus a CSV of missing and ambiguous picks.",
+    "signal": "A Lightroom user reported trouble with a multi-file selection from a client gallery. A responder could not reproduce it, so behavior may vary by setup.",
+    "sources": [
+      [
+        "Photographer’s report",
+        "https://community.adobe.com/questions-680/search-by-lightroom-copy-list-930278"
+      ],
+      [
+        "Pixieset guide",
+        "https://website-help.pixieset.com/en/articles/4064112-viewing-client-favorites-in-lightroom"
+      ],
+      [
+        "RAW Matcher",
+        "https://rawmatcher.com/guide-filename-list-en"
+      ],
+      [
+        "Files from List",
+        "https://tools.qiayanai.com/tools/files-from-list/"
+      ]
+    ],
+    "rival": "Pixieset explains its filename workflow, RAW Matcher takes pasted picks and Files from List finds originals locally.",
+    "bet": "Offer a check before editing when two camera folders reuse numbers. Preserve the exact client order and expose ambiguity.",
+    "test": "Request 0001.jpg and 0002.jpg. Given A/0001.CR3 and B/0001.CR3, report one ambiguous and one missing pick, with no automatic selection.",
+    "again": "Each client proofing round.",
+    "query": "lightroom find missing filenames from client favorites list",
+    "state": "look",
+    "cost": "Index 5,000 filenames without decoding images."
+  },
+  {
+    "id": "tab-packets",
+    "lane": "complaint",
+    "title": "Split a workbook printout by tab name",
+    "who": "Someone has dozens of workbook tabs to distribute as individual PDFs.",
+    "input": "One combined print PDF and an ordered list of tab names with page counts or verified bookmarks.",
+    "output": "ZIP with one named PDF per tab and a page-range manifest.",
+    "signal": "A Mac user wanted 65 separate PDFs named for workbook tabs and wanted to avoid exporting the tabs one by one.",
+    "sources": [
+      [
+        "65-tab request",
+        "https://learn.microsoft.com/en-us/answers/questions/5087554/how-can-i-export-all-excel-worksheets-in-separate"
+      ],
+      [
+        "SheetRender",
+        "https://sheetrender.com/tools/split-mail-merge-pdf"
+      ],
+      [
+        "Quicklyzer",
+        "https://quicklyzer.com/blog/split-pdf-into-separate-files-named-from-excel-list"
+      ]
+    ],
+    "rival": "SheetRender takes a list of names for equal-length records. Quicklyzer describes splitting and naming from an Excel list in the browser.",
+    "bet": "See if uneven tab lengths can be handled accurately from existing bookmarks or a pasted count column. If mapping takes longer than manual export, pass.",
+    "test": "A five-page PDF and tab counts of 1, 3, 1 should yield pages 1, 2–4, 5. Block output if counts total four or filenames collide.",
+    "again": "Each monthly batch or updated workbook.",
+    "query": "save excel tabs as separate pdf files named after sheets",
+    "state": "look",
+    "cost": "Copy existing PDF pages for a 20 MB workbook printout without rendering spreadsheets."
+  },
+  {
+    "id": "deck-comments",
+    "lane": "complaint",
+    "title": "Print slide feedback beside its slide",
+    "who": "A presentation owner needs a paper handout for a meeting with reviewers.",
+    "input": "PPTX containing comments plus a matching slide PDF or ordered slide images.",
+    "output": "A printable handout with each slide next to its feedback and replies.",
+    "signal": "A PowerPoint user explicitly wanted review-pane comments printed beside each slide. Separate notes pages did not meet their need.",
+    "sources": [
+      [
+        "Meeting handout request",
+        "https://learn.microsoft.com/en-us/answers/questions/532ff8a4-6f71-44d5-a173-3922174c23d2/how-can-i-print-or-save-my-powerpoint-document-to?forum=msoffice-all"
+      ],
+      [
+        "PPTEase",
+        "https://pptease.com/tools/extract-comments-from-ppt"
+      ],
+      [
+        "Zhankeng",
+        "https://www.zhankeng.com/tools/pptx-comments/export-powerpoint-comments"
+      ]
+    ],
+    "rival": "PPTEase and Zhankeng offer slide-numbered comment exports including replies. That solves much of the feedback-tracking task.",
+    "bet": "Avoid recreating slides by pairing an existing export with review threads. Test whether reviewers typically have both files.",
+    "test": "Use ten slides with one hidden slide and a nine-page PDF. Ask to confirm the mapping before printing. Never shift the last three threads onto the wrong slides.",
+    "again": "Design and presentation reviews.",
+    "query": "print powerpoint with review comments beside each slide",
+    "state": "look",
+    "cost": "Parse one small deck and place up to 30 existing PDF pages beside text."
+  },
+  {
+    "id": "split-ride",
+    "lane": "complaint",
+    "title": "Rejoin a ride after a recording stops",
+    "who": "A cyclist accidentally ended recording and wants a single activity with believable timing.",
+    "input": "Two GPX recordings with time-stamped track points.",
+    "output": "Combined GPX plus a timing summary showing gaps and overlaps.",
+    "signal": "A Garmin user tried several mergers and reported incorrect times and average speed after importing the result.",
+    "sources": [
+      [
+        "Cyclist’s report",
+        "https://forums.garmin.com/apps-software/mobile-apps-web/f/garmin-connect-web/440315/an-issue-with-merging-and-editing-activities"
+      ],
+      [
+        "Stitch",
+        "https://stravastitch.com/merge-gpx"
+      ],
+      [
+        "VeloPacker",
+        "https://velopacker.com/gpx-merger"
+      ]
+    ],
+    "rival": "Stitch already orders consecutive recordings locally for free and preserves track segments. VeloPacker also keeps segment boundaries.",
+    "bet": "Only proceed if previewing timing discrepancies helps with an actual failing import. Never manufacture data for a gap.",
+    "test": "With a seven-minute stop between tracks, preserve both boundary timestamps and segment breaks. A two-minute overlap should trigger review before export.",
+    "again": "A split activity or device change, probably infrequent for one cyclist.",
+    "query": "merge two gpx activities without changing timestamps",
+    "state": "served",
+    "cost": "Inspect 30,000 track points. No map or route service."
+  }
+]

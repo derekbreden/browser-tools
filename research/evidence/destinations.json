@@ -1,0 +1,234 @@
+[
+  {
+    "id": "my-maps-shared-pins",
+    "lane": "destination",
+    "title": "Keep overlapping entries visible on reimport",
+    "who": "A directory organizer imports a form-backed sheet into My Maps. People in the same city hide one another. A related case is several events at one venue.",
+    "input": "CSV with city, region and country or exact coordinates, stable record IDs and chosen public fields",
+    "output": "My Maps CSV with one pin per confirmed place and a separate record-to-pin table",
+    "signal": "The organizer had about 700 people and expected 8,000. Moving pins by hand was undone on reimport. Google documents a 2,000-row import cap.",
+    "sources": [
+      [
+        "User report on repeated imports",
+        "https://support.google.com/maps/thread/343755514/in-mymaps-overlapping-data-cannot-be-seen?hl=en"
+      ],
+      [
+        "My Maps import rules",
+        "https://support.google.com/mymaps/answer/3024836?hl=en-GB"
+      ],
+      [
+        "Map My Sheet demo",
+        "https://mapmysheet.jivrus.com/demo-gallery/demo-11-show-same-location-marker"
+      ]
+    ],
+    "rival": "Map My Sheet can display separate markers at identical coordinates. My Maps itself lets an organizer replace a layer.",
+    "bet": "Use the place fields the person really has. Preview a single pin with all public entries. Separate same-named cities in different states. Ask whether a combined pin solves the request for separate markers.",
+    "test": "Test Springfield in IL and MA, plus six workshop events at four locations in both orders. Keep IDs stable and flag incomplete locations. Never export private fields by default.",
+    "again": "The registration form gets another response or the schedule changes.",
+    "query": "google my maps multiple events same location",
+    "state": "try",
+    "cost": "Group 8,000 rows and flag any output above 2,000 pins. No external geocoding."
+  },
+  {
+    "id": "spoonflower-roll-proof",
+    "lane": "destination",
+    "title": "See the join between wallpaper rolls",
+    "who": "A textile artist wants the flowers on wallpaper to stay the same size as on fabric.",
+    "input": "A PNG tile, desired width in inches and repeat style",
+    "output": "Two adjoining panel previews, a scale comparison and a downloadable proof image",
+    "signal": "Spoonflower’s sizing table permits three 8-inch tiles across a 24-inch panel for basic repeat but excludes half-drop there. Its broader repeat guide describes a stricter rule.",
+    "sources": [
+      [
+        "Spoonflower sizing table",
+        "https://support.spoonflower.com/hc/en-us/articles/204444610-Sizing-Your-Design"
+      ],
+      [
+        "Spoonflower repeat guide",
+        "https://support.spoonflower.com/hc/en-us/articles/204444650-Repeat-Options"
+      ],
+      [
+        "toPSD seam checker",
+        "https://topsd.app/seamless-pattern-checker"
+      ]
+    ],
+    "rival": "Spoonflower previews after upload. Free toPSD displays staggered tiles and measures differences at the seam locally.",
+    "bet": "Put the artist’s requested scale beside feasible alternatives and a ruler. Show the effect of changing repeat mode across two rolls.",
+    "test": "Compare an 8-inch half-drop tile with a 6-inch one in the live layout tool and mark conflicting rules as unconfirmed until checked.",
+    "again": "Each fabric pattern crosses into wallpaper or a customer requests a different motif size.",
+    "query": "spoonflower half drop wallpaper scale wrong",
+    "state": "look",
+    "cost": "One 1,800-pixel square tile and two reduced panel previews."
+  },
+  {
+    "id": "printify-order-groups",
+    "lane": "destination",
+    "title": "Keep every item in the right print order",
+    "who": "A merch seller sorts a fundraiser spreadsheet by shirt size and splits each buyer’s order across the sheet.",
+    "input": "A partly filled Printify order CSV",
+    "output": "Regrouped order CSV and a list of conflicts by original row number",
+    "signal": "Printify wants consecutive lines with matching external ID and label for one order. Each product also needs an image URL.",
+    "sources": [
+      [
+        "Printify order import",
+        "https://help.printify.com/hc/en-us/articles/4483636593041-How-can-I-import-orders-using-a-CSV-file"
+      ],
+      [
+        "Teeinblue export instructions",
+        "https://support.teeinblue.com/en/article/how-to-setup-products-fulfill-order-for-printify-sellers-tbczpv/"
+      ]
+    ],
+    "rival": "Teeinblue exports Printify-shaped files for its users. Printify supplies a template and an order review inside its importer.",
+    "bet": "Reunite separated lines locally, flag one ID pointing to two recipients, and show the number of orders and items before and after. Leave link contents unchecked.",
+    "test": "Shuffle eight lines for five orders, add one conflicting address and a missing image URL, then verify both warnings and every quantity before testing a clean file in preview.",
+    "again": "The next team order or merch drop closes.",
+    "query": "printify csv order multiple products same order",
+    "state": "try",
+    "cost": "Group and check 500 text rows without fetching any image URLs."
+  },
+  {
+    "id": "aiken-kahoot",
+    "lane": "destination",
+    "title": "Turn a question bank into a Kahoot quiz",
+    "who": "A teacher has a bank of lettered multiple-choice questions and wants to reuse them for revision.",
+    "input": "Pasted Aiken text and the teacher’s current Kahoot spreadsheet template",
+    "output": "Filled XLSX plus the questions that still need attention",
+    "signal": "Aiken uses lettered answers. Kahoot imports standard quizzes through its template, takes numbered answers and limits the allowed timers. Invalid rows can be dropped.",
+    "sources": [
+      [
+        "Moodle Aiken format",
+        "https://docs.moodle.org/500/en/Aiken"
+      ],
+      [
+        "Kahoot import rules",
+        "https://support.kahoot.com/hc/en-us/articles/115002812547-How-to-import-questions-from-a-spreadsheet-to-your-kahoot"
+      ],
+      [
+        "QuestionWell export",
+        "https://questionwell.org/kahoot"
+      ]
+    ],
+    "rival": "QuestionWell already exports a Kahoot spreadsheet. Kahoot checks the uploaded template for errors.",
+    "bet": "Show each original letter beside the final answer text, including repeated choices. Make the educator resolve ambiguous items before an import loses them.",
+    "test": "Import 12 valid items with mixed punctuation into a draft, compare every correct answer and separately flag a thirteenth item whose key points to a missing choice.",
+    "again": "A new class or unit needs a review game from the same question bank.",
+    "query": "convert aiken questions to kahoot spreadsheet",
+    "state": "look",
+    "cost": "Parse 60 questions and fill one small workbook."
+  },
+  {
+    "id": "youtube-chapters-cuts",
+    "lane": "destination",
+    "title": "Fix chapter times after cutting a video",
+    "who": "An editor removes two breaks from a recorded workshop after writing the YouTube description.",
+    "input": "Chapter timestamps, cut intervals in the original timeline and original runtime",
+    "output": "Copyable description chapters and a list of markers inside removed sections",
+    "signal": "YouTube asks for a zero start, at least three increasing timestamps and chapters of ten seconds or longer. A creator reports that valid-looking chapters still failed to appear.",
+    "sources": [
+      [
+        "YouTube chapter rules",
+        "https://support.google.com/youtube/answer/9884579?hl=en-GB"
+      ],
+      [
+        "Creator report",
+        "https://support.google.com/youtube/thread/383417921/video-chapters-not-showing-despite-correct-timestamp-formatting?hl=en-GB"
+      ],
+      [
+        "ChapterStamp",
+        "https://chapterstamp.com/"
+      ]
+    ],
+    "rival": "ChapterStamp already cleans, checks and shifts a whole list without signup. Its duration field covers the last chapter too.",
+    "bet": "Apply multiple edits to just the affected markers, expose lost titles and flag new short chapters. Promise formatting checks only.",
+    "test": "Remove seconds 20–30 and 60–80 from a 100-second recording, move the marker at 92 to 62, flag its eight-second ending and hold the marker at 65 for review.",
+    "again": "The next workshop or podcast gets a last-minute edit.",
+    "query": "adjust youtube chapter timestamps after cutting out sections",
+    "state": "look",
+    "cost": "Recalculate 100 timestamps and ten cuts using text alone."
+  },
+  {
+    "id": "zoom-room-roster",
+    "lane": "destination",
+    "title": "Check a breakout plan against the roster",
+    "who": "A facilitator receives group assignments under display names while the Zoom import wants account emails.",
+    "input": "Room assignments and a roster with names and known sign-in email addresses",
+    "output": "Zoom CSV plus ambiguous names, duplicated addresses and unassigned attendees",
+    "signal": "Zoom’s CSV pairs room names with emails. Assignment depends on signing into the matching account, and only one plan can be stored for a meeting.",
+    "sources": [
+      [
+        "Zoom pre-assignment requirements",
+        "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061353"
+      ],
+      [
+        "Zoom’s roster options for educators",
+        "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0059621"
+      ]
+    ],
+    "rival": "Zoom offers a CSV template and manual room editing. Instructors with LTI Pro also have an integrated route.",
+    "bet": "Compare the plan with the roster before opening Zoom. Show any duplicate names side by side and leave actual account verification to Zoom.",
+    "test": "Use 30 attendees with two Alex Lees and one address assigned to two rooms. Block ambiguous matches and verify each confirmed address occurs once in the corrected CSV.",
+    "again": "A separately scheduled workshop has a different attendee list or late substitutions.",
+    "query": "zoom breakout room pre assignment csv from roster",
+    "state": "look",
+    "cost": "Join two tables of up to 500 lines each."
+  },
+  {
+    "id": "etsy-independent-zips",
+    "lane": "destination",
+    "title": "Fit a printable bundle into five Etsy uploads",
+    "who": "An illustrator has a folder of print sizes ready to sell and wants buyers to open each download independently.",
+    "input": "A set of finished printable files and a buyer-facing bundle name",
+    "output": "Up to five independent downloads with a list of their contents",
+    "signal": "Etsy accepts five files up to 20 MB each. Buyers see the uploaded names, which have a 70-character limit and a restricted character set.",
+    "sources": [
+      [
+        "Etsy digital listing limits",
+        "https://help.etsy.com/hc/en-gb/articles/115015628347-How-to-Manage-Your-Digital-Listings"
+      ],
+      [
+        "Filepad packer",
+        "https://filepad.cc/etsy-zip-under-20mb"
+      ],
+      [
+        "CraftyHub packer",
+        "https://craftyhub.net/etsy-zip-packager/"
+      ]
+    ],
+    "rival": "Filepad already packs locally under a conservative byte cap and keeps loose files where possible. CraftyHub also creates independent ZIPs.",
+    "bet": "Only pursue if sellers need to keep matching paper sizes together or show buyers a printable contents sheet and the existing tools fall short.",
+    "test": "Pack 14 four-megabyte PDFs including two with the same name, unzip each package separately and compare every file to the original by checksum.",
+    "again": "The shop launches another bundle or adds a paper size.",
+    "query": "split files into five 20mb zips for etsy",
+    "state": "served",
+    "cost": "Package 56 MB of PDFs without re-encoding."
+  },
+  {
+    "id": "cafe-jury-jpeg",
+    "lane": "destination",
+    "title": "Prepare a set of paintings for a jury",
+    "who": "An artist submitting a new series has large camera originals mixed with small web copies.",
+    "input": "Camera JPEGs or PNGs from one collection",
+    "output": "Ready JPEGs plus a contact sheet showing any images that need better originals",
+    "signal": "CaFÉ requires a JPEG under 5 MB with a long edge of at least 1,200 pixels. Images already in the portfolio can be reused.",
+    "sources": [
+      [
+        "CaFÉ submission requirements",
+        "https://artist.callforentry.org/image_prep.phtml"
+      ],
+      [
+        "CaFÉ quality guide",
+        "https://www.callforentry.org/preparing-your-image-files-for-upload/"
+      ],
+      [
+        "EntryThingy resizer",
+        "https://app.entrythingy.com/tools/resize-image-for-art-submissions/"
+      ]
+    ],
+    "rival": "EntryThingy already resizes art locally to chosen dimension and weight limits with no account.",
+    "bet": "Compare a whole collection for detail loss, preserving accepted files byte for byte. Flag tiny originals instead of enlarging them silently.",
+    "test": "Try one valid JPEG, a 9 MB portrait and an 800-pixel thumbnail. Preserve the first, keep the second upright and within both limits, and request a better third source.",
+    "again": "A new series needs submission images. Reuse of existing portfolio files reduces the need for repeat visits.",
+    "query": "resize artwork for cafe call for entry",
+    "state": "served",
+    "cost": "Process six 12-megapixel photos sequentially with a bounded compression search."
+  }
+]

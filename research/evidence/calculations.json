@@ -1,0 +1,174 @@
+[
+  {
+    "lane": "calculate",
+    "id": "pack-mix",
+    "title": "Buy enough without buying the wrong pack",
+    "who": "A volunteer needs drinks for a particular turnout. The cheapest price per can might require one more case.",
+    "input": "Pasted pack sizes and prices, minimum quantity and optional spare limit",
+    "output": "Cheapest whole-pack combinations, surplus and shopping list",
+    "signal": "A shopper asks for the price per can. Responses point out that different sizes make unit comparisons tricky. The minimum-turnout case extends the question.",
+    "sources": [
+      [
+        "Shopper discussion",
+        "https://www.reddit.com/r/britishproblems/comments/oe52iq"
+      ],
+      [
+        "CalculateSite",
+        "https://calculatesite.com/calculators/unit-price/"
+      ]
+    ],
+    "rival": "CalculateSite compares multipacks on a common unit basis. Basic unit pricing is a crowded job.",
+    "bet": "Let the organizer change the head count and see exactly when a combination of two pack sizes becomes cheaper.",
+    "test": "For 25 cans, compare 12 for $6 vs 8 for $4.40. With mixed packs allowed, buy 12 + 8 + 8 for $14.80. At 24, two 12-packs cost $12.",
+    "again": "Each meeting or restock.",
+    "query": "unit price calculator",
+    "state": "try",
+    "cost": "Whole packs of one comparable item. Search 20 options for up to 2,000 units."
+  },
+  {
+    "lane": "calculate",
+    "id": "hang-frames",
+    "title": "Lay out the hooks behind the frames",
+    "who": "Someone wants a formal gallery grid, has the frames in front of them and needs the actual marks on the wall.",
+    "input": "Wall width, frame sizes and hook offsets",
+    "output": "Printable or copied marks from a single reference edge",
+    "signal": "A decorator describes struggling with measurements for a formal picture grid.",
+    "sources": [
+      [
+        "Decorator question",
+        "https://www.reddit.com/r/interiordecorating/comments/1c4w779"
+      ],
+      [
+        "Gallery Wall Planner",
+        "https://gallerywallplanner.com/"
+      ],
+      [
+        "Printivart",
+        "https://www.printivart.com.au/pages/gallery-wall-ideas"
+      ]
+    ],
+    "rival": "Existing planners lay out frames with dimensions and show frame positions.",
+    "bet": "Check for the gap between placing rectangles and marking holes for off-center or paired hooks.",
+    "test": "Center two 20-inch frames with a 4-inch gap on a 60-inch wall. Left edges are 8 and 32. A hanger 6 inches from each left edge requires marks at 14 and 38.",
+    "again": "Each wall, frame change or seasonal display.",
+    "query": "picture hanging calculator",
+    "state": "look",
+    "cost": "Recompute 30 rectangles, hook points and an SVG diagram."
+  },
+  {
+    "lane": "calculate",
+    "id": "quilt-joins",
+    "title": "Choose a backing from the fabric on hand",
+    "who": "A quilter wants a particular print but the bolt is narrower than the quilt.",
+    "input": "Quilt size, usable widths, directional print, allowances and available lengths",
+    "output": "Two cutting plans, seam positions and any shortage to take to the shop",
+    "signal": "A quilter asked how to use a backing that was not wide enough. Replies proposed piecing strategies.",
+    "sources": [
+      [
+        "Quilter question",
+        "https://www.reddit.com/r/quilting/comments/1jk21ea"
+      ],
+      [
+        "Designed to Quilt",
+        "https://designedtoquilt.com/quilt-backing-calculator/"
+      ],
+      [
+        "SewEndipitous",
+        "https://www.sewendipitous.com/quilt-backing-calculator.html"
+      ]
+    ],
+    "rival": "Quilt-specific calculators already include seam allowances and cutting advice.",
+    "bet": "Compare actual remnants before buying more fabric. Disallow rotation when the print has a direction.",
+    "test": "A 60 × 70 back made from 42 × 72 and 18 × 72 pieces appears to fit by area. With a half-inch seam on each piece there is only 59 inches of width.",
+    "again": "Every new quilt or new set of remnants.",
+    "query": "quilt backing calculator",
+    "state": "look",
+    "cost": "Compare a few straight seam options across ten rectangles."
+  },
+  {
+    "lane": "calculate",
+    "id": "volunteer-coffee",
+    "title": "Can this brewer serve everyone by 10?",
+    "who": "A host has a serving time, an ordinary brewer and a room of people arriving together.",
+    "input": "Guest count, serving size, usable batch volume, cycle time and storage capacity",
+    "output": "A start time, shortfall warning and printable brew schedule",
+    "signal": "A host asks how to serve pour-over-style coffee to 60 people. Timing matters when guests arrive together.",
+    "sources": [
+      [
+        "Host question",
+        "https://www.reddit.com/r/pourover/comments/1m4ozbz"
+      ],
+      [
+        "Cafe Ring calculator",
+        "https://caferingevents.com/coffee-cart-guides/how-much-coffee-for-an-event/"
+      ]
+    ],
+    "rival": "Cafe Ring estimates servings and supplies. Check whether its timing advice fits the actual machine.",
+    "bet": "Show how the first start time or the number of brewers changes when the guest count goes up. Flag insufficient storage.",
+    "test": "With 60 guests × 6 fl oz and 60 usable fl oz per 10-minute cycle, one brewer needs six runs and an hour. A container holding only two batches cannot keep all six for one simultaneous service.",
+    "again": "Volunteer shifts and repeated events.",
+    "query": "coffee for 50 people",
+    "state": "look",
+    "cost": "Compare ten schedules of up to 100 cycles."
+  },
+  {
+    "lane": "calculate",
+    "id": "tile-window",
+    "title": "Move the tile grid around a window",
+    "who": "A remodeler wants to avoid thin strips at the edge of a backsplash and beside a window.",
+    "input": "Wall and opening dimensions, tile size, gap and starting point",
+    "output": "Measured layout image with the narrowest pieces highlighted",
+    "signal": "One person sought an online tool for avoiding thin cuts. A second discussion weighs centering a window against an offset pattern.",
+    "sources": [
+      [
+        "Placement question",
+        "https://www.reddit.com/r/DIYUK/comments/yem10w"
+      ],
+      [
+        "Window discussion",
+        "https://www.reddit.com/r/Tile/comments/1mudmuy"
+      ],
+      [
+        "Layout planner",
+        "https://anyonecanlayafloor.com/tools/tile-layout-planner"
+      ]
+    ],
+    "rival": "A free planner already lets the user slide a grid in a room and inspect edge cuts.",
+    "bet": "Check if fitting around a window adds a real problem. Avoid a second generic tile counter.",
+    "test": "On a 61-inch run with 12-inch tiles and no gap, change a 1-inch end strip to two 6½-inch strips. A window may introduce a different sliver.",
+    "again": "Other rooms or alternate designs.",
+    "query": "tile layout calculator",
+    "state": "served",
+    "cost": "Compare a hundred offsets for one rectangle with one cutout."
+  },
+  {
+    "lane": "calculate",
+    "id": "pace-band",
+    "title": "Print the splits on my wrist",
+    "who": "A runner wants to carry target times during a race without doing arithmetic.",
+    "input": "Goal time, distance, units and pace strategy",
+    "output": "A narrow, printable band with cumulative times",
+    "signal": "A runner describes printing splits and sealing them with packing tape.",
+    "sources": [
+      [
+        "Runner question",
+        "https://www.reddit.com/r/running/comments/z3u5fj"
+      ],
+      [
+        "Run Pace Chart",
+        "https://www.runpacechart.com/pace-band"
+      ],
+      [
+        "Plates & Pace",
+        "https://platesandpace.com/running/pace-band-generator/"
+      ]
+    ],
+    "rival": "Free tools already make a printable band with cumulative splits. Plates & Pace also offers pacing strategies.",
+    "bet": "Use this as a benchmark for successful print software. Seek a specific unmet case before duplicating it.",
+    "test": "An even 50-minute 10K must show 25:00 at 5K and 50:00 at 10K, even after a miles round trip. Check that the band fits the intended wrist.",
+    "again": "New race distance, target or pacing strategy.",
+    "query": "pace band generator",
+    "state": "served",
+    "cost": "Calculate 50 splits and render a single print page."
+  }
+]

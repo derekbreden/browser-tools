@@ -1,0 +1,23 @@
+{
+  "2026-12-17-field": {
+    "label": "New field sample",
+    "desc": "60 terms typed in six groups. A band means the term appeared as supplied. Missing separate rows may include grouped variants.",
+    "collected": "2026-12-17",
+    "period": "Dec 2025 – Nov 2026",
+    "market": "US · English · Google only"
+  },
+  "2026-12-17-first": {
+    "label": "First browser study",
+    "desc": "60 terms from the earlier browser study, including images, events, media and education.",
+    "collected": "2026-12-17",
+    "period": "Dec 2025 – Nov 2026",
+    "market": "US · English · Google only"
+  },
+  "2026-12-17-archive": {
+    "label": "Earlier keyword export",
+    "desc": "15,063 Planner suggestions discovered from business, file and workshop seeds. This sample is heavily skewed toward those subjects.",
+    "collected": "2026-12-17",
+    "period": "Dec 2025 – Nov 2026",
+    "market": "US · English · Google only"
+  }
+}

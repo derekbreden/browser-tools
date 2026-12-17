@@ -1,0 +1,41 @@
+# Browser jobs
+
+Open the [private research notebook](index.html) from disk. Only the sibling site directory is for the public host. The notebook works offline and keeps its examples in the file. Links to sources and searches open externally.
+
+**A good lead lets another person try the job and recognize a plausible wrong result without needing the researcher to explain it.**
+
+## Starting a round
+
+The [research guide](index.html#method) offers six independent questions at a time. Download a single assignment or a whole round. The sample rounds illustrate the approaches. A new investigation can start with any good source. [Searches](index.html#searches) also turns unassigned wording into a brief.
+
+Choose opportunities independently of the product builders. Review work in parallel. The research cost should suit the question, so try a cheap example early if testing is faster than further speculation.
+
+- Read a firsthand account, inspect the destination, or follow a real workaround. Record what the person actually has. Try a competing explanation before attributing a specific task to a broad keyword.
+- Look for the strongest free counterexample. Try the identical synthetic case in both a typical search result and a specialist. Describe a change that would actually matter to this person. Keep a strong alternative in the collection, especially if it rules out a tempting generic product.
+- Record where the trial stopped. A homepage promise, live preview, independently reopened export, destination acceptance, physical print and voluntary second visit are different observations. Collect hands-on timing separately from full input-to-output processing time. Favor small local jobs under a minute on one modest machine.
+- Keep the example synthetic and disposable. Include a normal case and an error that survives an apparently successful export. Give a fresh tester the input, task and tool first. Keep the answer key for the review.
+- For repeat use, record the next occasion and what was actually chosen. A later return to that job and a new job discovered through the result are both useful. Report no opportunity to return separately. An agent cannot stand in for a real person here.
+
+## Saving evidence
+
+Add records in the relevant JSON array under `evidence/`. An existing record like `shirt-tally` is a worked example. Use a stable, descriptive id. Two search terms promising the same output generally share a record. Split a case when a different input or destination changes the correct result. Keep the person, trigger, input, usable output, signal with primary sources, rival, hypothesis, difficult test, plausible return, bounded workload and suggested wording distinct.
+
+The four states express the next action. Use `try` for a concrete head-to-head experiment, `look` for a missing piece of evidence, `served` for a strong alternative and `built` for a team tool under development. A new example or better evidence can change a call.
+
+`observations.json` connects exact measured wording to records. Each optional check describes what was tried, what happened and which follow-up could change the decision. Keep broad proxy terms clearly labeled. Add reusable examples in `examples.py` as filename and content pairs. `inquiries.json` holds open questions only. Replace finished questions with new ones in their approach, including questions from entirely different subjects.
+
+Rebuild the notebook from this directory with `python3 build.py`. It uses the standard library. Changes to the rendered copy alone will be lost. Search for the id in the [notebook](index.html) or append its fragment, for example [the shirts case](index.html#job/shirt-tally).
+
+## Search evidence
+
+The archive contains the keyword, discovery group and US search band from the December 17 Google search ideas export. The first browser study contributes 60 tested phrases. The field sample adds six groups of ten supplied phrases transcribed from Google Ads Keyword Planner on December 17, 2026, using English, the United States, Google only and December 2025 through November 2026. The browser did not return a separate supplied-term row for 23 of the 60 new phrases. Treat absent rows as unknown. There are 15,183 observations and 15,180 distinct normalized phrases in these three samples. CSV exports preserve separate observations. Google groups close variants, so do not sum the bands. They do not measure ad clicks, users, purchases or retention.
+
+To add a comparable US Planner Keyword Stats export, preview it locally with `python3 import_planner.py --help` and supply its group, date and actual period. Use `--bucket-codes` only if numbers such as 50 correspond to the UI band 10–100 for this account and export format. Confirm options against the UI and preview before repeating with `--write`. Only the normalized phrase, group and band enter the CSV. Inspect for sensitive material before saving. Keep account, campaign and customer data outside the project.
+
+The search tabs use explicit word filters to find promising questions. A phrase without a linked card might have a synonym already researched. Test whether it leads to a different job. The earlier sample overrepresents business and workshop tasks. Preserve the other discovery approaches even when Planner shows no separate row.
+
+## Trial provenance
+
+On December 17 the CertFusion run used its ten-page sample with the first two names exchanged, then inspected each downloaded PDF’s text against its filename. Its page explicitly requires matching order. The downloadable school example here is an independently drawn reproduction of that challenge. Simple Label Template used 500 synthetic guests, Avery 5164, starting at label three. Reading the output showed 84 pages, four guests on the first page and all 500 in sequence. This leaves the requested stock and physical print open. The DataHacks run used the two-column shirt example with no pivot columns, then repeated with an empty quantity. No other competitor behavior is implied by those trials.
+
+No scheduled searches, advertising, publishing or contact with prospective users is part of this notebook.

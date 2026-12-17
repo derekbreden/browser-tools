@@ -1,0 +1,62 @@
+[
+  {
+    "lane": "classic",
+    "id": "join-photos",
+    "title": "Join two images without trimming an edge",
+    "who": "Someone needs to paste two unequal screenshots as one image, and already remembers a tool by its old name.",
+    "input": "Pasted images or dropped files",
+    "output": "Full-size PNG or clipboard image",
+    "signal": "Derek reports returning by searching for PhotoJoiner Old. An earlier Chrome trial of it joined 600 × 400 and 300 × 400 bordered PNGs to exactly 900 × 400.",
+    "sources": [
+      [
+        "PhotoJoiner Old",
+        "https://old.photojoiner.com/"
+      ],
+      [
+        "Current joiner",
+        "https://www.photojoiner.com/features/photo-joiner"
+      ]
+    ],
+    "rival": "The classic tool handled the pair. The current joiner opened with a square preview and missing edges in that earlier trial. Final export was not checked there.",
+    "bet": "Paste directly and preserve every pixel by default. Keep this path familiar over time.",
+    "test": "Compare the exported PNG against both sources pixel by pixel. Then paste a different pair into a fresh session and stack them.",
+    "again": "Each bug report or comparison.",
+    "query": "photo joiner old",
+    "state": "built",
+    "cost": "Two small PNGs in this test. The current tool caps source images at 48 million pixels total."
+  },
+  {
+    "lane": "spreadsheet",
+    "id": "carry-notes",
+    "title": "Keep last week’s notes after a refresh",
+    "who": "A new spreadsheet export arrives with rows shuffled. Yesterday’s manual notes are still needed.",
+    "input": "Previous report with notes and a fresh table",
+    "output": "Current report plus a separate exception list",
+    "signal": "An Excel user describes maintaining notes on a weekly report. Another describes reviewing a month of data again for changes.",
+    "sources": [
+      [
+        "Weekly report question",
+        "https://www.reddit.com/r/excel/comments/17w8157/"
+      ],
+      [
+        "Rechecking a month",
+        "https://www.reddit.com/r/excel/comments/visnlp/"
+      ],
+      [
+        "Map Extract",
+        "https://mapextract.uk/tools/csv-lookup-merge/"
+      ],
+      [
+        "RowDiff",
+        "https://rowdiff.com/"
+      ]
+    ],
+    "rival": "Map Extract already joins records. Accepting the first duplicate risks misplacing a note. RowDiff handles comparisons.",
+    "bet": "Use exact, unique IDs and hold doubtful matches. Keep the output useful as the next input.",
+    "test": "Refresh twice. Keep 0012 distinct from 12, flag a duplicate and a disappeared record. Do not overwrite any new notes.",
+    "again": "The next export, potentially every week.",
+    "query": "compare csv files",
+    "state": "built",
+    "cost": "Two 100,000-row text reports in the matching test. Browser rendering and export need their own timing."
+  }
+]

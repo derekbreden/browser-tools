@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Browser jobs · Field notes</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header><div class="wrap bar"><a href="#jobs" class="brand"><i></i> Browser jobs</a>
+<nav><a href="#jobs" data-page="jobs">Situations <small id="jobsN"></small></a><a href="#searches" data-page="searches">Searches <small id="termsN"></small></a><a href="#method" data-page="method">How we find them</a></nav>
+<span class="date">17 DEC 2026 &nbsp; / &nbsp; PRIVATE</span></div></header>
+<main class="wrap">
+<section id="jobs">
+<div class="intro"><div><h1>Where people get stuck</h1><p>Pick a job. See the evidence, try the files and give another agent a test.</p></div><button id="next" class="plain">Next situation →</button></div>
+<div class="tools"><input type="search" id="find" aria-label="Search situations" placeholder="Try a task, a file or a person…" autocomplete="off"><select id="lane" aria-label="Discovery approach"></select><select id="decision" aria-label="Research status"></select><button id="showkits" aria-pressed="false">Test files</button><button class="plain" id="reset">Reset</button></div>
+<div class="work"><aside><div class="row listhead"><b id="found" role="status"></b><span class="mini">By next action</span></div><div id="items"></div></aside><article id="detail" tabindex="-1"></article></div>
+</section>
+<section id="searches" hidden>
+<div class="intro"><div><h1>What people type</h1><p>Look for a word that changes the output. Try “separate sheets” beside “one sheet”.</p></div><button id="exportList">Save filtered CSV ↓</button></div>
+<div class="tools"><input type="search" id="words" aria-label="Find phrases" placeholder="Words in any order" autocomplete="off"><select id="set" aria-label="Search sample"></select><select id="slice" aria-label="Type of wording"><option value="">All wording</option><option value="long">5+ words</option><option value="instruction">Asking how</option><option value="sequence">One, many or per item</option><option value="limits">Size or format constraints</option><option value="money">Calculate or compare</option><option value="paper">Print and templates</option><option value="studied">Linked to a situation</option><option value="open">No linked situation yet</option></select><select id="band" aria-label="US searches monthly"></select><button id="rreset" class="plain">Reset</button></div>
+<div class="row searchmeta"><strong id="num" role="status"></strong><span id="scope"></span></div>
+<div id="search-note"></div>
+<div class="row chips" id="ideas"></div>
+<div id="termList"></div><div class="row pages"><button id="prev">← Previous</button><span id="pagen"></span><button id="more">Next →</button></div>
+</section>
+<section id="method" hidden>
+<div class="intro"><div><h1>How we find the next job</h1><p>Start with a real obstacle. Get all the way to a file someone can actually use.</p></div><button class="primary" id="scout">Save six briefs ↓</button></div>
+<div id="round">
+<div class="row"><h2>Six parallel investigations</h2><button id="rotate">Another six →</button></div>
+<p class="hint" id="roundLabel"></p>
+<div class="methodGrid" id="routes"></div>
+</div>
+<div class="methodCols">
+<div><h2>What to bring back</h2>
+<ol><li><strong>The five minutes before the search.</strong> Find a person describing a real task. What did they receive? What do they lack? What has to happen next? Save their words’ source and separate observations from your inference.</li>
+<li><strong>Two ways in.</strong> Search as that person might, then look for the strongest free specialist. Try the same synthetic example on each. Record time to a correct output, detours, surprise charges and what the destination accepts.</li>
+<li><strong>The easiest mistake to miss.</strong> Make one example succeed and another look successful while being wrong. Open the result independently. Challenge swapped recipients, missing rows, units or printable edges.</li>
+<li><strong>A reason to remember us.</strong> Hand a fresh agent only the task, inputs and released page. Keep the answer key separate. Later, ask a person whose need actually recurred what they chose unprompted. Distinguish retries, returns to the same task and trust in a neighboring tool.</li></ol></div>
+<div><h2>How to read this collection</h2>
+<p>The target is a useful result from a file, a paste or a few values on a single machine. Aim for less than 60 seconds of modest processing. Time the full path from reading to writing separately from the person’s effort. Workloads in the cards are proposed trials unless explicitly measured.</p>
+<p>Each card links to evidence. Most are leads from search excerpts or published instructions. Cards with direct trials describe exactly what was checked. Constraints and interfaces change. Reopen the sources before shipping.</p>
+<p>“Try next” calls for a hands-on comparison. “Investigate” marks an assumption worth testing. “Strong alternative” preserves a useful benchmark. “In development” links the research to the first two tools. These are judgments, independent of search volume.</p>
+<p>Cards cover a deliberately varied sample. Multiple phrases can describe one job, and one phrase can hide several. Google Ads keyword bands include close variants. Missing rows do not prove no one searches. No totals are implied and no browsing behavior is tracked here.</p>
+</div></div>
+<h2>Where the search data came from</h2><div id="sets"></div>
+</section>
+<footer class="row"><span>Private field notes · Synthetic examples · Runs offline</span><a href="#method">Research guide ↗</a></footer>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>{{SCRIPT}}</script></body></html>

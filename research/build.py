@@ -1,0 +1,129 @@
+"""Build a self-contained, private research notebook from sourced records and Planner samples."""
+from pathlib import Path
+from urllib.parse import urlsplit
+from collections import Counter
+import base64
+import csv
+import datetime
+import io
+import json
+import re
+import sys
+import zipfile
+
+from certificates import certificates
+from examples import examples
+
+HOME = Path(__file__).resolve().parent
+LANES = {
+    "tutorial": "Tutorials",
+    "complaint": "Complaints",
+    "destination": "Import rules",
+    "spreadsheet": "Homemade sheets",
+    "classic": "Lost workflows",
+    "calculate": "What if?",
+}
+STATES = {"try": "Try next", "look": "Investigate", "served": "Strong alternative", "built": "In development"}
+BANDS = ["0–10", "10–100", "100–1K", "1K–10K", "10K–100K", "100K–1M", "1M–10M", "Unreported", "No separate row"]
+REQUIRED = "id lane title who input output signal rival bet test again query state cost".split()
+FOCUS = ["check-certificates", "shirt-tally", "my-maps-shared-pins", "thread-pairs",
+         "zoom-vocabulary", "measurement-comments", "pack-mix", "printify-order-groups",
+         "six-up-event-badges", "youtube-chapters-cuts"]
+
+
+def require(test, msg):
+    if not test:
+        raise ValueError(msg)
+
+
+def read_jobs():
+    jobs = {}
+    for path in sorted((HOME / "evidence").glob("*.json")):
+        for entry in json.loads(path.read_text(encoding="utf-8")):
+            for k in REQUIRED:
+                require(isinstance(entry.get(k), str) and entry[k].strip(), f"{path.name} missing {k}")
+            key = entry["id"]
+            require(re.fullmatch("[a-z0-9-]+", key) and key not in jobs, f"Bad or duplicate id {key}")
+            require(entry["state"] in STATES and entry["lane"] in LANES, f"Bad category for {key}")
+            require(entry.get("sources"), f"Missing evidence for {key}")
+            for name, link in entry["sources"]:
+                url = urlsplit(link)
+                require(name and url.scheme == "https" and url.hostname and not url.username, f"Bad source for {key}")
+            jobs[key] = entry
+    for key, details in json.loads((HOME / "observations.json").read_text()).items():
+        require(set(details) <= {"phrases", "interpretation", "check"}, "Unknown observation fields")
+        jobs[key].update(details)
+    return sorted(jobs.values(), key=lambda j: (FOCUS.index(j["id"]) if j["id"] in FOCUS else 99,
+                  list(STATES).index(j["state"]), j["title"]))
+
+
+def keyword_table():
+    rows = []
+    meta = json.loads((HOME / "searches" / "sets.json").read_text())
+    for key, info in meta.items():
+        datetime.date.fromisoformat(info["collected"])
+        path = HOME / "searches" / (key + ".csv")
+        seen = set()
+        with path.open(encoding="utf-8-sig", newline="") as source:
+            for row in csv.DictReader(source):
+                phrase = " ".join(row["Keyword"].lower().split())
+                band = row["US monthly search band"]
+                require(phrase and phrase not in seen and band in BANDS, f"Check {key}, {phrase!r}, {band}")
+                seen.add(phrase)
+                rows.append([phrase, row["Discovery groups"], band, key])
+    return rows, meta
+
+
+def fixture_data():
+    packs = examples()
+    packs["check-certificates"] = certificates()
+    packs["shirt-tally"] += [
+        ["minimal.csv", "Shirt Size,Quantity\nAdult M,3\nYouth M,1\nAdult M,2\n"],
+        ["missing.csv", "Shirt Size,Quantity\nAdult M,3\nYouth M,1\nAdult M,2\nAdult M,\n"],
+        ["expected-missing.txt", "Keep 6 confirmed and flag one unresolved quantity on record 4. Do not certify the total.\n"],
+    ]
+    packs["my-maps-shared-pins"] += [
+        ["cities.csv","id,city,region,country,public_label,private_memo\n01,Springfield,IL,US,Art,do not publish\n02,Springfield,MA,US,History,do not publish\n03,Springfield,IL,US,Music,do not publish\n04,Springfield,,US,Science,do not publish\n"],
+        ["expected-cities.txt","Two known cities. Group Art and Music in IL. Keep History in MA. Hold the ambiguous fourth row. Never include private_memo.\n"],
+    ]
+    payload = {}
+    for key, files in packs.items():
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as archive:
+            for name, val in files:
+                archive.writestr(zipfile.ZipInfo(name, (2026,12,17,0,0,0)), val, zipfile.ZIP_DEFLATED)
+        payload[key] = {"files": [name for name, _ in files], "bytes": base64.b64encode(buf.getvalue()).decode()}
+    return payload
+
+
+def assemble():
+    jobs = read_jobs()
+    words, meta = keyword_table()
+    bank = {q for q, *_ in words}
+    for j in jobs:
+        for q in j.get("phrases", []):
+            require(q in bank, f"Unmatched search {q}")
+    kits = fixture_data()
+    require(set(kits) <= {item["id"] for item in jobs}, "Orphan examples")
+    inquiries = json.loads((HOME / "inquiries.json").read_text())
+    require(set(inquiries) == set(LANES), "Expected one list per research approach")
+    for key, group in inquiries.items():
+        require(group, f"No inquiry for {key}")
+        for title, phrase, question in group:
+            require(title and question and (not phrase or phrase in bank), f"Review inquiry {title}")
+    return dict(jobs=jobs,words=words,sets=meta,lanes=LANES,states=STATES,kits=kits,bands=BANDS,inquiries=inquiries)
+
+
+def build(dest):
+    data = assemble()
+    content = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    shell = (HOME / "notebook.html").read_text(encoding="utf8")
+    require(shell.count("{{DATA}}") == 1, "Missing template marker")
+    page = shell.replace("{{STYLE}}", (HOME / "book.css").read_text()).replace("{{SCRIPT}}", (HOME / "book.js").read_text()).replace("{{DATA}}", content)
+    dest.write_text(page, encoding="utf8")
+    print(dest, len(data["jobs"]), "jobs,", len({w[0] for w in data["words"]}), "distinct phrases")
+    print(Counter(j["state"] for j in data["jobs"]))
+
+
+if __name__ == "__main__":
+    build(Path(sys.argv[1]) if len(sys.argv) > 1 else HOME / "index.html")

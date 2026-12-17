@@ -1,0 +1,258 @@
+{
+  "shirt-tally": {
+    "phrases": [
+      "how to count shirt sizes in excel",
+      "t shirt order spreadsheet",
+      "t shirt order form excel",
+      "t shirt order form template"
+    ],
+    "interpretation": "A support question about summing quantities matches the first term. Test whether the person can even supply order IDs before promising pickup slips.",
+    "check": {
+      "kind": "Chrome · pasted into DataHacks",
+      "trial": "Two columns were enough to start. Setting Columns to none displayed the correct 5 adult and 1 youth. I added an Adult M row with no quantity. The displayed result stayed at 6 without a warning there. A blank could mean zero, one or a mistake.",
+      "next": "Try the two-column case first. If a sum is all the organizer needs, the formula or pivot already wins. Check a real mixed order before building slips."
+    }
+  },
+  "check-certificates": {
+    "phrases": [
+      "split pdf by name",
+      "mail merge to individual pdf",
+      "bulk certificate generator",
+      "split pdf by text",
+      "mail merge pdf individual files"
+    ],
+    "interpretation": "These terms can mean making new certificates, not checking existing PDFs. No separate band appeared for the first phrase.",
+    "check": {
+      "kind": "Chrome · PDF text checked independently",
+      "trial": "I used CertFusion’s ten-page sample and exchanged the first two roster rows. It warns that order must match. With all ten names present, export remained available. Reading the downloaded PDFs showed two wrong filenames. The manifest agreed with the filenames, not the page text.",
+      "next": "Test a real Canva or Word PDF for extractable text. If names are only pixels or several people share a name, stop and show thumbnails. Do not imply the check proves identity."
+    }
+  },
+  "six-up-event-badges": {
+    "phrases": [
+      "pc nametag template",
+      "print name badges",
+      "avery 5395 template",
+      "name tag generator"
+    ],
+    "interpretation": "The organizer names a stock vendor. The higher-volume Avery term describes different paper.",
+    "check": {
+      "kind": "Chrome · PDF text checked independently",
+      "trial": "I pasted 500 synthetic guests into Simple Label Template, chose Avery 5164 and started at slot 3. The resulting PDF contained all 500 names once, in order, across 84 pages. This was six-up substitute stock. The organizer’s pc/nametag paper and physical alignment remain untested.",
+      "next": "Only pursue the exact stock or corrections workflow if an organizer can show where this alternative falls short."
+    }
+  },
+  "my-maps-shared-pins": {
+    "phrases": [
+      "google my maps import csv",
+      "csv to google maps",
+      "map multiple locations from spreadsheet"
+    ],
+    "interpretation": "Import searches do not identify people with duplicate places.",
+    "check": {
+      "kind": "Original post read in Chrome",
+      "trial": "The source describes people in the same city. It does not establish that the sheet has latitude and longitude. A suggested offset formula needs coordinates. The organizer asked for pins that spread out. A single grouped label may be unacceptable.",
+      "next": "Test two cities with the same name in different regions. For the included coordinates example use a second import with its rows reversed. An actual My Maps reimport is still open."
+    }
+  },
+  "thread-pairs": {
+    "phrases": [
+      "dmc thread inventory spreadsheet",
+      "cross stitch thread tracker"
+    ],
+    "interpretation": "Two missing rows are a reason to try other language. A person asking how to choose a pattern may never search for an inventory app."
+  },
+  "printify-order-groups": {
+    "phrases": [
+      "printify csv import"
+    ],
+    "interpretation": "The destination documents the requirement. Look for an actual seller losing time after sorting an order file."
+  },
+  "youtube-chapters-cuts": {
+    "phrases": [
+      "youtube timestamp generator",
+      "youtube chapters generator"
+    ],
+    "interpretation": "These broad terms do not say someone edited the middle of a video. Check the demand for retiming after cuts."
+  },
+  "zoom-vocabulary": {
+    "phrases": [
+      "zoom chat transcript",
+      "how to remove timestamps from zoom transcript"
+    ],
+    "interpretation": "The broad phrase can mean meeting transcripts, not a language lesson. Start with the teacher’s specific handoff."
+  },
+  "measurement-comments": {
+    "phrases": [
+      "export pdf comments to excel",
+      "extract pdf comments",
+      "convert xfdf to csv"
+    ],
+    "interpretation": "A PDF and an exported comment file contain different information. Test the latter before choosing this search."
+  },
+  "join-photos": {
+    "phrases": [
+      "photo joiner old",
+      "combine screenshots",
+      "side by side photo"
+    ],
+    "interpretation": "The first term names a remembered route. Derek’s own return supports it."
+  },
+  "carry-notes": {
+    "phrases": [
+      "compare csv files",
+      "compare two lists",
+      "compare two lists for differences"
+    ],
+    "interpretation": "These are adjacent to the job. None of them specifies retaining the previous notes."
+  },
+  "sheets-separate": {
+    "phrases": [
+      "combine multiple excel files into one workbook separate sheets",
+      "combine multiple excel files into one sheet"
+    ],
+    "interpretation": "Those last words imply different outputs. A result with tabs would fail the second job."
+  },
+  "route-rows": {
+    "phrases": [
+      "split excel into multiple files based on column",
+      "how to split excel sheet into multiple files based on column value",
+      "split csv by column"
+    ],
+    "interpretation": "The shorter Excel wording surfaced in the archive. Routing safely is an additional proposed use."
+  },
+  "schedule-delta": {
+    "phrases": [
+      "create calendar from excel",
+      "csv to ics",
+      "how to create a calendar from excel"
+    ],
+    "interpretation": "Import interest tells us little about repeat imports or revisions."
+  },
+  "unpivot": {
+    "phrases": [
+      "unpivot excel",
+      "unpivot online"
+    ],
+    "interpretation": "The tutorial search has a band. A browser-only intent is less clear."
+  },
+  "duplex": {
+    "phrases": [
+      "pdf interleave",
+      "merge odd and even pdf pages"
+    ],
+    "interpretation": "A term of art has its own band. The descriptive version did not surface separately."
+  },
+  "hang-frames": {
+    "phrases": [
+      "picture hanging calculator",
+      "gallery wall calculator"
+    ],
+    "interpretation": "Neither term says whether the user needs nail positions or visual layout."
+  },
+  "pack-mix": {
+    "phrases": [
+      "unit price calculator"
+    ],
+    "interpretation": "This term describes comparison, a much broader task than optimizing whole packs for a crowd."
+  },
+  "volunteer-coffee": {
+    "phrases": [
+      "coffee for 50 people",
+      "coffee calculator for parties"
+    ],
+    "interpretation": "The count is concrete. Prove the timing problem before adding scheduling features."
+  },
+  "tile-window": {
+    "phrases": [
+      "tile layout calculator",
+      "tile layout planner"
+    ],
+    "interpretation": "The specific question about a window is narrower than either term."
+  },
+  "lecture-timecodes": {
+    "phrases": [
+      "remove timestamps from youtube transcript",
+      "remove line breaks"
+    ],
+    "interpretation": "The first phrase describes the actual cleanup. A competing tool already does it."
+  },
+  "zoom-room-roster": {
+    "phrases": [
+      "zoom breakout rooms pre assign",
+      "random group generator"
+    ],
+    "interpretation": "Group formation and reliable assignment to known people are different tasks."
+  },
+  "quilt-joins": {
+    "phrases": [
+      "quilt backing calculator"
+    ]
+  },
+  "quilt-labels": {
+    "phrases": [
+      "quilt cutting calculator"
+    ]
+  },
+  "pace-band": {
+    "phrases": [
+      "pace band generator",
+      "marathon pace band"
+    ]
+  },
+  "gear-rollover": {
+    "phrases": [
+      "camping gear spreadsheet"
+    ]
+  },
+  "gig-curfew": {
+    "phrases": [
+      "setlist maker"
+    ]
+  },
+  "playlist-insert": {
+    "phrases": [
+      "cd cover maker"
+    ]
+  },
+  "pickleball-rotation": {
+    "phrases": [
+      "pickleball round robin generator"
+    ]
+  },
+  "timeline-one-place": {
+    "phrases": [
+      "google timeline export"
+    ]
+  },
+  "outlook-rsvp-list": {
+    "phrases": [
+      "print outlook meeting attendees"
+    ]
+  },
+  "album-selection": {
+    "phrases": [
+      "lightroom client selection"
+    ]
+  },
+  "split-ride": {
+    "phrases": [
+      "merge gpx files"
+    ]
+  },
+  "aiken-kahoot": {
+    "phrases": [
+      "convert aiken to kahoot"
+    ]
+  },
+  "deck-comments": {
+    "phrases": [
+      "export powerpoint comments"
+    ]
+  },
+  "kindle-clipping-gaps": {
+    "phrases": [
+      "kindle clippings"
+    ]
+  }
+}

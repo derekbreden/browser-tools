@@ -1,0 +1,182 @@
+[
+  {
+    "id": "six-up-event-badges",
+    "lane": "classic",
+    "title": "Print six name badges at a time",
+    "who": "An event organizer has a guest list, a box of perforated stock and a few names that changed overnight.",
+    "input": "Paste names and affiliations, then select the stock printed on the box.",
+    "output": "A print-ready PDF and a way to reprint just the corrected badges.",
+    "signal": "In October 2026 a Publisher user described printing 20 to 500 badges six per sheet on pc/nametag stock. Word’s record sequencing made them worry about skipping people.",
+    "sources": [
+      [
+        "Organizer’s account and Word workaround",
+        "https://learn.microsoft.com/en-us/answers/questions/6044136/used-publisher-to-create-nametags-for-events-sugge?orderby=helpful&page=1"
+      ],
+      [
+        "Example six-up stock",
+        "https://www.pcnametag.com/paper-name-badge-insert-4x3-blank.html"
+      ],
+      [
+        "Simple Label Template",
+        "https://simplelabeltemplate.com/name-badge-maker"
+      ]
+    ],
+    "rival": "Word’s Update Labels automates sequencing. Simple Label Template already accepts spreadsheets and custom measurements for free.",
+    "bet": "Restore the one-badge preview. Fit known stock by item number, show the longest name first and let the organizer reprint two people without redoing the merge.",
+    "test": "Print 20 synthetic guests on four sheets of N6LPPWB, including two namesakes and a long surname. Check every perforation and reprint one namesake by affiliation.",
+    "again": "Every event and every late correction.",
+    "query": "publisher replacement for printing name tags six per sheet",
+    "state": "look",
+    "cost": "Lay out 500 text badges on 84 PDF pages."
+  },
+  {
+    "id": "lecture-timecodes",
+    "lane": "classic",
+    "title": "Read the lecture without the timestamps",
+    "who": "A student copied the transcript to study and still needs to cite exact moments.",
+    "input": "Pasted transcript with timestamp lines.",
+    "output": "Paragraphs to copy plus the source time for a selected sentence.",
+    "signal": "A 2022 thread asked for the timestamp toggle back. In December 2026 another viewer wanted readable paragraphs and said the suggested menu was missing for them.",
+    "sources": [
+      [
+        "Earlier toggle request",
+        "https://www.reddit.com/r/youtube/comments/tkmn9j"
+      ],
+      [
+        "December 2026 discussion",
+        "https://www.reddit.com/r/youtube/comments/1yklswe/clean_up_transcripts/"
+      ],
+      [
+        "Ashley Cameron’s cleaner",
+        "https://ashley-cameron.com/yt/remove-timestamps/"
+      ]
+    ],
+    "rival": "A free cleaner already removes timestamps, joins lines and formats paragraphs. Some viewers report having the original toggle.",
+    "bet": "Test whether readers want clean copy and a way back to the recording. Keep the time for each line available as they select text.",
+    "test": "Paste ten cues and a spoken line about meeting at 3 p.m. Preserve the spoken time, join the broken sentence and recover its first cue from a text selection.",
+    "again": "Every lecture or interview that becomes a set of notes.",
+    "query": "remove timestamps and line breaks from youtube transcript",
+    "state": "look",
+    "cost": "Scan 5,000 pasted cues once and keep their text offsets."
+  },
+  {
+    "id": "kindle-clipping-gaps",
+    "lane": "classic",
+    "title": "Find highlights missing from a book export",
+    "who": "A reader imports a book into a notebook and suspects some highlights disappeared.",
+    "input": "My Clippings.txt and the same book’s exported Kindle notebook HTML.",
+    "output": "A local comparison showing common, unmatched and ambiguous passages, with Markdown to copy.",
+    "signal": "A reader reported missing local entries after an August 2026 update. They reported new entries working again in December. Their workaround used a second export when available.",
+    "sources": [
+      [
+        "Reader’s report and December update",
+        "https://www.reddit.com/r/kindle/comments/1vtn776/5196_is_no_longer_writing_highlightsnotes_to_my/"
+      ],
+      [
+        "Clippings.io imports",
+        "https://www.clippings.io/docs/importing/importing-your-kindle-highlights/"
+      ],
+      [
+        "Clippings.io plans",
+        "https://www.clippings.io/docs/gettingstarted/plans-and-pricing/"
+      ],
+      [
+        "Local format converter",
+        "https://highlights2json.benbinbin.com/"
+      ]
+    ],
+    "rival": "Clippings.io deduplicates imports and limits free exports to 100 characters per highlight. Highlights2JSON already converts files locally.",
+    "bet": "Let someone inspect the differences before merging. Only compare text actually present in their files. Missing material from both cannot be recovered.",
+    "test": "Give two exports five shared highlights and one unique to each. Keep identical text at different book locations distinct and flag a truncated passage for review.",
+    "again": "When archiving another book or moving notes between devices.",
+    "query": "compare kindle my clippings txt with notebook export",
+    "state": "look",
+    "cost": "Index two text exports totaling 2 MB by book and location."
+  },
+  {
+    "id": "playlist-insert",
+    "lane": "classic",
+    "title": "Print a CD insert from a playlist",
+    "who": "A collector has a finished mix and wants the titles inside the case.",
+    "input": "An ordered track list or M3U playlist and optional cover art.",
+    "output": "A cut-ready PDF with the front cover, numbered back and spine.",
+    "signal": "In May 2026 a Windows listener said the move from iTunes to Apple Music had cost them the artwork and track-list print command. Apple documents the old playlist shortcut.",
+    "sources": [
+      [
+        "Listener’s question",
+        "https://www.reddit.com/r/AppleMusic/comments/1to4zw2/the_legacy_features_for_the_pc_version_of_the/"
+      ],
+      [
+        "Apple’s iTunes guide",
+        "https://support.apple.com/en-my/guide/itunes/itns2987/windows"
+      ],
+      [
+        "Free Printable CD cover maker",
+        "https://www.free-printable.com/tools/cd-cover-maker/"
+      ]
+    ],
+    "rival": "Free Printable already takes pasted titles and artwork and lays out the cover and tray card with crop marks.",
+    "bet": "The one-step print job may still be worth testing if collectors have playlist files that require cleanup before pasting.",
+    "test": "Import 19 titles with track numbers and accented names. Keep order, avoid double numbering and check that the 120 mm cover fits its case after printing at actual size.",
+    "again": "Each new mix, demo or archive disc.",
+    "query": "print cd jewel case insert from playlist like itunes",
+    "state": "served",
+    "cost": "Lay out 25 tracks and one 2 MP image on a PDF sheet."
+  },
+  {
+    "id": "outlook-rsvp-list",
+    "lane": "classic",
+    "title": "Paste meeting replies into a spreadsheet",
+    "who": "A meeting organizer needs a headcount and a list of people who have yet to reply.",
+    "input": "Copied Outlook tracking details or a downloaded CSV.",
+    "output": "A spreadsheet-ready list of invitees, roles and responses.",
+    "signal": "In 2024 an organizer missed classic Outlook’s copy command. One workaround copied recipients but lost response status. Microsoft now documents both structured copy and CSV in new Outlook.",
+    "sources": [
+      [
+        "2024 organizer report",
+        "https://learn.microsoft.com/en-us/answers/questions/4682705/with-the-new-outlook-is-there-a-way-to-copy-meetin"
+      ],
+      [
+        "Microsoft’s current instructions",
+        "https://support.microsoft.com/en-us/outlook/calendar/copy-and-print-a-list-of-meeting-attendees-in-outlook"
+      ]
+    ],
+    "rival": "Outlook’s Tracking menu copies tab-delimited details or downloads a CSV. That answers the original request directly.",
+    "bet": "Skip a basic converter. Look for a separate need to reconcile attendance across meetings before adding any steps.",
+    "test": "Use four guests with different statuses. If Outlook’s own export preserves the four replies, point people there. Never infer replies from an address list.",
+    "again": "Every meeting that requires a headcount.",
+    "query": "new outlook copy meeting attendees and responses to excel",
+    "state": "served",
+    "cost": "Read a 500-row export and count response categories."
+  },
+  {
+    "id": "timeline-one-place",
+    "lane": "classic",
+    "title": "Find every visit to one place",
+    "who": "Someone remembers the location but needs the dates of past visits.",
+    "input": "A personal Timeline JSON export containing visit records and a selected place.",
+    "output": "A short list of dates to copy or a CSV for that place alone.",
+    "signal": "In 2024 a Maps user said finding earlier visits had become a long scroll. A 2026 reply identified a visits button on iOS. Access varies by interface.",
+    "sources": [
+      [
+        "Maps users comparing versions",
+        "https://www.reddit.com/r/GoogleMaps/comments/jt9033/trying_to_search_my_timeline_for_days_when_i/"
+      ],
+      [
+        "Andamio Timeline viewer",
+        "https://andamiosoft.com/tools/timeline-viewer/"
+      ],
+      [
+        "Timeline Visualizer CSV",
+        "https://timelinevisualizer.io/timeline-json-to-csv/"
+      ]
+    ],
+    "rival": "Andamio already filters places locally. Timeline Visualizer exports visits to CSV and suggests filtering the spreadsheet by place.",
+    "bet": "Only test the narrower handoff. Share one location’s dates without ever including the rest of someone’s history, street maps or coordinates.",
+    "test": "Use two stores with the same name and one visit across midnight. Check the local dates using the recorded offsets and ensure the CSV contains only the selected branch.",
+    "again": "When reconstructing visits from another month or for another location.",
+    "query": "google timeline list all visits to one place",
+    "state": "look",
+    "cost": "Filter 10,000 visit records locally without geocoding."
+  }
+]

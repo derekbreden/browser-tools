@@ -1,0 +1,104 @@
+{
+  "tutorial": [
+    [
+      "Print a folded program",
+      "print pdf as booklet",
+      "Trace the person with a 10-page PDF and a printer that only prints one side. Which way do they turn the stack? Look for the exact step that misorders or inverts the pages."
+    ],
+    [
+      "Turn clips into incident stills",
+      "extract frames from video",
+      "Find someone collecting a few frames for a report. Does the recipient need elapsed time, a filename, or proof of which frame was selected?"
+    ],
+    [
+      "Remove line wraps, keep paragraphs",
+      "remove line breaks",
+      "Find the words of someone pasting from a two-column PDF. Which line breaks are paragraphs? What does a free cleaner destroy?"
+    ]
+  ],
+  "complaint": [
+    [
+      "Where did the first zero go?",
+      "address labels from excel",
+      "Look for people whose postal codes changed when they moved a list into another tool. Find the last point at which the original value still existed."
+    ],
+    [
+      "Wrong side up",
+      "print flashcards double sided",
+      "Find a report of a failed duplex print and identify whether orientation, order or alignment caused it. Try a full page plus one extra card."
+    ],
+    [
+      "Repeated headings between files",
+      "combine excel files into one spreadsheet",
+      "Find someone whose columns or headings change across several reports. Determine whether a one-click append silently puts fields in the wrong column."
+    ]
+  ],
+  "destination": [
+    [
+      "A packet that actually fits",
+      "compress pdf to 2mb",
+      "Find a real portal with a stated limit. Does it require a single PDF? Inspect the smallest text on a compressed synthetic packet before calling the result acceptable."
+    ],
+    [
+      "A sheet of QR labels",
+      "avery labels for qr codes",
+      "Choose a real stock number and printer. Look for quiet-zone, caption and size constraints. Verify a scan on paper before calling it done."
+    ],
+    [
+      "Upload an event roster",
+      "name tag template",
+      "Find a conference check-in service that requires a particular import layout. What happens with accents, same names or a registration edit?"
+    ]
+  ],
+  "spreadsheet": [
+    [
+      "What is still checked out?",
+      "equipment sign in and out sheet template",
+      "Find a school or club maintaining a shared checkout log. Reconstruct a partial return and two items with the same description. What gets copied by hand?"
+    ],
+    [
+      "Which bills and coins stay?",
+      "free printable cash drawer count sheet pdf",
+      "Find a sheet someone built to count change and leave a starting float for tomorrow. Is their need a total or a printable handover?"
+    ],
+    [
+      "What goes in the next service log?",
+      "maintenance log template excel",
+      "Find a self-maintained equipment log. Separate a printable history from scheduling or diagnosis. What do people re-enter?"
+    ]
+  ],
+  "classic": [
+    [
+      "The print layout I used to have",
+      "",
+      "Find a first-person account of a missing contact sheet or photo-printing command after a software update. Which arrangement did the person expect? Check whether it came back."
+    ],
+    [
+      "A simple trim that disappeared",
+      "",
+      "Find a dated account of an audio editor replacing a familiar trim or fade action. Reproduce the same cut with its current free version. Avoid downloads of old software."
+    ],
+    [
+      "The text I used to copy",
+      "",
+      "Look for a person asking to restore a one-step copy or export in a familiar note-taking app. Check whether pasted text still contains what is needed and whether a shortcut already works."
+    ]
+  ],
+  "calculate": [
+    [
+      "Move one box, save a trip?",
+      "how many pallets fit in a 26ft box truck",
+      "Distinguish a geometric fit question from dispatch or load safety. Only explore the floor diagram. Which dimensions does a person know before calling someone?"
+    ],
+    [
+      "What quantity changes the decision?",
+      "break even quantity formula",
+      "Find a real maker choosing between two small production runs. Establish which quantities are known. Can they take the comparison away as a table?"
+    ],
+    [
+      "Food for a changing head count",
+      "food quantity chart calculator",
+      "Find a volunteer scaling portions and package sizes for a group. Which leftovers are acceptable? Avoid nutrition or safety advice."
+    ]
+  ]
+}

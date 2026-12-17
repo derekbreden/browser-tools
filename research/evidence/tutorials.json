@@ -1,0 +1,166 @@
+[
+  {
+    "lane": "tutorial",
+    "id": "check-certificates",
+    "title": "Check certificate names before splitting",
+    "who": "An instructor has one exported Canva PDF, a roster and a batch due for delivery. A deleted or moved page can separate a student’s name from their file.",
+    "input": "Merged, searchable PDF and one pasted name per recipient",
+    "output": "Named PDFs and a review list of mismatches, ambiguous names and unreadable pages",
+    "signal": "A Canva user wants each certificate named for the student. Word users are also taught to split a batch by row.",
+    "sources": [
+      [
+        "Canva user",
+        "https://www.reddit.com/r/canva/comments/18mq2h6/how_to_bulk_rename_pages_in_canva/"
+      ],
+      [
+        "Mail merge tutorial",
+        "https://www.youtube.com/watch?v=8e3GP1Icx-Y"
+      ],
+      [
+        "CertFusion",
+        "https://certfusion.com/split-certificate-pdf"
+      ]
+    ],
+    "rival": "CertFusion splits locally and shows a preview. It tells people to put names in the same order as pages.",
+    "bet": "Check actual page text against the list before assigning names. Match only one clear recipient and hold scans, namesakes or conflicts for a person to review.",
+    "test": "Reverse the first two recipients on ten pages. Show both discrepancies before download. Then repeat with a duplicate and a flattened PDF. Make zero silent assignments on uncertain pages.",
+    "again": "Every class, workshop or training cohort.",
+    "query": "split pdf by name",
+    "state": "try",
+    "cost": "Read the text layer of 100 small certificate pages, with no OCR."
+  },
+  {
+    "lane": "tutorial",
+    "id": "sheets-separate",
+    "title": "Combine workbooks, keep the tabs",
+    "who": "A coordinator collects the branches’ monthly workbooks. The reviewer needs one file with separate tabs.",
+    "input": "Several XLSX files",
+    "output": "One XLSX with distinct tabs and an index of source files",
+    "signal": "Microsoft documents copying worksheets between books and a different route for Excel on the web. Search wording explicitly distinguishes keeping separate sheets.",
+    "sources": [
+      [
+        "Microsoft steps",
+        "https://support.microsoft.com/en-us/excel/get-started/move-or-copy-worksheets-or-worksheet-data"
+      ],
+      [
+        "XLSX.com",
+        "https://xlsx.com/tools/merge-excel-files"
+      ]
+    ],
+    "rival": "XLSX.com offers local worksheet copying and separate tabs. That already answers the ordinary request.",
+    "bet": "Check whether the tool explains duplicate tab names and cross-sheet references before investing here.",
+    "test": "Use two books with a Summary tab each. Reopen the result and check that references still point to the right branch, or that the limitation was explicit before export.",
+    "again": "Monthly reporting.",
+    "query": "combine multiple excel files into one workbook separate sheets",
+    "state": "served",
+    "cost": "Four simple 1 MB workbooks. Complex links and macros need separate handling."
+  },
+  {
+    "lane": "tutorial",
+    "id": "route-rows",
+    "title": "Split a sheet without mixing recipients",
+    "who": "A coordinator sends each manager just their group’s records. A small typo can silently send two groups the same rows.",
+    "input": "Table plus a group column",
+    "output": "One file per group, a row-count index and held records",
+    "signal": "An Excel user asks for a splitter. A suggested macro creates copies of the source file and deletes rows outside each group.",
+    "sources": [
+      [
+        "Excel question",
+        "https://www.reddit.com/r/excel/comments/j7lhgf/"
+      ],
+      [
+        "SheetToolkit",
+        "https://sheettoolkit.com/split-excel/"
+      ]
+    ],
+    "rival": "SheetToolkit offers a local split by column and a ZIP. Basic splitting is readily available.",
+    "bet": "Check for collisions in the filenames, especially after illegal characters are stripped. Flag missing groups before producing any packages.",
+    "test": "Split A/B, A:B, an empty cell and 001 vs 1. Keep distinct groups apart, account for every row and reopen the files to check for hidden source data.",
+    "again": "Monthly distributions or rosters.",
+    "query": "split excel into multiple files based on column",
+    "state": "look",
+    "cost": "Split 100,000 plain rows into up to 40 CSVs and a ZIP."
+  },
+  {
+    "lane": "tutorial",
+    "id": "unpivot",
+    "title": "Turn month headings into rows",
+    "who": "An analyst received months across the top of a table. Their importer expects one row for each month and account.",
+    "input": "Pasted grid with ID columns and months",
+    "output": "Long table with month and amount columns",
+    "signal": "Microsoft walks users through selecting columns and transforming them with Power Query.",
+    "sources": [
+      [
+        "Power Query steps",
+        "https://support.microsoft.com/en-us/excel/unpivot-columns-power-query"
+      ],
+      [
+        "DoneIn5s",
+        "https://donein5s.com/tools/unpivot-csv/"
+      ]
+    ],
+    "rival": "DoneIn5s has a local tool with identifier fields and a control for dropping blanks.",
+    "bet": "A plain transformation is already covered. Check whether a two-row header with repeated months actually blocks someone.",
+    "test": "Keep a blank distinct from a zero, preserve 001, handle two years with a January each and reconcile the values after transformation.",
+    "again": "Monthly exports.",
+    "query": "unpivot excel",
+    "state": "served",
+    "cost": "Convert a 500 × 24 table to at most 12,000 records."
+  },
+  {
+    "lane": "tutorial",
+    "id": "duplex",
+    "title": "Restore the page order of a two-pass scan",
+    "who": "A one-sided scanner produced separate PDFs of the fronts and backs, sometimes in reverse order.",
+    "input": "Two PDF files",
+    "output": "One interleaved PDF",
+    "signal": "A scan tutorial describes turning the stack and scanning backs into a second file. The order depends on how the pages were turned.",
+    "sources": [
+      [
+        "Scanning instructions",
+        "https://www.davemi.com/tools/interleave-pdf-pages"
+      ],
+      [
+        "DocsAll alternate mix",
+        "https://docsall.com/en/pdf-tools/pdf-alternate-mix/"
+      ]
+    ],
+    "rival": "DocsAll already alternates files and lets the user reverse the second one.",
+    "bet": "Revisit only if a dropped blank back halfway through a scan is a recurring source of mistakes.",
+    "test": "Mix fronts 1, 3, 5 and backs 6, 4, 2. Then omit page 4 and check that the user can see where pairing breaks.",
+    "again": "Another stack of documents.",
+    "query": "pdf interleave",
+    "state": "served",
+    "cost": "Two small 25-page PDFs without rasterizing the pages."
+  },
+  {
+    "lane": "tutorial",
+    "id": "schedule-delta",
+    "title": "Find changes in the revised team schedule",
+    "who": "A parent already imported the season once. The coach sends another spreadsheet with changes.",
+    "input": "Prior and current schedules pasted or dropped",
+    "output": "Change list and an ICS for additions only, with moved or canceled games separated",
+    "signal": "A family reported compiling more than 40 games in a spreadsheet. Google Calendar documents CSV headers and import limitations. The revised schedule is a follow-up hypothesis.",
+    "sources": [
+      [
+        "Family’s question",
+        "https://www.reddit.com/r/shortcuts/comments/tinpzo/"
+      ],
+      [
+        "Calendar import",
+        "https://support.google.com/calendar/answer/37118?hl=en-GB"
+      ],
+      [
+        "Orchestero",
+        "https://www.orchestero.com/free-tools/csv-to-ics"
+      ]
+    ],
+    "rival": "Orchestero already builds a calendar from a schedule file with a timezone preview.",
+    "bet": "Find out whether teams have stable game IDs. Show people what to edit and avoid creating duplicate events. A downloaded file cannot prove a prior calendar changed.",
+    "test": "Move one game, cancel one and add two. Preserve an away-game timezone and flag two same-day games against the same team as ambiguous without IDs.",
+    "again": "Every schedule revision or new season.",
+    "query": "csv to ics",
+    "state": "look",
+    "cost": "Compare two sheets with 500 events each and write a small calendar file."
+  }
+]
