@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Combine two or more images, screenshots or photos into one full-resolution PNG. Paste, drop, reorder, stack and copy. Runs on this device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Join photos side by side or vertically · Free PNG, no cropping</title>
+<link rel="icon" href="../assets/fold.svg">
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../assets/fold.svg">File tools</a>
+  <nav aria-label="Tools">
+    <a href="../join-photos/index.html" aria-current="page">Join photos</a>
+    <a href="../carry-notes/index.html">Carry notes</a>
+  </nav>
+  <span class="private">Files stay on this device</span>
+</header>
+<main>
+  <div class="title line">
+    <div><h1>Join photos</h1><p id="intro">Side by side or top to bottom. Keep every edge.</p></div>
+    <div class="buttons" id="save" hidden><button id="copy">Copy image</button><button class="primary" id="download">Download PNG ↓</button></div>
+  </div>
+  <div role="alert" class="alert" id="error"></div>
+  <div role="status" class="feedback" id="status"></div>
+  <input hidden type="file" id="files" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp" multiple>
+  <section id="empty" class="panel">
+    <div class="drop">
+      <div class="pictures" aria-hidden="true"><div data-coast></div><div data-coast></div></div>
+      <h2>Drop your pictures here</h2>
+      <p>Or paste a screenshot at any time</p>
+      <div class="actions"><button class="primary large" id="choose">Choose photos</button><button id="example" class="large">Try this pair</button></div>
+      <small>PNG, JPEG, WebP, AVIF, BMP or the first frame of a GIF</small>
+    </div>
+  </section>
+  <section id="editor" hidden>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="group" aria-label="Layout" role="group">
+          <button id="across" aria-pressed="true"><i></i>Side by side</button>
+          <button id="down" aria-pressed="false"><i></i>Stack</button>
+        </div>
+        <label><span>Size</span><select id="size"><option value="actual">Original</option><option id="match" value="fit">Match heights</option></select></label>
+        <label><span>Align</span><select id="align"><option value="start">Top</option><option value="center">Center</option><option value="end">Bottom</option></select></label>
+        <label><span>Gap</span><input type="number" id="gap" min="0" max="500" step="1" value="0" aria-label="Gap in pixels"> px</label>
+        <label><span>Fill</span><select id="fill"><option value="">Clear</option><option value="white">White</option><option value="black">Black</option></select></label>
+      </div>
+      <div id="stage"><canvas id="result" aria-label="Joined image preview"></canvas></div>
+      <div class="line foot"><div class="flex"><span id="badge" class="tag" hidden>Sample</span><strong id="dims"></strong></div><small id="scale"></small></div>
+    </div>
+    <div class="line order-title"><h3>Photo order</h3><div class="flex"><button id="reset" class="quiet">Start over</button><button id="more">+ Add photos</button></div></div>
+    <ol id="order"></ol>
+  </section>
+  <details><summary>How does sizing work?</summary>
+    <p>Original keeps each picture at its own pixel dimensions. Empty space is transparent unless you pick a fill. Match sizes shrinks the larger pictures to the smallest height in a row or the smallest width in a stack. Nothing gets cropped. The preview fits your screen. The download and clipboard use the full result.</p>
+    <p>Choose additional files or paste again to add more. Drag thumbnails or use the arrows to rearrange them. Your first real photo replaces the sample pair.</p>
+  </details>
+</main>
+<script src="../assets/coast.js"></script><script src="join.js"></script>
+</body></html>

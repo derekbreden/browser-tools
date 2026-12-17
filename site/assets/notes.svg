@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420">
+<defs><g id="sheet"><rect x="0" y="0" width="348" height="328" rx="14" fill="#fffefa" stroke="#afc5b9" stroke-width="2"/><path d="M0 68H348M0 133H348M0 198H348M0 263H348M106 0V328" stroke="#bbcac2" stroke-width="2"/><g fill="#174b41" font-size="28" font-family="Arial,sans-serif"><text x="24" y="44">ID</text><text x="128" y="44">Notes</text></g></g></defs>
+<use href="#sheet" x="32" y="46"/><use href="#sheet" x="519" y="46"/>
+<path d="M138 114H380V179H138ZM625 244H867V309H625Z" fill="#ffd4a5"/>
+<path d="M138 179H380V244H138ZM625 114H867V179H625Z" fill="#bce3c8"/>
+<g fill="#174b41" font-size="27" font-family="Arial,sans-serif">
+<text x="58" y="156">012</text><text x="58" y="221">013</text><text x="58" y="286">014</text><text x="58" y="351">015</text>
+<text x="546" y="156">013</text><text x="546" y="221">016</text><text x="546" y="286">012</text><text x="546" y="351">015</text>
+<text x="157" y="156">Call Monday</text><text x="157" y="221">Ready by 3</text><text x="157" y="351">Ask Jo</text><text x="646" y="156">Ready by 3</text><text x="646" y="286">Call Monday</text><text x="646" y="351">Ask Jo</text></g>
+<g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#b54c25" d="M382 146C466 146 437 276 508 276m-13 -13 13 13-13 13"/>
+<path stroke="#20775d" d="M382 211C446 211 449 146 508 146m-13 -13 13 13-13 13"/></g></svg>

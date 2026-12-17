@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Keep notes when rows move. Paste cells or add two CSV files, match by ID, and download the new report with your notes. Free and local.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Carry notes from an old spreadsheet to a fresh export · Match by ID</title>
+<link rel="icon" href="../assets/fold.svg">
+<link rel="stylesheet" href="../assets/tools.css">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../assets/fold.svg">File tools</a>
+  <nav aria-label="Tools">
+    <a href="../join-photos/index.html">Join photos</a>
+    <a href="../carry-notes/index.html" aria-current="page">Carry notes</a>
+  </nav>
+  <span class="private">Files stay on this device</span>
+</header>
+<main>
+  <div class="title line">
+    <div><h1>Carry notes</h1><p>Keep last week’s notes when the rows move.</p></div>
+    <div class="buttons"><span hidden class="tag" id="sample">Sample</span><button class="quiet" hidden id="clear">Start over</button><button id="example">Try a weekly report →</button></div>
+  </div>
+  <div class="inputs"><section class="panel file" id="old">
+  <div class="line">
+    <div class="flex"><span class="num">1</span><h3>Report with notes</h3></div>
+    <button class="remove quiet" hidden>Replace</button>
+  </div>
+  <div class="entry">
+    <p>The earlier table you added notes to.</p>
+    <textarea aria-label="Paste report with notes" rows="3" spellcheck="false" autocomplete="off" placeholder="Paste cells here, including headers"></textarea>
+    <div class="line">
+      <input type="file" hidden accept=".tsv,.csv,.txt,.xlsx">
+      <button class="choose">Choose file</button>
+      <button class="use primary" hidden>Use these rows</button>
+      <small class="hintfile">or drop a CSV or TSV</small>
+    </div>
+  </div>
+  <div class="ready" hidden></div>
+  <div class="problem" role="alert"></div>
+</section><section class="panel file" id="fresh">
+  <div class="line">
+    <div class="flex"><span class="num">2</span><h3>Fresh export</h3></div>
+    <button class="remove quiet" hidden>Replace</button>
+  </div>
+  <div class="entry">
+    <p>The rows you want to keep, in their new order.</p>
+    <textarea aria-label="Paste fresh export" rows="3" spellcheck="false" autocomplete="off" placeholder="Paste cells here, including headers"></textarea>
+    <div class="line">
+      <input type="file" hidden accept=".tsv,.csv,.txt,.xlsx">
+      <button class="choose">Choose file</button>
+      <button class="use primary" hidden>Use these rows</button>
+      <small class="hintfile">or drop a CSV or TSV</small>
+    </div>
+  </div>
+  <div class="ready" hidden></div>
+  <div class="problem" role="alert"></div>
+</section></div>
+  <p class="hint" id="suggestion">Using Excel or Sheets? Copy the cells and paste them above. You can also drop an unchanged workbook from this tool.</p>
+  <section class="panel mapping" hidden id="mapping">
+    <label>Old ID<select id="oldKey"></select></label>
+    <label>New ID<select id="newKey"></select></label>
+    <label>Notes to bring over<select id="note"></select></label>
+  </section>
+  <div role="alert" id="error" class="alert"></div>
+  <section id="result" hidden>
+    <div class="line outcome">
+      <div><h2 id="headline"></h2><p class="micro" id="summary"></p></div>
+      <button class="primary large" id="workbook">Download Excel ↓</button>
+    </div>
+    <div class="panel tables">
+      <div class="line tabs">
+        <div class="buttons">
+          <button id="updated" aria-pressed="true">Updated</button>
+          <button id="review" aria-pressed="false">Review</button>
+        </div>
+        <div class="buttons"><button class="quiet" id="copy">Copy table</button><button id="csv">CSV ↓</button></div>
+      </div>
+      <div class="table" tabindex="0" aria-label="Report preview"><table id="preview"></table></div>
+      <div class="line bottom">
+        <small id="previewhint"></small>
+        <div class="buttons" id="pages"><button id="prev">←</button><small id="range"></small><button id="next">→</button></div>
+      </div>
+    </div>
+    <p class="hint" id="how"></p>
+  </section>
+  <div role="status" class="feedback" id="status"></div>
+  <details>
+    <summary>Which rows match, and what happens next week?</summary>
+    <p>Match a unique ID exactly, including spaces, capitalization and leading zeros. You choose the ID in each report. IDs and notes must be in different columns. If an ID is blank or repeated in either table, all affected rows go to Review. Missing old rows appear there too.</p>
+    <p>If the fresh report already has a column with the same name as your notes, the tool fills only empty cells. Different existing notes stay in place and both versions appear in Review. Otherwise a notes column is added. Old rows never change the order or count of the fresh report.</p>
+    <p>Excel stores the result as text, including IDs. The workbook includes a separate Review sheet when needed. The CSV and Copy buttons export only the displayed table, including all its pages. Spreadsheet programs can reinterpret CSV values like 0012 as numbers.</p>
+    <p>Next time, drop the unchanged workbook or the updated CSV on the left. If you edited your workbook in another app, paste its cells with the header row instead. Keep your Review sheet until you’ve dealt with the exceptions. Only the Updated sheet is used for matching.</p>
+  </details>
+</main>
+<script src="carry.js"></script><script src="workbook.js"></script><script src="readback.js"></script><script src="ui.js"></script>
+</body></html>

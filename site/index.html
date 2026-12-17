@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Join pictures without cropping, or keep notes when you refresh a spreadsheet. Free tools that run in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>File tools · Join photos or carry notes to a new spreadsheet</title>
+<link rel="icon" href="assets/fold.svg">
+<link rel="stylesheet" href="assets/tools.css">
+
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img width="32" height="32" alt="" src="assets/fold.svg">File tools</a>
+  <nav aria-label="Tools">
+    <a href="join-photos/index.html">Join photos</a>
+    <a href="carry-notes/index.html">Carry notes</a>
+  </nav>
+  <span class="private">Files stay on this device</span>
+</header>
+<main>
+  <div class="title"><h1>What’s in front of you?</h1></div>
+  <div class="shelf">
+    <a class="panel" href="join-photos/index.html">
+      <div class="art"><img alt="" data-coast></div>
+      <div class="copy"><h2>Join photos ↗</h2><p>Paste screenshots or choose pictures. Put them side by side or stack them into one PNG.</p></div>
+    </a>
+    <a class="panel" href="carry-notes/index.html">
+      <div class="art"><img alt="" src="assets/notes.svg"></div>
+      <div class="copy"><h2>Carry notes ↗</h2><p>Bring last week’s notes into a fresh spreadsheet, even when the rows have moved.</p></div>
+    </a>
+  </div>
+  <p class="hint">Both tools run in this browser. No uploads, accounts or watermarks.</p>
+</main>
+<style>
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.shelf a{overflow:hidden;color:inherit;text-decoration:none}
+.shelf a:hover{border-color:var(--dark)}
+.art{background:#efe4d0;display:grid;place-items:center;padding:30px 14%}
+.art img{display:block;width:100%;border-radius:5px}
+.shelf a+a .art{background:#dcebe0}
+.copy{padding:24px}
+.copy p{margin-top:10px;color:var(--mid);max-width:42ch}
+@media(max-width:650px){.shelf{grid-template-columns:1fr}.art{padding:16px 20%}.copy{padding:18px}}
+</style>
+<script src="assets/coast.js"></script></body></html>

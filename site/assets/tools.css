@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+:root{--paper:#f7f6ef;--card:#fffefa;--ink:#172f2b;--mid:#51645e;--dark:#104f42;--green:#dcece1;--line:#d2dbd3;--red:#a43f22;--warm:#fff1e5;--gold:#fdd6ae;--shadow:0 3px 2px #142c2105,0 8px 22px #142c2106}
+[hidden]{display:none!important}
+body{margin:0;padding:0 clamp(16px,4vw,50px) 40px;color:var(--ink);background:var(--paper);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+header,main{max-width:1140px;margin:auto}
+.bar,.brand,.bar nav,.flex,.actions,.line,.private,button,.button,.group,.choice,.buttons{display:flex;align-items:center}
+.line,.bar{justify-content:space-between}
+.flex,.actions,.line,.buttons{gap:10px;flex-wrap:wrap}
+.bar{border-bottom:1px solid #bdcbc2;padding:14px 0;gap:26px;min-height:72px}
+.brand{gap:9px;font-size:21px;letter-spacing:-.045em;font-weight:730;line-height:1}
+nav{gap:3px;font-size:15px;font-weight:550}
+a{color:var(--dark);text-underline-offset:4px}
+.bar a{color:inherit;text-decoration:none}
+nav a{padding:7px 13px;border-radius:8px;color:var(--mid)}
+nav a[aria-current]{background:#e3eae1;color:var(--dark)}
+nav a:hover{background:#eceee3}
+.private{margin-left:auto;font-size:13px;color:var(--mid);gap:8px}
+.private:before{content:"";height:7px;width:7px;border-radius:50%;background:#29845e;box-shadow:0 0 0 4px #2d8b5711}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.048em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(40px,4.6vw,58px)}
+h2{font-size:clamp(28px,3.1vw,38px)}
+h3{font-size:18px;line-height:1.3;letter-spacing:-.025em}
+.title{padding:31px 0 24px}
+.title p{margin-top:9px;font-size:17px;color:var(--mid)}
+.title .buttons{align-self:end}
+button,.button,select,textarea,input{font:inherit;color:inherit}
+button,.button,select,input[type=number]{border:1px solid #becdc4;background:var(--card);border-radius:9px;max-width:100%}
+button,.button{min-height:40px;gap:8px;padding:9px 15px;font-size:15px;font-weight:600;cursor:pointer;justify-content:center;line-height:1.2;text-decoration:none;transition:background .13s}
+button:hover,.button:hover{background:#f0f3e9;border-color:#749687}
+.primary{background:var(--dark);color:white;border:1px solid var(--dark)}
+.primary:hover{background:#096450}
+.large{font-size:17px;padding:15px 24px;border-radius:11px}
+.quiet{border-color:transparent;background:none;color:var(--dark);padding:8px 10px}
+button:disabled,select:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c85226;outline-offset:3px}
+select,input[type=number]{height:40px;padding:5px 8px;font-size:15px}
+select{padding-right:23px}
+small,.micro{font-size:13px;line-height:1.45;color:var(--mid)}
+.kicker,.tag{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.105em;color:var(--mid)}
+.tag{color:var(--dark);background:var(--green);padding:5px 8px;border-radius:4px;white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.alert{border-radius:9px;background:#ffebd9;color:#7c321a;border:1px solid #ebc5aa;padding:10px 14px;font-size:15px;overflow-wrap:anywhere;margin:0 0 15px}
+.alert:empty,.feedback:empty{display:none}
+.feedback{font-size:14px;color:var(--dark);margin:0 0 12px}
+.hint{margin:18px 0;color:var(--mid);font-size:14px}
+details{border-top:1px solid var(--line);margin-top:20px;padding:14px 0;font-size:14px;color:var(--mid)}
+summary{font-size:15px;color:var(--dark);cursor:pointer;font-weight:570}
+details p{max-width:84ch;margin:10px 0}
+@media(max-width:700px){
+ body{padding:0 16px 20px}
+ .bar{flex-wrap:wrap;gap:14px 9px;padding:15px 0 8px}
+ .brand{font-size:19px}
+ .bar nav{order:3;width:100%;font-size:14px}
+ nav a{flex:1;text-align:center;padding:7px 3px}
+ .private{font-size:12px}
+ .title{padding:22px 0 18px;gap:14px}
+ .title p{font-size:15px}
+ button,.button{padding:10px 12px;font-size:14px}
+ select,input[type=number],textarea{font-size:16px}
+ .large{font-size:16px;padding:14px 20px}
+}
+@media(max-width:350px){.private{font-size:11px}.brand{font-size:17px;gap:5px}}
