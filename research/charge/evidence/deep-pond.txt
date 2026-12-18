@@ -1,0 +1,8 @@
+Pond Software: an unnamed small studio running 13 separately branded sites (about 2,500 pages), tied by footers and one shared AdSense id.
+Fields: freelance rates, 1099 tax, salary, mortgage, compound interest, debt, EVs, appliance power, image converting, image sizing, photo metadata, printables, Bible verses.
+Stays the same: Next.js on Vercel, Cloudflare domains, a tool with defaults filled in above an article, "no signup, no email" wording, titles that copy the search phrase.
+Turns: brand, typeface and motto per site; inside a site, one widget repeated per role, format pair, platform or device, with that case preset and its own copy.
+Pace: 11 domains registered on 2026-04-20 within four hours, two more in May; page-level dates not published.
+Quality: freelancerates home is step 6 (rate, breakdown, project quote, deposit schedule); HEIC converter step 4 and clean; resizer pages put the tool below the article.
+Most worth taking: the seller calculator mirrored as a buyer "cost to hire" page preset to a typical brief, and state kept in the URL.
+Main weakness: about half the per-role rate pages have no calculator, only tables, so many arrivals get numbers, not a tool.

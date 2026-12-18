@@ -1,0 +1,169 @@
+{
+ "maker": "Faessler Media GmbH, Langruetistrasse 115, 8635 Duernten, Switzerland (VAT CHE-318.069.932). A small Swiss web agency that also publishes its own ad-paid WordPress content sites; woodhappen.com names Thomas Faessler as its creator.",
+ "fronts": [
+  {
+   "name": "Art in Context",
+   "url": "https://artincontext.org/",
+   "field": "art, art history, drawing, colour (English)",
+   "started": "oldest post 2020-12-13",
+   "paid_by": "Mediavine display ads, Amazon affiliate links, a Payhip shop"
+  },
+  {
+   "name": "Malen Lernen",
+   "url": "https://malen-lernen.org/",
+   "field": "painting and drawing (German)",
+   "started": "oldest post 2018-11-18",
+   "paid_by": "Mediavine display ads, Amazon affiliate links"
+  },
+  {
+   "name": "acrylgiessen",
+   "url": "https://acrylgiessen.com/",
+   "field": "acrylic pouring and resin art (German, with English and French copies via WPML)",
+   "started": "oldest post 2018-03-18",
+   "paid_by": "Raptive (AdThrive) and AdSense ads, Amazon affiliate links"
+  },
+  {
+   "name": "Resin Expert",
+   "url": "https://resin-expert.com/",
+   "field": "epoxy resin, gluing, tiling (German and English)",
+   "started": "oldest post 2019-08-04",
+   "paid_by": "Raptive (AdThrive) ads, Amazon affiliate links; Impressum is c/o Faessler Media with the same VAT id"
+  },
+  {
+   "name": "Woodhappen",
+   "url": "https://woodhappen.com/",
+   "field": "woodworking and woodturning (English)",
+   "started": "oldest post 2020-09-07",
+   "paid_by": "Mediavine ads, Amazon affiliate links; no tools found in its 222 sitemap URLs"
+  },
+  {
+   "name": "Fluid Painting",
+   "url": "https://fluid-painting.com/",
+   "field": "fluid painting and resin (German and English)",
+   "started": "oldest post 2019-08-15",
+   "paid_by": "not checked; footer says webdesign by faesslermedia, Impressum names Faessler Media, agency portfolio lists it as a Michigan USA project, so ownership is unclear; its resin calculator is still the old Calculated Fields Form plugin"
+  },
+  {
+   "name": "meerschweinchen-haltung.com",
+   "url": "https://meerschweinchen-haltung.com/",
+   "field": "guinea pig care (German)",
+   "started": "oldest post 2018-12-21",
+   "paid_by": "not checked; footer says build by Faessler Media, likely a client site; no tools"
+  },
+  {
+   "name": "haustier-welt.de",
+   "url": "https://haustier-welt.de/",
+   "field": "pets (German)",
+   "started": "oldest post 2019-05-10",
+   "paid_by": "not checked; footer says webdesign by faessler media, portfolio lists it as a Stuttgart client; different theme (JNews); no tools"
+  },
+  {
+   "name": "Faessler Media (agency)",
+   "url": "https://faesslermedia.ch/",
+   "field": "web design and marketing for Swiss small businesses",
+   "started": "not found",
+   "paid_by": "client fees"
+  }
+ ],
+ "stays_the_same": [
+  "Stack: WordPress with the Kadence theme and Kadence Blocks Pro, WP Rocket, Yoast, WPML on the bilingual sites, Amazon Simple Affiliate plugin.",
+  "One in-house tool loader: every tool is a single empty div with class fm-tool and data-tool, data-site and data-lang attributes, filled by a script; assets live under /wp-content/uploads/faessler-art-tools/tools/<tool>/tool-<unix time>.js and .css, registered with the handle fm-tool-<tool>-js/-css. The same folder name is used on Resin Expert's epoxy and tile calculators.",
+  "One script file per tool shared across sites and languages: the DPI calculator file on artincontext.org and malen-lernen.org is byte-identical (same md5), and picks texts and internal links by data-site and data-lang.",
+  "Each script opens with a comment saying it runs entirely in the browser and nothing leaves the device, and the page has a matching privacy section.",
+  "The same export kit in the calculators: copy result, copy a share link that stores the inputs in the URL hash, print view, and CSV download where there is a table.",
+  "The same page outline: H1 'Tool name - Free ... ' with a keyword subtitle, about 125 words of intro, then the tool, then How to use, method sections, How it works, a privacy note, More Free Art Tools / Weitere kostenlose Tools, an FAQ of search-style questions, and a Cite this Article box.",
+  "WebApplication schema with a zero-price Offer on every tool page; tool page published as an ordinary blog post with a named author byline.",
+  "Every page is ad-supported with the site's normal display ad network; there is no sign-up, email or payment step in the tool code."
+ ],
+ "turns": [
+  "Language: German and English (and on acrylgiessen, French copies still on the old plugin); one script carries both languages.",
+  "Slugs and titles are rewritten as the local search phrase rather than translated: hex-to-rgb-converter becomes rgb-in-hex, photo-to-sketch becomes foto-in-zeichnung-umwandeln, image-color-picker becomes farbcode-herausfinden.",
+  "Units: US inches and gallons or metric cm and litres (river table calculator offers both); currencies USD, EUR, GBP, CHF in the art pricing calculator.",
+  "Internal links inside the tool are swapped per site and language (Resin Expert script lists English guide links and German Ratgeber links).",
+  "Field-specific defaults: art pricing presets per medium (oil, acrylic, watercolour, drawing, print, digital) and per experience level; river table presets per resin type with max pour depths.",
+  "Which tools a site gets: artincontext.org gets the whole art set (48), malen-lernen.org a German subset (about 25), acrylgiessen.com its pouring, resin and a few art generators, Resin Expert its own epoxy and adhesive calculators."
+ ],
+ "pace": "Steady and scheduled. artincontext.org: 7 older tool URLs (2021 to 2023) were rebuilt on the new loader on 2026-10-15/16, then about 40 new tools appeared from 2026-10-16 to 2026-12-08, several a day in mid October and then one every two days like clockwork (10-29, 10-31, 11-02 ... 12-08). malen-lernen.org got German versions on the same every-other-day rhythm from 2026-10-21 to 2026-12-07, usually a few days to weeks after the English one. Resin Expert got 5 calculators in 10 pages (DE and EN) between 2026-10-25 and 2026-11-02. acrylgiessen.com had its 2018 to 2023 tools rebuilt on the loader 2026-10-24 to 11-01 plus two new ones (10-27, 12-08). Asset file names are unix timestamps (first art pricing asset 2026-10-16 19:54 local, last change 2026-12-11), so tools are still being edited. Roughly 80 tool pages across four sites in eight weeks.",
+ "how_they_choose": "No public notes, repositories or posts found. Pattern only (a guess from evidence): titles and slugs are search phrases in each language (rgb in hex, foto in ausmalbild umwandeln, wie viel harz flusstisch), FAQ headings read like Google 'People also ask' questions, and the first batch rebuilt the site's existing ranking tool URLs before adding new ones. Tools cluster around what the site already writes about (colour, drawing aids, printables, resin quantities).",
+ "samples": [
+  {
+   "url": "https://artincontext.org/art-pricing-calculator/",
+   "step": 6,
+   "tests": [
+    true,
+    "unseen",
+    true,
+    false,
+    true
+   ],
+   "note": "Read from the page and its 34 KB script, not operated in a browser. Four methods (per square inch, width+height, hours+materials, compare), defaults per medium and experience level, four currencies, gallery commission, sales tax, shipping, profit, per-hour earnings and break-even, a price list for several sizes and an edition/print table, CSV download, print view, share link. Tool sits after about 125 words of intro; no email or sign-up in the code. Earlier visit saw a banner ad above it and a floating video ad. Test 2 unseen because the method tabs render from script."
+  },
+  {
+   "url": "https://resin-expert.com/epoxidharz/flusstisch-rechner",
+   "step": 6,
+   "tests": [
+    true,
+    "unseen",
+    true,
+    "unseen",
+    true
+   ],
+   "note": "Read from the page and its 89 KB script, not operated. River shape as fixed, varying width or traced from a photo of the slab; cracks and knots; resin type with max pour depth; mixing ratio by volume or weight; losses, reserve, pigment; mold cut list; seal and flood coats; package size, cost and a pour schedule with hours between pours; copy result, share link, print pour plan. Metric or US units. Raptive ad scripts load; placement not seen. Links onward to the build tutorial and the general resin calculator."
+  },
+  {
+   "url": "https://malen-lernen.org/druckgroesse-berechnen/",
+   "step": 5,
+   "tests": [
+    true,
+    "unseen",
+    true,
+    "unseen",
+    true
+   ],
+   "note": "German page using the byte-identical script of artincontext.org/print-size-calculator. Two directions (pixels to print size and back), quality bands by viewing distance, preview of your image in the chosen format, image stays in the browser. Mediavine scripts load; placement not seen. Follows to the frame size and aspect ratio tools."
+  }
+ ],
+ "worth_taking": [
+  "One tool script per job, shared by every site, with site and language passed as attributes on a single empty div; new front = new attribute values, not new code.",
+  "Localise the slug and title to the phrase people type in that language instead of translating the English name.",
+  "The export kit on every calculator: share link with inputs in the URL hash, copy result, print view, CSV, no account.",
+  "Push past the number into the job: the river table calculator's pour schedule, buckets per pour, buy-at-least amount and mold cut list are the model for a step 6 tool in any trade.",
+  "Rebuild your already-ranking old tool URLs on the new engine first, then publish new tools on a fixed every-other-day cadence.",
+  "A plain privacy promise backed by the build: everything computes in the browser, photos never upload."
+ ],
+ "weak": [
+  "Ads: every tool page runs a full display ad stack (Mediavine or Raptive); the art pricing calculator was seen under a banner ad with a floating video ad.",
+  "The tool is filled in by script after an intro paragraph; until then the box says only 'Loading'.",
+  "Long article wrapped around each tool (about 3,000 words on the page), written for search, with a Cite this Article box on a calculator.",
+  "Broken and uneven coverage: artincontext.org/mandala-maker/ is linked from the tools hub but loops on a 301 to itself; the French acrylgiessen calculators, fluid-painting.com's resin calculator and the German art pricing calculator in kunst-verkaufen-ratgeber are still the old Calculated Fields Form plugin; malen-lernen's 2023 colour mixer and palette tools are not on the new loader.",
+  "Tools are tied to the publisher's own fields (art, painting, resin); nothing found for woodworking or pets, so a searcher outside those fields gets nothing from them.",
+  "Bylines on tool pages are writer personas with no stated role in building the tool; who built and checks the maths is not said."
+ ],
+ "evidence": [
+  "https://artincontext.org/free-art-tools/",
+  "https://artincontext.org/legal-notice/",
+  "https://artincontext.org/art-pricing-calculator/",
+  "https://artincontext.org/wp-content/uploads/faessler-art-tools/tools/art-pricing-calculator/tool-1792198487.js",
+  "https://artincontext.org/print-size-calculator/",
+  "https://artincontext.org/mandala-maker/",
+  "https://artincontext.org/sitemap_index.xml",
+  "https://malen-lernen.org/online-tools/",
+  "https://malen-lernen.org/druckgroesse-berechnen/",
+  "https://malen-lernen.org/wp-content/uploads/faessler-art-tools/tools/print-size-calculator/tool-1793894826.js",
+  "https://malen-lernen.org/kunst-verkaufen-ratgeber/",
+  "https://acrylgiessen.com/resin-rechner/",
+  "https://acrylgiessen.com/malen-nach-zahlen-generator/",
+  "https://acrylgiessen.com/fr/calculateur-de-resine/",
+  "https://resin-expert.com/epoxidharz/flusstisch-rechner",
+  "https://resin-expert.com/impressum",
+  "https://resin-expert.com/wp-content/uploads/faessler-art-tools/tools/river-table-calculator/tool-1793883316.js",
+  "https://fluid-painting.com/en/epoxy-resin-calculator/",
+  "https://fluid-painting.com/impressum/",
+  "https://woodhappen.com/",
+  "https://meerschweinchen-haltung.com/",
+  "https://haustier-welt.de/",
+  "https://faesslermedia.ch/",
+  "https://<each site>/wp-json/wp/v2/posts?order=asc&per_page=1 (oldest post dates)"
+ ],
+ "confidence": "high for owned fronts, stack, loader, shared scripts and dates (from page source and sitemaps fetched 2026-12-17); medium for tool quality (scripts read, tools not operated in a browser); low for how they choose (no direct evidence) and for ownership of fluid-painting.com and the two pet sites."
+}

@@ -1,0 +1,8 @@
+Liaison, Inc. (Tom Grupa, Paul Mazzola, Mac Lara) runs pay-per-lead marketplaces for local providers on aged one-word domains.
+Ten fronts found: HomeGuide, TrustedCare, Fash, Thervo, BetterCare, Vety, Talo, Lawful live; Tutors.com and Lessons.com now redirect to Superprof (Tutors.com sold 2026).
+Stays: one codebase, identical robots.txt and sitemap set (costguide, city_service, article), one Liaison terms set, one help center (help.fash.com), same byline block.
+Turns: brand name, service list, provider-count claim, field-specific legal or health terms, city per service, the year in every title.
+Pace: no new domains since 2015; pages refreshed in place yearly; fronts are now being sold off.
+Quality: step 2 everywhere, prose price ranges, no calculators; worker-side "how much to charge [PRO]" articles exist for a few trades only.
+Worth taking: one price dataset shown per service, per city and flipped for the worker; the per-trade units they already picked (per linear foot, per child age, per truckload).
+Weakness: the worker is the paying customer for leads, so every page ends in a quote request or a pay-per-contact signup, and no one can enter their own numbers.

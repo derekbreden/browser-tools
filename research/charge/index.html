@@ -229,6 +229,10 @@ section { display: flex; flex-direction: column; gap: 16px; }
     <h2 id="makers-h">Who makes them</h2>
     <p class="sub" id="makers-sub"></p>
     <div class="facts" id="makerfacts"></div>
+    <h3>How the ones with many fronts repeat themselves</h3>
+    <p class="sub">A closer look at the four studios and at the factories: what each keeps the same from one front to the next, what it turns to face the new field, and what is worth taking.</p>
+    <div class="cards" id="deep"></div>
+    <h3>Every maker with more than one front</h3>
     <div class="cards" id="makers"></div>
   </section>
 
@@ -440,6 +444,14 @@ function renderBest() {
   $("missing").innerHTML = Object.entries(D.missing).map(([g, list]) => `<div class="card"><h3>${esc(D.groups[g])}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 }
 
+function renderDeep() {
+  const list = v => Array.isArray(v) ? v : (v ? [v] : []);
+  const ul = (title, v, n) => list(v).length ? `<div><span class="k">${esc(title)}</span><ul>${list(v).slice(0, n).map(x => `<li>${esc(typeof x === "string" ? x : JSON.stringify(x))}</li>`).join("")}</ul></div>` : "";
+  $("deep").innerHTML = (D.deep || []).map(d => `<div class="card"><h3>${esc(String(d.maker).split(/[,(;]/)[0].trim())}</h3>
+    <span class="k num">${list(d.fronts).length} fronts${d.pace ? " · " + esc(String(d.pace).slice(0, 150)) : ""}</span>
+    ${ul("Stays the same", d.stays_the_same, 5)}${ul("Turns to face the new field", d.turns, 5)}${ul("Worth taking", d.worth_taking, 4)}${ul("Where it lets a person down", d.weak, 3)}</div>`).join("");
+}
+
 function renderMakers() {
   const M = D.makers || [];
   if (!M.length) { $("makers-sec").hidden = true; return; }
@@ -466,7 +478,7 @@ function renderKinds() {
 $("kinds-more").addEventListener("click", () => { allKinds = true; renderKinds(); });
 
 $("m1").textContent = `The searches were made on ${D.meta.date} in a signed-in Chrome in ${D.meta.place}, so Google's answer was tuned to that place and other people will see different pages.`;
-renderTop(); renderPole(); renderGrid(); renderFacts(); renderRows(); renderAskers(); renderTake(); renderBest(); renderMakers(); renderKinds();
+renderTop(); renderPole(); renderGrid(); renderFacts(); renderRows(); renderAskers(); renderTake(); renderBest(); renderMakers(); renderDeep(); renderKinds();
 </script>
 </body>
 </html>

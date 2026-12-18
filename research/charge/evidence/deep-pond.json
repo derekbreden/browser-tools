@@ -1,0 +1,196 @@
+{
+  "maker": "Pond Software, a small independent studio named in footers and the freelancerates About and affiliate pages; no person, address or company record found",
+  "fronts": [
+    {
+      "name": "Freelance Rate Calculator",
+      "url": "https://www.freelancerates.net",
+      "field": "freelance pricing (72 sitemap pages, about 50 roles)",
+      "started": "registered 2026-04-20 14:33 UTC",
+      "paid_by": "Amazon Associates links on role pages; no AdSense tag on home page"
+    },
+    {
+      "name": "Appliance Cost Calculator",
+      "url": "https://www.appliancecostcalculator.net",
+      "field": "electricity cost of appliances (81 pages)",
+      "started": "registered 2026-04-20 14:26 UTC",
+      "paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+    },
+    {
+      "name": "Side Hustle Tax Calculator",
+      "url": "https://www.sidehustletaxcalculator.net",
+      "field": "1099 self-employment tax (57 pages)",
+      "started": "registered 2026-04-20 14:28 UTC",
+      "paid_by": "no ad tag seen on home page"
+    },
+    {
+      "name": "Image Format Converter",
+      "url": "https://www.imageconverters.net",
+      "field": "in-browser image format conversion (83 pages, about 70 format pairs)",
+      "started": "registered 2026-04-20 14:29 UTC",
+      "paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+    },
+    {
+      "name": "Photo Metadata Viewer",
+      "url": "https://www.photometadata.net",
+      "field": "EXIF viewing and stripping (67 pages)",
+      "started": "registered 2026-04-20 14:30 UTC",
+      "paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+    },
+    {
+      "name": "Social Image Resizer",
+      "url": "https://www.imageresizers.net",
+      "field": "social platform image sizes and resizing (65 pages, about 58 platforms)",
+      "started": "registered 2026-04-20 14:37 UTC",
+      "paid_by": "no ad tag seen on home page"
+    },
+    {
+      "name": "Lending (Mortgage Calculator)",
+      "url": "https://www.lendingcalculator.net",
+      "field": "mortgages (51 pages)",
+      "started": "registered 2026-04-20 14:39 UTC; name had an earlier owner (archive capture 2021)",
+      "paid_by": "no ad tag seen on home page"
+    },
+    {
+      "name": "Compound Interest Calculator",
+      "url": "https://www.compoundinterestcalc.app",
+      "field": "savings growth (54 pages)",
+      "started": "registered 2026-04-20 14:42 UTC",
+      "paid_by": "no ad tag seen on home page"
+    },
+    {
+      "name": "Salary Converter",
+      "url": "https://www.salaryconverter.net",
+      "field": "hourly to salary conversion (231 pages)",
+      "started": "registered 2026-04-20 14:43 UTC; name had an earlier owner (archive capture 2010)",
+      "paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+    },
+    {
+      "name": "Printable Polly",
+      "url": "https://www.printablepolly.com",
+      "field": "printable worksheets and templates (160 pages)",
+      "started": "registered 2026-04-20 16:46 UTC",
+      "paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+    },
+    {
+      "name": "Bible Garden",
+      "url": "https://www.biblegarden.net",
+      "field": "Bible verses by topic and chapter (1,376 pages)",
+      "started": "registered 2026-04-20 18:29 UTC; name had an earlier owner (archive capture 2004)",
+      "paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+    },
+    {
+      "name": "DebtMath",
+      "url": "https://www.debtmath.net",
+      "field": "debt payoff (50 pages, 19 calculators)",
+      "started": "registered 2026-05-12",
+      "paid_by": "Amazon links (amzn.to); home page says no ads"
+    },
+    {
+      "name": "EVMath",
+      "url": "https://www.evmath.net",
+      "field": "electric vehicle costs (171 pages, 7 calculators plus brand guides)",
+      "started": "registered 2026-05-27",
+      "paid_by": "no ad tag seen on home page"
+    }
+  ],
+  "stays_the_same": [
+    "Stack: Next.js served by Vercel (server: Vercel, dpl_ deployment ids), domains at Cloudflare registrar, one Google Analytics 4 id per site",
+    "One shared AdSense publisher id (ca-pub-3772006690343350) on six fronts, which ties them together even where footers do not name Pond",
+    "Footer on 12 of 13 sites links all the other fronts (photometadata links only imageconverters)",
+    "Promise wording repeats: no signup, no email capture, files never leave the browser, formulas shown",
+    "Tool sits on the page with defaults already filled in and a result shown; the long article follows below",
+    "Page outline per site: tool or guide, then a ranges table by tier or type, then explainer, then FAQ; About, Contact, Privacy, Terms, Affiliate Disclosure on every site",
+    "Titles written as the search phrase plus a year, e.g. 'HEIC to JPG Converter', 'How Much Does It Cost to Hire a Copywriter in 2026?'"
+  ],
+  "turns": [
+    "Brand, logo, colour and typeface per front (Inter, Geist, Lora, Lilita One seen in class names), with a short motto per site",
+    "Inside freelancerates: one rate page per role (about 50). Earlier roles carry a role-specific calculator in the role's own units (per word, per episode, per finished minute); later roles are guide pages with tier and specialty tables and no inputs",
+    "Hire-side mirror: 8 /hire/*-cost pages reuse the same role calculator with a buyer intro, a typical brief preset, and inputs kept in the URL query (e.g. ?content=landing-page&words=800)",
+    "imageconverters: one converter widget; each from-to pair page presets the output format and swaps the copy (HEIC page explains getting files off an iPhone; PNG to WebP explains page speed)",
+    "imageresizers: one resizer; each platform page swaps in that platform's dimension list and tips",
+    "photometadata: one viewer; pages turn by device (iPhone, Android, Mac), by app (does WhatsApp strip EXIF) and by camera brand",
+    "Money ask turns per field: AdSense on consumer sites, Amazon gear links on freelancer and debt sites, none visible on some"
+  ],
+  "pace": "Eleven domains registered on 2026-04-20 within about four hours (14:26 to 18:29 UTC), then debtmath.net 2026-05-12 and evmath.net 2026-05-27. About 2,500 sitemap URLs across 13 sites by 2026-12-17. Sitemaps carry no dates, and the first archive captures are a single crawl on 2026-11-05, so page-level pace is not known. Freelancerates titles mix 2024, 2025-2026 and 2026, which suggests pages were added in waves (guess).",
+  "how_they_choose": "No public notes, posts or repositories found. Patterns point to search phrases: title equals the query, a full format-pair matrix on imageconverters, one page per platform on imageresizers, one page per role and per hire question on freelancerates, and three domains bought after earlier owners let them lapse (guess that the names were chosen for search history).",
+  "samples": [
+    {
+      "url": "https://www.freelancerates.net/",
+      "step": 6,
+      "tests": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": "Server-rendered with defaults ($80,000 take-home, 70% billable) and a result of $102/hr; shows the naive $39/hr and why, a full breakdown, then a project quote with complexity multiplier and 30/40/30 payment milestones; links to role pages. No AdSense tag in the source. Browser not operated, so layout and any late-loading ads unseen."
+    },
+    {
+      "url": "https://www.imageconverters.net/heic-to-jpg",
+      "step": 4,
+      "tests": [
+        true,
+        true,
+        true,
+        "unseen",
+        true
+      ],
+      "note": "Drop zone and output format (JPG preset, quality 92%) right under the intro; conversion done in the browser, nothing uploaded per the page. AdSense script loads on the site; where ad units sit was not seen. Next steps offered are how-to guides for getting HEIC off an iPhone."
+    },
+    {
+      "url": "https://www.imageresizers.net/youtube-thumbnail-size",
+      "step": 3,
+      "tests": [
+        false,
+        true,
+        true,
+        false,
+        "unseen"
+      ],
+      "note": "Opens with a dimension guide and best-practice list; the drop zone comes after that article, followed by a cheat sheet table labelled 2024. The answer (1280 x 720) is readable at once, but the tool sits below text. Browser not operated."
+    }
+  ],
+  "worth_taking": [
+    "Mirror one calculator to the other side of the deal: the /hire/ pages reuse the seller's rate calculator for the buyer, preset to a typical brief",
+    "Keep calculator state in the URL query so a result can be shared or linked to with its inputs",
+    "Show the naive answer next to the real one and itemise the gap (2,080-hour division vs taxes, insurance, unbilled time)",
+    "End the rate result with something to act on: a project quote and a 30/40/30 deposit schedule",
+    "One widget, many entry pages: each search phrase (heic-to-jpg, etsy-listing-image-size) gets its own page with the tool preset for that case",
+    "Do file work in the browser and say so plainly; it answers the privacy worry for HEIC and EXIF searchers",
+    "A footer network of sibling tools, each with its own brand, so a user who lands on one sees the others"
+  ],
+  "weak": [
+    "About half the freelancerates role pages are prose and tables with no calculator, so a photographer or UX designer from Google gets step 2 numbers only",
+    "Hire pages still label the tool 'Calculate Your Rate', a seam from reusing the seller component",
+    "Year drift: 2024 in some titles and tables, 2026 in others on the same site",
+    "Tax math uses simplified federal rates only, no state tax",
+    "On some image-size pages the tool comes after the article",
+    "Rate ranges have no sources cited",
+    "The cross-site footer is a link list to unrelated fields (Bible verses next to mortgages), which says little to the person about what to do next"
+  ],
+  "evidence": [
+    "https://www.freelancerates.net/about",
+    "https://www.freelancerates.net/affiliate-disclosure",
+    "https://www.freelancerates.net/sitemap.xml",
+    "https://www.freelancerates.net/hire/copywriter-cost",
+    "https://www.freelancerates.net/copywriter",
+    "https://www.freelancerates.net/photographer",
+    "https://www.imageconverters.net/sitemap.xml",
+    "https://www.imageconverters.net/heic-to-jpg",
+    "https://www.imageconverters.net/png-to-webp",
+    "https://www.imageresizers.net/sitemap.xml",
+    "https://www.imageresizers.net/youtube-thumbnail-size",
+    "https://www.photometadata.net/sitemap.xml",
+    "https://www.debtmath.net",
+    "https://www.evmath.net",
+    "https://www.salaryconverter.net",
+    "https://www.printablepolly.com",
+    "https://www.biblegarden.net",
+    "rdap.org/domain/<each .net and .com>",
+    "https://pubapi.registry.google/rdap/domain/compoundinterestcalc.app",
+    "whois biblegarden.net; whois salaryconverter.net",
+    "https://web.archive.org/cdx/search/cdx?url=<each domain>"
+  ],
+  "confidence": "high on fronts, stack, shared AdSense id and registration times; medium on pace within sites; operator identity not found"
+}

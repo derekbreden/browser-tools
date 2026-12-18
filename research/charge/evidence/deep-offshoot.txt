@@ -1,0 +1,8 @@
+Offshoot Labs is one developer in Singapore (GitHub ke-pan) running about eight fronts: Zendesk, HubSpot and Shopify apps on studio subdomains, plus unlisted consumer sites RecipePricer and WhenToApplyPreEmergent (lawn timing by ZIP), tied together only by one self-hosted Umami server.
+What stays: Astro sites, one-gap-per-product headlines, the same pain, three steps, pricing, short blog, FAQ outline, and money taken through someone else's checkout (Shopify, Zendesk, Lemon Squeezy, Amazon).
+What turns: platform, brand and domain, revenue model (SaaS, $19 once, affiliate), the data source per field, and per-item or per-state page copies.
+Pace: a new front every one to two months since 2025-09, not ALGD-style bursts; pages inside a front come in batches.
+Quality: the lawn tool is strong (one ZIP box, NOAA data shown, open dataset); RecipePricer is careful inside but opens blank as a wizard; the B2B fronts are sales pages for installed apps.
+Worth taking 1: meet a platform shutdown with a free rescue kit (checklist, local exporter, AI skill) before selling the replacement.
+Worth taking 2: publish the data behind a tool as an open versioned dataset, and cite the source on every default.
+Main weakness: a Google arrival on RecipePricer's per-food pages gets a frozen example and then a step wizard, not a live calculator.

@@ -1,0 +1,227 @@
+{
+ "maker": "Factories: six makers that turn out many tools fast under one brand each (Farmstand, BakeProfit, Brevl, CrunchMilk, Imagen AI, Harvest and Everhour). None of them runs more than one brand; each repeats inside its own site, so these are templates rotated across items or trades, not ALGD-style fronts.",
+ "fronts": [
+  {
+   "name": "Farmstand",
+   "url": "https://thenewfarmstand.com/tools",
+   "field": "small farm direct sales (eggs, honey, beef shares, hay, CSA)",
+   "started": "domain 2026-03-30; 8 tools dated 2026-08-06, 9 on 2026-09-04, then one per day 2026-09-05 to 2026-10-15 (51 total)",
+   "paid_by": "farm storefront and records software, free tier plus Stripe transaction fee"
+  },
+  {
+   "name": "BakeProfit",
+   "url": "https://bakeprofit.com/tools",
+   "field": "home bakers, one pricing calculator per baked good",
+   "started": "domain 2025-12-04; sitemap lastmods 104 in 2026-07 and 216 in 2026-12; 181 /tools/ URLs in sitemap",
+   "paid_by": "bakery software and iOS app, Pro $6.99 a month; one person"
+  },
+  {
+   "name": "Brevl",
+   "url": "https://www.brevl.co/tools/",
+   "field": "home bakeries: pricing, quantity, labels, order forms",
+   "started": "first archive capture 2026-05-13; sitemap holds 44 tool URLs, 4,006 blog posts, 162 help pages",
+   "paid_by": "bakery ordering and payments software, $20 a month (Arma Worldwide)"
+  },
+  {
+   "name": "CrunchMilk",
+   "url": "https://crunchmilk.pages.dev/",
+   "field": "everything: about 2,000 calculators in 50+ unrelated categories",
+   "started": "crunchmilk.com registered 2026-03-10; sitemap 1,101 pages dated 03-10, 728 on 03-11, 208 on 03-12, 152 on 07-13 (2,189 total)",
+   "paid_by": "Google AdSense"
+  },
+  {
+   "name": "Imagen AI tools",
+   "url": "https://imagen-ai.com/tools/",
+   "field": "photographers: crop, camera math, waivers, several overlapping pricing calculators",
+   "started": "675 tool URLs; 331 dated 2026-07-02, the rest spread through July and August 2026",
+   "paid_by": "AI photo editing subscription; the tools gate results behind a free sign-up"
+  },
+  {
+   "name": "Harvest calculators",
+   "url": "https://www.getharvest.com/calculators",
+   "field": "one hourly rate widget under many trade names (photographers, welders, nannies, dentists)",
+   "started": "all 12,349 /calculators/ URLs (English plus 8 languages, 3,491 per language) carry lastmod 2026-11",
+   "paid_by": "Harvest time tracking and invoicing (Bending Spoons)"
+  },
+  {
+   "name": "Everhour calculators",
+   "url": "https://everhour.com/calculators",
+   "field": "same hourly rate idea under 78 trade names plus overtime, time card, utilization families",
+   "started": "6,648 /calculators/ URLs; 1,384 dated 2026-06-12, the rest spread June to July 2026",
+   "paid_by": "Everhour time tracking, budgeting and invoicing"
+  }
+ ],
+ "stays_the_same": [
+  "Inside each maker, one page outline for every tool. Farmstand: title, one-line promise, 'Free, no account, works on mobile, embeddable', best-for line, inputs with helper notes, result card, formula, worked example, dated sources, FAQ, three related tools, embed code, optional newsletter, Start free pitch.",
+  "BakeProfit: four input groups (batch, your time, overhead and complexity slider, profit markup slider), price card with cost breakdown and effective hourly, Share and Print, market rate line, product pitch, three price tiers, 'how this price is worked out', three worked examples, quoted market data, profit tips.",
+  "Brevl: 'What should you charge for a X?', a sample batch already priced in the first sentence, retail/market/wholesale chips, core inputs then an 'overhead, fees, and a name' group, rounding select, breakdown, PDF price sheet, optional email of the sheet, copy share link, FAQ, links to the next tools (order form, labels, quantities).",
+  "CrunchMilk: three boilerplate prose sections before the tool, empty inputs, a Calculate button, a one-line formula, generic tips and FAQ; identical sentences with the item name swapped.",
+  "Harvest and Everhour: the identical widget on every trade page (Harvest: $100,000 income, 48 weeks, 40 h, 60% billable, $15,000 expenses; Everhour: $60,000 expenses, 30% margin, 1,200 h, 20% buffer giving $65/hr and 960 h), then an interactive demo of the time tracker, then trade prose and FAQ.",
+  "Imagen: H1, 'Loading the tool', a 'Are you a photographer?' question, a sign-up wall over a blurred result, Blink pitch, nine related tools, product feature cards, reviews, FAQ.",
+  "Money is asked for the same way everywhere on a site: a product pitch placed right after the result (all six), never a paywall except Imagen."
+ ],
+ "turns": [
+  "Farmstand turns the most: the input list itself changes per product (eggs ask hens, laying rate, feed per hen per day, carton cost; honey asks hives, pounds per hive, mite treatment, extraction supplies, labor hours), with units and helper notes citing USDA or extension figures.",
+  "BakeProfit turns the defaults (typical ingredient cost and hours), the recommended markup range, the market price tiers, the worked examples and the tips per baked good; the calculator logic stays fixed.",
+  "Brevl turns the item name, example batch and FAQ; the frame and the extra fields stay.",
+  "CrunchMilk turns the formula and field labels only.",
+  "Harvest and Everhour turn only the H1, one intro line and the prose and FAQ below; the widget and its defaults do not change between handymen and dentists.",
+  "Harvest also turns the language (8 translations of every page)."
+ ],
+ "pace": "Farmstand: exactly one new tool a day for 41 days (sitemap). BakeProfit: about 63 calculators and 172 posts over 2026, heaviest in July and December. Brevl: 44 tools and about 4,000 posts in about seven months. CrunchMilk: 2,037 pages in three days, 2026-03-10 to 03-12. Imagen: 331 tools on one day (2026-07-02), 675 by late August. Everhour: 1,384 calculator pages on 2026-06-12, 6,648 by July. Harvest: 12,349 calculator URLs all dated 2026-11.",
+ "how_they_choose": "No public notes found. Titles follow search phrases: 'X pricing calculator', 'how much to charge', 'hourly rate calculator for <trade>', and on Everhour keyword variants such as best, easy, fast hourly rate calculator. Farmstand and BakeProfit pick the products their customers sell; CrunchMilk and Harvest/Everhour sweep lists of categories or occupations. The rest is a guess and left out.",
+ "samples": [
+  {
+   "url": "https://thenewfarmstand.com/tools/egg-price-calculator",
+   "step": 6,
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "note": "Served with defaults and a live result (25 hens: $2.65 cost, $3.78 target, $3.35 profit and $151 a month at $6.00). Inputs in feed per hen per day and carton per dozen, formula and worked example shown, extension sources dated, three next tools (production, feed, subscription capacity), embed code. Newsletter is labeled optional. Read from served HTML, not operated in a browser."
+  },
+  {
+   "url": "https://thenewfarmstand.com/tools/honey-price-calculator",
+   "step": 5,
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "note": "Its own input list (hives, lb per hive with the 2025 USDA 48 lb average, mites, extraction, labor hours). Rated considered from the inputs seen; consequences section not read in full."
+  },
+  {
+   "url": "https://bakeprofit.com/tools/focaccia-pricing-calculator",
+   "step": 6,
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "note": "Result on load: $10.25 a loaf with ingredients, labor, overhead, complexity, margin and effective hourly; Share and Print; market tiers. Flaw: the hint says 2 to 3.5 hours but the default works out to 8 minutes of labor, and the worked examples say 2 hours while pricing 0.13 hours, so the default price undercounts time. A Facebook group link sits above the tool."
+  },
+  {
+   "url": "https://www.brevl.co/tools/cookie-pricing-calculator/",
+   "step": 6,
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "note": "First sentence already gives the sample answer ($1.28 cost, $2.75 retail, $2.00 wholesale). Retail, market and wholesale side by side, card fee, rounding, batch profit, downloadable PDF price sheet without email; emailing the sheet is optional and says no newsletter. Next tools are order form, labels and quantity calculators."
+  },
+  {
+   "url": "https://crunchmilk.pages.dev/tutoring-rate-calculator/",
+   "step": 4,
+   "tests": [
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "note": "Three paragraphs of generic filler before the tool, empty fields, a Calculate button. Formula is base rate plus $3 per year of experience; nothing about the person's costs. AdSense on the page; nothing offered next. Ad placement not seen without a browser."
+  },
+  {
+   "url": "https://imagen-ai.com/tools/photographer-day-rate-calculator/",
+   "step": 2,
+   "tests": [
+    false,
+    false,
+    false,
+    "unseen",
+    false
+   ],
+   "note": "Tool shows 'Loading', asks whether you are a photographer, then blurs the result until you sign up. Without signing up a person gets only the FAQ's worked example ($600 a day), so it scores as numbers. Read through a fetch tool; direct fetch was blocked by Cloudflare."
+  },
+  {
+   "url": "https://imagen-ai.com/tools/photographer-rate-calc/",
+   "step": 2,
+   "tests": [
+    false,
+    false,
+    false,
+    "unseen",
+    false
+   ],
+   "note": "Near duplicate of the day rate tool (salary, expenses, weeks, billable hours, optional shoot and edit hours) behind the same sign-up wall."
+  },
+  {
+   "url": "https://www.getharvest.com/calculators/hourly-rate-calculator-for-photographers",
+   "step": 4,
+   "tests": [
+    "unseen",
+    true,
+    true,
+    true,
+    false
+   ],
+   "note": "Generic annual-income widget with defaults; served HTML shows $0 results, so whether it computes on load is unseen. Nothing about sessions, editing hours or packages. FAQ gives a $20.18 average next to prose saying portraits run $150 to $350 an hour. Next is a demo of Harvest's timer and invoices. Identical widget on the welders page (diffed)."
+  },
+  {
+   "url": "https://everhour.com/calculators/hourly-rate-calculator-for-handymen",
+   "step": 4,
+   "tests": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "note": "Same widget and defaults as the plumbers page (diffed): $65/hr minimum on $60,000 expenses and 960 effective hours. The prose below is trade specific and useful (IRS mileage, trip fees, materials kept separate) but none of it reaches the widget. Next is a four-step product demo."
+  }
+ ],
+ "worth_taking": [
+  "Farmstand's per-product input list: the questions change with the field (feed per hen per day, pounds per hive), each with a one-line hint carrying a sourced typical value.",
+  "Serve the page with defaults already computed into a result, as Farmstand, BakeProfit and Brevl do, so the answer is on screen before any typing.",
+  "Brevl's first sentence states the sample answer in plain numbers, then invites the person to replace it with their own batch.",
+  "Brevl's three prices at once (retail, market with no card fee, wholesale) and a rounding control to keep prices easy to say.",
+  "Brevl's downloadable price sheet with no email required, and an email option that promises one message and no list.",
+  "BakeProfit's effective hourly line: it tells the baker what the price pays them per hour.",
+  "Farmstand's 'price you plan to charge' box, which turns a cost calculator into a check of the person's own price (profit per dozen and per month).",
+  "Farmstand's embed snippet with a credit link, which lets the tool spread onto farm and club sites.",
+  "Related tools that are the next question, not the product: egg production, feed, subscription capacity; order form and labels after pricing.",
+  "A dated sources block per tool (extension bulletins, USDA) that a person can check."
+ ],
+ "weak": [
+  "Harvest and Everhour answer a welder, a babysitter and a dentist with the same annual-income form; the trade prose below never reaches the numbers, so the page is not about the job the title names.",
+  "Imagen gates every result behind sign-up after a 'are you a photographer' question, the polluted pattern Derek flagged; several of its pricing tools are near duplicates of each other.",
+  "CrunchMilk puts filler prose before an empty form with a Calculate button and a formula that ignores the person's costs.",
+  "BakeProfit's template mixes per-batch and per-item hours, so the default labor is 8 minutes where its own hint says 2 to 3.5 hours; a person who trusts the default undercharges.",
+  "Harvest's FAQ figures contradict its own prose ($20.18 average versus $150 to $350 an hour).",
+  "Even the good factories stop at their own field; none of them tells a person who sells eggs and honey, or cookies and cakes, how the pieces add up across products."
+ ],
+ "evidence": [
+  "https://thenewfarmstand.com/sitemap.xml",
+  "https://thenewfarmstand.com/tools/egg-price-calculator",
+  "https://thenewfarmstand.com/tools/honey-price-calculator",
+  "https://bakeprofit.com/sitemap.xml",
+  "https://bakeprofit.com/tools/focaccia-pricing-calculator",
+  "https://bakeprofit.com/tools/macaron-pricing-calculator",
+  "https://www.brevl.co/sitemap-0.xml",
+  "https://www.brevl.co/tools/cookie-pricing-calculator/",
+  "https://www.brevl.co/tools/sourdough-pricing-calculator/",
+  "https://crunchmilk.pages.dev/sitemap.xml",
+  "https://crunchmilk.pages.dev/tutoring-rate-calculator/",
+  "https://imagen-ai.com/sitemap-tools-0.xml",
+  "https://imagen-ai.com/tools/photographer-day-rate-calculator/",
+  "https://imagen-ai.com/tools/photographer-rate-calc/",
+  "https://www.getharvest.com/sitemap.xml",
+  "https://www.getharvest.com/calculators/hourly-rate-calculator-for-photographers",
+  "https://www.getharvest.com/calculators/hourly-rate-calculator-for-welders",
+  "https://everhour.com/sitemap.xml",
+  "https://everhour.com/calculators/hourly-rate-calculator-for-handymen",
+  "https://everhour.com/calculators/hourly-rate-calculator-for-plumbers",
+  "out/makers-0.json, makers-3.json, makers-4.json, makers-5.json (ownership, registration dates)"
+ ],
+ "confidence": "high for page structure, counts and dates (served HTML and sitemaps read 2026-12-17); medium for the tests, since no page was operated in a browser and Imagen was read through a fetch tool after Cloudflare blocked curl"
+}

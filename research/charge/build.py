@@ -118,10 +118,12 @@ def main():
     for path in sorted(glob.glob(os.path.join(EV, "makers-*.json"))):
         makers.extend(json.load(open(path, encoding="utf-8")))
 
+    deep = [json.load(open(path, encoding="utf-8")) for path in sorted(glob.glob(os.path.join(EV, "deep-*.json")))]
+
     data = {
         "meta": {"date": "17 December 2026", "place": "Lincoln, Nebraska", "kinds": len(kinds), "suggestions": different,
                  "phrasings": len(census)},
-        "groups": GROUPS, "searches": searches, "rivals": rivals, "missing": missing, "askers": askers, "kinds": kinds, "makers": makers, "hands": list(hands.values()),
+        "groups": GROUPS, "searches": searches, "rivals": rivals, "missing": missing, "askers": askers, "kinds": kinds, "makers": makers, "hands": list(hands.values()), "deep": deep,
     }
     out = os.path.join(HERE, "data.js")
     with open(out, "w", encoding="utf-8") as f:

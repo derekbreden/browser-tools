@@ -1,0 +1,8 @@
+Faessler Media GmbH, a small Swiss web agency in Duernten, publishes its own ad-paid WordPress sites and builds sites for clients.
+Tools run on 4 fronts (artincontext.org 48, malen-lernen.org about 25, resin-expert.com 5 in DE and EN, acrylgiessen.com about 6 in DE and EN); woodhappen.com and the pet sites have none.
+Stays: one in-house loader (an empty fm-tool div plus one script per tool from uploads/faessler-art-tools), the same script file shared across sites, the same page outline, browser-only privacy, share link, print and CSV.
+Turns: language and the local search phrase in the slug, metric or US units and currency, per-field presets, internal links chosen by a data-site attribute.
+Pace: about 80 tool pages in eight weeks since 2026-10-16, one new tool every two days on a schedule, old tool URLs rebuilt first.
+Quality: high; art pricing and river table calculators reach step 6 (schedules, cut lists, price lists, CSV, share links), DPI calculator step 5; no sign-up anywhere.
+Most worth taking: one shared script per job switched by site and language attributes, and going past the number into a plan to act on (pour schedule, buy list, price list).
+Main weakness: every tool sits inside a long SEO article under a full display ad stack, and coverage is uneven (a looping mandala page, older tools on the old form plugin).

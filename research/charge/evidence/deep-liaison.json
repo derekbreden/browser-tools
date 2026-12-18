@@ -1,0 +1,73 @@
+{
+  "maker": "Liaison, Inc. (co-founders Tom Grupa CEO, Paul Mazzola, Mac Lara). Runs a family of lead marketplaces for local service providers, each on an aged one-word domain, all on one codebase, one terms set and one help center. Tutors.com was its oldest front (Dealroom names Tom Grupa as founder).",
+  "fronts": [
+    {"name": "HomeGuide", "url": "https://homeguide.com", "field": "home services (cleaning, gutters, pressure washing, pet sitting, legal add-on terms)", "started": "domain registered 1995-06-03; About page facts dated Feb 2023 ($350M+ est. pro earnings)", "paid_by": "pros pay per first contact (lead), price set by job size, job type and number of pros; free booking/POS software"},
+    {"name": "TrustedCare", "url": "https://trustedcare.com", "field": "child care, babysitting, care", "started": "domain registered 1999-04-22", "paid_by": "pay per lead plus free booking software"},
+    {"name": "Fash", "url": "https://fash.com", "field": "events, weddings, beauty; also hosts the shared help center help.fash.com", "started": "domain registered 2000-10-31", "paid_by": "pay per lead; free website, bookings, payments software"},
+    {"name": "Thervo", "url": "https://thervo.com", "field": "therapy, massage, wellness and cosmetic treatments (cryotherapy, IV therapy, body sculpting)", "started": "domain registered 2015-11-02", "paid_by": "pay per lead plus software"},
+    {"name": "BetterCare", "url": "https://bettercare.com", "field": "health clinics (About: 30K+ vetted clinics, 20+ services, Feb 2023)", "started": "domain registered 2000-10-31", "paid_by": "lead marketplace with health supplemental terms"},
+    {"name": "Vety", "url": "https://vety.com", "field": "veterinary care (claims 50,000+ clinics tracked)", "started": "domain registered 2002-12-06", "paid_by": "lead marketplace"},
+    {"name": "Talo", "url": "https://talo.com", "field": "general local and business services (web design, accounting, tax prep, notary, translation); claims 1.8M providers tracked, 100,000+ partner businesses", "started": "domain registered 1999-02-05", "paid_by": "free to join, leads plus 'subscription-free' business software"},
+    {"name": "Lawful", "url": "https://lawful.com", "field": "legal (guess from name and shared legal supplemental terms; site content not seen)", "started": "domain registered 1999-03-12", "paid_by": "unseen"},
+    {"name": "Lessons.com", "url": "https://lessons.com", "field": "lessons (music, sports, etc.)", "started": "domain registered 1995-12-15; Liaison terms indexed", "paid_by": "was pay per lead; today 301-redirects to superprof.com (sale to Superprof is a guess from the redirect)"},
+    {"name": "Tutors.com", "url": "https://tutors.com", "field": "tutoring", "started": "domain registered 1998-03-14; about 12 years in operation per Dealroom", "paid_by": "was pay per lead; acquired by Superprof in 2026 (Fusacq, Dealroom), now 301-redirects to superprof.com"}
+  ],
+  "stays_the_same": [
+    "One sitemap layout on every live front: article, city_service, city, costguide, profile, service, state sitemaps, regenerated with the same lastmod date",
+    "One robots.txt, byte-for-byte the same list of disallowed paths (/lead, /quote, /pro/signup, /*/lead-funnel/) on every brand",
+    "One legal stack: the same Liaison, Inc. Terms of Use plus shared supplements (terms-pos, terms-legal, terms-health) published on every domain, including health and legal supplements on unrelated brands",
+    "One help center: help.homeguide.com redirects to help.fash.com, an Intercom site about bookings, payments, catalog, leads and free websites",
+    "One money model: provider pays for the first contact from a new customer; matched leads charged automatically, others when accepted; outreach charged only on reply",
+    "Same URL shapes: /costs/<service>-cost, /articles/how-much-to-charge-for-<service>, /<state>/<city>/<service>, /jobs/<service>-jobs, /pro",
+    "Same page shell and byline block (written by, edited by, fact-checked by) and the same staff names across brands; same 'researches and monitors N providers' claim with the number swapped",
+    "Aged one-word domains registered 1995 to 2002 used as brand names",
+    "Same kind of tool: none. Every front publishes prose cost guides with price tables (step 2), no calculators found"
+  ],
+  "turns": [
+    "Brand name and domain per field",
+    "The service list behind the cost guides (gutter cleaning vs IV therapy vs dog spay)",
+    "The provider count in the 'we monitor N' line (50,000 clinics on Vety, 1.8M providers on Talo)",
+    "Supplemental terms switched on per field (health for BetterCare/Thervo, legal for Lawful)",
+    "City pages: the same service template per city with local price ranges (HomeGuide Austin house cleaning $90 to $180 standard)",
+    "Year in titles: '(2026)' appended to cost and how-much-to-charge titles"
+  ],
+  "pace": "Domains are old purchases, not new launches; thervo.com (2015) is the newest. Pages are refreshed in place: titles carry the current year and sitemap indexes on all fronts show a current lastmod on every archive capture through Oct 2026. Fronts also shrink: tutors.com and lessons.com redirect to superprof.com as of today. Page counts per sitemap not measured (sites block plain requests with a Cloudflare challenge).",
+  "how_they_choose": "Not found as notes or posts. Pattern seen: one brand per broad hiring field with an aged exact-match domain, then a cost guide per service, a city page per service and city, and a 'how much to charge [PRO]' article for the provider side of high-volume trades (house cleaning, gutters, pressure washing, window cleaning, dog walking, dog sitting, babysitting, hurricane cleanup).",
+  "samples": [
+    {"url": "https://homeguide.com/articles/how-much-to-charge-for-house-cleaning", "step": 2, "tests": [false, false, true, "unseen", "unseen"], "note": "Provider-facing [PRO] article: hourly and per-job ranges and pricing factors in prose and tables, no calculator. Page itself blocked to me by Cloudflare; content seen through search snippets only. The obvious next offer on the site is joining as a pro, which means paying per lead."},
+    {"url": "https://trustedcare.com/articles/how-much-to-charge-for-babysitting", "step": 2, "tests": [false, false, true, "unseen", "unseen"], "note": "Sitter-facing: $14 to $20 per hour base with per-child-age surcharges (e.g. $1 to $3 more for infants). Numbers a sitter could quote, but the sitter must add them up alone. Page blocked to me; snippets only."},
+    {"url": "https://vety.com/costs/vet-visit-cost", "step": 2, "tests": [false, false, true, "unseen", "unseen"], "note": "Customer-facing cost guide: office visit $40 to $80, checkup $50 to $250, spay/neuter $200 to $650. Same costs template as thervo.com/costs and homeguide.com/costs. Next step offered is getting quotes, which feeds the paid lead. Page blocked to me; snippets only."}
+  ],
+  "worth_taking": [
+    "One cost database rendered three ways: per service (/costs/x-cost), per service per city (/tx/austin/house-cleaning with local ranges), and flipped for the worker (/articles/how-much-to-charge-for-x). A calculator could be seeded the same way, with city defaults per service",
+    "The worker flip: the same price data that tells a customer what to pay tells the provider what to charge, with modifiers the provider recognises (per child age, per linear foot, per square foot, per truckload, flat by story count)",
+    "Per-field units already chosen for each trade (gutters per linear foot, pressure washing per square foot, babysitting per hour plus age surcharge, debris per truckload): a ready list of inputs for considered calculators",
+    "One codebase, one terms set, one help center behind many field brands, so a new field costs a name and a service list"
+  ],
+  "weak": [
+    "No working tool anywhere: every answer is a range in prose, so the person still has to place themselves and do the math",
+    "The person who does the work is a paying lead buyer: provider-side pricing articles exist only for a handful of trades and lead back to a pay-per-contact signup, and customer cost guides push 'get free estimates', which is the product sold to providers",
+    "Ranges are national or city averages with no shown working; HomeGuide Austin cleaning ($90 to $180) sits well below Thumbtack's $169 to $303 for the same city with no explanation",
+    "Sites refuse plain requests behind a Cloudflare challenge, and fronts get sold or redirected (lessons.com, tutors.com now land on Superprof), so links people saved break",
+    "About-page facts are dated Feb 2023 while titles say 2026"
+  ],
+  "evidence": [
+    "https://homeguide.com/robots.txt", "https://trustedcare.com/robots.txt", "https://fash.com/robots.txt",
+    "https://web.archive.org/web/20261008204738id_/https://homeguide.com/sitemap.xml",
+    "https://web.archive.org/web/20260508115759id_/https://trustedcare.com/sitemap.xml",
+    "https://web.archive.org/web/20260516180917id_/https://fash.com/sitemap.xml",
+    "https://web.archive.org/web/20261011065513id_/https://thervo.com/sitemap.xml",
+    "https://web.archive.org/web/20261007150013id_/https://bettercare.com/sitemap.xml",
+    "https://web.archive.org/web/20260506014649id_/https://lessons.com/sitemap.xml",
+    "https://homeguide.com/terms-of-service/terms-pos", "https://talo.com/terms-of-service/terms-pos", "https://lawful.com/terms-of-service/terms-pos",
+    "https://vety.com/terms-of-service", "https://bettercare.com/terms-of-service/terms-health", "https://tutors.com/terms-of-service/terms-legal",
+    "https://help.homeguide.com/article/491-my-pricing (301 to help.fash.com)", "https://help.fash.com/", "https://help.fash.com/article/440-what-you-pay-for (seen via search snippet; 404 on fetch)",
+    "https://talo.com/pro", "https://talo.com/costs", "https://vety.com/costs/vet-visit-cost", "https://thervo.com/costs/", "https://bettercare.com/about",
+    "https://homeguide.com/articles/how-much-to-charge-for-house-cleaning", "https://homeguide.com/articles/how-much-to-charge-for-gutter-cleaning", "https://homeguide.com/articles/how-much-to-charge-for-hurricane-cleanup",
+    "https://trustedcare.com/articles/how-much-to-charge-for-babysitting", "https://homeguide.com/tx/austin/house-cleaning", "https://homeguide.com/jobs/drywall-jobs",
+    "https://lessons.com/ (301 to superprof.com, checked 2026-12-17)", "https://tutors.com/ (301 to superprof.com, checked 2026-12-17)",
+    "https://app.dealroom.co/companies/tutors_com", "https://www.fusacq.com/buzz/superprof-rachete-tutors-com-pour-renforcer-sa-position-aux-etats-unis-a260517",
+    "whois creation dates for all ten domains, run 2026-12-17"
+  ],
+  "confidence": "high on the list of fronts, shared terms, sitemap layout, robots, help center and money model; medium on page-level details, because every live Liaison site answered with a Cloudflare challenge and page contents were read only through search snippets; low on lawful.com's field and on whether lessons.com was sold with tutors.com"
+}

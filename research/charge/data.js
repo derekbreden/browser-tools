@@ -8462,5 +8462,957 @@ window.CHARGE = {
 "at": null,
 "note": "The calculator is an app embedded in the page. The full report is kept back for an email."
 }
+],
+"deep": [
+{
+"maker": "Factories: six makers that turn out many tools fast under one brand each (Farmstand, BakeProfit, Brevl, CrunchMilk, Imagen AI, Harvest and Everhour). None of them runs more than one brand; each repeats inside its own site, so these are templates rotated across items or trades, not ALGD-style fronts.",
+"fronts": [
+{
+"name": "Farmstand",
+"url": "https://thenewfarmstand.com/tools",
+"field": "small farm direct sales (eggs, honey, beef shares, hay, CSA)",
+"started": "domain 2026-03-30; 8 tools dated 2026-08-06, 9 on 2026-09-04, then one per day 2026-09-05 to 2026-10-15 (51 total)",
+"paid_by": "farm storefront and records software, free tier plus Stripe transaction fee"
+},
+{
+"name": "BakeProfit",
+"url": "https://bakeprofit.com/tools",
+"field": "home bakers, one pricing calculator per baked good",
+"started": "domain 2025-12-04; sitemap lastmods 104 in 2026-07 and 216 in 2026-12; 181 /tools/ URLs in sitemap",
+"paid_by": "bakery software and iOS app, Pro $6.99 a month; one person"
+},
+{
+"name": "Brevl",
+"url": "https://www.brevl.co/tools/",
+"field": "home bakeries: pricing, quantity, labels, order forms",
+"started": "first archive capture 2026-05-13; sitemap holds 44 tool URLs, 4,006 blog posts, 162 help pages",
+"paid_by": "bakery ordering and payments software, $20 a month (Arma Worldwide)"
+},
+{
+"name": "CrunchMilk",
+"url": "https://crunchmilk.pages.dev/",
+"field": "everything: about 2,000 calculators in 50+ unrelated categories",
+"started": "crunchmilk.com registered 2026-03-10; sitemap 1,101 pages dated 03-10, 728 on 03-11, 208 on 03-12, 152 on 07-13 (2,189 total)",
+"paid_by": "Google AdSense"
+},
+{
+"name": "Imagen AI tools",
+"url": "https://imagen-ai.com/tools/",
+"field": "photographers: crop, camera math, waivers, several overlapping pricing calculators",
+"started": "675 tool URLs; 331 dated 2026-07-02, the rest spread through July and August 2026",
+"paid_by": "AI photo editing subscription; the tools gate results behind a free sign-up"
+},
+{
+"name": "Harvest calculators",
+"url": "https://www.getharvest.com/calculators",
+"field": "one hourly rate widget under many trade names (photographers, welders, nannies, dentists)",
+"started": "all 12,349 /calculators/ URLs (English plus 8 languages, 3,491 per language) carry lastmod 2026-11",
+"paid_by": "Harvest time tracking and invoicing (Bending Spoons)"
+},
+{
+"name": "Everhour calculators",
+"url": "https://everhour.com/calculators",
+"field": "same hourly rate idea under 78 trade names plus overtime, time card, utilization families",
+"started": "6,648 /calculators/ URLs; 1,384 dated 2026-06-12, the rest spread June to July 2026",
+"paid_by": "Everhour time tracking, budgeting and invoicing"
+}
+],
+"stays_the_same": [
+"Inside each maker, one page outline for every tool. Farmstand: title, one-line promise, 'Free, no account, works on mobile, embeddable', best-for line, inputs with helper notes, result card, formula, worked example, dated sources, FAQ, three related tools, embed code, optional newsletter, Start free pitch.",
+"BakeProfit: four input groups (batch, your time, overhead and complexity slider, profit markup slider), price card with cost breakdown and effective hourly, Share and Print, market rate line, product pitch, three price tiers, 'how this price is worked out', three worked examples, quoted market data, profit tips.",
+"Brevl: 'What should you charge for a X?', a sample batch already priced in the first sentence, retail/market/wholesale chips, core inputs then an 'overhead, fees, and a name' group, rounding select, breakdown, PDF price sheet, optional email of the sheet, copy share link, FAQ, links to the next tools (order form, labels, quantities).",
+"CrunchMilk: three boilerplate prose sections before the tool, empty inputs, a Calculate button, a one-line formula, generic tips and FAQ; identical sentences with the item name swapped.",
+"Harvest and Everhour: the identical widget on every trade page (Harvest: $100,000 income, 48 weeks, 40 h, 60% billable, $15,000 expenses; Everhour: $60,000 expenses, 30% margin, 1,200 h, 20% buffer giving $65/hr and 960 h), then an interactive demo of the time tracker, then trade prose and FAQ.",
+"Imagen: H1, 'Loading the tool', a 'Are you a photographer?' question, a sign-up wall over a blurred result, Blink pitch, nine related tools, product feature cards, reviews, FAQ.",
+"Money is asked for the same way everywhere on a site: a product pitch placed right after the result (all six), never a paywall except Imagen."
+],
+"turns": [
+"Farmstand turns the most: the input list itself changes per product (eggs ask hens, laying rate, feed per hen per day, carton cost; honey asks hives, pounds per hive, mite treatment, extraction supplies, labor hours), with units and helper notes citing USDA or extension figures.",
+"BakeProfit turns the defaults (typical ingredient cost and hours), the recommended markup range, the market price tiers, the worked examples and the tips per baked good; the calculator logic stays fixed.",
+"Brevl turns the item name, example batch and FAQ; the frame and the extra fields stay.",
+"CrunchMilk turns the formula and field labels only.",
+"Harvest and Everhour turn only the H1, one intro line and the prose and FAQ below; the widget and its defaults do not change between handymen and dentists.",
+"Harvest also turns the language (8 translations of every page)."
+],
+"pace": "Farmstand: exactly one new tool a day for 41 days (sitemap). BakeProfit: about 63 calculators and 172 posts over 2026, heaviest in July and December. Brevl: 44 tools and about 4,000 posts in about seven months. CrunchMilk: 2,037 pages in three days, 2026-03-10 to 03-12. Imagen: 331 tools on one day (2026-07-02), 675 by late August. Everhour: 1,384 calculator pages on 2026-06-12, 6,648 by July. Harvest: 12,349 calculator URLs all dated 2026-11.",
+"how_they_choose": "No public notes found. Titles follow search phrases: 'X pricing calculator', 'how much to charge', 'hourly rate calculator for <trade>', and on Everhour keyword variants such as best, easy, fast hourly rate calculator. Farmstand and BakeProfit pick the products their customers sell; CrunchMilk and Harvest/Everhour sweep lists of categories or occupations. The rest is a guess and left out.",
+"samples": [
+{
+"url": "https://thenewfarmstand.com/tools/egg-price-calculator",
+"step": 6,
+"tests": [
+true,
+true,
+true,
+true,
+true
+],
+"note": "Served with defaults and a live result (25 hens: $2.65 cost, $3.78 target, $3.35 profit and $151 a month at $6.00). Inputs in feed per hen per day and carton per dozen, formula and worked example shown, extension sources dated, three next tools (production, feed, subscription capacity), embed code. Newsletter is labeled optional. Read from served HTML, not operated in a browser."
+},
+{
+"url": "https://thenewfarmstand.com/tools/honey-price-calculator",
+"step": 5,
+"tests": [
+true,
+true,
+true,
+true,
+true
+],
+"note": "Its own input list (hives, lb per hive with the 2025 USDA 48 lb average, mites, extraction, labor hours). Rated considered from the inputs seen; consequences section not read in full."
+},
+{
+"url": "https://bakeprofit.com/tools/focaccia-pricing-calculator",
+"step": 6,
+"tests": [
+true,
+true,
+true,
+true,
+true
+],
+"note": "Result on load: $10.25 a loaf with ingredients, labor, overhead, complexity, margin and effective hourly; Share and Print; market tiers. Flaw: the hint says 2 to 3.5 hours but the default works out to 8 minutes of labor, and the worked examples say 2 hours while pricing 0.13 hours, so the default price undercounts time. A Facebook group link sits above the tool."
+},
+{
+"url": "https://www.brevl.co/tools/cookie-pricing-calculator/",
+"step": 6,
+"tests": [
+true,
+true,
+true,
+true,
+true
+],
+"note": "First sentence already gives the sample answer ($1.28 cost, $2.75 retail, $2.00 wholesale). Retail, market and wholesale side by side, card fee, rounding, batch profit, downloadable PDF price sheet without email; emailing the sheet is optional and says no newsletter. Next tools are order form, labels and quantity calculators."
+},
+{
+"url": "https://crunchmilk.pages.dev/tutoring-rate-calculator/",
+"step": 4,
+"tests": [
+false,
+true,
+true,
+false,
+false
+],
+"note": "Three paragraphs of generic filler before the tool, empty fields, a Calculate button. Formula is base rate plus $3 per year of experience; nothing about the person's costs. AdSense on the page; nothing offered next. Ad placement not seen without a browser."
+},
+{
+"url": "https://imagen-ai.com/tools/photographer-day-rate-calculator/",
+"step": 2,
+"tests": [
+false,
+false,
+false,
+"unseen",
+false
+],
+"note": "Tool shows 'Loading', asks whether you are a photographer, then blurs the result until you sign up. Without signing up a person gets only the FAQ's worked example ($600 a day), so it scores as numbers. Read through a fetch tool; direct fetch was blocked by Cloudflare."
+},
+{
+"url": "https://imagen-ai.com/tools/photographer-rate-calc/",
+"step": 2,
+"tests": [
+false,
+false,
+false,
+"unseen",
+false
+],
+"note": "Near duplicate of the day rate tool (salary, expenses, weeks, billable hours, optional shoot and edit hours) behind the same sign-up wall."
+},
+{
+"url": "https://www.getharvest.com/calculators/hourly-rate-calculator-for-photographers",
+"step": 4,
+"tests": [
+"unseen",
+true,
+true,
+true,
+false
+],
+"note": "Generic annual-income widget with defaults; served HTML shows $0 results, so whether it computes on load is unseen. Nothing about sessions, editing hours or packages. FAQ gives a $20.18 average next to prose saying portraits run $150 to $350 an hour. Next is a demo of Harvest's timer and invoices. Identical widget on the welders page (diffed)."
+},
+{
+"url": "https://everhour.com/calculators/hourly-rate-calculator-for-handymen",
+"step": 4,
+"tests": [
+true,
+true,
+true,
+true,
+false
+],
+"note": "Same widget and defaults as the plumbers page (diffed): $65/hr minimum on $60,000 expenses and 960 effective hours. The prose below is trade specific and useful (IRS mileage, trip fees, materials kept separate) but none of it reaches the widget. Next is a four-step product demo."
+}
+],
+"worth_taking": [
+"Farmstand's per-product input list: the questions change with the field (feed per hen per day, pounds per hive), each with a one-line hint carrying a sourced typical value.",
+"Serve the page with defaults already computed into a result, as Farmstand, BakeProfit and Brevl do, so the answer is on screen before any typing.",
+"Brevl's first sentence states the sample answer in plain numbers, then invites the person to replace it with their own batch.",
+"Brevl's three prices at once (retail, market with no card fee, wholesale) and a rounding control to keep prices easy to say.",
+"Brevl's downloadable price sheet with no email required, and an email option that promises one message and no list.",
+"BakeProfit's effective hourly line: it tells the baker what the price pays them per hour.",
+"Farmstand's 'price you plan to charge' box, which turns a cost calculator into a check of the person's own price (profit per dozen and per month).",
+"Farmstand's embed snippet with a credit link, which lets the tool spread onto farm and club sites.",
+"Related tools that are the next question, not the product: egg production, feed, subscription capacity; order form and labels after pricing.",
+"A dated sources block per tool (extension bulletins, USDA) that a person can check."
+],
+"weak": [
+"Harvest and Everhour answer a welder, a babysitter and a dentist with the same annual-income form; the trade prose below never reaches the numbers, so the page is not about the job the title names.",
+"Imagen gates every result behind sign-up after a 'are you a photographer' question, the polluted pattern Derek flagged; several of its pricing tools are near duplicates of each other.",
+"CrunchMilk puts filler prose before an empty form with a Calculate button and a formula that ignores the person's costs.",
+"BakeProfit's template mixes per-batch and per-item hours, so the default labor is 8 minutes where its own hint says 2 to 3.5 hours; a person who trusts the default undercharges.",
+"Harvest's FAQ figures contradict its own prose ($20.18 average versus $150 to $350 an hour).",
+"Even the good factories stop at their own field; none of them tells a person who sells eggs and honey, or cookies and cakes, how the pieces add up across products."
+],
+"evidence": [
+"https://thenewfarmstand.com/sitemap.xml",
+"https://thenewfarmstand.com/tools/egg-price-calculator",
+"https://thenewfarmstand.com/tools/honey-price-calculator",
+"https://bakeprofit.com/sitemap.xml",
+"https://bakeprofit.com/tools/focaccia-pricing-calculator",
+"https://bakeprofit.com/tools/macaron-pricing-calculator",
+"https://www.brevl.co/sitemap-0.xml",
+"https://www.brevl.co/tools/cookie-pricing-calculator/",
+"https://www.brevl.co/tools/sourdough-pricing-calculator/",
+"https://crunchmilk.pages.dev/sitemap.xml",
+"https://crunchmilk.pages.dev/tutoring-rate-calculator/",
+"https://imagen-ai.com/sitemap-tools-0.xml",
+"https://imagen-ai.com/tools/photographer-day-rate-calculator/",
+"https://imagen-ai.com/tools/photographer-rate-calc/",
+"https://www.getharvest.com/sitemap.xml",
+"https://www.getharvest.com/calculators/hourly-rate-calculator-for-photographers",
+"https://www.getharvest.com/calculators/hourly-rate-calculator-for-welders",
+"https://everhour.com/sitemap.xml",
+"https://everhour.com/calculators/hourly-rate-calculator-for-handymen",
+"https://everhour.com/calculators/hourly-rate-calculator-for-plumbers",
+"out/makers-0.json, makers-3.json, makers-4.json, makers-5.json (ownership, registration dates)"
+],
+"confidence": "high for page structure, counts and dates (served HTML and sitemaps read 2026-12-17); medium for the tests, since no page was operated in a browser and Imagen was read through a fetch tool after Cloudflare blocked curl"
+},
+{
+"maker": "Faessler Media GmbH, Langruetistrasse 115, 8635 Duernten, Switzerland (VAT CHE-318.069.932). A small Swiss web agency that also publishes its own ad-paid WordPress content sites; woodhappen.com names Thomas Faessler as its creator.",
+"fronts": [
+{
+"name": "Art in Context",
+"url": "https://artincontext.org/",
+"field": "art, art history, drawing, colour (English)",
+"started": "oldest post 2020-12-13",
+"paid_by": "Mediavine display ads, Amazon affiliate links, a Payhip shop"
+},
+{
+"name": "Malen Lernen",
+"url": "https://malen-lernen.org/",
+"field": "painting and drawing (German)",
+"started": "oldest post 2018-11-18",
+"paid_by": "Mediavine display ads, Amazon affiliate links"
+},
+{
+"name": "acrylgiessen",
+"url": "https://acrylgiessen.com/",
+"field": "acrylic pouring and resin art (German, with English and French copies via WPML)",
+"started": "oldest post 2018-03-18",
+"paid_by": "Raptive (AdThrive) and AdSense ads, Amazon affiliate links"
+},
+{
+"name": "Resin Expert",
+"url": "https://resin-expert.com/",
+"field": "epoxy resin, gluing, tiling (German and English)",
+"started": "oldest post 2019-08-04",
+"paid_by": "Raptive (AdThrive) ads, Amazon affiliate links; Impressum is c/o Faessler Media with the same VAT id"
+},
+{
+"name": "Woodhappen",
+"url": "https://woodhappen.com/",
+"field": "woodworking and woodturning (English)",
+"started": "oldest post 2020-09-07",
+"paid_by": "Mediavine ads, Amazon affiliate links; no tools found in its 222 sitemap URLs"
+},
+{
+"name": "Fluid Painting",
+"url": "https://fluid-painting.com/",
+"field": "fluid painting and resin (German and English)",
+"started": "oldest post 2019-08-15",
+"paid_by": "not checked; footer says webdesign by faesslermedia, Impressum names Faessler Media, agency portfolio lists it as a Michigan USA project, so ownership is unclear; its resin calculator is still the old Calculated Fields Form plugin"
+},
+{
+"name": "meerschweinchen-haltung.com",
+"url": "https://meerschweinchen-haltung.com/",
+"field": "guinea pig care (German)",
+"started": "oldest post 2018-12-21",
+"paid_by": "not checked; footer says build by Faessler Media, likely a client site; no tools"
+},
+{
+"name": "haustier-welt.de",
+"url": "https://haustier-welt.de/",
+"field": "pets (German)",
+"started": "oldest post 2019-05-10",
+"paid_by": "not checked; footer says webdesign by faessler media, portfolio lists it as a Stuttgart client; different theme (JNews); no tools"
+},
+{
+"name": "Faessler Media (agency)",
+"url": "https://faesslermedia.ch/",
+"field": "web design and marketing for Swiss small businesses",
+"started": "not found",
+"paid_by": "client fees"
+}
+],
+"stays_the_same": [
+"Stack: WordPress with the Kadence theme and Kadence Blocks Pro, WP Rocket, Yoast, WPML on the bilingual sites, Amazon Simple Affiliate plugin.",
+"One in-house tool loader: every tool is a single empty div with class fm-tool and data-tool, data-site and data-lang attributes, filled by a script; assets live under /wp-content/uploads/faessler-art-tools/tools/<tool>/tool-<unix time>.js and .css, registered with the handle fm-tool-<tool>-js/-css. The same folder name is used on Resin Expert's epoxy and tile calculators.",
+"One script file per tool shared across sites and languages: the DPI calculator file on artincontext.org and malen-lernen.org is byte-identical (same md5), and picks texts and internal links by data-site and data-lang.",
+"Each script opens with a comment saying it runs entirely in the browser and nothing leaves the device, and the page has a matching privacy section.",
+"The same export kit in the calculators: copy result, copy a share link that stores the inputs in the URL hash, print view, and CSV download where there is a table.",
+"The same page outline: H1 'Tool name - Free ... ' with a keyword subtitle, about 125 words of intro, then the tool, then How to use, method sections, How it works, a privacy note, More Free Art Tools / Weitere kostenlose Tools, an FAQ of search-style questions, and a Cite this Article box.",
+"WebApplication schema with a zero-price Offer on every tool page; tool page published as an ordinary blog post with a named author byline.",
+"Every page is ad-supported with the site's normal display ad network; there is no sign-up, email or payment step in the tool code."
+],
+"turns": [
+"Language: German and English (and on acrylgiessen, French copies still on the old plugin); one script carries both languages.",
+"Slugs and titles are rewritten as the local search phrase rather than translated: hex-to-rgb-converter becomes rgb-in-hex, photo-to-sketch becomes foto-in-zeichnung-umwandeln, image-color-picker becomes farbcode-herausfinden.",
+"Units: US inches and gallons or metric cm and litres (river table calculator offers both); currencies USD, EUR, GBP, CHF in the art pricing calculator.",
+"Internal links inside the tool are swapped per site and language (Resin Expert script lists English guide links and German Ratgeber links).",
+"Field-specific defaults: art pricing presets per medium (oil, acrylic, watercolour, drawing, print, digital) and per experience level; river table presets per resin type with max pour depths.",
+"Which tools a site gets: artincontext.org gets the whole art set (48), malen-lernen.org a German subset (about 25), acrylgiessen.com its pouring, resin and a few art generators, Resin Expert its own epoxy and adhesive calculators."
+],
+"pace": "Steady and scheduled. artincontext.org: 7 older tool URLs (2021 to 2023) were rebuilt on the new loader on 2026-10-15/16, then about 40 new tools appeared from 2026-10-16 to 2026-12-08, several a day in mid October and then one every two days like clockwork (10-29, 10-31, 11-02 ... 12-08). malen-lernen.org got German versions on the same every-other-day rhythm from 2026-10-21 to 2026-12-07, usually a few days to weeks after the English one. Resin Expert got 5 calculators in 10 pages (DE and EN) between 2026-10-25 and 2026-11-02. acrylgiessen.com had its 2018 to 2023 tools rebuilt on the loader 2026-10-24 to 11-01 plus two new ones (10-27, 12-08). Asset file names are unix timestamps (first art pricing asset 2026-10-16 19:54 local, last change 2026-12-11), so tools are still being edited. Roughly 80 tool pages across four sites in eight weeks.",
+"how_they_choose": "No public notes, repositories or posts found. Pattern only (a guess from evidence): titles and slugs are search phrases in each language (rgb in hex, foto in ausmalbild umwandeln, wie viel harz flusstisch), FAQ headings read like Google 'People also ask' questions, and the first batch rebuilt the site's existing ranking tool URLs before adding new ones. Tools cluster around what the site already writes about (colour, drawing aids, printables, resin quantities).",
+"samples": [
+{
+"url": "https://artincontext.org/art-pricing-calculator/",
+"step": 6,
+"tests": [
+true,
+"unseen",
+true,
+false,
+true
+],
+"note": "Read from the page and its 34 KB script, not operated in a browser. Four methods (per square inch, width+height, hours+materials, compare), defaults per medium and experience level, four currencies, gallery commission, sales tax, shipping, profit, per-hour earnings and break-even, a price list for several sizes and an edition/print table, CSV download, print view, share link. Tool sits after about 125 words of intro; no email or sign-up in the code. Earlier visit saw a banner ad above it and a floating video ad. Test 2 unseen because the method tabs render from script."
+},
+{
+"url": "https://resin-expert.com/epoxidharz/flusstisch-rechner",
+"step": 6,
+"tests": [
+true,
+"unseen",
+true,
+"unseen",
+true
+],
+"note": "Read from the page and its 89 KB script, not operated. River shape as fixed, varying width or traced from a photo of the slab; cracks and knots; resin type with max pour depth; mixing ratio by volume or weight; losses, reserve, pigment; mold cut list; seal and flood coats; package size, cost and a pour schedule with hours between pours; copy result, share link, print pour plan. Metric or US units. Raptive ad scripts load; placement not seen. Links onward to the build tutorial and the general resin calculator."
+},
+{
+"url": "https://malen-lernen.org/druckgroesse-berechnen/",
+"step": 5,
+"tests": [
+true,
+"unseen",
+true,
+"unseen",
+true
+],
+"note": "German page using the byte-identical script of artincontext.org/print-size-calculator. Two directions (pixels to print size and back), quality bands by viewing distance, preview of your image in the chosen format, image stays in the browser. Mediavine scripts load; placement not seen. Follows to the frame size and aspect ratio tools."
+}
+],
+"worth_taking": [
+"One tool script per job, shared by every site, with site and language passed as attributes on a single empty div; new front = new attribute values, not new code.",
+"Localise the slug and title to the phrase people type in that language instead of translating the English name.",
+"The export kit on every calculator: share link with inputs in the URL hash, copy result, print view, CSV, no account.",
+"Push past the number into the job: the river table calculator's pour schedule, buckets per pour, buy-at-least amount and mold cut list are the model for a step 6 tool in any trade.",
+"Rebuild your already-ranking old tool URLs on the new engine first, then publish new tools on a fixed every-other-day cadence.",
+"A plain privacy promise backed by the build: everything computes in the browser, photos never upload."
+],
+"weak": [
+"Ads: every tool page runs a full display ad stack (Mediavine or Raptive); the art pricing calculator was seen under a banner ad with a floating video ad.",
+"The tool is filled in by script after an intro paragraph; until then the box says only 'Loading'.",
+"Long article wrapped around each tool (about 3,000 words on the page), written for search, with a Cite this Article box on a calculator.",
+"Broken and uneven coverage: artincontext.org/mandala-maker/ is linked from the tools hub but loops on a 301 to itself; the French acrylgiessen calculators, fluid-painting.com's resin calculator and the German art pricing calculator in kunst-verkaufen-ratgeber are still the old Calculated Fields Form plugin; malen-lernen's 2023 colour mixer and palette tools are not on the new loader.",
+"Tools are tied to the publisher's own fields (art, painting, resin); nothing found for woodworking or pets, so a searcher outside those fields gets nothing from them.",
+"Bylines on tool pages are writer personas with no stated role in building the tool; who built and checks the maths is not said."
+],
+"evidence": [
+"https://artincontext.org/free-art-tools/",
+"https://artincontext.org/legal-notice/",
+"https://artincontext.org/art-pricing-calculator/",
+"https://artincontext.org/wp-content/uploads/faessler-art-tools/tools/art-pricing-calculator/tool-1792198487.js",
+"https://artincontext.org/print-size-calculator/",
+"https://artincontext.org/mandala-maker/",
+"https://artincontext.org/sitemap_index.xml",
+"https://malen-lernen.org/online-tools/",
+"https://malen-lernen.org/druckgroesse-berechnen/",
+"https://malen-lernen.org/wp-content/uploads/faessler-art-tools/tools/print-size-calculator/tool-1793894826.js",
+"https://malen-lernen.org/kunst-verkaufen-ratgeber/",
+"https://acrylgiessen.com/resin-rechner/",
+"https://acrylgiessen.com/malen-nach-zahlen-generator/",
+"https://acrylgiessen.com/fr/calculateur-de-resine/",
+"https://resin-expert.com/epoxidharz/flusstisch-rechner",
+"https://resin-expert.com/impressum",
+"https://resin-expert.com/wp-content/uploads/faessler-art-tools/tools/river-table-calculator/tool-1793883316.js",
+"https://fluid-painting.com/en/epoxy-resin-calculator/",
+"https://fluid-painting.com/impressum/",
+"https://woodhappen.com/",
+"https://meerschweinchen-haltung.com/",
+"https://haustier-welt.de/",
+"https://faesslermedia.ch/",
+"https://<each site>/wp-json/wp/v2/posts?order=asc&per_page=1 (oldest post dates)"
+],
+"confidence": "high for owned fronts, stack, loader, shared scripts and dates (from page source and sitemaps fetched 2026-12-17); medium for tool quality (scripts read, tools not operated in a browser); low for how they choose (no direct evidence) and for ownership of fluid-painting.com and the two pet sites."
+},
+{
+"maker": "Liaison, Inc. (co-founders Tom Grupa CEO, Paul Mazzola, Mac Lara). Runs a family of lead marketplaces for local service providers, each on an aged one-word domain, all on one codebase, one terms set and one help center. Tutors.com was its oldest front (Dealroom names Tom Grupa as founder).",
+"fronts": [
+{
+"name": "HomeGuide",
+"url": "https://homeguide.com",
+"field": "home services (cleaning, gutters, pressure washing, pet sitting, legal add-on terms)",
+"started": "domain registered 1995-06-03; About page facts dated Feb 2023 ($350M+ est. pro earnings)",
+"paid_by": "pros pay per first contact (lead), price set by job size, job type and number of pros; free booking/POS software"
+},
+{
+"name": "TrustedCare",
+"url": "https://trustedcare.com",
+"field": "child care, babysitting, care",
+"started": "domain registered 1999-04-22",
+"paid_by": "pay per lead plus free booking software"
+},
+{
+"name": "Fash",
+"url": "https://fash.com",
+"field": "events, weddings, beauty; also hosts the shared help center help.fash.com",
+"started": "domain registered 2000-10-31",
+"paid_by": "pay per lead; free website, bookings, payments software"
+},
+{
+"name": "Thervo",
+"url": "https://thervo.com",
+"field": "therapy, massage, wellness and cosmetic treatments (cryotherapy, IV therapy, body sculpting)",
+"started": "domain registered 2015-11-02",
+"paid_by": "pay per lead plus software"
+},
+{
+"name": "BetterCare",
+"url": "https://bettercare.com",
+"field": "health clinics (About: 30K+ vetted clinics, 20+ services, Feb 2023)",
+"started": "domain registered 2000-10-31",
+"paid_by": "lead marketplace with health supplemental terms"
+},
+{
+"name": "Vety",
+"url": "https://vety.com",
+"field": "veterinary care (claims 50,000+ clinics tracked)",
+"started": "domain registered 2002-12-06",
+"paid_by": "lead marketplace"
+},
+{
+"name": "Talo",
+"url": "https://talo.com",
+"field": "general local and business services (web design, accounting, tax prep, notary, translation); claims 1.8M providers tracked, 100,000+ partner businesses",
+"started": "domain registered 1999-02-05",
+"paid_by": "free to join, leads plus 'subscription-free' business software"
+},
+{
+"name": "Lawful",
+"url": "https://lawful.com",
+"field": "legal (guess from name and shared legal supplemental terms; site content not seen)",
+"started": "domain registered 1999-03-12",
+"paid_by": "unseen"
+},
+{
+"name": "Lessons.com",
+"url": "https://lessons.com",
+"field": "lessons (music, sports, etc.)",
+"started": "domain registered 1995-12-15; Liaison terms indexed",
+"paid_by": "was pay per lead; today 301-redirects to superprof.com (sale to Superprof is a guess from the redirect)"
+},
+{
+"name": "Tutors.com",
+"url": "https://tutors.com",
+"field": "tutoring",
+"started": "domain registered 1998-03-14; about 12 years in operation per Dealroom",
+"paid_by": "was pay per lead; acquired by Superprof in 2026 (Fusacq, Dealroom), now 301-redirects to superprof.com"
+}
+],
+"stays_the_same": [
+"One sitemap layout on every live front: article, city_service, city, costguide, profile, service, state sitemaps, regenerated with the same lastmod date",
+"One robots.txt, byte-for-byte the same list of disallowed paths (/lead, /quote, /pro/signup, /*/lead-funnel/) on every brand",
+"One legal stack: the same Liaison, Inc. Terms of Use plus shared supplements (terms-pos, terms-legal, terms-health) published on every domain, including health and legal supplements on unrelated brands",
+"One help center: help.homeguide.com redirects to help.fash.com, an Intercom site about bookings, payments, catalog, leads and free websites",
+"One money model: provider pays for the first contact from a new customer; matched leads charged automatically, others when accepted; outreach charged only on reply",
+"Same URL shapes: /costs/<service>-cost, /articles/how-much-to-charge-for-<service>, /<state>/<city>/<service>, /jobs/<service>-jobs, /pro",
+"Same page shell and byline block (written by, edited by, fact-checked by) and the same staff names across brands; same 'researches and monitors N providers' claim with the number swapped",
+"Aged one-word domains registered 1995 to 2002 used as brand names",
+"Same kind of tool: none. Every front publishes prose cost guides with price tables (step 2), no calculators found"
+],
+"turns": [
+"Brand name and domain per field",
+"The service list behind the cost guides (gutter cleaning vs IV therapy vs dog spay)",
+"The provider count in the 'we monitor N' line (50,000 clinics on Vety, 1.8M providers on Talo)",
+"Supplemental terms switched on per field (health for BetterCare/Thervo, legal for Lawful)",
+"City pages: the same service template per city with local price ranges (HomeGuide Austin house cleaning $90 to $180 standard)",
+"Year in titles: '(2026)' appended to cost and how-much-to-charge titles"
+],
+"pace": "Domains are old purchases, not new launches; thervo.com (2015) is the newest. Pages are refreshed in place: titles carry the current year and sitemap indexes on all fronts show a current lastmod on every archive capture through Oct 2026. Fronts also shrink: tutors.com and lessons.com redirect to superprof.com as of today. Page counts per sitemap not measured (sites block plain requests with a Cloudflare challenge).",
+"how_they_choose": "Not found as notes or posts. Pattern seen: one brand per broad hiring field with an aged exact-match domain, then a cost guide per service, a city page per service and city, and a 'how much to charge [PRO]' article for the provider side of high-volume trades (house cleaning, gutters, pressure washing, window cleaning, dog walking, dog sitting, babysitting, hurricane cleanup).",
+"samples": [
+{
+"url": "https://homeguide.com/articles/how-much-to-charge-for-house-cleaning",
+"step": 2,
+"tests": [
+false,
+false,
+true,
+"unseen",
+"unseen"
+],
+"note": "Provider-facing [PRO] article: hourly and per-job ranges and pricing factors in prose and tables, no calculator. Page itself blocked to me by Cloudflare; content seen through search snippets only. The obvious next offer on the site is joining as a pro, which means paying per lead."
+},
+{
+"url": "https://trustedcare.com/articles/how-much-to-charge-for-babysitting",
+"step": 2,
+"tests": [
+false,
+false,
+true,
+"unseen",
+"unseen"
+],
+"note": "Sitter-facing: $14 to $20 per hour base with per-child-age surcharges (e.g. $1 to $3 more for infants). Numbers a sitter could quote, but the sitter must add them up alone. Page blocked to me; snippets only."
+},
+{
+"url": "https://vety.com/costs/vet-visit-cost",
+"step": 2,
+"tests": [
+false,
+false,
+true,
+"unseen",
+"unseen"
+],
+"note": "Customer-facing cost guide: office visit $40 to $80, checkup $50 to $250, spay/neuter $200 to $650. Same costs template as thervo.com/costs and homeguide.com/costs. Next step offered is getting quotes, which feeds the paid lead. Page blocked to me; snippets only."
+}
+],
+"worth_taking": [
+"One cost database rendered three ways: per service (/costs/x-cost), per service per city (/tx/austin/house-cleaning with local ranges), and flipped for the worker (/articles/how-much-to-charge-for-x). A calculator could be seeded the same way, with city defaults per service",
+"The worker flip: the same price data that tells a customer what to pay tells the provider what to charge, with modifiers the provider recognises (per child age, per linear foot, per square foot, per truckload, flat by story count)",
+"Per-field units already chosen for each trade (gutters per linear foot, pressure washing per square foot, babysitting per hour plus age surcharge, debris per truckload): a ready list of inputs for considered calculators",
+"One codebase, one terms set, one help center behind many field brands, so a new field costs a name and a service list"
+],
+"weak": [
+"No working tool anywhere: every answer is a range in prose, so the person still has to place themselves and do the math",
+"The person who does the work is a paying lead buyer: provider-side pricing articles exist only for a handful of trades and lead back to a pay-per-contact signup, and customer cost guides push 'get free estimates', which is the product sold to providers",
+"Ranges are national or city averages with no shown working; HomeGuide Austin cleaning ($90 to $180) sits well below Thumbtack's $169 to $303 for the same city with no explanation",
+"Sites refuse plain requests behind a Cloudflare challenge, and fronts get sold or redirected (lessons.com, tutors.com now land on Superprof), so links people saved break",
+"About-page facts are dated Feb 2023 while titles say 2026"
+],
+"evidence": [
+"https://homeguide.com/robots.txt",
+"https://trustedcare.com/robots.txt",
+"https://fash.com/robots.txt",
+"https://web.archive.org/web/20261008204738id_/https://homeguide.com/sitemap.xml",
+"https://web.archive.org/web/20260508115759id_/https://trustedcare.com/sitemap.xml",
+"https://web.archive.org/web/20260516180917id_/https://fash.com/sitemap.xml",
+"https://web.archive.org/web/20261011065513id_/https://thervo.com/sitemap.xml",
+"https://web.archive.org/web/20261007150013id_/https://bettercare.com/sitemap.xml",
+"https://web.archive.org/web/20260506014649id_/https://lessons.com/sitemap.xml",
+"https://homeguide.com/terms-of-service/terms-pos",
+"https://talo.com/terms-of-service/terms-pos",
+"https://lawful.com/terms-of-service/terms-pos",
+"https://vety.com/terms-of-service",
+"https://bettercare.com/terms-of-service/terms-health",
+"https://tutors.com/terms-of-service/terms-legal",
+"https://help.homeguide.com/article/491-my-pricing (301 to help.fash.com)",
+"https://help.fash.com/",
+"https://help.fash.com/article/440-what-you-pay-for (seen via search snippet; 404 on fetch)",
+"https://talo.com/pro",
+"https://talo.com/costs",
+"https://vety.com/costs/vet-visit-cost",
+"https://thervo.com/costs/",
+"https://bettercare.com/about",
+"https://homeguide.com/articles/how-much-to-charge-for-house-cleaning",
+"https://homeguide.com/articles/how-much-to-charge-for-gutter-cleaning",
+"https://homeguide.com/articles/how-much-to-charge-for-hurricane-cleanup",
+"https://trustedcare.com/articles/how-much-to-charge-for-babysitting",
+"https://homeguide.com/tx/austin/house-cleaning",
+"https://homeguide.com/jobs/drywall-jobs",
+"https://lessons.com/ (301 to superprof.com, checked 2026-12-17)",
+"https://tutors.com/ (301 to superprof.com, checked 2026-12-17)",
+"https://app.dealroom.co/companies/tutors_com",
+"https://www.fusacq.com/buzz/superprof-rachete-tutors-com-pour-renforcer-sa-position-aux-etats-unis-a260517",
+"whois creation dates for all ten domains, run 2026-12-17"
+],
+"confidence": "high on the list of fronts, shared terms, sitemap layout, robots, help center and money model; medium on page-level details, because every live Liaison site answered with a Cloudflare challenge and page contents were read only through search snippets; low on lawful.com's field and on whether lessons.com was sold with tutors.com"
+},
+{
+"maker": "Offshoot Labs, a one-person studio in Singapore (Shopify developer address and Terms governing law are Singapore; contact ke@offshoot-labs.com; the Stocky Rescue exporter linked from ShelfTally lives on GitHub user ke-pan, Ke Pan, Singapore). Two kinds of fronts: paid marketplace apps that fill a gap in one platform, under offshoot-labs.com subdomains, and unlisted consumer sites on their own keyword domains that share the studio's Umami analytics.",
+"fronts": [
+{
+"name": "Offshoot Labs (studio page)",
+"url": "https://offshoot-labs.com/",
+"field": "studio index, tagline about software that fills gaps",
+"started": "domain registered 2025-09-08",
+"paid_by": "none itself"
+},
+{
+"name": "RuleScope",
+"url": "https://rulescope.offshoot-labs.com/",
+"field": "Zendesk trigger conflict and dead-rule debugging",
+"started": "terms dated 2026-03-03; blog posts dated 2026-09-08",
+"paid_by": "$49 a month through Zendesk Marketplace, 14-day trial"
+},
+{
+"name": "WhenToApplyPreEmergent",
+"url": "https://whentoapplypreemergent.com/",
+"field": "lawn care timing by ZIP code from NOAA growing degree days (pre-emergent, grubs, overseeding, aeration); not listed on studio page",
+"started": "domain registered 2026-03-20; dataset repo ke-pan/us-zip-gdd-dataset created 2026-07-16",
+"paid_by": "Amazon affiliate product cards labelled sponsored; free open dataset"
+},
+{
+"name": "RecipePricer",
+"url": "https://recipepricer.com/",
+"field": "home food makers' cost and price calculator; not listed on studio page",
+"started": "domain registered 2026-04-02; all sitemap pages dated 2026-09-09",
+"paid_by": "one-time $19 upgrade through Lemon Squeezy (save recipes, pantry, export)"
+},
+{
+"name": "ShipPulse",
+"url": "https://shippulse.offshoot-labs.com/",
+"field": "Shopify shipping setup audit",
+"started": "Shopify App Store launch 2026-04-17",
+"paid_by": "free plan; Pro $9.99 a month or $95.88 a year via Shopify billing"
+},
+{
+"name": "ShelfTally (formerly Stokka)",
+"url": "https://shelftally.com/",
+"field": "Shopify POS barcode stocktakes, aimed at shops leaving Shopify's discontinued Stocky app; includes a free Stocky Rescue hub, open-source exporter and agent skill",
+"started": "shelftally.com registered 2026-07-07; stocky-rescue repo 2026-07-14; App Store launch 2026-09-09 (listing handle still stokka)",
+"paid_by": "free plan; $19, $49, $99 a month via Shopify billing"
+},
+{
+"name": "NextUp",
+"url": "https://nextup.offshoot-labs.com/",
+"field": "round-robin lead routing for HubSpot Starter, which lacks Workflows",
+"started": "not found",
+"paid_by": "$39 a month or $390 a year, 7-day trial"
+},
+{
+"name": "VocabSeed",
+"url": "https://vocabseed.offshoot-labs.com/",
+"field": "children's vocabulary app (React Router single-page app with sign-in code; content not visible without running scripts)",
+"started": "not found",
+"paid_by": "unseen"
+}
+],
+"stays_the_same": [
+"Stack: Astro static sites (RuleScope, ShipPulse, ShelfTally, RecipePricer, studio, lawn site) with sitemap-index.xml; NextUp uses Google Tag instead",
+"One self-hosted Umami server at analytics.offshoot-labs.com, a separate website id per site; this is the only thing tying the unlisted consumer sites to the studio",
+"Each product answers one gap in one platform or one question, said in the headline (Starter has no Workflows, Stocky is gone, triggers fight each other)",
+"B2B page outline: pain headline, 'sound familiar' problems, three steps, feature blocks, 'start free, upgrade when you need more' pricing, three or four blog posts, FAQ, closing call",
+"Money is asked for through someone else's checkout: Shopify billing, Zendesk Marketplace, Lemon Squeezy, Amazon affiliate; free tier or free tool first",
+"Small blog clusters of 3 to 15 posts aimed at the exact problem search (stocky shutdown checklist, zendesk trigger not firing)",
+"Consumer sites get their own brand and domain and do not mention Offshoot Labs; copyright line names the brand"
+],
+"turns": [
+"Platform and buyer: Zendesk admins, HubSpot Starter teams, Shopify merchants, home bakers, US homeowners, children",
+"Brand placement: B2B apps on studio subdomains, consumer tools on exact-search domains (whentoapplypreemergent.com); ShelfTally moved from a subdomain to its own domain",
+"Revenue model: monthly SaaS ($9.99 to $99), one-time $19, affiliate links",
+"Data per field: NOAA GHCN-Daily and Census ZCTA for lawns; King Arthur weight chart and USDA FoodData ids for ingredients; Etsy fee preset for sellers",
+"Page multiplication inside a consumer front: RecipePricer one page per food (cookie, BBQ, ice cream, cake, bread, cottage food, Etsy); lawn site 50 states times 3 tasks (150 of 280 sitemap URLs)",
+"Wording per item: the worked example changes (36 sugar cookies, a $48 Etsy dozen) inside the same 'what you think it costs vs what it actually costs' block"
+],
+"pace": "About eight fronts in 15 months: studio domain 2025-09, RuleScope by 2026-03, lawn site 2026-03, RecipePricer 2026-04, ShipPulse 2026-04, ShelfTally 2026-07 (live 2026-09). Roughly one new front every one to two months, not ALGD-style bursts; inside fronts, pages come in batches (RecipePricer sitemap all dated 2026-09-09; lawn site generated per state).",
+"how_they_choose": "No public notes found. From the products: each B2B app targets a named platform gap or shutdown (HubSpot Starter has no Workflows; Shopify discontinued Stocky on 2026-08-31 and ShelfTally plus a free rescue kit appeared around it). Consumer sites take an exact search phrase as the domain (when to apply pre-emergent) and fan out by state or by food. GitHub ke-pan shows agent-skills repos and a forked skills collection, and the Stocky Rescue kit ships an agent skill for Claude and ChatGPT; that they build with coding agents is a guess.",
+"samples": [
+{
+"url": "https://recipepricer.com/calculator/",
+"step": "5",
+"tests": [
+false,
+false,
+true,
+true,
+true
+],
+"note": "Read from page source and its script, not operated. Opens empty at 'What did you make?' with a Next button: a step wizard (recipe, ingredients, labor and overhead, then result). Strong inside: ingredient list with purchase vs used units, weight data cited to King Arthur and USDA, hidden-costs line, fee presets, copy results. The result is free; $19 only keeps recipes and exports. Per-food pages (cookie, Etsy) show a static worked example and send you to this same wizard."
+},
+{
+"url": "https://whentoapplypreemergent.com/",
+"step": "5",
+"tests": [
+"unseen",
+true,
+true,
+true,
+true
+],
+"note": "Timing tool, not a pricing one. One ZIP box, and the page tries to detect location, so it may answer on load (unseen). Answer in GDD with station, distance and data date shown; product cards below are Amazon affiliate, labelled sponsored, and picked by the result. Publishes its whole GDD table as open CSV and Parquet. No ads over the tool."
+},
+{
+"url": "https://shelftally.com/stocky-rescue/",
+"step": "1",
+"tests": [
+false,
+true,
+true,
+true,
+true
+],
+"note": "No calculator, so low on the pole by its rules, but well aimed: three rescue paths visible at once, a 6-step forensic checklist, a downloadable evidence register, a free open-source local exporter and an agent skill that is told never to ask for the key. Paid app is offered after the free help."
+}
+],
+"worth_taking": [
+"Ride a platform shutdown with a free rescue kit first (checklist, local exporter, AI skill) and sell the replacement after; a person arriving from 'stocky discontinued' gets help before a pitch",
+"Publish the data behind a tool as an open, versioned dataset (CSV, Parquet, schema, checksums, citation) as whentoapplypreemergent.com does; it earns links and shows the working",
+"Side-by-side 'what you think it costs' vs 'what it actually costs' block with the hidden amount highlighted, swapped per product (cookies, Etsy order)",
+"Cite the source for every default (USDA FoodData ids on ingredient weights, NOAA station and date on each answer)",
+"One shared self-hosted analytics server across all fronts, one site id each, so every brand is measured the same way without third-party trackers",
+"Charge once ($19) for saving and export while the answer stays free"
+],
+"weak": [
+"RecipePricer's tool opens blank and walks you through a wizard; the per-food landing pages from Google show a frozen example, not a live calculator",
+"B2B fronts are sales pages for installed apps; a searcher with the problem gets a sample report or blog post, not something that works on the page",
+"Shopify apps show 0 reviews; studio page still links Stokka, which now redirects to ShelfTally",
+"Lawn site leans on Amazon affiliate cards and 150 near-identical state-by-task pages",
+"Consumer sites hide the studio behind them, so trust rests on the page alone",
+"Compared with ALGD: ALGD lists every product with price on one page under a registered company number; Offshoot lists only its B2B apps and keeps its consumer sites unlisted. Both sell through other platforms' stores; neither front runs a long chain of calculators"
+],
+"evidence": [
+"https://offshoot-labs.com/",
+"https://offshoot-labs.com/terms",
+"https://rulescope.offshoot-labs.com/",
+"https://rulescope.offshoot-labs.com/terms/",
+"https://rulescope.offshoot-labs.com/sitemap-0.xml",
+"https://shippulse.offshoot-labs.com/",
+"https://shippulse.offshoot-labs.com/sitemap-0.xml",
+"https://apps.shopify.com/ship-pulse",
+"https://stokka.offshoot-labs.com/",
+"https://shelftally.com/",
+"https://shelftally.com/terms/",
+"https://shelftally.com/sitemap-0.xml",
+"https://shelftally.com/stocky-rescue/",
+"https://shelftally.com/stocky-rescue/forensic-recovery/",
+"https://apps.shopify.com/stokka",
+"https://apps.shopify.com/partners/offshoot-labs",
+"https://nextup.offshoot-labs.com/",
+"https://vocabseed.offshoot-labs.com/",
+"https://recipepricer.com/",
+"https://recipepricer.com/calculator/",
+"https://recipepricer.com/_astro/WizardShell.xv45Fzqh.js",
+"https://recipepricer.com/cookie-pricing-calculator/",
+"https://recipepricer.com/etsy-pricing-calculator/",
+"https://recipepricer.com/about/",
+"https://recipepricer.com/sitemap-0.xml",
+"https://whentoapplypreemergent.com/",
+"https://whentoapplypreemergent.com/about/",
+"https://whentoapplypreemergent.com/datasets/gdd/",
+"https://whentoapplypreemergent.com/sitemap-0.xml",
+"https://analytics.offshoot-labs.com/",
+"https://api.github.com/users/ke-pan",
+"https://api.github.com/users/ke-pan/repos",
+"https://github.com/ke-pan/stocky-rescue",
+"https://rdap.verisign.com/com/v1/domain/offshoot-labs.com",
+"https://rdap.verisign.com/com/v1/domain/shelftally.com",
+"https://rdap.verisign.com/com/v1/domain/whentoapplypreemergent.com",
+"https://algd.store/"
+],
+"confidence": "high for the fronts tied by the shared Umami server and terms; medium for completeness, since certificate logs (crt.sh) were down and other unlisted sites may exist; tool behavior read from source, not operated"
+},
+{
+"maker": "Pond Software, a small independent studio named in footers and the freelancerates About and affiliate pages; no person, address or company record found",
+"fronts": [
+{
+"name": "Freelance Rate Calculator",
+"url": "https://www.freelancerates.net",
+"field": "freelance pricing (72 sitemap pages, about 50 roles)",
+"started": "registered 2026-04-20 14:33 UTC",
+"paid_by": "Amazon Associates links on role pages; no AdSense tag on home page"
+},
+{
+"name": "Appliance Cost Calculator",
+"url": "https://www.appliancecostcalculator.net",
+"field": "electricity cost of appliances (81 pages)",
+"started": "registered 2026-04-20 14:26 UTC",
+"paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+},
+{
+"name": "Side Hustle Tax Calculator",
+"url": "https://www.sidehustletaxcalculator.net",
+"field": "1099 self-employment tax (57 pages)",
+"started": "registered 2026-04-20 14:28 UTC",
+"paid_by": "no ad tag seen on home page"
+},
+{
+"name": "Image Format Converter",
+"url": "https://www.imageconverters.net",
+"field": "in-browser image format conversion (83 pages, about 70 format pairs)",
+"started": "registered 2026-04-20 14:29 UTC",
+"paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+},
+{
+"name": "Photo Metadata Viewer",
+"url": "https://www.photometadata.net",
+"field": "EXIF viewing and stripping (67 pages)",
+"started": "registered 2026-04-20 14:30 UTC",
+"paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+},
+{
+"name": "Social Image Resizer",
+"url": "https://www.imageresizers.net",
+"field": "social platform image sizes and resizing (65 pages, about 58 platforms)",
+"started": "registered 2026-04-20 14:37 UTC",
+"paid_by": "no ad tag seen on home page"
+},
+{
+"name": "Lending (Mortgage Calculator)",
+"url": "https://www.lendingcalculator.net",
+"field": "mortgages (51 pages)",
+"started": "registered 2026-04-20 14:39 UTC; name had an earlier owner (archive capture 2021)",
+"paid_by": "no ad tag seen on home page"
+},
+{
+"name": "Compound Interest Calculator",
+"url": "https://www.compoundinterestcalc.app",
+"field": "savings growth (54 pages)",
+"started": "registered 2026-04-20 14:42 UTC",
+"paid_by": "no ad tag seen on home page"
+},
+{
+"name": "Salary Converter",
+"url": "https://www.salaryconverter.net",
+"field": "hourly to salary conversion (231 pages)",
+"started": "registered 2026-04-20 14:43 UTC; name had an earlier owner (archive capture 2010)",
+"paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+},
+{
+"name": "Printable Polly",
+"url": "https://www.printablepolly.com",
+"field": "printable worksheets and templates (160 pages)",
+"started": "registered 2026-04-20 16:46 UTC",
+"paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+},
+{
+"name": "Bible Garden",
+"url": "https://www.biblegarden.net",
+"field": "Bible verses by topic and chapter (1,376 pages)",
+"started": "registered 2026-04-20 18:29 UTC; name had an earlier owner (archive capture 2004)",
+"paid_by": "Google AdSense (ca-pub-3772006690343350) on the home page"
+},
+{
+"name": "DebtMath",
+"url": "https://www.debtmath.net",
+"field": "debt payoff (50 pages, 19 calculators)",
+"started": "registered 2026-05-12",
+"paid_by": "Amazon links (amzn.to); home page says no ads"
+},
+{
+"name": "EVMath",
+"url": "https://www.evmath.net",
+"field": "electric vehicle costs (171 pages, 7 calculators plus brand guides)",
+"started": "registered 2026-05-27",
+"paid_by": "no ad tag seen on home page"
+}
+],
+"stays_the_same": [
+"Stack: Next.js served by Vercel (server: Vercel, dpl_ deployment ids), domains at Cloudflare registrar, one Google Analytics 4 id per site",
+"One shared AdSense publisher id (ca-pub-3772006690343350) on six fronts, which ties them together even where footers do not name Pond",
+"Footer on 12 of 13 sites links all the other fronts (photometadata links only imageconverters)",
+"Promise wording repeats: no signup, no email capture, files never leave the browser, formulas shown",
+"Tool sits on the page with defaults already filled in and a result shown; the long article follows below",
+"Page outline per site: tool or guide, then a ranges table by tier or type, then explainer, then FAQ; About, Contact, Privacy, Terms, Affiliate Disclosure on every site",
+"Titles written as the search phrase plus a year, e.g. 'HEIC to JPG Converter', 'How Much Does It Cost to Hire a Copywriter in 2026?'"
+],
+"turns": [
+"Brand, logo, colour and typeface per front (Inter, Geist, Lora, Lilita One seen in class names), with a short motto per site",
+"Inside freelancerates: one rate page per role (about 50). Earlier roles carry a role-specific calculator in the role's own units (per word, per episode, per finished minute); later roles are guide pages with tier and specialty tables and no inputs",
+"Hire-side mirror: 8 /hire/*-cost pages reuse the same role calculator with a buyer intro, a typical brief preset, and inputs kept in the URL query (e.g. ?content=landing-page&words=800)",
+"imageconverters: one converter widget; each from-to pair page presets the output format and swaps the copy (HEIC page explains getting files off an iPhone; PNG to WebP explains page speed)",
+"imageresizers: one resizer; each platform page swaps in that platform's dimension list and tips",
+"photometadata: one viewer; pages turn by device (iPhone, Android, Mac), by app (does WhatsApp strip EXIF) and by camera brand",
+"Money ask turns per field: AdSense on consumer sites, Amazon gear links on freelancer and debt sites, none visible on some"
+],
+"pace": "Eleven domains registered on 2026-04-20 within about four hours (14:26 to 18:29 UTC), then debtmath.net 2026-05-12 and evmath.net 2026-05-27. About 2,500 sitemap URLs across 13 sites by 2026-12-17. Sitemaps carry no dates, and the first archive captures are a single crawl on 2026-11-05, so page-level pace is not known. Freelancerates titles mix 2024, 2025-2026 and 2026, which suggests pages were added in waves (guess).",
+"how_they_choose": "No public notes, posts or repositories found. Patterns point to search phrases: title equals the query, a full format-pair matrix on imageconverters, one page per platform on imageresizers, one page per role and per hire question on freelancerates, and three domains bought after earlier owners let them lapse (guess that the names were chosen for search history).",
+"samples": [
+{
+"url": "https://www.freelancerates.net/",
+"step": 6,
+"tests": [
+true,
+true,
+true,
+true,
+true
+],
+"note": "Server-rendered with defaults ($80,000 take-home, 70% billable) and a result of $102/hr; shows the naive $39/hr and why, a full breakdown, then a project quote with complexity multiplier and 30/40/30 payment milestones; links to role pages. No AdSense tag in the source. Browser not operated, so layout and any late-loading ads unseen."
+},
+{
+"url": "https://www.imageconverters.net/heic-to-jpg",
+"step": 4,
+"tests": [
+true,
+true,
+true,
+"unseen",
+true
+],
+"note": "Drop zone and output format (JPG preset, quality 92%) right under the intro; conversion done in the browser, nothing uploaded per the page. AdSense script loads on the site; where ad units sit was not seen. Next steps offered are how-to guides for getting HEIC off an iPhone."
+},
+{
+"url": "https://www.imageresizers.net/youtube-thumbnail-size",
+"step": 3,
+"tests": [
+false,
+true,
+true,
+false,
+"unseen"
+],
+"note": "Opens with a dimension guide and best-practice list; the drop zone comes after that article, followed by a cheat sheet table labelled 2024. The answer (1280 x 720) is readable at once, but the tool sits below text. Browser not operated."
+}
+],
+"worth_taking": [
+"Mirror one calculator to the other side of the deal: the /hire/ pages reuse the seller's rate calculator for the buyer, preset to a typical brief",
+"Keep calculator state in the URL query so a result can be shared or linked to with its inputs",
+"Show the naive answer next to the real one and itemise the gap (2,080-hour division vs taxes, insurance, unbilled time)",
+"End the rate result with something to act on: a project quote and a 30/40/30 deposit schedule",
+"One widget, many entry pages: each search phrase (heic-to-jpg, etsy-listing-image-size) gets its own page with the tool preset for that case",
+"Do file work in the browser and say so plainly; it answers the privacy worry for HEIC and EXIF searchers",
+"A footer network of sibling tools, each with its own brand, so a user who lands on one sees the others"
+],
+"weak": [
+"About half the freelancerates role pages are prose and tables with no calculator, so a photographer or UX designer from Google gets step 2 numbers only",
+"Hire pages still label the tool 'Calculate Your Rate', a seam from reusing the seller component",
+"Year drift: 2024 in some titles and tables, 2026 in others on the same site",
+"Tax math uses simplified federal rates only, no state tax",
+"On some image-size pages the tool comes after the article",
+"Rate ranges have no sources cited",
+"The cross-site footer is a link list to unrelated fields (Bible verses next to mortgages), which says little to the person about what to do next"
+],
+"evidence": [
+"https://www.freelancerates.net/about",
+"https://www.freelancerates.net/affiliate-disclosure",
+"https://www.freelancerates.net/sitemap.xml",
+"https://www.freelancerates.net/hire/copywriter-cost",
+"https://www.freelancerates.net/copywriter",
+"https://www.freelancerates.net/photographer",
+"https://www.imageconverters.net/sitemap.xml",
+"https://www.imageconverters.net/heic-to-jpg",
+"https://www.imageconverters.net/png-to-webp",
+"https://www.imageresizers.net/sitemap.xml",
+"https://www.imageresizers.net/youtube-thumbnail-size",
+"https://www.photometadata.net/sitemap.xml",
+"https://www.debtmath.net",
+"https://www.evmath.net",
+"https://www.salaryconverter.net",
+"https://www.printablepolly.com",
+"https://www.biblegarden.net",
+"rdap.org/domain/<each .net and .com>",
+"https://pubapi.registry.google/rdap/domain/compoundinterestcalc.app",
+"whois biblegarden.net; whois salaryconverter.net",
+"https://web.archive.org/cdx/search/cdx?url=<each domain>"
+],
+"confidence": "high on fronts, stack, shared AdSense id and registration times; medium on pace within sites; operator identity not found"
+}
 ]
 };

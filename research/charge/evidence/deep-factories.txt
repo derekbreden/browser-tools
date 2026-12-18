@@ -1,0 +1,12 @@
+Six factories, each one brand repeating inside its own site: Farmstand (farms), BakeProfit and Brevl (home bakers), CrunchMilk (everything, ads), Imagen AI (photographers), Harvest and Everhour (time trackers).
+No ALGD here: none runs a second brand. They rotate items or trade names through one template per site.
+Pace: Farmstand one tool a day for 41 days; CrunchMilk 2,037 pages in three days; Imagen 331 tools on 2026-07-02; Everhour 1,384 pages in a day; Harvest 12,349 URLs in 8 languages dated 2026-11.
+Farmstand changes the questions per product (feed per hen, pounds per hive) with sourced hints; BakeProfit changes defaults, market tiers and examples; Brevl changes the item name.
+CrunchMilk changes only labels and formula; Harvest and Everhour change only the title and prose, the widget and defaults are identical for welders and dentists.
+Glad-to-find pages: Farmstand egg (step 6), Brevl cookie (step 6), BakeProfit focaccia (step 6, but its default labor is 8 minutes against its own 2 to 3.5 hour hint).
+Not glad: Harvest and Everhour (step 4, generic form then product demo), CrunchMilk (step 4, filler then empty form), Imagen (step 2, sign-up wall over a blurred result).
+What separates them: the good ones ask in the job's own units, show a computed answer on load, show the working, and link to the next real question; all are sold by software for that same small trade.
+The bad ones repeat a single form under many names, or hold the result for an email, so the title promises a field the numbers never touch.
+Worth taking 1: Farmstand's per-field input list with a sourced typical value under each box, plus a 'price you plan to charge' check.
+Worth taking 2: Brevl's sample answer in the first sentence, retail/market/wholesale side by side, and a price sheet PDF with no email.
+Main weakness across all: each stops at its own field and template; none combines a person's several products or checks its own defaults against its hints.
