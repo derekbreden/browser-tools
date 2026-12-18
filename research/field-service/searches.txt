@@ -1,0 +1,12 @@
+Answer: in plain words, one-truck trades ask Google about four steps: finding customers, timing a job, quoting it, and starting the business. Scheduling, invoicing and getting paid barely show up as trade searches.
+Method: 48 openings (no tool words), each alone and with a to z, 1,295 of 1,296 lookups on 2026-12-17, no refusals. 7,048 distinct searches came back. Word rules kept 2,212 about work or customers (1,041 name a trade). The other 4,836 were off topic.
+Finding customers (435, 138 name a trade): first customers, more, fast or free, by trade. "how to get your first lawn care customers". Depends on place and situation.
+Time the job (299, 289 trade): how long a job takes by size and machine. "how long does it take to mow an acre with a zero turn", "how long does it take to pressure wash a 2000 square foot house". This is the input to a price, asked as a time question. Depends on their own numbers.
+Quote (239, 142 trade): how to quote or bid one named job, the going hourly rate, and replies to "the price is too high" or "asks for a breakdown". Depends on numbers, place and the customer.
+Look or measure (13): nearly absent. Size shows up inside the time questions instead.
+Schedule and route: not found. "how to schedule" returned texts, emails and the DMV. "how to plan a route for" returned running, cycling and Google Maps routes with several stops.
+Invoice (80, 2 trade) and get paid (87, 0 trade): general wording. First bill, deposits, card fees, Venmo or Zelle, customer won't pay. Many name QuickBooks or Sage.
+Keep the customer (186, 2 trade): general wording. Keep them coming back, raise prices without losing them, reviews, what to say when a customer cancels.
+Run the business (756, 442 trade): start by state and age, cost to start, is it profitable, LLC, write-offs. My seeds favoured this step.
+Tool words: 93 of the 2,212 relevant searches name any tool or product, mostly QuickBooks, Sage or Cash App. Only 14 say calculator, software, app, template or spreadsheet, and none says calculator.
+Caveat: steps were sorted by word rules, not by hand, so a few per cent are misfiled. Counts reflect which openings I chose. Every search, with its step, is in searches.json.

@@ -1,0 +1,517 @@
+{
+ "name": "sellers",
+ "date": "2026-12-17",
+ "sellers": [
+  {
+   "name": "Jobber",
+   "url": "https://www.getjobber.com/pricing/",
+   "cheapest": "Core $29/mo billed yearly, $49 monthly, 1 user: quotes, scheduling, online booking, invoices with online payment, website. Reminders, auto payments and quote follow-ups start at Connect $99/$139.",
+   "free_for_good": "None",
+   "to_try": "14-day trial, email, no card stated",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment",
+    "reminders (Connect and up)",
+    "routes"
+   ],
+   "free_tools": "20 tools (lawn, cleaning, service price, labor, margin calculators; invoice and receipt generators; estimate template). Lawn care calculator asks for name and contact details before it shows measurements and price. Invoice generator page does not say whether email is needed.",
+   "sentiment": "High ratings on G2 (4.6 over 535) and Capterra; repeated complaints that cost climbs fast with users and add-ons, and a long-time customer resents yearly increases to about $10,000 for 10 users."
+  },
+  {
+   "name": "Housecall Pro",
+   "url": "https://www.housecallpro.com/pricing/",
+   "cheapest": "Basic $59/mo yearly, $79 monthly, 1 user: online booking, scheduling, estimates, invoices, payments, price book. Routes from Essentials $149.",
+   "free_for_good": "None",
+   "to_try": "14-day trial of Max, no card; Max cards say Book Demo",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment",
+    "routes (Essentials)"
+   ],
+   "free_tools": "Downloadable templates (invoice, work order, warranty) for Sheets and Excel; the only form near them is an email box for the trial.",
+   "sentiment": "Many satisfied reviews; recurring complaints that canceling needs a phone call, charges after trial or cancel, monthly lock-in. BBB shows 64 complaints in 3 years, not accredited."
+  },
+  {
+   "name": "QuoteIQ",
+   "url": "https://myquoteiq.com/pricing/",
+   "cheapest": "Essentials $29.99/mo, 1 user: estimates, invoices, scheduling, online payments. Satellite measuring (MapMeasure Pro) from Beginner $99.99.",
+   "free_for_good": "None",
+   "to_try": "14-day trial on every plan",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment",
+    "reminders",
+    "routes"
+   ],
+   "free_tools": "Per-trade cost calculators (pressure washing, fence, Christmas lights) under myquoteiq.com/free-tools.",
+   "sentiment": "Own page claims 4.7 from 3,401 App Store ratings; no independent forum threads found; most search results are its own pages."
+  },
+  {
+   "name": "ServicePros Hub",
+   "url": "https://serviceproshub.com/",
+   "cheapest": "$33/mo flat, up to 10 users, every feature: customers, quotes, scheduling and route optimization, invoices, Stripe payments.",
+   "free_for_good": "Free tools only",
+   "to_try": "30-day trial, no card",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment",
+    "routes",
+    "reminders"
+   ],
+   "free_tools": "Says 'free and with no sign-up': satellite property measure, profit margin and break-even calculator, estimate template, price guides per trade.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "ShiftFlow",
+   "url": "https://shiftflow.app/pricing",
+   "cheapest": "$5.99 per seat per month: time clock, GPS check-in, timesheets. Not a quoting or invoicing product.",
+   "free_for_good": "Free tools only",
+   "to_try": "14-day trial",
+   "steps": [
+    "time tracking only"
+   ],
+   "free_tools": "House cleaning cost calculator, time card and hours calculators; result on screen at once with a trial button over it (prior hands-on).",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "ZenMaid",
+   "url": "https://get.zenmaid.com/pricing",
+   "cheapest": "Starter $19/mo: up to 40 appointments a month, scheduling, limited SMS/email reminders, Stripe or Square payments, invoicing. SMS extra.",
+   "free_for_good": "None",
+   "to_try": "14-day trial; card not stated",
+   "steps": [
+    "schedule",
+    "reminders",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Cleaning price calculator walks one box at a time, then asks for email (and newsletter sign-up) to show recommended prices.",
+   "sentiment": "Not found beyond its own claims."
+  },
+  {
+   "name": "Lawnly",
+   "url": "https://lawnly.com/pricing",
+   "cheapest": "Solo $25/mo ($21 yearly), up to 2 people, 1 crew: customers, quotes, invoices, scheduling, daily route view, card payments, capped documents and texts.",
+   "free_for_good": "Free tools only",
+   "to_try": "30-day trial of Crew, no card",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment",
+    "routes",
+    "reminders"
+   ],
+   "free_tools": "Mowing price calculator, bid estimator, crew capacity calculator, templates. Price shows at once; turning it into a quote needs the app.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Skill Mammoth",
+   "url": "https://skillmammoth.com/pricing",
+   "cheapest": "Website build $3,000 once or $150/mo for 24 months, then plans $350, $750, $1,500 a month. An agency, not job software.",
+   "free_for_good": "Articles; it resells LawnScale with a discount code",
+   "to_try": "Sales contact",
+   "steps": [
+    "website and leads"
+   ],
+   "free_tools": "Pricing calculators inside long blog articles, about ten screens down.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "LawnScale",
+   "url": "https://lawnscale.ai",
+   "cheapest": "Starter $48/mo yearly ($79 monthly): one instant-quote calculator on your own site, 50 estimates a month, satellite lawn measuring, email leads.",
+   "free_for_good": "None",
+   "to_try": "7-day trial, 10 estimates, no card",
+   "steps": [
+    "quote (customer-facing)"
+   ],
+   "free_tools": "Public demo calculator.",
+   "sentiment": "Not found. Owned by Skill Mammoth, which says so on its review page."
+  },
+  {
+   "name": "Breasy",
+   "url": "https://joinbreasy.com/",
+   "cheapest": "Not a software seller: a maintenance service company working for single-family rental property managers.",
+   "free_for_good": "Pricing guide",
+   "to_try": "Guide shows sample ranges, the full 23-category breakdown is sent only after a form with email",
+   "steps": [
+    "none for the tradesperson"
+   ],
+   "free_tools": "Gated pricing guide.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Yardbook",
+   "url": "https://www.yardbook.com/",
+   "cheapest": "Business tier reported at $34.99/mo (secondary source). Own site blocked automated access today.",
+   "free_for_good": "Free Starter plan (secondary sources): customers, scheduling, estimates, invoices, routing, expenses, lot measuring, employee access. Ad-supported; one source says it adds 1% on card processing.",
+   "to_try": "Account sign-up",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment",
+    "routes"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Loyal free users who say they never considered switching; complaints about dated look, weak iPhone app, slow support."
+  },
+  {
+   "name": "GorillaDesk",
+   "url": "https://gorilladesk.com/pricing/",
+   "cheapest": "Basic $49/mo per route, unlimited users, reminders and confirmations, reports. Online booking and portal from Pro $99.",
+   "free_for_good": "None",
+   "to_try": "14-day trial, no card",
+   "steps": [
+    "schedule",
+    "invoice",
+    "payment",
+    "reminders",
+    "routes"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Markate",
+   "url": "https://www.markate.com/pricing",
+   "cheapest": "Owner Operator $49.95/mo ($45.95 yearly), plus $5 per employee; many add-ons at $10/mo or $1 per call.",
+   "free_for_good": "None",
+   "to_try": "'Try it free' sign-up",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Joist",
+   "url": "https://www.joist.com/pricing/",
+   "cheapest": "Basics $10/mo ($7.50 yearly): up to 5 documents a month, estimates to invoices, online payments.",
+   "free_for_good": "None; its free plan ended in 2026",
+   "to_try": "14-day trial, no card",
+   "steps": [
+    "quote",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Calculators, estimate and invoice templates.",
+   "sentiment": "Long-time free users upset at the end of the free plan and upgrade pop-ups when sending an estimate (App Store, Capterra)."
+  },
+  {
+   "name": "Invoice2go",
+   "url": "https://invoice.2go.com/pricing/",
+   "cheapest": "Starter: 30 invoices a year, 3.5% card fee. USD prices not in page text.",
+   "free_for_good": "None",
+   "to_try": "30-day trial, credit card required",
+   "steps": [
+    "quote",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Invoice, receipt, business plan and purchase order templates.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "FieldPulse",
+   "url": "https://www.fieldpulse.com/pricing",
+   "cheapest": "No prices shown; custom quote per seat.",
+   "free_for_good": "None",
+   "to_try": "Quote or demo form asking email, name, phone, company, industry, team size",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Workiz",
+   "url": "https://www.workiz.com/pricing-plans/",
+   "cheapest": "Standard: 'Request pricing', no dollar amount. Includes estimates, scheduling, invoices, online payments.",
+   "free_for_good": "None",
+   "to_try": "7-day trial, no card; demo offered",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "BookingKoala",
+   "url": "https://www.bookingkoala.com/pricing/",
+   "cheapest": "Starter from $27/mo: booking website, scheduling, card charges.",
+   "free_for_good": "Free courses",
+   "to_try": "Trial; terms say the card is charged right after the trial, so a card is taken up front",
+   "steps": [
+    "schedule",
+    "payment",
+    "reminders"
+   ],
+   "free_tools": "Free business courses.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "ServiceM8",
+   "url": "https://www.servicem8.com/us/pricing",
+   "cheapest": "Starter $29/mo, unlimited users, 50 jobs a month.",
+   "free_for_good": "Free plan: 1 user, 30 jobs a month, essential features, recurring jobs, deposits",
+   "to_try": "Sign-up; 14-day trial of paid features",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment",
+    "reminders"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Zoho FSM",
+   "url": "https://www.zoho.com/fsm/pricing.html",
+   "cheapest": "Standard, priced by appointments per month (not captured).",
+   "free_for_good": "Free edition, up to 20 users (appointment cap not captured)",
+   "to_try": "15-day trial, no card",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Connecteam",
+   "url": "https://connecteam.com/pricing/",
+   "cheapest": "Operations Basic $29/mo for first 30 users.",
+   "free_for_good": "Small Business plan free for up to 10 users: time clock, job scheduling, forms, tasks",
+   "to_try": "Account sign-up",
+   "steps": [
+    "schedule",
+    "time tracking"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Square",
+   "url": "https://squareup.com/us/en/invoices/pricing",
+   "cheapest": "Square Plus $49/mo per location.",
+   "free_for_good": "Square Free $0: invoices, recurring invoices, estimates and contracts; 3.3% + 30c online",
+   "to_try": "Account sign-up with business and bank details",
+   "steps": [
+    "quote",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found; one roundup calls it billing without scheduling."
+  },
+  {
+   "name": "Wave",
+   "url": "https://www.waveapps.com/pricing",
+   "cheapest": "Pro plan (price not captured).",
+   "free_for_good": "Starter $0: unlimited estimates, invoices, bookkeeping",
+   "to_try": "Account sign-up",
+   "steps": [
+    "quote",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Zoho Invoice",
+   "url": "https://www.zoho.com/us/invoice/pricing/",
+   "cheapest": "Free.",
+   "free_for_good": "Forever-free invoicing",
+   "to_try": "Account sign-up",
+   "steps": [
+    "quote",
+    "invoice",
+    "payment",
+    "reminders"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Kickserv",
+   "url": "https://www.kickserv.com/pricing",
+   "cheapest": "Start $60/mo, 5 users.",
+   "free_for_good": "None",
+   "to_try": "30-day trial",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Urable (detailing)",
+   "url": "https://www.urable.com/pricing",
+   "cheapest": "Express $70/mo: reminders, inspection photos, checklists, routing, unlimited users; texting $35/mo extra.",
+   "free_for_good": "None",
+   "to_try": "'Get started for free' sign-up",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment",
+    "reminders",
+    "routes"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Mobile Tech RX (detailing)",
+   "url": "https://www.mobiletechrx.com/pricing/",
+   "cheapest": "$39 per admin per month plus $15 per extra user: estimates, invoices, card payments, before/after photos, one service module.",
+   "free_for_good": "None",
+   "to_try": "Trial or demo",
+   "steps": [
+    "quote",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "LawnPro",
+   "url": "https://www.lawnprosoftware.com/pricing",
+   "cheapest": "Startup $29/mo yearly ($39 monthly).",
+   "free_for_good": "Solo $0: 1 user, up to 25 customers, scheduling, estimates, invoices, online payments, client portal",
+   "to_try": "Sign-up, says no sales call",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Lawn Buddy",
+   "url": "https://www.lawnbuddy.com/pricing",
+   "cheapest": "Standard $12/mo.",
+   "free_for_good": "Lite $0 with 4.8% + 30c on card payments",
+   "to_try": "Create an account",
+   "steps": [
+    "schedule",
+    "invoice",
+    "payment"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "Launch27 (cleaning)",
+   "url": "https://www.launch27.com/pricing",
+   "cheapest": "Base $75/mo: unlimited users and bookings, booking form, daily schedule sent to teams.",
+   "free_for_good": "None",
+   "to_try": "14-day trial or demo",
+   "steps": [
+    "schedule",
+    "payment",
+    "reminders"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  },
+  {
+   "name": "LMN / SingleOps (Aspire group), Service Autopilot",
+   "url": "https://golmn.com/pricing/",
+   "cheapest": "No dollar prices in page text; book a demo.",
+   "free_for_good": "None found",
+   "to_try": "Demo form",
+   "steps": [
+    "quote",
+    "schedule",
+    "invoice",
+    "payment",
+    "routes"
+   ],
+   "free_tools": "Not found.",
+   "sentiment": "Not found."
+  }
+ ],
+ "answers": {
+  "empty_steps": [
+   "Working out your own price from your own costs: the open calculators use generic rates and end in a trial button (Lawnly, ShiftFlow, QuoteIQ), hold the result for an email or contact details (ZenMaid, Jobber lawn), or sit deep inside an article (Skill Mammoth). ServicePros Hub's margin and break-even calculator claims no sign-up and is the one exception found.",
+   "Scheduling, the day's route, and coming back next week or next season: every free option needs an account (Yardbook, LawnPro Solo up to 25 customers, ServiceM8 30 jobs a month, Lawn Buddy Lite, Connecteam, Zoho FSM). Nothing found works in a browser with no sign-up.",
+   "Turning a price into a quote the customer can accept: free estimate templates exist, but acceptance, deposit and follow-up only live inside paid apps or account-based free tiers.",
+   "Invoicing and getting paid have the most free coverage (Square Free, Wave, Zoho Invoice, invoice generators), but all need an account and payment needs a processor."
+  ],
+  "most_asked_first": [
+   "FieldPulse: no price at all until a form with email, name, phone, company, industry and team size.",
+   "Workiz, LMN, SingleOps, Service Autopilot: no dollar prices, demo or 'request pricing'.",
+   "Skill Mammoth: $3,000 website before any monthly plan.",
+   "Invoice2go: card required for the trial. BookingKoala: card charged right after the trial.",
+   "Among free tools: Jobber's lawn calculator wants name and contact details before showing the measurement and price; ZenMaid wants email plus a newsletter sign-up; Breasy's guide wants a form."
+  ],
+  "would_be_sorry_to_lose": "Yardbook's free plan: its users say they never considered leaving, despite ads and a dated look. Joist shows what losing one feels like: its free plan ended in 2026 and long-time users wrote angry reviews. No open, no-sign-up web tool was found that anyone speaks of with that attachment."
+ },
+ "evidence": [
+  "getjobber.com/pricing: Core $29 yearly/$49 monthly, 14-day trial, no card",
+  "getjobber.com/free-tools: 20 tools listed; lawn-care-cost-calculator asks name and contact details to see measurements and costs",
+  "housecallpro.com/pricing: Basic $59/$79, 14-day trial of Max, no card",
+  "myquoteiq.com/pricing: five plans $29.99 to $699.99, 14-day trial",
+  "serviceproshub.com: $33/mo flat up to 10 users, 30-day trial no card; free tools 'free and with no sign-up'",
+  "shiftflow.app/pricing: $5.99 per seat, time clock product",
+  "get.zenmaid.com/pricing: Starter $19, 40 appointments; tools/cleaning-pricing-calculator asks email to see recommended prices",
+  "lawnly.com/pricing: Solo $25, Crew $99, Pro $349, Enterprise $1,500; 30-day trial no card",
+  "skillmammoth.com/pricing: $3,000 site then $350 to $1,500 a month",
+  "lawnscale.ai: Starter $48 yearly/$79 monthly, 7-day trial 10 estimates no card",
+  "joinbreasy.com: rental maintenance company; pricing guide gated behind form",
+  "yardbook.com blocked automated access (Cloudflare); free plan from lawnstarter.com, lawnlove.com, connecteam.com, capterra reviews",
+  "gorilladesk.com/pricing: Basic $49 per route, 14-day trial no card",
+  "markate.com/pricing: $49.95 monthly / $45.95 yearly + $5 per employee",
+  "joist.com/pricing: Basics $10/$7.50, 5 documents a month, trial no card; free plan ended (joist pricing page, App Store and Capterra reviews)",
+  "invoice.2go.com/pricing: 30-day trial, card required, Starter 30 invoices a year",
+  "fieldpulse.com/pricing: no prices, quote form asks email name phone company industry team size",
+  "workiz.com/pricing-plans: 'Request pricing', 7-day trial no card",
+  "bookingkoala.com/pricing: Starter from $27, card charged after trial",
+  "servicem8.com/us/pricing: Free $0 1 user 30 jobs/month; Starter $29 50 jobs",
+  "zoho.com/fsm/pricing: free edition up to 20 users, 15-day trial no card",
+  "connecteam.com/pricing: free for up to 10 users",
+  "squareup.com invoices pricing: Square Free $0 with invoices, recurring invoices, estimates",
+  "waveapps.com/pricing: Starter $0 unlimited estimates and invoices",
+  "zoho.com/us/invoice/pricing: forever-free invoicing",
+  "kickserv.com/pricing: Start $60 5 users, 30-day trial",
+  "urable.com/pricing: Express $70",
+  "mobiletechrx.com/pricing: $39 per admin + $15 per user",
+  "lawnprosoftware.com/pricing: Solo $0 up to 25 customers; no sales call",
+  "lawnbuddy.com/pricing: Lite $0 with 4.8% + 30c card fee; Standard $12",
+  "launch27.com/pricing: Base $75",
+  "golmn.com/pricing, singleops pricing, serviceautopilot.com/pricing: demo forms, no dollar figures in text",
+  "Sentiment from search summaries of Capterra, G2, Trustpilot, BBB, App Store (Jobber, Housecall Pro, Joist, Yardbook); no Reddit threads surfaced in searches",
+  "Prior hands-on (research/charge/evidence/hands-on.json): Lawnly and ShiftFlow show a price at once with a trial push; Skill Mammoth buried; ZenMaid withholds",
+  "ProBase: listings call it free forever, but its own site was not found (probase.app is unrelated), so left out"
+ ]
+}

@@ -1,0 +1,1044 @@
+{
+ "name": "voices",
+ "collected": "2026-12-17",
+ "source": "arctic-shift.photon-reddit.com posts/search, title search one word at a time",
+ "method": {
+  "requests": 120,
+  "seconds": 760,
+  "windows_tried": [
+   "after 2026-06-01",
+   "after 2026-09-15",
+   "after 2026-11-15"
+  ],
+  "pairs_answered": 28,
+  "pairs_timed_out_all_windows": 24,
+  "words_never_queried_request_cap_reached": [
+   "customer (8 of 10 communities)",
+   "client",
+   "schedule",
+   "contract",
+   "deposit"
+  ],
+  "posts_found": 111,
+  "posts_with_real_body_read_in_full": 72,
+  "posts_by_community": {
+   "landscaping": 45,
+   "AutoDetailing": 15,
+   "Detailing": 9,
+   "lawncare": 12,
+   "sweatystartup": 2,
+   "handyman": 10,
+   "pressurewashing": 3,
+   "CleaningTips": 7,
+   "housekeeping": 8
+  },
+  "timed_out_pairs": [
+   "quote / sweatystartup",
+   "quote / lawncare",
+   "quote / pressurewashing",
+   "quote / handyman",
+   "quote / CleaningTips",
+   "quote / housekeeping",
+   "estimate / sweatystartup",
+   "estimate / pressurewashing",
+   "estimate / handyman",
+   "estimate / snowplowing",
+   "estimate / housekeeping",
+   "estimate / AutoDetailing",
+   "bid / pressurewashing",
+   "bid / housekeeping",
+   "bid / Detailing",
+   "invoice / lawncare",
+   "invoice / pressurewashing",
+   "invoice / CleaningTips",
+   "invoice / AutoDetailing",
+   "invoice / Detailing",
+   "paid / sweatystartup",
+   "paid / landscaping",
+   "customer / sweatystartup",
+   "customer / lawncare"
+  ]
+ },
+ "counts_by_step": {
+  "asked for a price": {
+   "tool builder": 3
+  },
+  "look or measure": {
+   "trade": 2,
+   "tool builder": 2
+  },
+  "quote": {
+   "trade": 6,
+   "tool builder": 1,
+   "customer": 22
+  },
+  "schedule": {
+   "tool builder": 1
+  },
+  "do the work": {
+   "trade": 1,
+   "tool builder": 2,
+   "customer": 8
+  },
+  "invoice": {
+   "trade": 2,
+   "tool builder": 2
+  },
+  "get paid": {
+   "trade": 4,
+   "customer": 1
+  },
+  "keep the customer": {
+   "trade": 2
+  },
+  "run the business": {
+   "trade": 5,
+   "tool builder": 1
+  },
+  "none": {
+   "off topic": 7
+  }
+ },
+ "situations": [
+  {
+   "rank": 1,
+   "step": "quote",
+   "situation": "Has walked a specific job and must name one number for it, often the biggest or newest kind of job they have taken",
+   "posts": [
+    "1yk1csp",
+    "1xstfha",
+    "1uxvzp0",
+    "1unhk9k",
+    "1uk3tno",
+    "1v8kpxh",
+    "1u6zv4m"
+   ],
+   "in_front_of_them": "Photos, a rough area (1.5 acres, 8 x 12 ft, 150 ft of wall), a guess of hours, sometimes a few costs: dump fee, base rock, tamper rental, a plant bill. One asked a chatbot and got a friend price and a normal price.",
+   "do_not_know": "Whether their hourly rate covers drive, disposal, equipment and a buffer; whether to mark up materials they buy (a 23,000 dollar plant bill priced with labor only); what a solo person should bid on an annual commercial contract; when a job is beyond their crew and equipment.",
+   "act_today": "A sheet in the job's own units that takes their hours, helpers, materials, disposal and drive, shows the price per square foot or per visit it implies, flags missing markup, and says plainly when the job needs equipment they listed as missing."
+  },
+  {
+   "rank": 2,
+   "step": "get paid",
+   "situation": "Work is finished and the money is not in hand",
+   "posts": [
+    "1vpbqaq",
+    "1wgmwhm",
+    "1udt8ew",
+    "1tuzf13",
+    "1yffzfj"
+   ],
+   "in_front_of_them": "A repeat customer saying they will send it later, a commercial client missing promised pay dates, a cleaner leaving a company wondering about paying up front, a client who overpaid for a short call-out.",
+   "do_not_know": "Whether to ask for payment before leaving or up front, what deposit is normal, what to send when a promise is broken, when small claims is worth it.",
+   "act_today": "Payment terms to paste into the quote, a payment request ready to send at the end of each visit, and a polite overdue message with dates filled in."
+  },
+  {
+   "rank": 3,
+   "step": "do the work",
+   "situation": "Customer asks for extra work on site and the price is never agreed, so the invoice becomes an argument",
+   "posts": [
+    "1utcu35",
+    "1yguy03",
+    "1x4lodo",
+    "1tu9m2v"
+   ],
+   "in_front_of_them": "A verbal or texted request while standing in the yard (salt one more walkway, add a handle, clean the oven).",
+   "do_not_know": "A price for the add-on on the spot, and how to get approval recorded without slowing the route. One owner still has no answer for 'just add it to the bill'.",
+   "act_today": "A one-tap change message with the add-on price from their own price list and a reply-to-approve line, saved to the job."
+  },
+  {
+   "rank": 4,
+   "step": "invoice",
+   "situation": "Pricing the job after it is done",
+   "posts": [
+    "1x5g9w4",
+    "1uohmfc",
+    "1ycxc17"
+   ],
+   "in_front_of_them": "Parts receipt (75 dollars), time on site (1.5 to 2 hours, 7 hours for two cars), notes on what went wrong or took extra (brought own water, re-cut a hinge).",
+   "do_not_know": "What to write on the invoice, whether commercial or HOA work earns more, whether a low first price will win a regular.",
+   "act_today": "An invoice built from hours, trips and parts with their rate, showing what the same price would mean per hour so they see an undercharge before sending."
+  },
+  {
+   "rank": 5,
+   "step": "asked for a price",
+   "situation": "Price questions arrive by message before they have seen the car or yard, all day",
+   "posts": [
+    "1xw0pi5",
+    "1xt6t4a",
+    "1wxpwwz",
+    "1ygsopa",
+    "1ylyucq"
+   ],
+   "in_front_of_them": "DMs asking 'how much', no photos or size, plus the choice of posting prices or saying DM for prices. Customers on the other side report being measured and then ghosted with no written quote.",
+   "do_not_know": "How much time this costs them, whether showing starting prices filters or scares off, how fast a written quote should follow a walkthrough.",
+   "act_today": "A link with their own price list that collects size, photos and extras and returns a range, so the first reply already has the facts. All four posts on this side were written by tool builders, which suggests the space is being worked already."
+  },
+  {
+   "rank": 6,
+   "step": "look or measure",
+   "situation": "Condition or quantity misjudged before the price was set",
+   "posts": [
+    "1wapnw8",
+    "1u6zv4m",
+    "1wl5lz9",
+    "1tvqo75",
+    "1ue1f7v"
+   ],
+   "in_front_of_them": "The owner's word that the paint has no scratches, a glance at juniper islands, an area that needs mulch or gravel at some depth.",
+   "do_not_know": "How much correction the paint really needs until the work starts, how many yards or tons to order, how to price the unknown.",
+   "act_today": "An inspection checklist per trade that turns findings into price lines, and an area-and-depth to yards, tons and bags converter tied to the quote."
+  },
+  {
+   "rank": 7,
+   "step": "keep the customer",
+   "situation": "Turning a first client into a regular at a fair recurring rate",
+   "posts": [
+    "1yhlo0k",
+    "1ycxc17"
+   ],
+   "in_front_of_them": "An underpriced start (400 dollars for three months; 100 and 250 dollars for seven hours) and a client asking them to continue.",
+   "do_not_know": "How to raise to a fair monthly rate without losing the client, whether discounts now buy loyalty later.",
+   "act_today": "A monthly-rate builder from visits per month and minutes per visit, with a message explaining the new rate."
+  },
+  {
+   "rank": 8,
+   "step": "run the business",
+   "situation": "Time and costs that never reach the price",
+   "posts": [
+    "1wkrwbz",
+    "1u4433u",
+    "1y9lsq0",
+    "1ujyufd",
+    "1vfktbc"
+   ],
+   "in_front_of_them": "One to three unpaid hours of laundry per house, an insurance premium, a salaried job to compare against, a supplier invoice in yards for material weighed in tons, scattered public bid portals.",
+   "do_not_know": "What their real hourly pay is after unpaid time, what detailing would need to earn to replace a salary, whether the supplier's conversion is right.",
+   "act_today": "A take-home calculator that counts drive, laundry, admin and insurance as hours and costs, and answers what each job pays per hour really worked."
+  },
+  {
+   "rank": 9,
+   "step": "schedule",
+   "situation": "Schedule on a whiteboard and texts, books done on Sunday night",
+   "posts": [
+    "1v2wuew"
+   ],
+   "in_front_of_them": "Second-hand account of a two-man crew losing a job or two a week to missed texts and double bookings.",
+   "do_not_know": "Not found in first-hand posts; the words schedule, client, contract and deposit were never queried.",
+   "act_today": "Not established from this sample."
+  },
+  {
+   "rank": "mirror",
+   "step": "quote",
+   "situation": "Customers holding a single total and asking strangers if it is fair",
+   "posts": [
+    "1yl1r8b",
+    "1yksk67",
+    "1y0p7w4",
+    "1w40tar",
+    "1w2ichv",
+    "1voi9ed",
+    "1ue1f7v",
+    "1xjldcq",
+    "1ylyucq"
+   ],
+   "in_front_of_them": "One number, sometimes a few line items, photos.",
+   "do_not_know": "What is in the price, what a fair range is, what to ask for instead (a cheaper repair, a slope instead of a wall).",
+   "act_today": "A quote the tradesperson sends that already shows its parts and options; this is the same gap from the other side and the most common post type in the sample (22 of 72)."
+  }
+ ],
+ "evidence": [
+  {
+   "id": "1wxpwwz",
+   "url": "https://reddit.com/comments/1wxpwwz",
+   "subreddit": "Detailing",
+   "date": "2026-10-04",
+   "comments": 7,
+   "title": "Who display prices on your social media vs DM for a quote, which actually gets you better clients?",
+   "voice": "tool builder",
+   "step": "asked for a price",
+   "note": "price requests by DM eat the day; show prices or not"
+  },
+  {
+   "id": "1xt6t4a",
+   "url": "https://reddit.com/comments/1xt6t4a",
+   "subreddit": "Detailing",
+   "date": "2026-11-11",
+   "comments": 5,
+   "title": "Detailers, how much time do you spend dealing with quote requests?",
+   "voice": "tool builder",
+   "step": "asked for a price",
+   "note": "price requests by DM eat the day; show prices or not"
+  },
+  {
+   "id": "1xw0pi5",
+   "url": "https://reddit.com/comments/1xw0pi5",
+   "subreddit": "Detailing",
+   "date": "2026-11-14",
+   "comments": 3,
+   "title": "Quote page/tool for detailers",
+   "voice": "tool builder",
+   "step": "asked for a price",
+   "note": "price requests by DM eat the day; show prices or not"
+  },
+  {
+   "id": "1tvqo75",
+   "url": "https://reddit.com/comments/1tvqo75",
+   "subreddit": "landscaping",
+   "date": "2026-06-03",
+   "comments": 7,
+   "title": "How do you estimate mulch for larger landscaping projects?",
+   "voice": "tool builder",
+   "step": "look or measure",
+   "note": "material quantity from area and depth"
+  },
+  {
+   "id": "1wl5lz9",
+   "url": "https://reddit.com/comments/1wl5lz9",
+   "subreddit": "landscaping",
+   "date": "2026-09-20",
+   "comments": 9,
+   "title": "How do you usually estimate gravel quantities for a landscaping project?",
+   "voice": "tool builder",
+   "step": "look or measure",
+   "note": "material quantity from area and depth"
+  },
+  {
+   "id": "1u6zv4m",
+   "url": "https://reddit.com/comments/1u6zv4m",
+   "subreddit": "landscaping",
+   "date": "2026-06-16",
+   "comments": 8,
+   "title": "I did not put a bid on this project removing pfitzer junipers. Thoughts?",
+   "voice": "trade",
+   "step": "look or measure",
+   "note": "condition or size misjudged before pricing"
+  },
+  {
+   "id": "1wapnw8",
+   "url": "https://reddit.com/comments/1wapnw8",
+   "subreddit": "AutoDetailing",
+   "date": "2026-09-08",
+   "comments": 25,
+   "title": "My first paid ceramic coat",
+   "voice": "trade",
+   "step": "look or measure",
+   "note": "condition or size misjudged before pricing"
+  },
+  {
+   "id": "1ttfdeb",
+   "url": "https://reddit.com/comments/1ttfdeb",
+   "subreddit": "landscaping",
+   "date": "2026-06-01",
+   "comments": 9,
+   "title": "Retaining wall price estimate (ballpark)",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1u1z2vw",
+   "url": "https://reddit.com/comments/1u1z2vw",
+   "subreddit": "lawncare",
+   "date": "2026-06-10",
+   "comments": 5,
+   "title": "Estimate in Chicago",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1u7udat",
+   "url": "https://reddit.com/comments/1u7udat",
+   "subreddit": "Detailing",
+   "date": "2026-06-16",
+   "comments": 32,
+   "title": "Ceramic coating quote, what am I missing?",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1ue1f7v",
+   "url": "https://reddit.com/comments/1ue1f7v",
+   "subreddit": "landscaping",
+   "date": "2026-06-24",
+   "comments": 12,
+   "title": "Mulch and Tree pruning bid - $1,500",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1uh5b0e",
+   "url": "https://reddit.com/comments/1uh5b0e",
+   "subreddit": "landscaping",
+   "date": "2026-06-27",
+   "comments": 20,
+   "title": "Rough estimate on how much it would be to replace turf area with grass?",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1uwpghw",
+   "url": "https://reddit.com/comments/1uwpghw",
+   "subreddit": "landscaping",
+   "date": "2026-07-14",
+   "comments": 5,
+   "title": "Grading and leveling estimate",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1vn6eu3",
+   "url": "https://reddit.com/comments/1vn6eu3",
+   "subreddit": "landscaping",
+   "date": "2026-08-13",
+   "comments": 2,
+   "title": "Advice on outdoor/garden lighting estimate",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1voi9ed",
+   "url": "https://reddit.com/comments/1voi9ed",
+   "subreddit": "landscaping",
+   "date": "2026-08-14",
+   "comments": 33,
+   "title": "$50k bid to replace. Fair? Other options?",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1vp9vrm",
+   "url": "https://reddit.com/comments/1vp9vrm",
+   "subreddit": "landscaping",
+   "date": "2026-08-15",
+   "comments": 5,
+   "title": "Estimate Needed",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1vr953g",
+   "url": "https://reddit.com/comments/1vr953g",
+   "subreddit": "landscaping",
+   "date": "2026-08-17",
+   "comments": 8,
+   "title": "What\u2019s a reasonable estimate to cut these two queen palms down?",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1w2ichv",
+   "url": "https://reddit.com/comments/1w2ichv",
+   "subreddit": "landscaping",
+   "date": "2026-08-30",
+   "comments": 4,
+   "title": "Estimate",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1w40tar",
+   "url": "https://reddit.com/comments/1w40tar",
+   "subreddit": "landscaping",
+   "date": "2026-09-01",
+   "comments": 11,
+   "title": "Lawn Estimate",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1wbbrk8",
+   "url": "https://reddit.com/comments/1wbbrk8",
+   "subreddit": "landscaping",
+   "date": "2026-09-09",
+   "comments": 5,
+   "title": "Deck estimate in seattle",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1xfml6q",
+   "url": "https://reddit.com/comments/1xfml6q",
+   "subreddit": "landscaping",
+   "date": "2026-10-26",
+   "comments": 20,
+   "title": "Estimate for retrieving wall?",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1xjldcq",
+   "url": "https://reddit.com/comments/1xjldcq",
+   "subreddit": "lawncare",
+   "date": "2026-10-30",
+   "comments": 390,
+   "title": "Just paid $200 for sprinkler blowout",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1xx50df",
+   "url": "https://reddit.com/comments/1xx50df",
+   "subreddit": "landscaping",
+   "date": "2026-11-15",
+   "comments": 36,
+   "title": "Rough estimate for hillside steps",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1y0p7w4",
+   "url": "https://reddit.com/comments/1y0p7w4",
+   "subreddit": "landscaping",
+   "date": "2026-11-20",
+   "comments": 46,
+   "title": "Retaining wall Quote",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1y8m6i2",
+   "url": "https://reddit.com/comments/1y8m6i2",
+   "subreddit": "Detailing",
+   "date": "2026-11-29",
+   "comments": 22,
+   "title": "Advice on a quote from a local auto detailer for a full detail and ceramic coating.",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1yl1r8b",
+   "url": "https://reddit.com/comments/1yl1r8b",
+   "subreddit": "landscaping",
+   "date": "2026-12-14",
+   "comments": 12,
+   "title": "$2500 for 820 sq ft - okay quote for sod install in DFW?",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1yksk67",
+   "url": "https://reddit.com/comments/1yksk67",
+   "subreddit": "landscaping",
+   "date": "2026-12-14",
+   "comments": 40,
+   "title": "Retaining Wall Quote",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1ymgzjq",
+   "url": "https://reddit.com/comments/1ymgzjq",
+   "subreddit": "Detailing",
+   "date": "2026-12-16",
+   "comments": 22,
+   "title": "Is this detail/ceramic coating quote worth it?",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1ylyucq",
+   "url": "https://reddit.com/comments/1ylyucq",
+   "subreddit": "landscaping",
+   "date": "2026-12-16",
+   "comments": 6,
+   "title": "Multiple Bid process for Landscape Projects",
+   "voice": "customer",
+   "step": "quote",
+   "note": "customer judging a quote or wanting a ballpark"
+  },
+  {
+   "id": "1ygsopa",
+   "url": "https://reddit.com/comments/1ygsopa",
+   "subreddit": "Detailing",
+   "date": "2026-12-09",
+   "comments": 2,
+   "title": "Service owners: how long after the walkthrough do you send the written quote?",
+   "voice": "tool builder",
+   "step": "quote",
+   "note": "gap between walkthrough and written quote"
+  },
+  {
+   "id": "1uk3tno",
+   "url": "https://reddit.com/comments/1uk3tno",
+   "subreddit": "landscaping",
+   "date": "2026-06-30",
+   "comments": 17,
+   "title": "What would you guys bid this annual contract for? Work expected in the final image.",
+   "voice": "trade",
+   "step": "quote",
+   "note": "naming a number for a job already walked"
+  },
+  {
+   "id": "1unhk9k",
+   "url": "https://reddit.com/comments/1unhk9k",
+   "subreddit": "landscaping",
+   "date": "2026-07-04",
+   "comments": 18,
+   "title": "Blackberry Removal Bid",
+   "voice": "trade",
+   "step": "quote",
+   "note": "naming a number for a job already walked"
+  },
+  {
+   "id": "1uxvzp0",
+   "url": "https://reddit.com/comments/1uxvzp0",
+   "subreddit": "landscaping",
+   "date": "2026-07-16",
+   "comments": 8,
+   "title": "Does this estimate seem fair? Large project",
+   "voice": "trade",
+   "step": "quote",
+   "note": "naming a number for a job already walked"
+  },
+  {
+   "id": "1v8kpxh",
+   "url": "https://reddit.com/comments/1v8kpxh",
+   "subreddit": "landscaping",
+   "date": "2026-07-28",
+   "comments": 7,
+   "title": "Estimate",
+   "voice": "trade",
+   "step": "quote",
+   "note": "naming a number for a job already walked"
+  },
+  {
+   "id": "1xstfha",
+   "url": "https://reddit.com/comments/1xstfha",
+   "subreddit": "landscaping",
+   "date": "2026-11-10",
+   "comments": 5,
+   "title": "Base for Shed estimate help please",
+   "voice": "trade",
+   "step": "quote",
+   "note": "naming a number for a job already walked"
+  },
+  {
+   "id": "1yk1csp",
+   "url": "https://reddit.com/comments/1yk1csp",
+   "subreddit": "landscaping",
+   "date": "2026-12-13",
+   "comments": 51,
+   "title": "Big ass leaf removal quote",
+   "voice": "trade",
+   "step": "quote",
+   "note": "naming a number for a job already walked"
+  },
+  {
+   "id": "1v2wuew",
+   "url": "https://reddit.com/comments/1v2wuew",
+   "subreddit": "landscaping",
+   "date": "2026-07-21",
+   "comments": 6,
+   "title": "For my landscapers with 1-3 person crews \u2014 what do you actually use to schedule + invoice?",
+   "voice": "tool builder",
+   "step": "schedule",
+   "note": "whiteboard, texts, Sunday-night bookkeeping (second-hand account)"
+  },
+  {
+   "id": "1tu9m2v",
+   "url": "https://reddit.com/comments/1tu9m2v",
+   "subreddit": "CleaningTips",
+   "date": "2026-06-01",
+   "comments": 182,
+   "title": "Paid for a deep cleaning and was disappointed - AIO?",
+   "voice": "customer",
+   "step": "do the work",
+   "note": "customer unhappy with result or scope"
+  },
+  {
+   "id": "1u5q9a8",
+   "url": "https://reddit.com/comments/1u5q9a8",
+   "subreddit": "lawncare",
+   "date": "2026-06-14",
+   "comments": 8,
+   "title": "Paid Lawn service",
+   "voice": "customer",
+   "step": "do the work",
+   "note": "customer unhappy with result or scope"
+  },
+  {
+   "id": "1vidcl8",
+   "url": "https://reddit.com/comments/1vidcl8",
+   "subreddit": "landscaping",
+   "date": "2026-08-07",
+   "comments": 102,
+   "title": "They went with the lowest bid",
+   "voice": "customer",
+   "step": "do the work",
+   "note": "customer unhappy with result or scope"
+  },
+  {
+   "id": "1w87pzg",
+   "url": "https://reddit.com/comments/1w87pzg",
+   "subreddit": "CleaningTips",
+   "date": "2026-09-05",
+   "comments": 11,
+   "title": "paid for professional cleaning and my couch still looks gross",
+   "voice": "customer",
+   "step": "do the work",
+   "note": "customer unhappy with result or scope"
+  },
+  {
+   "id": "1wd75cu",
+   "url": "https://reddit.com/comments/1wd75cu",
+   "subreddit": "AutoDetailing",
+   "date": "2026-09-11",
+   "comments": 16,
+   "title": "paid for a bad PPF job?",
+   "voice": "customer",
+   "step": "do the work",
+   "note": "customer unhappy with result or scope"
+  },
+  {
+   "id": "1wk4saz",
+   "url": "https://reddit.com/comments/1wk4saz",
+   "subreddit": "lawncare",
+   "date": "2026-09-18",
+   "comments": 0,
+   "title": "Paid for re-sodding and it died, FL",
+   "voice": "customer",
+   "step": "do the work",
+   "note": "customer unhappy with result or scope"
+  },
+  {
+   "id": "1y4dmzg",
+   "url": "https://reddit.com/comments/1y4dmzg",
+   "subreddit": "AutoDetailing",
+   "date": "2026-11-24",
+   "comments": 428,
+   "title": "I paid \u20ac5,000 to have PPF installed on my entire car. Am I being too picky, or is the job really poorly done?",
+   "voice": "customer",
+   "step": "do the work",
+   "note": "customer unhappy with result or scope"
+  },
+  {
+   "id": "1yffzfj",
+   "url": "https://reddit.com/comments/1yffzfj",
+   "subreddit": "landscaping",
+   "date": "2026-12-07",
+   "comments": 15,
+   "title": "Quote advice needed",
+   "voice": "customer",
+   "step": "do the work",
+   "note": "customer unhappy with result or scope"
+  },
+  {
+   "id": "1x4lodo",
+   "url": "https://reddit.com/comments/1x4lodo",
+   "subreddit": "handyman",
+   "date": "2026-10-13",
+   "comments": 4,
+   "title": "Ever done extra work with no written change order and never got paid?",
+   "voice": "tool builder",
+   "step": "do the work",
+   "note": "add-on mid-job becomes invoice argument"
+  },
+  {
+   "id": "1yguy03",
+   "url": "https://reddit.com/comments/1yguy03",
+   "subreddit": "landscaping",
+   "date": "2026-12-09",
+   "comments": 24,
+   "title": "How do you handle mid-job \"while you're here\" add-ons without invoice pushback?",
+   "voice": "tool builder",
+   "step": "do the work",
+   "note": "add-on mid-job becomes invoice argument"
+  },
+  {
+   "id": "1utcu35",
+   "url": "https://reddit.com/comments/1utcu35",
+   "subreddit": "handyman",
+   "date": "2026-07-11",
+   "comments": 68,
+   "title": "The exact wording I send when a customer adds work mid-job (so the invoice doesn't turn into an argument)",
+   "voice": "trade",
+   "step": "do the work",
+   "note": "add-on mid-job becomes invoice argument"
+  },
+  {
+   "id": "1v0e5m8",
+   "url": "https://reddit.com/comments/1v0e5m8",
+   "subreddit": "handyman",
+   "date": "2026-07-19",
+   "comments": 0,
+   "title": "Invoice Software",
+   "voice": "tool builder",
+   "step": "invoice",
+   "note": "subscription invoicing too costly for a few invoices a month"
+  },
+  {
+   "id": "1y3mqo3",
+   "url": "https://reddit.com/comments/1y3mqo3",
+   "subreddit": "sweatystartup",
+   "date": "2026-11-23",
+   "comments": 1,
+   "title": "I made a no-account, no-subscription quote and invoice app for solo service businesses. Looking for honest feedback",
+   "voice": "tool builder",
+   "step": "invoice",
+   "note": "subscription invoicing too costly for a few invoices a month"
+  },
+  {
+   "id": "1uohmfc",
+   "url": "https://reddit.com/comments/1uohmfc",
+   "subreddit": "pressurewashing",
+   "date": "2026-07-06",
+   "comments": 1,
+   "title": "First paid soft wash job (HOA retaining wall) \u2014 what should I charge + question on muddy runoff",
+   "voice": "trade",
+   "step": "invoice",
+   "note": "pricing after the work is done"
+  },
+  {
+   "id": "1x5g9w4",
+   "url": "https://reddit.com/comments/1x5g9w4",
+   "subreddit": "handyman",
+   "date": "2026-10-14",
+   "comments": 51,
+   "title": "What would you all invoice this gate job for?",
+   "voice": "trade",
+   "step": "invoice",
+   "note": "pricing after the work is done"
+  },
+  {
+   "id": "1yf8sqz",
+   "url": "https://reddit.com/comments/1yf8sqz",
+   "subreddit": "housekeeping",
+   "date": "2026-12-07",
+   "comments": 29,
+   "title": "I gave a tip for the first clean. I paid her normal rate for the second. Is this wrong?",
+   "voice": "customer",
+   "step": "get paid",
+   "note": "tipping a cleaner"
+  },
+  {
+   "id": "1tuzf13",
+   "url": "https://reddit.com/comments/1tuzf13",
+   "subreddit": "CleaningTips",
+   "date": "2026-06-02",
+   "comments": 12,
+   "title": "Client paid me too much",
+   "voice": "trade",
+   "step": "get paid",
+   "note": "when and how payment is collected"
+  },
+  {
+   "id": "1udt8ew",
+   "url": "https://reddit.com/comments/1udt8ew",
+   "subreddit": "housekeeping",
+   "date": "2026-06-23",
+   "comments": 7,
+   "title": "How to make sure you get paid",
+   "voice": "trade",
+   "step": "get paid",
+   "note": "when and how payment is collected"
+  },
+  {
+   "id": "1vpbqaq",
+   "url": "https://reddit.com/comments/1vpbqaq",
+   "subreddit": "handyman",
+   "date": "2026-08-15",
+   "comments": 12,
+   "title": "Commercial client promising multiple times invoice will be paid.",
+   "voice": "trade",
+   "step": "get paid",
+   "note": "when and how payment is collected"
+  },
+  {
+   "id": "1wgmwhm",
+   "url": "https://reddit.com/comments/1wgmwhm",
+   "subreddit": "handyman",
+   "date": "2026-09-15",
+   "comments": 47,
+   "title": "Get Paid Before Leaving",
+   "voice": "trade",
+   "step": "get paid",
+   "note": "when and how payment is collected"
+  },
+  {
+   "id": "1ycxc17",
+   "url": "https://reddit.com/comments/1ycxc17",
+   "subreddit": "Detailing",
+   "date": "2026-12-04",
+   "comments": 5,
+   "title": "First detailing job that's paid",
+   "voice": "trade",
+   "step": "keep the customer",
+   "note": "turning a first client into a recurring rate"
+  },
+  {
+   "id": "1yhlo0k",
+   "url": "https://reddit.com/comments/1yhlo0k",
+   "subreddit": "landscaping",
+   "date": "2026-12-10",
+   "comments": 17,
+   "title": "Wondering if this quote sounds fair?",
+   "voice": "trade",
+   "step": "keep the customer",
+   "note": "turning a first client into a recurring rate"
+  },
+  {
+   "id": "1vfktbc",
+   "url": "https://reddit.com/comments/1vfktbc",
+   "subreddit": "lawncare",
+   "date": "2026-08-04",
+   "comments": 1,
+   "title": "Built a tool to track TX government landscaping bids after missing one that would've paid for my truck",
+   "voice": "tool builder",
+   "step": "run the business",
+   "note": "finding public bids"
+  },
+  {
+   "id": "1u4433u",
+   "url": "https://reddit.com/comments/1u4433u",
+   "subreddit": "pressurewashing",
+   "date": "2026-06-12",
+   "comments": 2,
+   "title": "Anyone with a paid general insurance liability claim care to talk about your experience?",
+   "voice": "trade",
+   "step": "run the business",
+   "note": "insurance, unpaid time, income, material units"
+  },
+  {
+   "id": "1ujyufd",
+   "url": "https://reddit.com/comments/1ujyufd",
+   "subreddit": "landscaping",
+   "date": "2026-06-30",
+   "comments": 5,
+   "title": "Question on invoice for Compost .",
+   "voice": "trade",
+   "step": "run the business",
+   "note": "insurance, unpaid time, income, material units"
+  },
+  {
+   "id": "1wkrwbz",
+   "url": "https://reddit.com/comments/1wkrwbz",
+   "subreddit": "housekeeping",
+   "date": "2026-09-19",
+   "comments": 37,
+   "title": "Is it normal to not get paid for laundry?",
+   "voice": "trade",
+   "step": "run the business",
+   "note": "insurance, unpaid time, income, material units"
+  },
+  {
+   "id": "1y9lsq0",
+   "url": "https://reddit.com/comments/1y9lsq0",
+   "subreddit": "AutoDetailing",
+   "date": "2026-11-30",
+   "comments": 13,
+   "title": "Anyone left a well-paid professional career to start their own detailing business?",
+   "voice": "trade",
+   "step": "run the business",
+   "note": "insurance, unpaid time, income, material units"
+  },
+  {
+   "id": "1y9lv34",
+   "url": "https://reddit.com/comments/1y9lv34",
+   "subreddit": "Detailing",
+   "date": "2026-11-30",
+   "comments": 2,
+   "title": "Anyone left a well-paid professional career to start their own detailing business?",
+   "voice": "trade",
+   "step": "run the business",
+   "note": "insurance, unpaid time, income, material units"
+  },
+  {
+   "id": "1txyof2",
+   "url": "https://reddit.com/comments/1txyof2",
+   "subreddit": "lawncare",
+   "date": "2026-06-05",
+   "comments": 1,
+   "title": "Paid Opinions for Lawn Pros",
+   "voice": "off topic",
+   "step": "none",
+   "note": "own lawn, hiring chatter, panel recruiting"
+  },
+  {
+   "id": "1u0ap29",
+   "url": "https://reddit.com/comments/1u0ap29",
+   "subreddit": "lawncare",
+   "date": "2026-06-08",
+   "comments": 2,
+   "title": "Elbow Grease Paid Off",
+   "voice": "off topic",
+   "step": "none",
+   "note": "own lawn, hiring chatter, panel recruiting"
+  },
+  {
+   "id": "1ui4ob7",
+   "url": "https://reddit.com/comments/1ui4ob7",
+   "subreddit": "lawncare",
+   "date": "2026-06-28",
+   "comments": 48,
+   "title": "From a patchy, crispy nightmare to a dense carpet of Resilience II TTTF. The hard work finally paid off!",
+   "voice": "off topic",
+   "step": "none",
+   "note": "own lawn, hiring chatter, panel recruiting"
+  },
+  {
+   "id": "1w7hmbe",
+   "url": "https://reddit.com/comments/1w7hmbe",
+   "subreddit": "CleaningTips",
+   "date": "2026-09-04",
+   "comments": 19,
+   "title": "does anyone else here have cleaners paid to clean your house ?",
+   "voice": "off topic",
+   "step": "none",
+   "note": "own lawn, hiring chatter, panel recruiting"
+  },
+  {
+   "id": "1w7rwo7",
+   "url": "https://reddit.com/comments/1w7rwo7",
+   "subreddit": "housekeeping",
+   "date": "2026-09-05",
+   "comments": 1,
+   "title": "does anyone else here have cleaners paid to clean your house ?",
+   "voice": "off topic",
+   "step": "none",
+   "note": "own lawn, hiring chatter, panel recruiting"
+  },
+  {
+   "id": "1x9n0v0",
+   "url": "https://reddit.com/comments/1x9n0v0",
+   "subreddit": "lawncare",
+   "date": "2026-10-19",
+   "comments": 22,
+   "title": "Lurking paid off...Central Valley",
+   "voice": "off topic",
+   "step": "none",
+   "note": "own lawn, hiring chatter, panel recruiting"
+  },
+  {
+   "id": "1yigca6",
+   "url": "https://reddit.com/comments/1yigca6",
+   "subreddit": "lawncare",
+   "date": "2026-12-11",
+   "comments": 8,
+   "title": "Hard Work but it paid off.",
+   "voice": "off topic",
+   "step": "none",
+   "note": "own lawn, hiring chatter, panel recruiting"
+  }
+ ]
+}
