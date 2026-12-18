@@ -27,6 +27,7 @@
   --s4: #CC8A1C;
   --s5: #1E9A80;
   --s6: #2545D3;
+  --bad: #BF3148;
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   color-scheme: light;
@@ -35,14 +36,14 @@
   :root:not([data-theme="light"]) {
     --paper: #10161B; --card: #182028; --ink: #E7ECF0; --ink-2: #A8B5C0; --ink-3: #8593A0; --line: #2B3741;
     --accent: #8CA3FF; --accent-soft: #1D2850;
-    --s0: #4A5661; --s1: #66737F; --s2: #8795A1; --s3: #B893EA; --s4: #E2A24D; --s5: #4FC4A8; --s6: #8CA3FF;
+    --s0: #4A5661; --s1: #66737F; --s2: #8795A1; --s3: #B893EA; --s4: #E2A24D; --s5: #4FC4A8; --s6: #8CA3FF; --bad: #F08193;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #10161B; --card: #182028; --ink: #E7ECF0; --ink-2: #A8B5C0; --ink-3: #8593A0; --line: #2B3741;
   --accent: #8CA3FF; --accent-soft: #1D2850;
-  --s0: #4A5661; --s1: #66737F; --s2: #8795A1; --s3: #B893EA; --s4: #E2A24D; --s5: #4FC4A8; --s6: #8CA3FF;
+  --s0: #4A5661; --s1: #66737F; --s2: #8795A1; --s3: #B893EA; --s4: #E2A24D; --s5: #4FC4A8; --s6: #8CA3FF; --bad: #F08193;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -134,6 +135,16 @@ section { display: flex; flex-direction: column; gap: 16px; }
 .tool .sq { margin-top: 5px; }
 .tool .m { color: var(--ink-3); font-size: 13px; grid-column: 2; }
 .tool .l { color: var(--ink-2); font-size: 14px; grid-column: 2; }
+.st { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+.st i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; border: 1.5px solid var(--ink-3); }
+.st.clean i { background: var(--s5); border-color: var(--s5); }
+.st.push i { background: var(--s4); border-color: var(--s4); }
+.st.polluted i { background: var(--bad); border-color: var(--bad); }
+.st.polluted { color: var(--bad); }
+.tests { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.tests ol { margin: 0; padding-left: 20px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+.group-h { font-family: var(--display); font-weight: 700; font-size: 18px; display: flex; gap: 8px; align-items: baseline; }
+.group-h span { font-family: var(--body); font-weight: 400; font-size: 14px; color: var(--ink-3); }
 .kinds { display: flex; flex-wrap: wrap; gap: 6px; }
 .kinds span { font-size: 13px; padding: 2px 9px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
 .more { align-self: flex-start; padding: 8px 14px; background: var(--card); border: 1px solid var(--ink-3); border-radius: 8px; font-weight: 500; }
@@ -169,6 +180,19 @@ section { display: flex; flex-direction: column; gap: 16px; }
     <div class="grid2" id="grid2"></div>
   </section>
 
+  <section aria-labelledby="side-h">
+    <h2 id="side-h">And a third: whose side it is on</h2>
+    <p class="sub">A tool can sit high on the pole and still work against the person. Derek's word for a kind of work whose one good tool does this is polluted, as opposed to taken. Each of the 23 highest tools was opened the way a person arriving from Google would open it and checked against five tests.</p>
+    <div class="tests"><ol>
+      <li>The tool is working on screen when the page opens. No button has to be pressed before anything appears.</li>
+      <li>Everything it will ask is visible from the start. No wizard that hides what is ahead.</li>
+      <li>The whole result is shown without an email, an account, a phone number or a payment.</li>
+      <li>Nothing covers it: no ad over the tool, and no article to scroll through first.</li>
+      <li>What it offers next is for the person, such as the next tool or a file to take away.</li>
+    </ol></div>
+    <div class="facts" id="sidefacts"></div>
+  </section>
+
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">What the first page does</h2>
     <div class="facts" id="facts"></div>
@@ -196,9 +220,16 @@ section { display: flex; flex-direction: column; gap: 16px; }
   <section aria-labelledby="best-h">
     <h2 id="best-h">The best that already exists</h2>
     <p class="sub" id="best-sub"></p>
-    <div class="cards" id="best"></div>
+    <div id="best" style="display:flex;flex-direction:column;gap:14px"></div>
     <h3>What none of them do</h3>
     <div class="cards" id="missing"></div>
+  </section>
+
+  <section aria-labelledby="makers-h" id="makers-sec">
+    <h2 id="makers-h">Who makes them</h2>
+    <p class="sub" id="makers-sub"></p>
+    <div class="facts" id="makerfacts"></div>
+    <div class="cards" id="makers"></div>
   </section>
 
   <section aria-labelledby="kinds-h">
@@ -333,9 +364,17 @@ function renderFacts() {
   $("facts").innerHTML = items.map(([b, t]) => `<div class="fact"><b class="num">${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
 }
 
+const VERDICT = { clean: "Clean", push: "Open, with a sales push", buried: "Buried or covered", withholds: "Holds the result back" };
+function status(s) {
+  const top = s.results.filter(r => r.step >= 5 && r.side !== "customer").map(r => r.hand);
+  if (!top.length) return ["open", "Open", 0];
+  if (top.includes("clean")) return ["clean", "Served cleanly", 3];
+  if (top.includes("push")) return ["push", "Served, with a sales push", 2];
+  return ["polluted", "Polluted", 1];
+}
 const open = new Set();
 function renderRows() {
-  const rows = [...D.searches].sort((a, b) => bestFor(a) - bestFor(b) || a.id.localeCompare(b.id));
+  const rows = [...D.searches].sort((a, b) => status(a)[2] - status(b)[2] || bestFor(a) - bestFor(b) || a.id.localeCompare(b.id));
   $("rows").innerHTML = rows.map(s => {
     const b = bestFor(s);
     const isOpen = open.has(s.id);
@@ -347,7 +386,7 @@ function renderRows() {
         ${r.left ? `<div class="l">${esc(r.left)}</div>` : ""}</div>`).join("")}</div>` : "";
     return `<div class="row"><button type="button" data-row="${s.id}" aria-expanded="${isOpen}">
       <span class="what">${esc(what(s.q))}</span><span class="strip">${s.results.map(sq).join("")}</span>
-      <span class="best">Best for the asker: ${b < 0 ? "nothing" : esc(STEP[b].name.toLowerCase())}</span></button>${detail}</div>`;
+      <span class="best"><span class="st ${status(s)[0]}"><i></i>${esc(status(s)[1])}</span><br>best for the asker: ${b < 0 ? "nothing" : esc(STEP[b].name.toLowerCase())}</span></button>${detail}</div>`;
   }).join("");
 }
 $("rows").addEventListener("click", e => {
@@ -384,16 +423,37 @@ function renderAskers() {
 }
 
 function renderBest() {
-  const top = D.rivals.filter(r => r.step >= 5 && !/^comparison/.test(r.for)).sort((a, b) => b.step - a.step);
-  const counts = {};
-  for (const r of D.rivals) counts[r.step] = (counts[r.step] || 0) + 1;
-  $("best-sub").textContent = `A separate hunt for the strongest tools anywhere, whether or not they reach the first page: ${D.rivals.length} pages reviewed. ${top.length} reach a considered calculator or better. Most of the rest are forms on the marketing pages of software sold to that trade.`;
-  $("best").innerHTML = top.map(r => `<div class="card"><div class="tool"><span class="sq" style="background:var(--s${r.step})"></span>
-    <h3><a href="${esc(r.url)}" rel="noopener">${esc(r.name)}</a></h3>
-    <div class="m">${esc(STEP[r.step].name)} · ${esc(D.groups[r.group])}</div>
-    <div class="l">For ${esc(r.for)}.</div><div class="m">Made by ${esc(r.maker)}.${r.gate && !/^none$/i.test(r.gate.trim()) ? " In the way: " + esc(r.gate) + "." : ""}</div>
-    <div class="l">Still left to the person: ${esc(r.left)}</div></div></div>`).join("");
+  const info = {};
+  const hostOf = u => u.replace(/^https?:\/\//, "").split("/")[0].replace(/^www\./, "").toLowerCase();
+  for (const x of D.searches) for (const r of x.results) if (r.step >= 5) info[hostOf(r.url)] = { name: r.title, url: href(r.url), step: r.step, maker: r.maker, what: what(x.q) };
+  for (const r of D.rivals) if (r.step >= 5) info[hostOf(r.url)] = { name: r.name, url: r.url, step: r.step, maker: r.maker, what: r.for };
+  const n = D.hands.length;
+  const count = v => D.hands.filter(h => h.verdict === v).length;
+  $("best-sub").textContent = `Two searches for the strongest tools: the first pages, and a separate hunt across ${D.rivals.length} pages. ${n} reach a considered calculator or better. Opened by hand, ${count("clean")} are clean, ${count("push")} are open with a sales push around them, ${count("buried")} are buried or covered and ${count("withholds")} hold the result back.`;
+  $("sidefacts").innerHTML = Object.keys(VERDICT).map(v => `<div class="fact"><b class="num">${count(v)} of ${n}</b><span>${esc(VERDICT[v].toLowerCase())}</span></div>`).join("");
+  $("best").innerHTML = Object.keys(VERDICT).map(v => `<div class="group-h">${esc(VERDICT[v])}<span>${count(v)}</span></div><div class="cards">` +
+    D.hands.filter(h => h.verdict === v).map(h => { const i = info[h.host] || { name: h.host, url: "https://" + h.host, step: 5, maker: "", what: "" };
+      return `<div class="card"><div class="tool"><span class="sq" style="background:var(--s${i.step})"></span>
+        <h3><a href="${esc(i.url)}" rel="noopener">${esc(i.name)}</a></h3>
+        <div class="m">${esc(STEP[i.step].name)}${i.what ? " · " + esc(i.what) : ""}</div>
+        <div class="l">${esc(h.note)}</div>${i.maker ? `<div class="m">Made by ${esc(i.maker)}.</div>` : ""}</div></div>`; }).join("") + `</div>`).join("");
   $("missing").innerHTML = Object.entries(D.missing).map(([g, list]) => `<div class="card"><h3>${esc(D.groups[g])}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+}
+
+function renderMakers() {
+  const M = D.makers || [];
+  if (!M.length) { $("makers-sec").hidden = true; return; }
+  const order = ["many brands in unrelated fields", "many trades, one product behind them", "one widget copied across many trades", "platform", "one field, many tools", "one field, one tool"];
+  const by = f => M.filter(m => m.fronts === f);
+  $("makers-sub").textContent = `${M.length} sites traced to whoever runs them: the terms page, the footer, company records and what else the same owner publishes. Most stay in one field. The ones that do not are listed first, with what they repeat from one front to the next.`;
+  $("makerfacts").innerHTML = order.map(f => `<div class="fact"><b class="num">${by(f).length}</b><span>${esc(f)}</span></div>`).join("");
+  const multi = order.slice(0, 4).flatMap(f => by(f).sort((a, b) => (b.tools_on_site || 0) - (a.tools_on_site || 0)));
+  $("makers").innerHTML = multi.map(m => `<div class="card"><h3>${esc(m.operator || m.host)}</h3>
+    <span class="k">${esc(m.host)} · ${esc(m.fronts)}${m.tools_on_site ? " · " + num(m.tools_on_site) + " tools on the site" : ""}</span>
+    ${m.how_it_repeats ? `<p>${esc(m.how_it_repeats)}</p>` : ""}
+    ${(m.other_fronts || []).length ? `<p>Also runs: ${esc(m.other_fronts.slice(0, 5).join("; "))}</p>` : ""}
+    ${m.paid_by ? `<p>Paid by: ${esc(m.paid_by)}${m.started ? ". Started: " + esc(m.started) : ""}</p>` : ""}
+    ${m.build_signs ? `<p>${esc(m.build_signs)}</p>` : ""}</div>`).join("");
 }
 
 let allKinds = false;
@@ -406,7 +466,7 @@ function renderKinds() {
 $("kinds-more").addEventListener("click", () => { allKinds = true; renderKinds(); });
 
 $("m1").textContent = `The searches were made on ${D.meta.date} in a signed-in Chrome in ${D.meta.place}, so Google's answer was tuned to that place and other people will see different pages.`;
-renderTop(); renderPole(); renderGrid(); renderFacts(); renderRows(); renderAskers(); renderTake(); renderBest(); renderKinds();
+renderTop(); renderPole(); renderGrid(); renderFacts(); renderRows(); renderAskers(); renderTake(); renderBest(); renderMakers(); renderKinds();
 </script>
 </body>
 </html>

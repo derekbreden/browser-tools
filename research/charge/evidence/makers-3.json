@@ -1,0 +1,298 @@
+[
+  {
+    "host": "chargewhat.app",
+    "operator": "not found; an unnamed first-person author ('So I built one'), no entity or place on About, Terms or Privacy",
+    "operator_kind": "solo maker",
+    "paid_by": "nothing visible; no ads, no signup, no product. Google Site Kit and Tag Manager only",
+    "started": "2026-05-24 (homepage datePublished and Privacy 'Last updated' date); first Wayback capture 2026-07-16",
+    "tools_on_site": 2,
+    "other_fronts": [],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "One calculator in a US (50 states) and a UK version, plus about ten guide posts per role (copywriter, video editor, photographer, social media manager) that point back to it.",
+    "build_signs": "WordPress with the Astra theme and WPForms Lite; all 13 sitemap pages are guides around one tool. About page states it was built because other calculators hid results behind an email gate.",
+    "evidence": [
+      "https://chargewhat.app/",
+      "https://chargewhat.app/about/",
+      "https://chargewhat.app/privacy-policy/",
+      "https://chargewhat.app/terms-of-service/",
+      "https://chargewhat.app/post-sitemap.xml",
+      "https://chargewhat.app/page-sitemap.xml"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "host": "peak-bk.github.io",
+    "operator": "Madison, owner of Peak Bookkeeping (Utah State accounting graduate per About); place not stated",
+    "operator_kind": "solo maker",
+    "paid_by": "monthly bookkeeping packages, about $149 to $1,499 a month, plus cleanup and setup projects",
+    "started": "GitHub account and repo created 2026-05-06; last push 2026-09-28",
+    "tools_on_site": 1,
+    "other_fronts": [
+      "https://www.peak-bk.com (her Squarespace business site, which links a Calculator page)"
+    ],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "",
+    "build_signs": "A single static page; all 19 commits are 'Add files via upload' through the GitHub web interface. Unfilled template text on the page such as a sentence with a missing selected name.",
+    "evidence": [
+      "https://peak-bk.github.io/peak-bk-calculator/",
+      "https://api.github.com/users/peak-bk",
+      "https://api.github.com/repos/peak-bk/peak-bk-calculator/commits",
+      "https://www.peak-bk.com/about"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "3dprintforce.com",
+    "operator": "3D PrintForce LLC, run by one person named Sam who runs his own print farm; Terms governed by Wisconsin law",
+    "operator_kind": "solo maker",
+    "paid_by": "subscription software for people who sell 3D prints (orders, queue, Etsy and Shopify links)",
+    "started": "changelog begins 2025-03-10; Terms last updated 2026-05-11",
+    "tools_on_site": 5,
+    "other_fronts": [],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "Free pricing calculators (print cost, filament cost per gram, cost per hour, multi-color, selling price) each lead into the paid shop software; same trade, different cost angle per page.",
+    "build_signs": "Next.js on Vercel with Railway and Supabase named in Terms. Footer says 'Built by a real human named Sam'.",
+    "evidence": [
+      "https://3dprintforce.com/sam",
+      "https://3dprintforce.com/terms",
+      "https://3dprintforce.com/sitemap.xml"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "get.zenmaid.com",
+    "operator": "ZenMaid Inc., Palo Alto, California",
+    "operator_kind": "small software company",
+    "paid_by": "scheduling and business software for maid services",
+    "started": "not evidenced",
+    "tools_on_site": 6,
+    "other_fronts": [],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "Six free tools for cleaning businesses (pricing, profit margin, recurring revenue calculators, name generator, contract and cancellation policy templates), each ending in the software trial.",
+    "build_signs": "Marketing site built in Framer; sitemaps in English, Spanish and Portuguese.",
+    "evidence": [
+      "https://get.zenmaid.com/",
+      "https://get.zenmaid.com/sitemap_en-US.xml"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "aftershoot.com",
+    "operator": "Aftershoot Pvt Ltd; place not stated (page dates carry a +05:30 offset)",
+    "operator_kind": "small software company",
+    "paid_by": "AI photo culling and editing software for photographers",
+    "started": "pricing guide published 2025-06-05, modified 2026-12-08; site date not evidenced",
+    "tools_on_site": 1,
+    "other_fronts": [],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "",
+    "build_signs": "WordPress; the calculator sits inside a blog post rather than on its own tool page.",
+    "evidence": [
+      "https://aftershoot.com/",
+      "https://aftershoot.com/blog/photography-pricing-guide/",
+      "https://aftershoot.com/page-sitemap.xml"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "craftybase.com",
+    "operator": "Stocksmith Pty Ltd (ABN 51 627 106 423), Australia",
+    "operator_kind": "small software company",
+    "paid_by": "inventory and cost tracking software for handmade sellers",
+    "started": "not evidenced; calculator pages last modified 2026-03 to 2026-06",
+    "tools_on_site": 12,
+    "other_fronts": [],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "Pricing and cost calculators per craft (cake, candle, soap, jewelry) and per Etsy fee, all for small makers, each pointing to the inventory app.",
+    "build_signs": "Jekyll site; ten calculator pages modified between 2026-04-29 and 2026-06-16.",
+    "evidence": [
+      "https://craftybase.com/",
+      "https://craftybase.com/sitemap.xml"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "everhour.com",
+    "operator": "Software by Demand, Inc. (reseller) of software developed by Weavora Consulting LLC, per Terms",
+    "operator_kind": "small software company",
+    "paid_by": "time tracking, budgeting and invoicing software",
+    "started": "not evidenced; calculator pages mostly last modified 2026-06 to 2026-07",
+    "tools_on_site": 6648,
+    "other_fronts": [],
+    "fronts": "one widget copied across many trades",
+    "how_it_repeats": "The same hourly rate widget with the same defaults ($65/hr, 960 h, $91,200) is placed under 78 trade names (handymen, plumbers, nannies, lawyers); only the title and one intro line change. Overtime, break, time card and utilization calculators are copied the same way, plus keyword variants like 'best', 'easy', 'fast' hourly rate calculator.",
+    "build_signs": "6,648 URLs under /calculators/; about 4,400 sitemap entries share three lastmod dates (2026-06-12, 06-20, 06-22).",
+    "evidence": [
+      "https://everhour.com/sitemap.xml",
+      "https://everhour.com/calculators/hourly-rate-calculator-for-handymen",
+      "https://everhour.com/calculators/hourly-rate-calculator-for-plumbers",
+      "https://everhour.com/terms"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "hubfit.com",
+    "operator": "HubFit L.L.C-FZ, United Arab Emirates",
+    "operator_kind": "small software company",
+    "paid_by": "coaching platform and branded apps for personal trainers",
+    "started": "not evidenced",
+    "tools_on_site": 18,
+    "other_fronts": [],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "Mostly client-side fitness calculators (BMR, TDEE, macros, one rep max) plus a trainer pricing calculator and a bio generator, all on the same /tools/ layout.",
+    "build_signs": "Next.js; sitemap also lists an MCP platform page and an 'LLMs' footer link.",
+    "evidence": [
+      "https://hubfit.com/sitemap.xml",
+      "https://hubfit.com/terms-and-conditions"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "myquoteiq.com",
+    "operator": "QuoteIQ, Savannah, Georgia; co-founded by Mike Vidan and Justin Rogers, both pressure washing business owners and YouTubers",
+    "operator_kind": "small software company",
+    "paid_by": "field service CRM for home service contractors, from $29.99 a month",
+    "started": "company co-founded 2023 per press results; tool pages not dated",
+    "tools_on_site": 41,
+    "other_fronts": [],
+    "fronts": "many trades, one product behind them",
+    "how_it_repeats": "One page shell per trade (title 'Best Free X Cost Calculator (2026)', low and high price with discount, PDF or PNG export, the same App Store rating line, then 'turn it into a real quote'); inputs change per trade (roofline feet for lights, fence type for fences).",
+    "build_signs": "Shared wording and layout across calculators and invoice or price list templates; about 956 pages in the page sitemaps.",
+    "evidence": [
+      "https://myquoteiq.com/free-tools/christmas-light-installation-cost-calculator/",
+      "https://myquoteiq.com/free-tools/fence-cost-calculator/",
+      "https://myquoteiq.com/about-us/",
+      "https://myquoteiq.com/sitemap.xml"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "pxpcontemporary.com",
+    "operator": "PxP Contemporary, co-founded by Alicia Puig and Ekaterina Popova, now run by Puig; place not stated",
+    "operator_kind": "supplier or shop",
+    "paid_by": "online art gallery selling original works and prints",
+    "started": "calculator article dated 2023-03-01; site says it is celebrating 7 years",
+    "tools_on_site": 1,
+    "other_fronts": [
+      "Create! Magazine (Popova founder, Puig director)",
+      "The Create! Collective (artist membership)",
+      "Art & Cocktails podcast",
+      "aliciapuig.com",
+      "katerinapopova.com"
+    ],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "",
+    "build_signs": "Shopify store; the calculator lives in a blog post.",
+    "evidence": [
+      "https://pxpcontemporary.com/pages/about",
+      "https://pxpcontemporary.com/blogs/news/art-pricing-calculator"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "taxstra.com",
+    "operator": "Taxstra PLLC, Springfield, Illinois; founder Bryan Martin, CPA",
+    "operator_kind": "agency",
+    "paid_by": "CPA firm services: tax planning, preparation, bookkeeping, fractional CFO",
+    "started": "firm founded 2022 per About; earliest sitemap lastmod 2024-12-10",
+    "tools_on_site": 55,
+    "other_fronts": [],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "Tax and money calculators repeated per state (paycheck calculators for ten states) and per client type (physician, real estate agent, short-term rental), each ending in a free 30-minute call.",
+    "build_signs": "1,160 pages; 95 share lastmod 2026-10-20 and 78 share 2026-11-09.",
+    "evidence": [
+      "https://taxstra.com/about/",
+      "https://taxstra.com/sitemap-pages.xml"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "websiteprofitcourse.com",
+    "operator": "Ray DelVecchio; entity and place not found",
+    "operator_kind": "solo maker",
+    "paid_by": "courses, membership plan, Divi templates, affiliate links (SiteGround, Divi), and an 'AI Freelancer OS' course",
+    "started": "pricing article published 2026-02-14; domain archived since 2015",
+    "tools_on_site": 1,
+    "other_fronts": [
+      "https://aiproductivitysecrets.com (AI Freelancer OS, linked from his article)"
+    ],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "aiproductivitysecrets.com uses the same 'Where can I send this?' email popup as websiteprofitcourse.com; both sell to freelancers.",
+    "build_signs": "WordPress; dozens of lead pages under /lp/.",
+    "evidence": [
+      "https://websiteprofitcourse.com/how-much-should-i-charge-for-website/",
+      "https://websiteprofitcourse.com/page-sitemap.xml",
+      "https://aiproductivitysecrets.com/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "host": "bestefc.com",
+    "operator": "Micheel Enterprises LLC, Sioux Falls, South Dakota; Natalie Micheel, executive function coach",
+    "operator_kind": "solo maker",
+    "paid_by": "executive function coaching, digital resources, coach training",
+    "started": "not evidenced",
+    "tools_on_site": 0,
+    "other_fronts": [],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "",
+    "build_signs": "Squarespace; 264 sitemap entries, mostly blog posts on teens, ADHD and tutoring.",
+    "evidence": [
+      "https://bestefc.com/",
+      "https://bestefc.com/sitemap.xml"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "hairstyleatlas.com",
+    "operator": "Alexander Novak (listed as Founder & Editor); Terms say operated from the Slovak Republic; no entity named",
+    "operator_kind": "solo maker",
+    "paid_by": "AI hairstyle try-on subscriptions on web and iOS, salon plan, embeds, affiliates",
+    "started": "earliest sitemap lastmod 2026-09-06; Terms updated 2026-09-08",
+    "tools_on_site": 26,
+    "other_fronts": [],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "One try-on engine repeated as many landing pages (fade simulator, mullet, wolf cut, color try-on) plus 12 tools and 173 blog posts.",
+    "build_signs": "Launch badges from Fazier, Twelve Tools, Startup Fame, LaunchNest; 241 pages since 2026-09, with 22 modified on 2026-12-10.",
+    "evidence": [
+      "https://hairstyleatlas.com/about",
+      "https://hairstyleatlas.com/terms",
+      "https://hairstyleatlas.com/sitemap.xml"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "host": "rideshinedetail.com",
+    "operator": "Ride and Shine Detail, family-owned car detailer in northern New Jersey; entity not stated",
+    "operator_kind": "supplier or shop",
+    "paid_by": "car detailing services",
+    "started": "Wayback capture 2018-11-21",
+    "tools_on_site": 0,
+    "other_fronts": [],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "68 town landing pages (Garfield, Hackensack, Demarest) built from one template.",
+    "build_signs": "WordPress; location sitemap of 68 near-identical town pages.",
+    "evidence": [
+      "https://rideshinedetail.com/",
+      "https://rideshinedetail.com/locations-sitemap.xml"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "getroomstead.com",
+    "operator": "Roomstead; no entity or person named; footer says Texas, Terms say Nevada law",
+    "operator_kind": "small software company",
+    "paid_by": "rent-by-the-room landlord software",
+    "started": "earliest sitemap lastmod 2026-06-11; Terms updated 2026-09-25",
+    "tools_on_site": 3,
+    "other_fronts": [],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "Guides repeated per state (room rental agreement and deposit return for Texas, Nevada, California, Florida and others) around three calculators.",
+    "build_signs": "Next.js; 33 of 58 pages share lastmod 2026-09-25 or 09-26.",
+    "evidence": [
+      "https://getroomstead.com/terms",
+      "https://getroomstead.com/sitemap.xml"
+    ],
+    "confidence": "low"
+  }
+]

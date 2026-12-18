@@ -102,10 +102,26 @@ def main():
     kinds = sorted({re.sub(r"\s+", " ", strip.sub("", x[len(opening):])).strip() for x in exact} - {""})
     different = len({x for v in census.values() for x in v})
 
+    hands = {h["host"]: h for h in load("hands-on.json")}
+
+    def host(u):
+        return re.sub(r"^www\.", "", re.sub(r"^https?://", "", u).split("/")[0].lower())
+
+    for s in searches:
+        for r in s["results"]:
+            r["hand"] = hands.get(host(r["url"]), {}).get("verdict", "")
+    for r in rivals:
+        h = hands.get(host(r["url"]), {})
+        r["hand"], r["hand_note"] = h.get("verdict", ""), h.get("note", "")
+
+    makers = []
+    for path in sorted(glob.glob(os.path.join(EV, "makers-*.json"))):
+        makers.extend(json.load(open(path, encoding="utf-8")))
+
     data = {
         "meta": {"date": "17 December 2026", "place": "Lincoln, Nebraska", "kinds": len(kinds), "suggestions": different,
                  "phrasings": len(census)},
-        "groups": GROUPS, "searches": searches, "rivals": rivals, "missing": missing, "askers": askers, "kinds": kinds,
+        "groups": GROUPS, "searches": searches, "rivals": rivals, "missing": missing, "askers": askers, "kinds": kinds, "makers": makers, "hands": list(hands.values()),
     }
     out = os.path.join(HERE, "data.js")
     with open(out, "w", encoding="utf-8") as f:

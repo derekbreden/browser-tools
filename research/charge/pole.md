@@ -30,3 +30,15 @@ Score every page with exactly one step, the highest one it truly reaches.
 - `maker`: who made it and why, in a few words (a blog paid by ads, a marketplace, a software company's marketing page, a trade association, a working professional, a hobbyist, a forum).
 - `gate`: anything between the person and the result: sign-up, email, payment, app install, heavy ads, a wall of text before the tool. `none` if nothing.
 - `left_to_them`: one sentence on what the asker still has to work out alone after this page.
+
+## Whose side it is on
+
+How much was built says nothing about whether it serves the person. A tool can reach step 5 and still be used against them. Open it the way a person arriving from Google would, use it to the end, and check five things:
+
+1. The tool is working on screen when the page opens. No button has to be pressed before anything appears.
+2. Everything it will ask is visible from the start. No wizard that hides what is ahead.
+3. The whole result is shown without an email, an account, a phone number or a payment.
+4. Nothing covers it: no ad over the tool, and no article to scroll through first.
+5. What it offers next is for the person, such as the next tool or a file to take away.
+
+A kind of work is **taken** when a considered tool passes these, **polluted** when its only considered tools fail them, and **open** when nothing considered exists. Reading a tool's code does not answer these. Record the result in `evidence/hands-on.json`.

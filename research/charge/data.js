@@ -34,7 +34,8 @@ window.CHARGE = {
 "left": "Has to pull usable figures out of a video and fit them to their own costs and market.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -47,7 +48,8 @@ window.CHARGE = {
 "left": "Reads parents' budgets and still has to decide what that means for their own price.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -60,7 +62,8 @@ window.CHARGE = {
 "left": "Has to turn national ranges for session fees and add-ons into their own package and price.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -73,7 +76,8 @@ window.CHARGE = {
 "left": "Has to sort through whatever Facebook shows and decide whom to believe.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -86,7 +90,8 @@ window.CHARGE = {
 "left": "Sees what a marketplace charges clients, not what an independent photographer should charge after costs.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -99,7 +104,8 @@ window.CHARGE = {
 "left": "Reads strangers' prices and does all the thinking.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -112,7 +118,8 @@ window.CHARGE = {
 "left": "Sees one photographer's prices with no way to know whether they fit their own costs or market.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -125,7 +132,8 @@ window.CHARGE = {
 "left": "Has to apply the hours times rate plus costs method by hand with their own numbers.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -149,7 +157,8 @@ window.CHARGE = {
 "left": "Reads many opinions and picks a number alone.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -162,7 +171,8 @@ window.CHARGE = {
 "left": "Has to plug their own target income and hours into the formula by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -175,7 +185,8 @@ window.CHARGE = {
 "left": "Sees what clients pay at each tier and has to place themselves in a beginner range.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -188,7 +199,8 @@ window.CHARGE = {
 "left": "Has to estimate their own hours per step and pick an hourly rate.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -201,7 +213,8 @@ window.CHARGE = {
 "left": "Reads strangers' answers and does all the thinking.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -214,7 +227,8 @@ window.CHARGE = {
 "left": "Learns what clients get at three price tiers but not how to price their own beginner work.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -227,7 +241,8 @@ window.CHARGE = {
 "left": "Has to pull usable figures out of a video and fit them to their own skill and clients.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -240,7 +255,8 @@ window.CHARGE = {
 "left": "Reads strangers' prices and does all the thinking.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 9,
@@ -253,7 +269,8 @@ window.CHARGE = {
 "left": "Sees client-side price ranges by provider type and has to decide where a beginner sits.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -277,7 +294,8 @@ window.CHARGE = {
 "left": "Reads many opinions and picks a number alone.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -290,7 +308,8 @@ window.CHARGE = {
 "left": "Has to sort through whatever Facebook shows and decide whom to believe.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -312,7 +331,8 @@ window.CHARGE = {
 "recommended project price range",
 "midpoint",
 "typical editing hours per finished minute for the project type"
-]
+],
+"hand": ""
 },
 {
 "pos": 4,
@@ -325,7 +345,8 @@ window.CHARGE = {
 "left": "Unknown; the page would not load.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -338,7 +359,8 @@ window.CHARGE = {
 "left": "Unknown; the page would not load.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -362,7 +384,8 @@ window.CHARGE = {
 "left": "Reads many opinions and picks a number alone.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -375,7 +398,8 @@ window.CHARGE = {
 "left": "Has to match their cookies to a 2012 chart and adjust for their own costs.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -388,7 +412,8 @@ window.CHARGE = {
 "left": "Reads strangers' prices and does all the thinking.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -401,7 +426,8 @@ window.CHARGE = {
 "left": "Has to run the cost, complexity factor and markup formula by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": "push"
 },
 {
 "pos": 5,
@@ -414,7 +440,8 @@ window.CHARGE = {
 "left": "Reads strangers' answers and does all the thinking.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -442,7 +469,8 @@ window.CHARGE = {
 "recommended price at the target margin",
 "cost comparison bar",
 "results to copy for labels, menus and quotes"
-]
+],
+"hand": "withholds"
 },
 {
 "pos": 7,
@@ -455,7 +483,8 @@ window.CHARGE = {
 "left": "Has to redo the worked cost example with their own recipe by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -468,7 +497,8 @@ window.CHARGE = {
 "left": "Has to cost their own batch and compare it to one cited average.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -499,7 +529,8 @@ window.CHARGE = {
 ],
 "outs": [
 "suggested pay rate, switchable between hourly, weekly, monthly and yearly"
-]
+],
+"hand": ""
 },
 {
 "pos": 2,
@@ -512,7 +543,8 @@ window.CHARGE = {
 "left": "Unknown; the page would not load.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -525,7 +557,8 @@ window.CHARGE = {
 "left": "Reads what parents pay and still has to set their own rate.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -538,7 +571,8 @@ window.CHARGE = {
 "left": "Unknown; the page would not load.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -551,7 +585,8 @@ window.CHARGE = {
 "left": "Has to find their city in the tables and adjust for their own experience and number of children.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -564,7 +599,8 @@ window.CHARGE = {
 "left": "Has to find their city and adjust the average for their own situation.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -577,7 +613,8 @@ window.CHARGE = {
 "left": "Reads neighbors' opinions and still has to set their own rate.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -590,7 +627,8 @@ window.CHARGE = {
 "left": "Has to pull a number out of a video and fit it to their own situation.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -614,7 +652,8 @@ window.CHARGE = {
 "left": "Sorting strangers' opinions into a price they can defend.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -627,7 +666,8 @@ window.CHARGE = {
 "left": "Everything; replies are anecdotes from other beginners.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -640,7 +680,8 @@ window.CHARGE = {
 "left": "Turning market ranges ($300 to $10,000) and an hourly rate discussion into their own package price.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -653,7 +694,8 @@ window.CHARGE = {
 "left": "Their own numbers; title promises a method, not figures.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -666,7 +708,8 @@ window.CHARGE = {
 "left": "Deciding which answer to trust.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -679,7 +722,8 @@ window.CHARGE = {
 "left": "Gathering their own yearly costs and session count to run the written break-even formula by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -692,7 +736,8 @@ window.CHARGE = {
 "left": "Unknown; title is written for couples paying.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -705,7 +750,8 @@ window.CHARGE = {
 "left": "Choosing a spot inside wide hourly and package ranges ($50 to $250 an hour, $1,000 to $5,000 a wedding).",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 9,
@@ -718,7 +764,8 @@ window.CHARGE = {
 "left": "Whether a figure suggested for one reader's $700 to $1,000 budget fits their own wedding.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -742,7 +789,8 @@ window.CHARGE = {
 "left": "Sorting conflicting replies into a price.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -763,7 +811,8 @@ window.CHARGE = {
 ],
 "outs": [
 "one price band, e.g. $2,000 to $3,000"
-]
+],
+"hand": ""
 },
 {
 "pos": 3,
@@ -776,7 +825,8 @@ window.CHARGE = {
 "left": "Their own numbers.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -789,7 +839,8 @@ window.CHARGE = {
 "left": "Running the written cost-of-living to hourly rate formula with their own figures and estimating hours.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -802,7 +853,8 @@ window.CHARGE = {
 "left": "Whether a US $4,000 average for a newer designer's 5-page site fits their skill and market.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -815,7 +867,8 @@ window.CHARGE = {
 "left": "Estimating hours and running the hourly rate times hours times 1.2 formula by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -839,7 +892,8 @@ window.CHARGE = {
 "outs": [
 "setup cost",
 "recurring cost per month"
-]
+],
+"hand": ""
 },
 {
 "pos": 8,
@@ -852,7 +906,8 @@ window.CHARGE = {
 "left": "Deciding which answer to trust.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 9,
@@ -865,7 +920,8 @@ window.CHARGE = {
 "left": "Judging whether this firm's own $300 price is a fair benchmark for them.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -889,7 +945,8 @@ window.CHARGE = {
 "left": "Everything past other bakers' anecdotes.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -902,7 +959,8 @@ window.CHARGE = {
 "left": "Everything past other bakers' anecdotes.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -915,7 +973,8 @@ window.CHARGE = {
 "left": "Applying the cost times multiplier formula by hand, unless they follow the link to the calculator.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": "push"
 },
 {
 "pos": 4,
@@ -928,7 +987,8 @@ window.CHARGE = {
 "left": "Checking the market price against their own costs, which the page does not compute.",
 "how": "read the HTML and script",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -941,7 +1001,8 @@ window.CHARGE = {
 "left": "Their own numbers.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -954,7 +1015,8 @@ window.CHARGE = {
 "left": "Following the link off-page and judging the tool; replies only discuss it.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -967,7 +1029,8 @@ window.CHARGE = {
 "left": "Totaling ingredients, labor and overhead and choosing a margin by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -997,7 +1060,8 @@ window.CHARGE = {
 "margin %",
 "effective hourly",
 "market rate bands"
-]
+],
+"hand": "push"
 },
 {
 "pos": 9,
@@ -1010,7 +1074,8 @@ window.CHARGE = {
 "left": "Running the cost times markup formula with their own figures.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -1052,7 +1117,8 @@ window.CHARGE = {
 "other costs",
 "final price",
 "shareable link and print summary"
-]
+],
+"hand": "clean"
 },
 {
 "pos": 2,
@@ -1065,7 +1131,8 @@ window.CHARGE = {
 "left": "Everything past others' rules of thumb.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -1078,7 +1145,8 @@ window.CHARGE = {
 "left": "Their own numbers.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -1108,7 +1176,8 @@ window.CHARGE = {
 "profit",
 "margin %",
 "cost split by filament, printer, labor, supplies"
-]
+],
+"hand": "push"
 },
 {
 "pos": 5,
@@ -1132,7 +1201,8 @@ window.CHARGE = {
 "outs": [
 "cost per print",
 "material, electricity, wear and failure lines"
-]
+],
+"hand": ""
 },
 {
 "pos": 6,
@@ -1158,7 +1228,8 @@ window.CHARGE = {
 "total job price",
 "per-piece price",
 "printable PDF"
-]
+],
+"hand": "buried"
 },
 {
 "pos": 7,
@@ -1185,7 +1256,8 @@ window.CHARGE = {
 "price at 25, 40, 60, 80% and custom margin, with VAT",
 "material, hardware, packaging, labor and machine lines",
 "total landed cost"
-]
+],
+"hand": "push"
 }
 ]
 },
@@ -1209,7 +1281,8 @@ window.CHARGE = {
 "left": "Everything past others' hourly figures.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -1222,7 +1295,8 @@ window.CHARGE = {
 "left": "Unknown.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -1235,7 +1309,8 @@ window.CHARGE = {
 "left": "Everything past others' anecdotes.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -1262,7 +1337,8 @@ window.CHARGE = {
 "net profit",
 "quote under markup and what it keeps",
 "lawns a week and a day to break even"
-]
+],
+"hand": "buried"
 },
 {
 "pos": 5,
@@ -1282,7 +1358,8 @@ window.CHARGE = {
 "low and high labor cost",
 "unused minimum labor",
 "total and cost per square foot"
-]
+],
+"hand": ""
 },
 {
 "pos": 6,
@@ -1295,7 +1372,8 @@ window.CHARGE = {
 "left": "Running the written cost-per-hour and margin formula by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -1308,7 +1386,8 @@ window.CHARGE = {
 "left": "Translating homeowner prices into their own costs and price.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -1321,7 +1400,8 @@ window.CHARGE = {
 "left": "Finding their place in the figures and doing the arithmetic.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 9,
@@ -1347,7 +1427,8 @@ window.CHARGE = {
 "average per month",
 "time per visit",
 "earned per crew hour"
-]
+],
+"hand": "push"
 }
 ]
 },
@@ -1371,7 +1452,8 @@ window.CHARGE = {
 "left": "Weighs strangers' starting rates and decides which apply to them.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -1384,7 +1466,8 @@ window.CHARGE = {
 "left": "Everything; the page showed only the word Facebook.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -1397,7 +1480,8 @@ window.CHARGE = {
 "left": "Picks a figure from averages ($90 to $180 per video) and adjusts for usage and bundles by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -1410,7 +1494,8 @@ window.CHARGE = {
 "left": "Writes down the rates and applies them to their own deal.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -1437,7 +1522,8 @@ window.CHARGE = {
 "rate table by experience and length",
 "three next steps (deliverables, separate usage, send quote with terms)",
 "links to rate card generator, pitch email generator, media kit"
-]
+],
+"hand": "push"
 },
 {
 "pos": 6,
@@ -1450,7 +1536,8 @@ window.CHARGE = {
 "left": "Applies someone's posted rates to their own work.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -1463,7 +1550,8 @@ window.CHARGE = {
 "left": "Builds a cost floor from their hours by hand and picks from cited rate tables.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -1487,7 +1575,8 @@ window.CHARGE = {
 "left": "Sorts through members' local prices.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -1500,7 +1589,8 @@ window.CHARGE = {
 "left": "Works out their own cost per dozen by hand and chooses within $5 to $8.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -1513,7 +1603,8 @@ window.CHARGE = {
 "left": "Reads scattered local prices and decides which match their area.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -1526,7 +1617,8 @@ window.CHARGE = {
 "left": "Totals their own feed and carton costs and picks a price.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -1556,7 +1648,8 @@ window.CHARGE = {
 "profit per dozen, margin and monthly profit at planned price",
 "advice on what to change if cost is high",
 "links to egg production, feed and subscription capacity calculators and a free store"
-]
+],
+"hand": "push"
 },
 {
 "pos": 6,
@@ -1569,7 +1662,8 @@ window.CHARGE = {
 "left": "Reads opinions from sellers and buyers.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -1582,7 +1676,8 @@ window.CHARGE = {
 "left": "Reads many local prices across years.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -1614,7 +1709,8 @@ window.CHARGE = {
 "local sellers' price range and median",
 "steps: winter check, compare sellers, state rules",
 "copy link to numbers, list eggs free"
-]
+],
+"hand": "clean"
 },
 {
 "pos": 9,
@@ -1627,7 +1723,8 @@ window.CHARGE = {
 "left": "Turns spoken advice into a price.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -1651,7 +1748,8 @@ window.CHARGE = {
 "left": "Weighs strangers' rates.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -1664,7 +1762,8 @@ window.CHARGE = {
 "left": "Turns spoken advice into a price.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -1677,7 +1776,8 @@ window.CHARGE = {
 "left": "Adds up their own costs and time to get past the $1 per 1,000 stitches rule.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -1690,7 +1790,8 @@ window.CHARGE = {
 "left": "Sorts through members' replies.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -1703,7 +1804,8 @@ window.CHARGE = {
 "left": "Works their own costs through the written example and finds their row in the table.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -1716,7 +1818,8 @@ window.CHARGE = {
 "left": "Applies the per-stitch formula and setup fees by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -1729,7 +1832,8 @@ window.CHARGE = {
 "left": "Still has to set their own price; the page explains costs to buyers and promotes the shop's flat rate.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -1753,7 +1857,8 @@ window.CHARGE = {
 "left": "Turns spoken advice into a price.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -1766,7 +1871,8 @@ window.CHARGE = {
 "left": "Weighs strangers' opinions.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -1785,7 +1891,8 @@ window.CHARGE = {
 ],
 "outs": [
 "one artwork price per calculator"
-]
+],
+"hand": ""
 },
 {
 "pos": 4,
@@ -1798,7 +1905,8 @@ window.CHARGE = {
 "left": "Unknown.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -1811,7 +1919,8 @@ window.CHARGE = {
 "left": "Sorts through members' replies.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -1824,7 +1933,8 @@ window.CHARGE = {
 "left": "Unknown.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -1837,7 +1947,8 @@ window.CHARGE = {
 "left": "Weighs volunteers' answers.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -1850,7 +1961,8 @@ window.CHARGE = {
 "left": "Chooses their own hourly wage and runs the hours plus materials formula by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -1874,7 +1986,8 @@ window.CHARGE = {
 "left": "Weighs operators' per-square-foot opinions.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -1894,7 +2007,8 @@ window.CHARGE = {
 "labor, supplies and equipment lines, low and high",
 "total and cost per square foot",
 "notes on what is and is not included"
-]
+],
+"hand": ""
 },
 {
 "pos": 3,
@@ -1907,7 +2021,8 @@ window.CHARGE = {
 "left": "Turns spoken advice into a price.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -1920,7 +2035,8 @@ window.CHARGE = {
 "left": "Unknown.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -1933,7 +2049,8 @@ window.CHARGE = {
 "left": "Sorts through members' replies.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -1946,7 +2063,8 @@ window.CHARGE = {
 "left": "Translates one company's Seattle-area prices into their own market and costs.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -1959,7 +2077,8 @@ window.CHARGE = {
 "left": "Turns buyer-side per-square-foot ranges into their own price.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -1983,7 +2102,8 @@ window.CHARGE = {
 "left": "Which replies apply to their roof, region and costs.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -1996,7 +2116,8 @@ window.CHARGE = {
 "left": "Turn homeowner price ranges (about $1.25 to $3 per foot to install) into their own rate after costs.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -2009,7 +2130,8 @@ window.CHARGE = {
 "left": "Everything; the page sells the service to homeowners.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -2034,7 +2156,8 @@ window.CHARGE = {
 "range after discount",
 "amount saved",
 "estimate document preview listing items (download needs email)"
-]
+],
+"hand": ""
 },
 {
 "pos": 5,
@@ -2047,7 +2170,8 @@ window.CHARGE = {
 "left": "Everything.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -2060,7 +2184,8 @@ window.CHARGE = {
 "left": "Pull figures out of a video and fit them to their own jobs.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -2073,7 +2198,8 @@ window.CHARGE = {
 "left": "Whether what neighbors paid in one town covers their costs.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -2107,7 +2233,8 @@ window.CHARGE = {
 "whether it clears the target and by how much it falls short",
 "crew hours on site to install and take down",
 "what to change when short: raise rate, cut scope, bill travel"
-]
+],
+"hand": "buried"
 }
 ]
 },
@@ -2131,7 +2258,8 @@ window.CHARGE = {
 "left": "Everything.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -2144,7 +2272,8 @@ window.CHARGE = {
 "left": "Which strangers' rates fit their speed and market.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -2157,7 +2286,8 @@ window.CHARGE = {
 "left": "Whether marketplace averages ($34 an hour, $32 to $80 per item) leave them a living after travel and fees.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -2170,7 +2300,8 @@ window.CHARGE = {
 "left": "Pick per-piece or hourly and place themselves in a national range.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -2190,7 +2321,8 @@ window.CHARGE = {
 "line items with low and high cost: basic labor, job supplies, debris disposal, unused minimum labor",
 "total range",
 "average cost per item"
-]
+],
+"hand": ""
 },
 {
 "pos": 6,
@@ -2203,7 +2335,8 @@ window.CHARGE = {
 "left": "Whether a platform's per-item list prices suit an independent worker.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -2216,7 +2349,8 @@ window.CHARGE = {
 "left": "Weigh unverified replies against their own costs.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -2229,7 +2363,8 @@ window.CHARGE = {
 "left": "Take spoken figures and apply them to their own market.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -2253,7 +2388,8 @@ window.CHARGE = {
 "left": "Sort conflicting opinions into a price.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -2276,7 +2412,8 @@ window.CHARGE = {
 "estimated market price range",
 "estimated time",
 "the shop's own flat rate for comparison"
-]
+],
+"hand": ""
 },
 {
 "pos": 3,
@@ -2289,7 +2426,8 @@ window.CHARGE = {
 "left": "Everything past strangers' opinions.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -2302,7 +2440,8 @@ window.CHARGE = {
 "left": "Redo the static cost-plus-margin example with their own labor, supplies and overhead.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -2315,7 +2454,8 @@ window.CHARGE = {
 "left": "Turn method advice into numbers.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -2328,7 +2468,8 @@ window.CHARGE = {
 "left": "Run the hourly-target formula by hand; the page's own income table does not match its stated assumptions.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -2341,7 +2482,8 @@ window.CHARGE = {
 "left": "How a buyer's price range becomes their own rate.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -2365,7 +2507,8 @@ window.CHARGE = {
 "left": "Sort strangers' numbers into a price for their home sizes.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -2378,7 +2521,8 @@ window.CHARGE = {
 "left": "Find their row in tables by bedrooms, baths and square feet and add their costs.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -2391,7 +2535,8 @@ window.CHARGE = {
 "left": "Apply spoken averages to their own jobs.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -2404,7 +2549,8 @@ window.CHARGE = {
 "left": "Place themselves in buyer price ranges and check them against their costs.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -2417,7 +2563,8 @@ window.CHARGE = {
 "left": "Work the written minimum, hourly, flat and per-foot formulas by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -2430,7 +2577,8 @@ window.CHARGE = {
 "left": "Everything past strangers' replies.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -2457,7 +2605,8 @@ window.CHARGE = {
 "monthly total",
 "time on site in hours",
 "labor cost"
-]
+],
+"hand": "push"
 },
 {
 "pos": 8,
@@ -2470,7 +2619,8 @@ window.CHARGE = {
 "left": "Turn city hourly averages and a list of factors into a rate.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -2494,7 +2644,8 @@ window.CHARGE = {
 "left": "Sort strangers' rates into their own.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -2512,7 +2663,8 @@ window.CHARGE = {
 ],
 "outs": [
 "average rate for ZIP, region, state and nation"
-]
+],
+"hand": ""
 },
 {
 "pos": 3,
@@ -2525,7 +2677,8 @@ window.CHARGE = {
 "left": "Everything past strangers' replies.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -2538,7 +2691,8 @@ window.CHARGE = {
 "left": "Turn hourly starting rates into per-visit and per-night prices.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -2551,7 +2705,8 @@ window.CHARGE = {
 "left": "Everything.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -2574,7 +2729,8 @@ window.CHARGE = {
 "working: service baseline, market multiplier, extra-pet fee",
 "next steps text",
 "links to holiday rate calculator and contract template"
-]
+],
+"hand": "push"
 },
 {
 "pos": 7,
@@ -2587,7 +2743,8 @@ window.CHARGE = {
 "left": "Everything past strangers' answers.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -2600,7 +2757,8 @@ window.CHARGE = {
 "left": "Everything.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 9,
@@ -2613,7 +2771,8 @@ window.CHARGE = {
 "left": "Turn hourly starting rates into per-visit and per-night prices.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -2637,7 +2796,8 @@ window.CHARGE = {
 "left": "Weighs strangers' rates from other places and years against their own subject, area and experience.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -2650,7 +2810,8 @@ window.CHARGE = {
 "left": "Picks a rate from city and subject averages and decides how their experience moves it.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -2663,7 +2824,8 @@ window.CHARGE = {
 "left": "Reads a competitor's price list written for parents and translates it into a rate for themselves.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -2683,7 +2845,8 @@ window.CHARGE = {
 "outs": [
 "typical hourly range",
 "fee breakdown at the midpoint rate: tutor receives, service fee, card processing, parent is charged"
-]
+],
+"hand": ""
 },
 {
 "pos": 5,
@@ -2696,7 +2859,8 @@ window.CHARGE = {
 "left": "Applies rough hourly ranges and one yearly income example to their own schedule by hand.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -2709,7 +2873,8 @@ window.CHARGE = {
 "left": "Sorts through replies and decides which apply to them.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -2722,7 +2887,8 @@ window.CHARGE = {
 "left": "Turns spoken advice into a number of their own.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -2735,7 +2901,8 @@ window.CHARGE = {
 "left": "Finds their place in median and quartile tables by grade and subject.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -2759,7 +2926,8 @@ window.CHARGE = {
 "left": "Reads what clients say they would pay and guesses a price from that.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -2772,7 +2940,8 @@ window.CHARGE = {
 "left": "Weighs replies from other braiders in other markets.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -2785,7 +2954,8 @@ window.CHARGE = {
 "left": "Uses one salon's local client price ranges by size as a rough guide for their own market.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -2798,7 +2968,8 @@ window.CHARGE = {
 "left": "Turns spoken advice into prices for each size and length.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -2811,7 +2982,8 @@ window.CHARGE = {
 "left": "Everything; the page did not load.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -2824,7 +2996,8 @@ window.CHARGE = {
 "left": "Has only one broad full-head range and must price sizes and lengths alone.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -2837,7 +3010,8 @@ window.CHARGE = {
 "left": "Reconciles inconsistent client-side prices and works out a menu for themselves.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -2850,7 +3024,8 @@ window.CHARGE = {
 "left": "Picks a price from national ranges with two conflicting medians.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -2874,7 +3049,8 @@ window.CHARGE = {
 "left": "Compares other practitioners' fees and decides what fits their clients.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -2887,7 +3063,8 @@ window.CHARGE = {
 "left": "Turns one broad monthly range and client size bands into a fee for each client.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -2900,7 +3077,8 @@ window.CHARGE = {
 "left": "Turns spoken strategy into fees.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -2913,7 +3091,8 @@ window.CHARGE = {
 "left": "Runs the minimum-rate formula by hand with their own overhead, salary and hours.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -2926,7 +3105,8 @@ window.CHARGE = {
 "left": "Reverses buyer-side monthly prices and software tiers into what to charge.",
 "how": "read the HTML and script",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -2951,7 +3131,8 @@ window.CHARGE = {
 "estimated hours per month",
 "DIY cost at $150 an hour of owner time",
 "freelance bookkeeper cost at $45 an hour plus add-ons"
-]
+],
+"hand": ""
 },
 {
 "pos": 7,
@@ -2964,7 +3145,8 @@ window.CHARGE = {
 "left": "Places their clients in revenue and transaction bands from a buyer's table and sets fees.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -2988,7 +3170,8 @@ window.CHARGE = {
 "left": "Unknown; the page did not load.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 2,
@@ -3001,7 +3184,8 @@ window.CHARGE = {
 "left": "Decides which strangers' answers fit their house and town.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 3,
@@ -3014,7 +3198,8 @@ window.CHARGE = {
 "left": "Collects local listings and turns them into a price; no figures given.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -3027,7 +3212,8 @@ window.CHARGE = {
 "left": "Everything beyond whatever replies appear.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -3040,7 +3226,8 @@ window.CHARGE = {
 "left": "Decides between conflicting opinions such as splitting the mortgage or using market rate.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 6,
@@ -3053,7 +3240,8 @@ window.CHARGE = {
 "left": "Gathers comparable listings and does the pricing; the example numbers are invented.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 7,
@@ -3066,7 +3254,8 @@ window.CHARGE = {
 "left": "Adapts whole-home rules like the 1% rule to a single room in a house they live in.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 8,
@@ -3079,7 +3268,8 @@ window.CHARGE = {
 "left": "Narrows a wide national range using local listings they find themselves.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 9,
@@ -3092,7 +3282,8 @@ window.CHARGE = {
 "left": "Finds a rent figure on other sites; this page gives none.",
 "how": "read the page",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 }
 ]
 },
@@ -3124,7 +3315,8 @@ window.CHARGE = {
 ],
 "outs": [
 "retail postage prices for USPS services"
-]
+],
+"hand": ""
 },
 {
 "pos": 2,
@@ -3144,7 +3336,8 @@ window.CHARGE = {
 ],
 "outs": [
 "estimated retail rates for UPS services"
-]
+],
+"hand": ""
 },
 {
 "pos": 3,
@@ -3157,7 +3350,8 @@ window.CHARGE = {
 "left": "Chooses among free shipping, flat rate and pass-through from strangers' opinions.",
 "how": "not opened, scored by kind",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 4,
@@ -3170,7 +3364,8 @@ window.CHARGE = {
 "left": "Unknown; the page did not load.",
 "how": "would not load",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": ""
 },
 {
 "pos": 5,
@@ -3191,7 +3386,8 @@ window.CHARGE = {
 ],
 "outs": [
 "carrier rate estimates across USPS, UPS, FedEx, DHL, GlobalPost"
-]
+],
+"hand": ""
 },
 {
 "pos": 6,
@@ -3209,7 +3405,8 @@ window.CHARGE = {
 ],
 "outs": [
 "carrier rates side by side"
-]
+],
+"hand": ""
 },
 {
 "pos": 7,
@@ -3229,7 +3426,8 @@ window.CHARGE = {
 ],
 "outs": [
 "courier rate quotes, filterable by price and delivery time"
-]
+],
+"hand": ""
 }
 ]
 }
@@ -3280,7 +3478,9 @@ window.CHARGE = {
 "net after agent commission",
 "kill fee",
 "royalty tab: projected royalties, advance, when the advance earns out"
-]
+],
+"hand": "clean",
+"hand_note": "A heading, then the calculator, filled in, with a quote already showing. Nothing asked for. A cookie notice sits over the corner."
 },
 {
 "group": "creative",
@@ -3315,7 +3515,9 @@ window.CHARGE = {
 "why this rate: cost-based and market-based, the higher kept",
 "position in the market",
 "how the rate looks as an all-inclusive package versus tiered packages"
-]
+],
+"hand": "withholds",
+"hand_note": "Nothing works when the page opens. A large 'calculate my rate for free' button starts a five-step wizard that shows one step at a time, and the full result and packages are kept back for an email."
 },
 {
 "group": "creative",
@@ -3345,7 +3547,9 @@ window.CHARGE = {
 "per-video price",
 "brand-side check of a received quote against the estimate",
 "AI alternative plan price"
-]
+],
+"hand": "push",
+"hand_note": "A screen and a half down, filled in. The page ends in a push to the maker's video product."
 },
 {
 "group": "creative",
@@ -3371,7 +3575,9 @@ window.CHARGE = {
 "paid usage rights",
 "raw footage",
 "what the price includes"
-]
+],
+"hand": "push",
+"hand_note": "On screen at once, filled in, result showing. A 'start for free' button in the header."
 },
 {
 "group": "creative",
@@ -3397,7 +3603,9 @@ window.CHARGE = {
 "shooting cost",
 "editing cost",
 "profit"
-]
+],
+"hand": "push",
+"hand_note": "On screen at once, filled in, with two ad slots beside it."
 },
 {
 "group": "creative",
@@ -3431,7 +3639,9 @@ window.CHARGE = {
 "breakdown: expenses, income goal, taxes, buffer",
 "bar of the parts",
 "niche-specific note"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "creative",
@@ -3459,7 +3669,9 @@ window.CHARGE = {
 "profit",
 "tax",
 "final suggested price"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "creative",
@@ -3480,7 +3692,9 @@ window.CHARGE = {
 ],
 "outs": [
 "hourly rate"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "creative",
@@ -3500,7 +3714,9 @@ window.CHARGE = {
 ],
 "outs": [
 "effective hourly rate"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "creative",
@@ -3515,7 +3731,9 @@ window.CHARGE = {
 "ins": [],
 "outs": [
 "worked example counting files and pricing each kind of work"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "creative",
@@ -3535,7 +3753,9 @@ window.CHARGE = {
 "fixed estimate at $3,000 per week",
 "what is included",
 "typical agency range"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "creative",
@@ -3552,7 +3772,9 @@ window.CHARGE = {
 ],
 "outs": [
 "(preview only) CODB, effective hourly, package margins, mini-session day profit, 12-month forecast, upsell impact"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "creative",
@@ -3565,7 +3787,9 @@ window.CHARGE = {
 "left": "All the arithmetic; the promised calculator does not render.",
 "how": "read the HTML",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3604,7 +3828,9 @@ window.CHARGE = {
 "bars comparing the three methods with a warning if they differ by over 50 percent",
 "price per print and total edition value",
 "price list table for many sizes"
-]
+],
+"hand": "buried",
+"hand_note": "The calculator is a screen down and very good. A banner ad across the bottom and a floating video ad sat over it while it was used."
 },
 {
 "group": "goods",
@@ -3636,7 +3862,9 @@ window.CHARGE = {
 "outs": [
 "final price",
 "breakdown: filament, electricity, labor, machine and upkeep, other costs"
-]
+],
+"hand": "clean",
+"hand_note": "A short introduction, then the whole form, filled in. Nothing asked for."
 },
 {
 "group": "goods",
@@ -3665,7 +3893,9 @@ window.CHARGE = {
 "one-sale breakdown: listing fee, transaction fee, payment processing, cost, profit",
 "take-home per item (time pay plus profit)",
 "wholesale price by rule of thumb"
-]
+],
+"hand": "push",
+"hand_note": "On screen at once with an example filled in. Prompts to sign up for the paid Etsy tools around it."
 },
 {
 "group": "goods",
@@ -3691,7 +3921,9 @@ window.CHARGE = {
 "profit per unit",
 "ingredients, labor, overhead and total cost per unit",
 "revenue and profit per batch"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3725,7 +3957,9 @@ window.CHARGE = {
 "break-even time on the equipment",
 "itemized cost breakdown",
 "copy summary"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3752,7 +3986,9 @@ window.CHARGE = {
 "dozens per year",
 "cost per dozen",
 "break-even price per dozen"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3773,7 +4009,9 @@ window.CHARGE = {
 "outs": [
 "cost or price per cookie",
 "price per dozen"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3798,7 +4036,9 @@ window.CHARGE = {
 "material cost",
 "labor cost",
 "final price"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3819,7 +4059,9 @@ window.CHARGE = {
 "outs": [
 "artwork cost",
 "sale price"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3832,7 +4074,9 @@ window.CHARGE = {
 "left": "Weighing replies, and opening a tool that could not be loaded today.",
 "how": "read the page; sourdoughpricer.com refused the connection (TLS error), so the tool itself is unseen",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3845,7 +4089,9 @@ window.CHARGE = {
 "left": "Everything, unless they pay to join.",
 "how": "could not see inside",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3861,7 +4107,9 @@ window.CHARGE = {
 "outs": [
 "price grid by cookie size and basic, detailed or elaborate decoration",
 "per-dozen guideline"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3878,7 +4126,9 @@ window.CHARGE = {
 "sample 3-year budget for 10 hens",
 "cost per dozen 3.37 excluding labor",
 "about 361 labor hours not costed"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "goods",
@@ -3891,7 +4141,9 @@ window.CHARGE = {
 "left": "Everything until they hand over contact details.",
 "how": "could not see inside",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -3932,7 +4184,9 @@ window.CHARGE = {
 "production rate in sq ft per cleaner-hour and comparison to industry range",
 "time on site for a team on a sample home",
 "prices for first/one-time, deep, move-in/out, weekly, bi-weekly and every-4-weeks cleans (email gated)"
-]
+],
+"hand": "withholds",
+"hand_note": "One box at a time. The final price for each kind of clean is kept back for an email and a newsletter sign-up."
 },
 {
 "group": "jobs",
@@ -3967,7 +4221,9 @@ window.CHARGE = {
 "minimum average price per job at target margin",
 "scenario vs current monthly and yearly profit",
 "CSV export"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -3988,7 +4244,9 @@ window.CHARGE = {
 ],
 "outs": [
 "estimated job cost range"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4014,7 +4272,9 @@ window.CHARGE = {
 "edging length in linear feet",
 "pricing options with included services",
 "rough estimate to share"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4042,7 +4302,9 @@ window.CHARGE = {
 "estimated job cost low-high range",
 "after-discount range",
 "amount saved"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4067,7 +4329,9 @@ window.CHARGE = {
 "cost range",
 "bundle discount when two or more surfaces",
 "service minimum applied"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4088,7 +4352,9 @@ window.CHARGE = {
 "total",
 "cost per square foot",
 "minimum labor note"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4111,7 +4377,9 @@ window.CHARGE = {
 ],
 "outs": [
 "quote total built up line by line"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4135,7 +4403,9 @@ window.CHARGE = {
 "seasonal contract price",
 "gap between the two",
 "extras per visit and per season"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4160,7 +4430,9 @@ window.CHARGE = {
 ],
 "outs": [
 "full-season total with install, add-on, takedown and storage lines"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4185,7 +4457,9 @@ window.CHARGE = {
 "total cost",
 "mower area per hour",
 "mowing time"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4205,7 +4479,9 @@ window.CHARGE = {
 ],
 "outs": [
 "hourly rate"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4218,7 +4494,9 @@ window.CHARGE = {
 "left": "Everything, unless they hand over a phone number for sales calls.",
 "how": "could not see inside",
 "ins": [],
-"outs": []
+"outs": [],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4241,7 +4519,9 @@ window.CHARGE = {
 ],
 "outs": [
 "suggested price range (as described)"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "jobs",
@@ -4258,7 +4538,9 @@ window.CHARGE = {
 "per-visit prices by lot size",
 "per hour and per 1,000 sq ft rates",
 "worked hourly build-up from pay, overhead, fuel and office time"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4298,7 +4580,9 @@ window.CHARGE = {
 "suggested package tiers",
 "sensitivity at different margins",
 "warnings such as margin watch and duration opportunity"
-]
+],
+"hand": "withholds",
+"hand_note": "The calculator is an app embedded in the page. The full report is kept back for an email."
 },
 {
 "group": "care",
@@ -4325,7 +4609,9 @@ window.CHARGE = {
 "business profit",
 "take-home",
 "a running list of services"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4353,7 +4639,9 @@ window.CHARGE = {
 "cost breakdown",
 "business profit",
 "take-home"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4373,7 +4661,9 @@ window.CHARGE = {
 "outs": [
 "hourly Smart Rate from what Wyndy parents paid in the last year",
 "hourly, weekly and monthly cost"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4393,7 +4683,9 @@ window.CHARGE = {
 ],
 "outs": [
 "suggested pay hourly, weekly, monthly, yearly"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4411,7 +4703,9 @@ window.CHARGE = {
 ],
 "outs": [
 "average rate for the ZIP region, state and nation"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4434,7 +4728,9 @@ window.CHARGE = {
 "suggested monthly rate per client",
 "per-session equivalent",
 "monthly and annual revenue"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4458,7 +4754,9 @@ window.CHARGE = {
 "recommended rate with 20 percent buffer",
 "billable hours per week",
 "daily rate"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4477,7 +4775,9 @@ window.CHARGE = {
 ],
 "outs": [
 "hourly rate (or total, solved either way)"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4498,7 +4798,9 @@ window.CHARGE = {
 "suggested rate",
 "weekly income",
 "monthly income"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4514,7 +4816,9 @@ window.CHARGE = {
 "outs": [
 "cost factors to count",
 "industry benchmarks from a bookkeeper's webinar"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4529,7 +4833,9 @@ window.CHARGE = {
 "ins": [],
 "outs": [
 "price ranges by size and length"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4545,7 +4851,9 @@ window.CHARGE = {
 "outs": [
 "national average range, low and high cost",
 "factors: hours, guest count, cheek versus full face, travel"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "care",
@@ -4561,7 +4869,9 @@ window.CHARGE = {
 "outs": [
 "hourly ranges",
 "a prep time add-on rule"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4599,7 +4909,9 @@ window.CHARGE = {
 "where gross revenue goes: take-home, SE tax, income tax, expenses, buffer",
 "undercharging warning with annual shortfall vs current rate",
 "project quote: base cost, buffered hours, expenses, total, suggested deposit"
-]
+],
+"hand": "push",
+"hand_note": "A 'calculate my rate' button first, then the calculator on the same page, filled in. An email is asked for only for a PDF."
 },
 {
 "group": "rates",
@@ -4631,7 +4943,9 @@ window.CHARGE = {
 "first-month invoice",
 "annual fees as percent of client revenue against a 1-3% band",
 "line-item breakdown"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4656,7 +4970,9 @@ window.CHARGE = {
 "monthly take-home",
 "effective hourly",
 "deduction breakdown: SE tax, health, retirement"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4680,7 +4996,9 @@ window.CHARGE = {
 "recommended rate (+20%)",
 "billable hours per week",
 "daily rate"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4700,7 +5018,9 @@ window.CHARGE = {
 "recommended rate",
 "billable hours",
 "daily rate"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4723,7 +5043,9 @@ window.CHARGE = {
 "minimum viable rate",
 "effective hours per year",
 "projected annual revenue"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4745,7 +5067,9 @@ window.CHARGE = {
 "minimal hourly rate",
 "target annual income",
 "total annual work hours"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4763,7 +5087,9 @@ window.CHARGE = {
 ],
 "outs": [
 "hourly, daily, project rate (stated, not seen)"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4784,7 +5110,9 @@ window.CHARGE = {
 ],
 "outs": [
 "suggested monthly fee range"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4813,7 +5141,9 @@ window.CHARGE = {
 "base cost per appointment",
 "value of time per appointment",
 "minimum appointment fee"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4837,7 +5167,9 @@ window.CHARGE = {
 ],
 "outs": [
 "estimated total with act fees and service charges as separate lines"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4862,7 +5194,9 @@ window.CHARGE = {
 "trip cost",
 "cost per person",
 "CO2"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4882,7 +5216,9 @@ window.CHARGE = {
 ],
 "outs": [
 "one estimated monthly rent"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4906,7 +5242,9 @@ window.CHARGE = {
 ],
 "outs": [
 "monthly share table: basis, extras, rent, utilities, total, share"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4931,7 +5269,9 @@ window.CHARGE = {
 "single-fee table",
 "split-fee table",
 "subtotal needed for target payout"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4954,7 +5294,9 @@ window.CHARGE = {
 "best platform",
 "per-platform fees, fee percent, net profit, ROI for ten marketplaces",
 "fee structure breakdown"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4971,7 +5313,9 @@ window.CHARGE = {
 "per-mile ranges by vehicle",
 "per-stop rate",
 "cost-per-mile formula"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -4999,7 +5343,9 @@ window.CHARGE = {
 "loan needed",
 "monthly payment",
 "total monthly commitments"
-]
+],
+"hand": "",
+"hand_note": ""
 },
 {
 "group": "rates",
@@ -5028,7 +5374,9 @@ window.CHARGE = {
 "total cost of loan",
 "payoff date",
 "amortization tab"
-]
+],
+"hand": "",
+"hand_note": ""
 }
 ],
 "missing": {
@@ -6066,5 +6414,2053 @@ window.CHARGE = {
 "yard work",
 "zucchini",
 "zucchini bread"
+],
+"makers": [
+{
+"host": "absurd.design",
+"operator": "Diana Valeanu, Barcelona, Spain (no company named; terms governed by Spanish law)",
+"operator_kind": "solo maker",
+"paid_by": "paid membership for her hand-drawn illustration library, plus a print shop at shop.absurd.design",
+"started": "domain registered 2019-02-11, first archive capture 2019-03-02; the pricing calculator carries no date and its tools section was not in the sitemap (all sitemap lastmods 2026-05-06)",
+"tools_on_site": 2,
+"other_fronts": [
+"shop.absurd.design (prints)",
+"dianavaleanu.com (personal site)"
+],
+"fronts": "one field, many tools",
+"how_it_repeats": "Only two tools (illustration pricing calculator and SVG background generator) under /tools; both sit inside the same illustration-library site with its newsletter signup. Not a repeated template.",
+"build_signs": "Nuxt site; /tools pages are missing from the sitemap, which suggests a recent addition, but no builder sign seen",
+"evidence": [
+"https://absurd.design/about",
+"https://absurd.design/terms",
+"https://absurd.design/tools",
+"https://absurd.design/tools/illustration-pricing-calculator",
+"https://absurd.design/sitemap.xml",
+"rdap.verisign/rdap for absurd.design",
+"web.archive.org cdx absurd.design"
+],
+"confidence": "high"
+},
+{
+"host": "lawnly.com",
+"operator": "Lawnly Holdings, LLC (footer); no person or state named on the pages; testimonials from Arkansas and Tennessee lawn firms",
+"operator_kind": "small software company",
+"paid_by": "lawn care business software with an AI office assistant, $25 to $1,500 a month",
+"started": "domain registered 2011-04-29, first archive capture 2014-10-19 (earlier it was a homeowner lawn-job marketplace per third-party profiles); tools undated",
+"tools_on_site": 3,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Mowing price, bid estimator and crew capacity tools share one page shape: question headline, 'How this is worked out', 'What it assumes', a section pitching the matching Lawnly feature, FAQ, reading list. Only the lawn task and the feature pitched change.",
+"build_signs": "",
+"evidence": [
+"https://lawnly.com/",
+"https://lawnly.com/sitemap-pages.xml",
+"https://lawnly.com/tools/mowing-price-calculator",
+"https://lawnly.com/tools/bid-estimator",
+"https://lawnly.com/tools/crew-capacity-calculator",
+"https://lawnly.com/about",
+"rdap for lawnly.com"
+],
+"confidence": "medium"
+},
+{
+"host": "thenewfarmstand.com",
+"operator": "Farmstand ('The New Farmstand'), Tennessee; no entity or person named; terms governed by Tennessee law",
+"operator_kind": "small software company",
+"paid_by": "farm selling and management software with storefronts; free tier, transaction fee (3.1% at the top tier) through Stripe Connect",
+"started": "domain registered 2026-03-30; terms version 1 effective 2026-08-01; egg price calculator says updated September 2026",
+"tools_on_site": 51,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Every tool (eggs, honey, beef shares, hay, CSA shares, chicks) uses the same page: title, one-line promise, 'Free, no account, works on mobile, embeddable', 'Best for' line, inputs with helper notes, a result card, formula line, worked example, sources, FAQ, related tools, embed code, newsletter and 'Start free' pitch. The product, units and defaults change.",
+"build_signs": "Sitemap lastmods show 8 tools on 2026-08-06, 9 on 2026-09-04, then exactly one new tool per day from 2026-09-05 to 2026-10-15: a scheduled daily drip. Next.js.",
+"evidence": [
+"https://thenewfarmstand.com/about",
+"https://thenewfarmstand.com/legal/terms",
+"https://thenewfarmstand.com/sitemap.xml",
+"https://thenewfarmstand.com/tools/egg-price-calculator",
+"https://thenewfarmstand.com/tools/honey-price-calculator",
+"https://thenewfarmstand.com/tools/beef-share-price-calculator",
+"rdap for thenewfarmstand.com"
+],
+"confidence": "high"
+},
+{
+"host": "bakeprofit.com",
+"operator": "BakeProfit LLC (Wyoming per About page; terms governed by Indian law), founder Ajey Nagarkatti (App Store seller name), one-person team",
+"operator_kind": "solo maker",
+"paid_by": "home bakery software and iOS app: free tier, Pro $6.99 a month or $69 a year, paid through Polar",
+"started": "domain registered 2025-12-04; terms last updated 2026-03-01; first archive capture 2026-04-20; iOS app released 2026-11-12",
+"tools_on_site": 63,
+"other_fronts": [
+"Shrink: Compress Video iOS app (ajejey.github.io/shrink)",
+"GitHub ajejey hobby and client projects: tambolaonline.vercel.app, leftdiary.com, knitkart.in, mightygrains.in (not separately branded pricing tools)"
+],
+"fronts": "one field, many tools",
+"how_it_repeats": "One calculator per baked good (cookies, focaccia, macarons, bagels and 59 more), each with the same sections: calculator, BakeProfit pitch, 'What X actually sell for', 'How this price is worked out', three or four worked examples, market data, profit tips. The item name, examples and tips change.",
+"build_signs": "Sitemap lastmods: 104 pages in 2026-07 and 216 in 2026-12, with 172 blog posts; one template filled per item. Next.js.",
+"evidence": [
+"https://bakeprofit.com/about",
+"https://bakeprofit.com/terms",
+"https://bakeprofit.com/sitemap.xml",
+"https://bakeprofit.com/tools/chocolate-chip-cookie-pricing-calculator",
+"https://bakeprofit.com/tools/focaccia-pricing-calculator",
+"https://bakeprofit.com/tools/macaron-pricing-calculator",
+"https://itunes.apple.com/lookup?id=6825166857&entity=software",
+"https://api.github.com/users/ajejey/repos"
+],
+"confidence": "high"
+},
+{
+"host": "recipepricer.com",
+"operator": "Offshoot Labs, an independent software studio (contact ke@offshoot-labs.com); recipepricer.com loads its analytics from analytics.offshoot-labs.com, the same script the Offshoot product Stokka loads; About page says only 'I built RecipePricer'",
+"operator_kind": "solo maker",
+"paid_by": "one-time $19 upgrade (save recipes, pantry prices, export) through Lemon Squeezy",
+"started": "domain registered 2026-04-02 (older captures belong to a previous owner); privacy policy dated 2026-04-03",
+"tools_on_site": 10,
+"other_fronts": [
+"offshoot-labs.com (studio)",
+"stokka.offshoot-labs.com (Shopify inventory)",
+"shippulse.offshoot-labs.com (Shopify shipping checks)",
+"nextup.offshoot-labs.com (HubSpot lead routing)",
+"rulescope.offshoot-labs.com (Zendesk rule debugging)",
+"vocabseed.offshoot-labs.com (children's vocabulary)"
+],
+"fronts": "many brands in unrelated fields",
+"how_it_repeats": "Inside RecipePricer, cookie, BBQ and ice cream pages share one script: a 'what you think it costs' list beside a 'what it actually costs' list (ingredients, labor, packaging, overhead, platform fees) with the hidden cost highlighted, then cost drivers, 'Numbers to know', three tips, FAQ. Across the studio, each product is a narrow fix for one platform's gap; RecipePricer is not listed on the studio page and has its own brand.",
+"build_signs": "Astro site; shared self-hosted analytics domain across brands; studio domain registered 2025-09-08",
+"evidence": [
+"https://recipepricer.com/about/",
+"https://recipepricer.com/privacy/",
+"https://recipepricer.com/sitemap-0.xml",
+"https://recipepricer.com/cookie-pricing-calculator/",
+"https://recipepricer.com/bbq-cost-calculator/",
+"https://recipepricer.com/ice-cream-cost-calculator/",
+"https://offshoot-labs.com/",
+"https://offshoot-labs.com/terms",
+"https://stokka.offshoot-labs.com/"
+],
+"confidence": "medium"
+},
+{
+"host": "clockify.me",
+"operator": "CAKE.com Inc., Palo Alto, California",
+"operator_kind": "large company",
+"paid_by": "Clockify time-tracking subscriptions and the CAKE.com bundle (Pumble chat, Plaky projects)",
+"started": "first archive capture 2017-08-16; calculator undated",
+"tools_on_site": 13,
+"other_fronts": [
+"pumble.com",
+"plaky.com",
+"cake.com"
+],
+"fronts": "many trades, one product behind them",
+"how_it_repeats": "13 English calculators, most repeated in German and French; separately about 105 per-trade landing pages (agriculture-time-clock, cleaning-time-clock and so on) that all sell the same time tracker.",
+"build_signs": "1,752 URLs in the sitemap, many templated per trade and per language",
+"evidence": [
+"https://clockify.me/hourly-rate-calculator",
+"https://clockify.me/sitemap.xml",
+"https://cake.com/terms"
+],
+"confidence": "high"
+},
+{
+"host": "earnifyhub.com",
+"operator": "not found (no person, company or address on About, Terms or Privacy)",
+"operator_kind": "publisher paid by ads",
+"paid_by": "affiliate and referral links, labelled sponsored placements, an advertiser portal",
+"started": "domain registered 2025-06-01, first archive capture 2024-08-22 (earlier owner possible); terms dated 2026-02-08",
+"tools_on_site": 204,
+"other_fronts": [],
+"fronts": "one widget copied across many trades",
+"how_it_repeats": "Freelance video editing, copywriting and voice acting calculators are near-identical pages (about 60 KB each) with the same headings: tool, 'How it works', FAQ, 'More free calculators'. Only the trade name and defaults change. The same site also holds crypto, side-hustle and free-novel sections.",
+"build_signs": "Blog sitemap lastmods: 472 posts in 2026-01, 442 in 2026-02, 453 in 2026-03; 1,307 section pages and 495 'books' pages",
+"evidence": [
+"https://earnifyhub.com/calculators/",
+"https://earnifyhub.com/aboutus/",
+"https://earnifyhub.com/terms_of_use/",
+"https://earnifyhub.com/sitemap-blog.xml",
+"https://earnifyhub.com/calculators/freelance-video-editing-rate-calculator",
+"https://earnifyhub.com/calculators/freelance-copywriting-rate-calculator"
+],
+"confidence": "medium"
+},
+{
+"host": "getjobber.com",
+"operator": "Octopusapp Inc. d/b/a Jobber, Edmonton, Alberta, Canada",
+"operator_kind": "large company",
+"paid_by": "Jobber field-service software subscriptions",
+"started": "first archive capture 2011-09-26; tool undated",
+"tools_on_site": 20,
+"other_fronts": [],
+"fronts": "many trades, one product behind them",
+"how_it_repeats": "Free tools index groups calculators and templates by trade (HVAC, roofing, lawn care, house cleaning) plus general home-service tools; every one leads to the same Jobber trial.",
+"build_signs": "",
+"evidence": [
+"https://getjobber.com/free-tools/",
+"https://getjobber.com/terms-of-service/"
+],
+"confidence": "high"
+},
+{
+"host": "jkcmobilenotary.squarespace.com",
+"operator": "Jennifer Cooper, JKC Mobile Notary, Fresno, California area (per review link)",
+"operator_kind": "solo maker",
+"paid_by": "mobile notary and apostille services, plus notary coaching, courses and a membership",
+"started": "jkcmobilenotary.com registered 2020-09-03; blog post dated 2026-12-01 announces the business is closing",
+"tools_on_site": 4,
+"other_fronts": [
+"www.jkcmobilenotary.com (same Squarespace site)"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Squarespace; one worksheet among pricing-worksheet, calculator and time-audit worksheet pages built for her coaching members",
+"evidence": [
+"https://jkcmobilenotary.squarespace.com/min-fee-worksheet",
+"https://jkcmobilenotary.squarespace.com/sitemap.xml",
+"https://www.jkcmobilenotary.com/blog/jkc-mobile-notary-is-closing"
+],
+"confidence": "high"
+},
+{
+"host": "postcalc.usps.com",
+"operator": "United States Postal Service",
+"operator_kind": "large company",
+"paid_by": "postage sales",
+"started": "first archive capture 2009-02-14",
+"tools_on_site": 1,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "",
+"evidence": [
+"https://postcalc.usps.com/"
+],
+"confidence": "high"
+},
+{
+"host": "selfmadewebdesigner.com",
+"operator": "Chris Misterek (no company or location stated)",
+"operator_kind": "solo maker",
+"paid_by": "web design and Upwork courses, a freelance workshop, affiliate book links",
+"started": "domain registered 2019-07-23, first archive capture 2019-11-18; article dated 2024-12-25",
+"tools_on_site": 1,
+"other_fronts": [
+"YouTube @SelfMadeWebDesigner"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "WordPress; the calculator is embedded in a blog post",
+"evidence": [
+"https://selfmadewebdesigner.com/how-much-should-i-charge-for-a-website-design/",
+"https://selfmadewebdesigner.com/about/",
+"https://selfmadewebdesigner.com/page-sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "tunehustle.com",
+"operator": "Tune Hustle, Ontario, Canada; no person or entity named",
+"operator_kind": "solo maker",
+"paid_by": "Spanish-language digital templates (nail art menus, cost workbooks); accounts for saved business records; sponsorship enquiries",
+"started": "domain registered 2025-05-22; sitemap lastmods from 2026-07-09; terms updated 2026-11-13",
+"tools_on_site": 7,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Four service calculators (nails, lashes, brows and PMU, waxing) share a 'price and profit' pattern, plus income goal, startup cost and salon profit tools; each is copied into Spanish, French, Italian and Portuguese under translated slugs.",
+"build_signs": "Hand-written static HTML with dated cache-busting version strings (for example 20261116-store-nav-v1); Supabase for accounts",
+"evidence": [
+"https://www.tunehustle.com/",
+"https://www.tunehustle.com/sitemap.xml",
+"https://www.tunehustle.com/terms",
+"https://www.tunehustle.com/privacy",
+"https://www.tunehustle.com/shop/"
+],
+"confidence": "medium"
+},
+{
+"host": "heyned.com",
+"operator": "Hey Ned; articles by Cole Joseph, founder of Cole's Classroom (photography courses, San Diego); no entity named in the terms",
+"operator_kind": "small software company",
+"paid_by": "AI reply-drafting software for family portrait photographers (free account offered, paid plans not listed)",
+"started": "domain registered 2017-10-26; terms dated 2026-10-31; blog from 2026-11-28",
+"tools_on_site": 0,
+"other_fronts": [
+"colesclassroom.com (photography courses, same founder)"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "About 37 blog posts published 2026-11-28 to 2026-12-17 at 4 to 7 a day per sitemap lastmods; Next.js",
+"evidence": [
+"https://www.heyned.com/blog/how-much-to-charge-for-family-photos",
+"https://www.heyned.com/sitemap.xml",
+"https://www.heyned.com/terms",
+"https://www.colesclassroom.com/about/"
+],
+"confidence": "medium"
+},
+{
+"host": "brevl.co",
+"operator": "Arma Worldwide (terms and privacy; Delaware law); no person or address found",
+"operator_kind": "small software company",
+"paid_by": "home bakery shop, ordering and payments software, $20 a month, no commission",
+"started": "first archive capture 2026-05-13; terms dated 2026-10-12",
+"tools_on_site": 43,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Cookie and sourdough calculators share the same frame: 'What should you charge for a X', 'Start with one batch', 'Email me this X pricing sheet', community pitch, FAQ, then links to the next tools (order form, labels, orders needed). Item name changes.",
+"build_signs": "4,251 URLs in the sitemap, 4,006 of them blog posts, for a site first captured in May 2026; Astro 7.4",
+"evidence": [
+"https://www.brevl.co/",
+"https://www.brevl.co/about/",
+"https://www.brevl.co/terms/",
+"https://www.brevl.co/privacy/",
+"https://www.brevl.co/sitemap-0.xml",
+"https://www.brevl.co/tools/cookie-pricing-calculator/",
+"https://www.brevl.co/tools/sourdough-pricing-calculator/"
+],
+"confidence": "medium"
+},
+{
+"host": "joinbreasy.com",
+"operator": "Breasy Inc., Phoenix, Arizona",
+"operator_kind": "small software company",
+"paid_by": "managed property maintenance for property managers and rental owners, billed per job",
+"started": "domain registered 2023-08-11; article updated 2026-11-27",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "many trades, one product behind them",
+"how_it_repeats": "Cost articles and city pages repeat per service and per market (Tucson, Reno, Colorado Springs times handyman, cleaning, pressure washing, landscaping), all leading to one quote request.",
+"build_signs": "WordPress with BetterDocs; 208 knowledge pages, 113 of them with 2026-08 lastmods",
+"evidence": [
+"https://joinbreasy.com/knowledge/power-washing-driveway-cost/",
+"https://joinbreasy.com/page-sitemap.xml",
+"https://joinbreasy.com/docs-sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "tutorcruncher.com",
+"operator": "TutorCruncher Limited, company 08385970, London, United Kingdom",
+"operator_kind": "small software company",
+"paid_by": "tutoring agency management software subscriptions",
+"started": "incorporated 2013-02-04; domain registered 2013-01-29",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "",
+"evidence": [
+"https://tutorcruncher.com/blog/average-tutoring-rates",
+"https://tutorcruncher.com/sitemap.xml",
+"https://find-and-update.company-information.service.gov.uk/company/08385970"
+],
+"confidence": "high"
+},
+{
+"host": "artincontext.org",
+"operator": "Faessler Media GmbH, Duernten (Zuercher Oberland), Switzerland; owner-run web agency of Thomas Faessler and Martina Faessler-Knecht",
+"operator_kind": "publisher paid by ads",
+"paid_by": "ad-supported content sites; the owners also run a design and web agency",
+"started": "domain registered 1998-09-04 (may predate current owner); art pricing calculator page published 2026-10-17",
+"tools_on_site": 22,
+"other_fronts": [
+"acrylgiessen.com (acrylic pouring, German; footer says published by Faessler Media; has resin, pouring and colour scheme calculators)",
+"malen-lernen.org (painting, German; footer calls it a brand of Faessler Media; colour mixing and palette tools)",
+"woodhappen.com (woodworking; footer calls it a brand of Faessler Media)",
+"haustier-welt.de (pets; links to faesslermedia.ch)",
+"meerschweinchen-haltung.com (guinea pigs; footer credits Faessler Media for the build)",
+"faesslermedia.ch (the agency; portfolio also names artfilemagazine, Resin Expert, Fluid Painting, LoveOfHome, Bow Guide)"
+],
+"fronts": "many brands in unrelated fields",
+"how_it_repeats": "Every brand is a WordPress content site with the same footer line naming Faessler Media and a menu of small free tools loaded by one in-house plugin; the field and language change (English art, German acrylic pouring and painting, woodworking, pets) while the tool kind (calculator, generator) stays.",
+"build_signs": "Tool assets use the same id prefix across brands: fm-tool-art-pricing-calculator, fm-tool-print-size-calculator on artincontext.org and fm-tool-resin-calculator on acrylgiessen.com. On artincontext.org the art tools appear as 22 posts, with publish dates in Oct to Nov 2026 for the ones checked.",
+"evidence": [
+"https://artincontext.org/art-pricing-calculator/",
+"https://artincontext.org/print-size-calculator/",
+"https://artincontext.org/free-art-tools/",
+"https://artincontext.org/post-sitemap.xml",
+"https://faesslermedia.ch/",
+"https://acrylgiessen.com/",
+"https://acrylgiessen.com/resin-rechner/",
+"https://malen-lernen.org/",
+"https://woodhappen.com/",
+"https://meerschweinchen-haltung.com/"
+],
+"confidence": "high"
+},
+{
+"host": "nerdwallet.com",
+"operator": "NerdWallet, Inc., San Francisco, USA",
+"operator_kind": "large company",
+"paid_by": "referral fees from financial and business software products it reviews",
+"started": "bookkeeping pricing page published 2025-07-30, modified 2026-03-13",
+"tools_on_site": 33,
+"other_fronts": [],
+"fronts": "platform",
+"how_it_repeats": "Calculators sit under each product section (auto loans, banking, credit cards, savings) in one shared design; the finance topic and inputs change.",
+"build_signs": "",
+"evidence": [
+"https://nerdwallet.com/business/software/learn/bookkeeping-pricing",
+"https://www.nerdwallet.com/calculators"
+],
+"confidence": "high"
+},
+{
+"host": "thunderlightingsupply.com",
+"operator": "Thunder Lighting Supply, 162 Ocean Ave, Lindenhurst, New York, USA",
+"operator_kind": "supplier or shop",
+"paid_by": "wholesale holiday lighting products, trade accounts and installer training",
+"started": "domain registered 2024-02-04; pricing calculator page published 2026-09-08",
+"tools_on_site": 2,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "WooCommerce shop on WordPress; the calculator page states it is free with a trade account and shows wholesale cost against retail.",
+"evidence": [
+"https://thunderlightingsupply.com/christmas-light-installation-pricing/",
+"https://thunderlightingsupply.com/estimation-tool/",
+"https://thunderlightingsupply.com/sitemap_index.xml"
+],
+"confidence": "high"
+},
+{
+"host": "blog.prusa3d.com",
+"operator": "Prusa Research a.s., Prague, Czech Republic",
+"operator_kind": "large company",
+"paid_by": "3D printers, filament and parts",
+"started": "calculator introduced October 2020 (companion article dated 2020-10-13); earliest Wayback capture of this page 2022-04-07",
+"tools_on_site": 1,
+"other_fronts": [
+"prusa3d.com (shop)",
+"printables.com (model library)"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "The same calculator is republished in Czech, German, French, Spanish and Japanese under the same post number.",
+"build_signs": "",
+"evidence": [
+"https://blog.prusa3d.com/3d-printing-price-calculator_38905/",
+"https://blog.prusa3d.com/how-to-calculate-printing-costs_38650/"
+],
+"confidence": "high"
+},
+{
+"host": "thesoc.net",
+"operator": "BPPA Ltd, registered in England and Wales, company 03922894 (trades as The Societies of Photographers)",
+"operator_kind": "trade body",
+"paid_by": "photographer memberships, competitions, conventions and training",
+"started": "domain registered 2015-02-12; tool dates not found",
+"tools_on_site": 8,
+"other_fronts": [
+"swpp.co.uk (Society of Wedding and Portrait Photographers; the calculator page links to its join page)",
+"sinwp.com",
+"sicip.net",
+"sifgp.com",
+"simpp.net",
+"sisep.net",
+"sislp.com",
+"sittp.com",
+"thesocieties.net (convention and Professional Imagemaker magazine)"
+],
+"fronts": "one field, many tools",
+"how_it_repeats": "One photography body runs about ten society brands, each a niche of photography; the tools live only on thesoc.net and each ends with a link to join SWPP.",
+"build_signs": "Hand-written PHP pages with their own inline CSS each (one uses Roboto, the tools index uses Arial); no shared template or builder seen.",
+"evidence": [
+"https://thesoc.net/tools/wedding-photography-pricing-calculator.php",
+"https://thesoc.net/tools/",
+"https://thesoc.net/"
+],
+"confidence": "high"
+},
+{
+"host": "coldesi.com",
+"operator": "ColDesi Inc., Tampa, Florida, USA (family-owned; offices in Tampa, Clearwater and New Jersey per a 2019 press release)",
+"operator_kind": "supplier or shop",
+"paid_by": "DTF, embroidery and UV printers and their consumables",
+"started": "earliest Wayback capture of the calculator page 2026-04-12",
+"tools_on_site": 1,
+"other_fronts": [
+"Compress UV Printers (named a ColDesi brand in 2019)",
+"Mesa Supplies, Fort Worth (acquired 2022)"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Calculator offers a preset ColDesi example and an equipment payback section that leads to buy-a-printer buttons.",
+"evidence": [
+"https://coldesi.com/dtf-printing/dtf-print-cost-roi-calculator-free/",
+"https://prnewswire.com/news-releases/coldesi-inc-announces-custom-t-shirt-business-equipment-open-house-300908083.html",
+"https://coldesi.com/2022/03/coldesi-mesa-supplies/"
+],
+"confidence": "medium"
+},
+{
+"host": "easyship.com",
+"operator": "Easyship Inc. (an older notice on the page names Easyship Fulfillment Services Ltd)",
+"operator_kind": "small software company",
+"paid_by": "shipping software and discounted carrier labels",
+"started": "not found for this page",
+"tools_on_site": 1,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "The calculator URL carries a route (usa-to-usa), so one calculator is served under many origin and destination addresses.",
+"build_signs": "",
+"evidence": [
+"https://easyship.com/shipping-rate-calculator/usa-to-usa"
+],
+"confidence": "medium"
+},
+{
+"host": "goshippo.com",
+"operator": "Shippo, San Francisco, USA",
+"operator_kind": "small software company",
+"paid_by": "shipping label software",
+"started": "earliest Wayback capture of the calculator 2019-10-22",
+"tools_on_site": 3,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "One rate calculator repeated per carrier (general, UPS, USPS).",
+"build_signs": "",
+"evidence": [
+"https://goshippo.com/shipping-calculator",
+"https://goshippo.com/ups-shipping-calculator",
+"https://goshippo.com/usps-shipping-calculator"
+],
+"confidence": "medium"
+},
+{
+"host": "junehomes.com",
+"operator": "June Homes US, Inc. (California DRE 02161034)",
+"operator_kind": "large company",
+"paid_by": "furnished room and apartment rentals",
+"started": "this calculator post dated 2025-03-21; earliest rent calculator post on the blog 2023-05-16",
+"tools_on_site": 14,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Rent calculators are blog posts on one WordPress template, each a variation (prorated, room, hourly pay, NYC, Boston, buy versus rent), mostly published in 2025.",
+"build_signs": "",
+"evidence": [
+"https://junehomes.com/blog/?p=20477",
+"https://junehomes.com/blog/?s=calculator"
+],
+"confidence": "high"
+},
+{
+"host": "printpal.io",
+"operator": "Atlas Rodin LLC, 400 W Deming Place, Chicago, Illinois, USA; founder and CEO Peter Lebiedzinski",
+"operator_kind": "small software company",
+"paid_by": "AI image-to-3D and text-to-3D model generation subscriptions, plus an API",
+"started": "domain registered 2021-04-07; tools suite announced 2026-03-16",
+"tools_on_site": 53,
+"other_fronts": [
+"printwatch.printpal.io",
+"blog.printpal.io"
+],
+"fronts": "one field, many tools",
+"how_it_repeats": "Dozens of free 3D-printing utilities (calibration calculators, cost calculators, generators, viewers) share one nav and the call to try the paid AI generator; the subject changes per tool.",
+"build_signs": "Page source carries a Creative Tim template licence notice; sitemaps also hold 44 model-tool pages and 21 guides.",
+"evidence": [
+"https://printpal.io/tools/3d-print-cost-calculator",
+"https://printpal.io/terms",
+"https://printpal.io/sitemap-pages.xml",
+"https://3dprintingindustry.com/news/printpal-launches-browser-based-tool-suite-249934/"
+],
+"confidence": "high"
+},
+{
+"host": "shipstation.com",
+"operator": "ShipStation, owned by Auctane (owned by Thoma Bravo)",
+"operator_kind": "large company",
+"paid_by": "shipping software subscriptions and labels",
+"started": "earliest Wayback capture of the calculator 2026-05-04",
+"tools_on_site": 1,
+"other_fronts": [
+"Stamps.com",
+"ShippingEasy",
+"Packlink",
+"Metapack",
+"Endicia",
+"ShipWorks"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "",
+"evidence": [
+"https://shipstation.com/fulfillment/shipping/shipping-rates-calculator/",
+"https://thomabravo.com/press-releases/auctane-acquires-leading-european-shipping-platform-packlink"
+],
+"confidence": "medium"
+},
+{
+"host": "tutortab.net",
+"operator": "Joshua Wetzel, Jawetzel LLC, Prairieville, Louisiana, USA (footer links to jawetzel.com; terms use Louisiana law)",
+"operator_kind": "solo maker",
+"paid_by": "TutorTab, scheduling, invoicing and Stripe Connect payments software for independent tutors",
+"started": "domain registered 2026-03-16; sitemap dates from 2026-03-01 to 2026-05-11",
+"tools_on_site": 1,
+"other_fronts": [
+"trainertab.net (the same engine relabelled for personal trainers; domain registered 2026-03-18)",
+"jawetzel.com (consulting site with embroidery and image-to-SVG tools)",
+"Weekend Plant (gardening content site, listed as his case study)",
+"CookJunkie (recipe site migration, listed as his case study)"
+],
+"fronts": "many trades, one product behind them",
+"how_it_repeats": "One booking and billing engine is sold under a separate brand per trade (tutors, trainers); each brand carries rate guides, competitor comparison pages and feature pages aimed at that trade.",
+"build_signs": "Next.js site; two trade brands registered two days apart in March 2026.",
+"evidence": [
+"https://tutortab.net/guides/how-much-to-charge-for-tutoring",
+"https://tutortab.net/sitemap.xml",
+"https://tutortab.net/terms",
+"https://jawetzel.com",
+"https://jawetzel.com/tools",
+"https://trainertab.net/"
+],
+"confidence": "high"
+},
+{
+"host": "resources.review42.com",
+"operator": "not found (site signs only as Review42; contact listings@review42.com)",
+"operator_kind": "publisher paid by ads",
+"paid_by": "affiliate commissions on reviewed products",
+"started": "review42.com registered 2019-08-05; logo pricing guide dated 2026-07-18",
+"tools_on_site": 0,
+"other_fronts": [
+"ai.review42.com",
+"business.review42.com",
+"education.review42.com",
+"finance.review42.com",
+"hosting.review42.com",
+"proxy.review42.com",
+"security.review42.com",
+"software.review42.com",
+"trading.review42.com"
+],
+"fronts": "platform",
+"how_it_repeats": "One brand split into subdomains by unrelated field (proxies, trading, hosting, education); the resources subdomain holds about 134 statistics and cost articles, including gambling topics.",
+"build_signs": "Astro build; 134 URLs in the resources sitemap.",
+"evidence": [
+"https://resources.review42.com/how-much-to-charge-for-logo-design/",
+"https://resources.review42.com/sitemap.xml",
+"https://review42.com/about-us/",
+"https://review42.com/terms-of-use/"
+],
+"confidence": "medium"
+},
+{
+"host": "certifiedsourdough.com",
+"operator": "Certified Sourdough Academy, says Chicago, Illinois; names founder Elias Fournier, who could not be found anywhere else",
+"operator_kind": "unknown",
+"paid_by": "sourdough courses and certificates, a Shopify store, payment by PayPal, CashApp or Venmo",
+"started": "domain registered 2026-03-03, although the About page claims founding in 2021",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Built with Readdy.ai: page loads the readdy.ai analytics script with a project id, and the social image is an AI image served from public.readdy.ai/ai/img_res. 104 blog posts in the sitemap; claims 12,000+ bakers on a domain about nine months old.",
+"evidence": [
+"https://certifiedsourdough.com/blog/how-to-price-sourdough-bread",
+"https://certifiedsourdough.com/about",
+"https://certifiedsourdough.com/sitemap.xml"
+],
+"confidence": "medium"
+},
+{
+"host": "myhairsalons.com",
+"operator": "Zoca Technologies, 360 S Baywood Ave, San Jose, California, USA",
+"operator_kind": "small software company",
+"paid_by": "Zoca's AI marketing subscription for salons; listed salons run on Zoca",
+"started": "domain re-registered 2026-03-23 (an unrelated site used the name in 2008); braids price list dated 2026-10-20",
+"tools_on_site": 9,
+"other_fronts": [
+"zoca.com",
+"per-salon sites on zoca.com subdomains (for example giorgio-salon-llc.zoca.com)"
+],
+"fronts": "one field, many tools",
+"how_it_repeats": "A salon directory for Houston with city pages starting in Los Angeles and Atlanta; price lists, best-of pages and tools all link listed salons to their Zoca-hosted sites.",
+"build_signs": "Next.js; sitemap holds 2,935 URLs, 2,594 of them blog posts, and 1,689 share the lastmod date 2026-11-21. Tools include an AI crawler audit and an ask-AI page.",
+"evidence": [
+"https://myhairsalons.com/blog/knotless-braids-price-list/",
+"https://myhairsalons.com/about/",
+"https://myhairsalons.com/sitemap.xml",
+"https://myhairsalons.com/tools/cost-calculator/"
+],
+"confidence": "high"
+},
+{
+"host": "we.inc",
+"operator": "We.Inc, 9887 Whalley Blvd, Surrey, British Columbia, Canada",
+"operator_kind": "small software company",
+"paid_by": "AI website builder plans ($20 to $99 a month) and a white-label reseller platform",
+"started": "domain registered 2025-07-10; website pricing post dated 2026-09-18",
+"tools_on_site": 332,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Page types repeat by template (pricing guides for each rival builder, compare, alternatives, best-of, tools such as an agency pricing calculator) and every set is copied into 18 languages.",
+"build_signs": "Sitemap index lists per-language sitemaps for 18 locales; the English set alone has 332 tool URLs, 693 guides, 277 posts and 60 pricing guides, with 70 to 78 pages sharing single lastmod dates (2026-10-08, 2026-11-06, 2026-11-09).",
+"evidence": [
+"https://we.inc/blog/how-much-to-charge-for-a-website",
+"https://we.inc/",
+"https://we.inc/sitemap.xml",
+"https://we.inc/sitemap-en-tools.xml",
+"https://we.inc/sitemap-en-pricing-guides.xml"
+],
+"confidence": "high"
+},
+{
+"host": "bankrate.com",
+"operator": "Bankrate, LLC, a Red Ventures company (Red Ventures, Fort Mill, South Carolina, US)",
+"operator_kind": "large company",
+"paid_by": "affiliate and lead fees from banks, lenders and card issuers it compares",
+"started": "domain registered 1995-03-06",
+"tools_on_site": 39,
+"other_fronts": [
+"The Points Guy (thepointsguy.com)",
+"Lonely Planet (lonelyplanet.com)",
+"Allconnect (allconnect.com)",
+"Sage Home Loans Corporation",
+"RV EDU and RV Home units, all listed as the Red Ventures portfolio on redventures.com"
+],
+"fronts": "one field, many tools",
+"how_it_repeats": "Bankrate itself stays in personal finance: about 39 calculators linked from /calculators/, each a finance formula beside rate tables and partner offers. The owner runs separately branded sites in travel and home services, but each is a full publisher in its own right, not a cloned tool.",
+"build_signs": "",
+"evidence": [
+"https://www.bankrate.com/mortgages/mortgage-calculator/",
+"https://www.bankrate.com/calculators/",
+"https://www.redventures.com/",
+"whois bankrate.com"
+],
+"confidence": "high"
+},
+{
+"host": "nuzzo.pet",
+"operator": "Wag Technologies LLC, d/b/a Nuzzo (place not stated on site); no link to Wag Labs, Inc. (Wag! dog walking) found",
+"operator_kind": "small software company",
+"paid_by": "subscription scheduling and invoicing software for dog walkers, pet sitters, groomers and boarders",
+"started": "not found for the domain; site footer and terms dated 2026",
+"tools_on_site": 6,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Six calculators under /tools/ (sitter rates, holiday rates, grooming prices, revenue, startup cost, clients to go full time). Each has the same outline: inputs under 'Your situation' or 'Your business', a US rates table, a 'how we calculate' section, a questions block, then a push to turn prices into a Nuzzo booking page. The trade service and defaults change.",
+"build_signs": "Next.js site with 130 sitemap URLs, many of them SEO pages per pet trade (dog-walking-software, cat-sitting-software, grooming) and competitor pages under /vs/.",
+"evidence": [
+"https://nuzzo.pet/legal/terms",
+"https://nuzzo.pet/sitemap.xml",
+"https://nuzzo.pet/tools/pet-sitting-pricing-calculator",
+"https://nuzzo.pet/tools/dog-grooming-price-calculator",
+"https://www.capterra.co.uk/software/1246885/Nuzzo"
+],
+"confidence": "medium"
+},
+{
+"host": "3dmakerengineering.com",
+"operator": "3DMaker Engineering, Evansville, Indiana, US (no people named)",
+"operator_kind": "supplier or shop",
+"paid_by": "sells 3D printer build plates, filament, nozzles and accessories",
+"started": "domain registered 2019-08-21; pricing article published 2025-08-19, updated 2026-02-26",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Shopify store; the pricing page is a blog article with no calculator.",
+"evidence": [
+"https://3dmakerengineering.com/blogs/3d-printing/how-to-price-3d-prints",
+"https://www.3dmakerengineering.com/pages/about",
+"whois 3dmakerengineering.com"
+],
+"confidence": "medium"
+},
+{
+"host": "fotostudio.io",
+"operator": "Medano sprl, Belgium (domain registrant); brand Fotostudio",
+"operator_kind": "small software company",
+"paid_by": "subscription CRM, booking, contracts, galleries and invoicing for photographers",
+"started": "domain registered 2018-03-28; site states founded 2018",
+"tools_on_site": 1,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "One photography price calculator, translated per language (for example /nl/fotograaf-prijscalculator); the sitemap holds 960 URLs mostly as the same pages in several languages.",
+"build_signs": "",
+"evidence": [
+"https://fotostudio.io/en/photography-price-calculator",
+"https://www.fotostudio.io/en",
+"https://www.fotostudio.io/sitemap.xml",
+"whois fotostudio.io"
+],
+"confidence": "medium"
+},
+{
+"host": "zebracat.ai",
+"operator": "Zebracat AI UG (haftungsbeschraenkt), c/o Merantix AI Campus, Berlin, Germany; represented by Michael Baumgartner and Mohammadreza Zolfaghari",
+"operator_kind": "small software company",
+"paid_by": "subscription AI video generator",
+"started": "domain registered 2021-08-05; UGC calculator page dated 2026-12-01",
+"tools_on_site": 73,
+"other_fronts": [],
+"fronts": "many trades, one product behind them",
+"how_it_repeats": "73 English calculators under /calculator/ (ad metrics, best time to post per network, engagement rate per network, UGC and influencer rates) plus 121 /tools/ generators. Each calculator uses one outline: quick answer, how to use, how it is calculated, sources and assumptions, three worked examples, a pitch to make the video in Zebracat, FAQ, related calculators. Topic and network name change.",
+"build_signs": "Fixed section outline repeated word for word across calculators; per-network clones (engagement rate for TikTok, Instagram, LinkedIn, X, YouTube, Facebook); 667 sitemap URLs including locale copies (/de/).",
+"evidence": [
+"https://www.zebracat.ai/calculator/ugc-rate-calculator",
+"https://www.zebracat.ai/calculator/influencer-rate-card",
+"https://www.zebracat.ai/imprint",
+"https://www.zebracat.ai/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "constructlytools.com",
+"operator": "not found; pages signed by an author named Prakash (author slug built from a prakashwebgroup Gmail address); whois privacy",
+"operator_kind": "publisher paid by ads",
+"paid_by": "display ads (AdSense code on calculator pages, AdSense named in privacy policy)",
+"started": "domain registered 2026-02-22; first pages 2026-02-23",
+"tools_on_site": 113,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "113 home and construction calculators plus 19 city cost guides (concrete slab cost in Phoenix, Houston and so on). Each cost calculator uses the same headings: understanding the inputs, three real world examples, cost data tables (2026), hidden costs, common mistakes, how it works, FAQ, author box. The project type changes.",
+"build_signs": "WordPress with Elementor; 61 of the sitemap's pages share the lastmod date 2026-08-04 and 17 share 2026-09-28; identical heading templates across calculators; city guides cloned from one page.",
+"evidence": [
+"https://constructlytools.com/cost-estimators/pressure-washing-cost-calculator/",
+"https://constructlytools.com/cost-estimators/deck-cost-calculator/",
+"https://constructlytools.com/page-sitemap.xml",
+"https://constructlytools.com/about-us/",
+"https://constructlytools.com/privacy-policy/",
+"whois constructlytools.com"
+],
+"confidence": "medium"
+},
+{
+"host": "ebaqdesign.com",
+"operator": "Ebaqdesign LLC, New York; Arek Dvornechuck, art director in Brooklyn",
+"operator_kind": "agency",
+"paid_by": "branding and website design work at a published flat weekly rate",
+"started": "domain registered 2007-11-28",
+"tools_on_site": 7,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Seven branding tools under /tools/ (cost calculator, creative brief, brand grader, archetype quiz, tagline and name generators, templates); each ends in booking a call or the next tool. The cost calculator prices only this studio's own rate against a typical agency range.",
+"build_signs": "Each tool also served as a .md copy (for example /tools/design-cost-calculator.md), a sign of pages written for AI readers.",
+"evidence": [
+"https://www.ebaqdesign.com/tools/logo-design-cost-calculator",
+"https://www.ebaqdesign.com/about",
+"https://www.ebaqdesign.com/sitemap.xml",
+"whois ebaqdesign.com"
+],
+"confidence": "high"
+},
+{
+"host": "hickmandesign.co.uk",
+"operator": "Hickman Design, UK; Luke Hickman, printmaker",
+"operator_kind": "supplier or shop",
+"paid_by": "sells printmaking supplies and registration tools it makes, with trade and wholesale",
+"started": "site states founded 2017",
+"tools_on_site": 2,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Two pricing calculators (art prints, T-shirts) beside printmaking guides and a glossary; both serve the same supply shop.",
+"build_signs": "WordPress with WPBakery.",
+"evidence": [
+"https://hickmandesign.co.uk/resources/art-pricing-calculator",
+"https://hickmandesign.co.uk/about/",
+"https://hickmandesign.co.uk/sitemap.xml"
+],
+"confidence": "medium"
+},
+{
+"host": "landlordstudio.com",
+"operator": "Landlord Studio; co-founders Charles Chan and Logan Ransley (place not confirmed on pages read)",
+"operator_kind": "small software company",
+"paid_by": "subscription property management app for independent landlords",
+"started": "domain registered 2015-11-10",
+"tools_on_site": 22,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "22 rental calculators under /calculators/ (cap rate, DSCR, prorate, rent split, late fees, depreciation), several with UK copies; each is a short form leading to the app signup.",
+"build_signs": "",
+"evidence": [
+"https://www.landlordstudio.com/calculators/rent-split-calculator",
+"https://www.landlordstudio.com/about",
+"https://www.landlordstudio.com/sitemap.xml",
+"whois landlordstudio.com"
+],
+"confidence": "high"
+},
+{
+"host": "pulse.xenett.com",
+"operator": "Xenett; co-founders Nihir Shah, Hardik Mehta, Vishal Shah (place not stated on pages read)",
+"operator_kind": "small software company",
+"paid_by": "software for accounting firms (month-end close, review)",
+"started": "domain registered 2021-04-29; calculator post dated 2026-08-10",
+"tools_on_site": 1,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Webflow blog subdomain with 51 URLs.",
+"evidence": [
+"https://pulse.xenett.com/blog/bookkeeping-pricing-calculator",
+"https://www.xenett.com/about-us",
+"https://pulse.xenett.com/sitemap.xml"
+],
+"confidence": "medium"
+},
+{
+"host": "snsautosupply.com",
+"operator": "SNS Auto Supply, West Fargo, North Dakota, US; started by Shane and Seth in 2021",
+"operator_kind": "supplier or shop",
+"paid_by": "sells car detailing supplies",
+"started": "domain registered 2020-12-31; business states 2021",
+"tools_on_site": 2,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Two Shopify pages: a detail shop business calculator and a dilution calculator, both for the shop's detailing customers.",
+"build_signs": "",
+"evidence": [
+"https://snsautosupply.com/pages/detailing-business-calculator",
+"https://snsautosupply.com/pages/about-sns",
+"whois snsautosupply.com"
+],
+"confidence": "medium"
+},
+{
+"host": "voolist.com",
+"operator": "Voolist; Shopify lists developer address Sonnenstrasse 21, Duesseldorf, Germany; no person or entity named",
+"operator_kind": "small software company",
+"paid_by": "subscription cross-listing and inventory sync for resellers",
+"started": "domain registered 2024-01-12; Shopify app launched 2025-01-17",
+"tools_on_site": 19,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "19 tools under /tools/, mostly one fee calculator per marketplace (eBay, Depop, Etsy, Poshmark, Mercari, Vinted, Grailed, Whatnot and more). Each has identical headings: 'Your Sale', how fees work, fees at common prices, the same $50 sale on other platforms, questions, a cross-listing pitch. Only the marketplace name and fee rules change.",
+"build_signs": "Per-marketplace clones with word for word headings.",
+"evidence": [
+"https://www.voolist.com/tools/fee-calculator",
+"https://www.voolist.com/tools/ebay-fee-calculator",
+"https://www.voolist.com/tools/depop-fee-calculator",
+"https://www.voolist.com/sitemap.xml",
+"https://apps.shopify.com/voolist"
+],
+"confidence": "medium"
+},
+{
+"host": "1dsmgmt.com",
+"operator": "1DS Management LLC, part of the 1DS Collective (co-founders John Hyland and Sam Parham per a Qwoted profile)",
+"operator_kind": "agency",
+"paid_by": "talent management for creators and brand deals",
+"started": "domain registered 2019-06-07; UGC article dated 2026-09-25",
+"tools_on_site": 0,
+"other_fronts": [
+"1DS Collective (1dscollective.com), digital marketing firm"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Vite single page app on Sanity CMS; 64 blog URLs in the sitemap.",
+"evidence": [
+"https://1dsmgmt.com/blog/how-much-to-charge-for-ugc",
+"https://1dsmgmt.com/terms",
+"https://1dsmgmt.com/about",
+"https://app.qwoted.com/sources/john-hyland"
+],
+"confidence": "medium"
+},
+{
+"host": "detailpilot.com",
+"operator": "not found (brand DetailPilot, contact@detailpilot.com)",
+"operator_kind": "small software company",
+"paid_by": "booking and business software for car detailers, plans from about $29 a month",
+"started": "domain registered 2025-04-07",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Vite React app; resources sitemap of 64 URLs is mostly competitor pages (Urable, Jobber, OrbisX alternatives) copied into French, Spanish and German.",
+"evidence": [
+"https://detailpilot.com/resources/car-detailing-pricing-guide",
+"https://detailpilot.com/sitemaps/resources",
+"https://alternativeto.net/software/detailpilot/about/",
+"whois detailpilot.com"
+],
+"confidence": "low"
+},
+{
+"host": "pocketbaker.com",
+"operator": "Pocket Baker; author Jun Martin, pastry chef (place not stated)",
+"operator_kind": "publisher paid by ads",
+"paid_by": "Amazon affiliate links",
+"started": "domain registered 2024-05-31; cookie article dated 2026-03-08",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "WordPress; 41 of 72 posts last modified in 2026-08 and 29 in 2026-11 and 2026-12.",
+"evidence": [
+"https://pocketbaker.com/2026/03/07/price-homemade-cookies/",
+"https://pocketbaker.com/about",
+"https://pocketbaker.com/post-sitemap.xml"
+],
+"confidence": "medium"
+},
+{
+"host": "wwofwa.com",
+"operator": "Headwaters ProWash, LLC DBA WindowWorks, Snoqualmie Valley and Eastside, Washington, US",
+"operator_kind": "supplier or shop",
+"paid_by": "local exterior cleaning, pressure washing and holiday lighting services",
+"started": "domain registered 2021-02-16; owner states he bought WindowWorks in 2023",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Next.js site with 362 sitemap URLs including service area pages.",
+"evidence": [
+"https://wwofwa.com/blog/driveway-pressure-washing-cost",
+"https://wwofwa.com/about",
+"https://wwofwa.com/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "chargewhat.app",
+"operator": "not found; an unnamed first-person author ('So I built one'), no entity or place on About, Terms or Privacy",
+"operator_kind": "solo maker",
+"paid_by": "nothing visible; no ads, no signup, no product. Google Site Kit and Tag Manager only",
+"started": "2026-05-24 (homepage datePublished and Privacy 'Last updated' date); first Wayback capture 2026-07-16",
+"tools_on_site": 2,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "One calculator in a US (50 states) and a UK version, plus about ten guide posts per role (copywriter, video editor, photographer, social media manager) that point back to it.",
+"build_signs": "WordPress with the Astra theme and WPForms Lite; all 13 sitemap pages are guides around one tool. About page states it was built because other calculators hid results behind an email gate.",
+"evidence": [
+"https://chargewhat.app/",
+"https://chargewhat.app/about/",
+"https://chargewhat.app/privacy-policy/",
+"https://chargewhat.app/terms-of-service/",
+"https://chargewhat.app/post-sitemap.xml",
+"https://chargewhat.app/page-sitemap.xml"
+],
+"confidence": "medium"
+},
+{
+"host": "peak-bk.github.io",
+"operator": "Madison, owner of Peak Bookkeeping (Utah State accounting graduate per About); place not stated",
+"operator_kind": "solo maker",
+"paid_by": "monthly bookkeeping packages, about $149 to $1,499 a month, plus cleanup and setup projects",
+"started": "GitHub account and repo created 2026-05-06; last push 2026-09-28",
+"tools_on_site": 1,
+"other_fronts": [
+"https://www.peak-bk.com (her Squarespace business site, which links a Calculator page)"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "A single static page; all 19 commits are 'Add files via upload' through the GitHub web interface. Unfilled template text on the page such as a sentence with a missing selected name.",
+"evidence": [
+"https://peak-bk.github.io/peak-bk-calculator/",
+"https://api.github.com/users/peak-bk",
+"https://api.github.com/repos/peak-bk/peak-bk-calculator/commits",
+"https://www.peak-bk.com/about"
+],
+"confidence": "high"
+},
+{
+"host": "3dprintforce.com",
+"operator": "3D PrintForce LLC, run by one person named Sam who runs his own print farm; Terms governed by Wisconsin law",
+"operator_kind": "solo maker",
+"paid_by": "subscription software for people who sell 3D prints (orders, queue, Etsy and Shopify links)",
+"started": "changelog begins 2025-03-10; Terms last updated 2026-05-11",
+"tools_on_site": 5,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Free pricing calculators (print cost, filament cost per gram, cost per hour, multi-color, selling price) each lead into the paid shop software; same trade, different cost angle per page.",
+"build_signs": "Next.js on Vercel with Railway and Supabase named in Terms. Footer says 'Built by a real human named Sam'.",
+"evidence": [
+"https://3dprintforce.com/sam",
+"https://3dprintforce.com/terms",
+"https://3dprintforce.com/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "get.zenmaid.com",
+"operator": "ZenMaid Inc., Palo Alto, California",
+"operator_kind": "small software company",
+"paid_by": "scheduling and business software for maid services",
+"started": "not evidenced",
+"tools_on_site": 6,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Six free tools for cleaning businesses (pricing, profit margin, recurring revenue calculators, name generator, contract and cancellation policy templates), each ending in the software trial.",
+"build_signs": "Marketing site built in Framer; sitemaps in English, Spanish and Portuguese.",
+"evidence": [
+"https://get.zenmaid.com/",
+"https://get.zenmaid.com/sitemap_en-US.xml"
+],
+"confidence": "high"
+},
+{
+"host": "aftershoot.com",
+"operator": "Aftershoot Pvt Ltd; place not stated (page dates carry a +05:30 offset)",
+"operator_kind": "small software company",
+"paid_by": "AI photo culling and editing software for photographers",
+"started": "pricing guide published 2025-06-05, modified 2026-12-08; site date not evidenced",
+"tools_on_site": 1,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "WordPress; the calculator sits inside a blog post rather than on its own tool page.",
+"evidence": [
+"https://aftershoot.com/",
+"https://aftershoot.com/blog/photography-pricing-guide/",
+"https://aftershoot.com/page-sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "craftybase.com",
+"operator": "Stocksmith Pty Ltd (ABN 51 627 106 423), Australia",
+"operator_kind": "small software company",
+"paid_by": "inventory and cost tracking software for handmade sellers",
+"started": "not evidenced; calculator pages last modified 2026-03 to 2026-06",
+"tools_on_site": 12,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Pricing and cost calculators per craft (cake, candle, soap, jewelry) and per Etsy fee, all for small makers, each pointing to the inventory app.",
+"build_signs": "Jekyll site; ten calculator pages modified between 2026-04-29 and 2026-06-16.",
+"evidence": [
+"https://craftybase.com/",
+"https://craftybase.com/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "everhour.com",
+"operator": "Software by Demand, Inc. (reseller) of software developed by Weavora Consulting LLC, per Terms",
+"operator_kind": "small software company",
+"paid_by": "time tracking, budgeting and invoicing software",
+"started": "not evidenced; calculator pages mostly last modified 2026-06 to 2026-07",
+"tools_on_site": 6648,
+"other_fronts": [],
+"fronts": "one widget copied across many trades",
+"how_it_repeats": "The same hourly rate widget with the same defaults ($65/hr, 960 h, $91,200) is placed under 78 trade names (handymen, plumbers, nannies, lawyers); only the title and one intro line change. Overtime, break, time card and utilization calculators are copied the same way, plus keyword variants like 'best', 'easy', 'fast' hourly rate calculator.",
+"build_signs": "6,648 URLs under /calculators/; about 4,400 sitemap entries share three lastmod dates (2026-06-12, 06-20, 06-22).",
+"evidence": [
+"https://everhour.com/sitemap.xml",
+"https://everhour.com/calculators/hourly-rate-calculator-for-handymen",
+"https://everhour.com/calculators/hourly-rate-calculator-for-plumbers",
+"https://everhour.com/terms"
+],
+"confidence": "high"
+},
+{
+"host": "hubfit.com",
+"operator": "HubFit L.L.C-FZ, United Arab Emirates",
+"operator_kind": "small software company",
+"paid_by": "coaching platform and branded apps for personal trainers",
+"started": "not evidenced",
+"tools_on_site": 18,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Mostly client-side fitness calculators (BMR, TDEE, macros, one rep max) plus a trainer pricing calculator and a bio generator, all on the same /tools/ layout.",
+"build_signs": "Next.js; sitemap also lists an MCP platform page and an 'LLMs' footer link.",
+"evidence": [
+"https://hubfit.com/sitemap.xml",
+"https://hubfit.com/terms-and-conditions"
+],
+"confidence": "high"
+},
+{
+"host": "myquoteiq.com",
+"operator": "QuoteIQ, Savannah, Georgia; co-founded by Mike Vidan and Justin Rogers, both pressure washing business owners and YouTubers",
+"operator_kind": "small software company",
+"paid_by": "field service CRM for home service contractors, from $29.99 a month",
+"started": "company co-founded 2023 per press results; tool pages not dated",
+"tools_on_site": 41,
+"other_fronts": [],
+"fronts": "many trades, one product behind them",
+"how_it_repeats": "One page shell per trade (title 'Best Free X Cost Calculator (2026)', low and high price with discount, PDF or PNG export, the same App Store rating line, then 'turn it into a real quote'); inputs change per trade (roofline feet for lights, fence type for fences).",
+"build_signs": "Shared wording and layout across calculators and invoice or price list templates; about 956 pages in the page sitemaps.",
+"evidence": [
+"https://myquoteiq.com/free-tools/christmas-light-installation-cost-calculator/",
+"https://myquoteiq.com/free-tools/fence-cost-calculator/",
+"https://myquoteiq.com/about-us/",
+"https://myquoteiq.com/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "pxpcontemporary.com",
+"operator": "PxP Contemporary, co-founded by Alicia Puig and Ekaterina Popova, now run by Puig; place not stated",
+"operator_kind": "supplier or shop",
+"paid_by": "online art gallery selling original works and prints",
+"started": "calculator article dated 2023-03-01; site says it is celebrating 7 years",
+"tools_on_site": 1,
+"other_fronts": [
+"Create! Magazine (Popova founder, Puig director)",
+"The Create! Collective (artist membership)",
+"Art & Cocktails podcast",
+"aliciapuig.com",
+"katerinapopova.com"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Shopify store; the calculator lives in a blog post.",
+"evidence": [
+"https://pxpcontemporary.com/pages/about",
+"https://pxpcontemporary.com/blogs/news/art-pricing-calculator"
+],
+"confidence": "high"
+},
+{
+"host": "taxstra.com",
+"operator": "Taxstra PLLC, Springfield, Illinois; founder Bryan Martin, CPA",
+"operator_kind": "agency",
+"paid_by": "CPA firm services: tax planning, preparation, bookkeeping, fractional CFO",
+"started": "firm founded 2022 per About; earliest sitemap lastmod 2024-12-10",
+"tools_on_site": 55,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Tax and money calculators repeated per state (paycheck calculators for ten states) and per client type (physician, real estate agent, short-term rental), each ending in a free 30-minute call.",
+"build_signs": "1,160 pages; 95 share lastmod 2026-10-20 and 78 share 2026-11-09.",
+"evidence": [
+"https://taxstra.com/about/",
+"https://taxstra.com/sitemap-pages.xml"
+],
+"confidence": "high"
+},
+{
+"host": "websiteprofitcourse.com",
+"operator": "Ray DelVecchio; entity and place not found",
+"operator_kind": "solo maker",
+"paid_by": "courses, membership plan, Divi templates, affiliate links (SiteGround, Divi), and an 'AI Freelancer OS' course",
+"started": "pricing article published 2026-02-14; domain archived since 2015",
+"tools_on_site": 1,
+"other_fronts": [
+"https://aiproductivitysecrets.com (AI Freelancer OS, linked from his article)"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "aiproductivitysecrets.com uses the same 'Where can I send this?' email popup as websiteprofitcourse.com; both sell to freelancers.",
+"build_signs": "WordPress; dozens of lead pages under /lp/.",
+"evidence": [
+"https://websiteprofitcourse.com/how-much-should-i-charge-for-website/",
+"https://websiteprofitcourse.com/page-sitemap.xml",
+"https://aiproductivitysecrets.com/"
+],
+"confidence": "medium"
+},
+{
+"host": "bestefc.com",
+"operator": "Micheel Enterprises LLC, Sioux Falls, South Dakota; Natalie Micheel, executive function coach",
+"operator_kind": "solo maker",
+"paid_by": "executive function coaching, digital resources, coach training",
+"started": "not evidenced",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Squarespace; 264 sitemap entries, mostly blog posts on teens, ADHD and tutoring.",
+"evidence": [
+"https://bestefc.com/",
+"https://bestefc.com/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "hairstyleatlas.com",
+"operator": "Alexander Novak (listed as Founder & Editor); Terms say operated from the Slovak Republic; no entity named",
+"operator_kind": "solo maker",
+"paid_by": "AI hairstyle try-on subscriptions on web and iOS, salon plan, embeds, affiliates",
+"started": "earliest sitemap lastmod 2026-09-06; Terms updated 2026-09-08",
+"tools_on_site": 26,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "One try-on engine repeated as many landing pages (fade simulator, mullet, wolf cut, color try-on) plus 12 tools and 173 blog posts.",
+"build_signs": "Launch badges from Fazier, Twelve Tools, Startup Fame, LaunchNest; 241 pages since 2026-09, with 22 modified on 2026-12-10.",
+"evidence": [
+"https://hairstyleatlas.com/about",
+"https://hairstyleatlas.com/terms",
+"https://hairstyleatlas.com/sitemap.xml"
+],
+"confidence": "medium"
+},
+{
+"host": "rideshinedetail.com",
+"operator": "Ride and Shine Detail, family-owned car detailer in northern New Jersey; entity not stated",
+"operator_kind": "supplier or shop",
+"paid_by": "car detailing services",
+"started": "Wayback capture 2018-11-21",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "68 town landing pages (Garfield, Hackensack, Demarest) built from one template.",
+"build_signs": "WordPress; location sitemap of 68 near-identical town pages.",
+"evidence": [
+"https://rideshinedetail.com/",
+"https://rideshinedetail.com/locations-sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "getroomstead.com",
+"operator": "Roomstead; no entity or person named; footer says Texas, Terms say Nevada law",
+"operator_kind": "small software company",
+"paid_by": "rent-by-the-room landlord software",
+"started": "earliest sitemap lastmod 2026-06-11; Terms updated 2026-09-25",
+"tools_on_site": 3,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Guides repeated per state (room rental agreement and deposit return for Texas, Nevada, California, Florida and others) around three calculators.",
+"build_signs": "Next.js; 33 of 58 pages share lastmod 2026-09-25 or 09-26.",
+"evidence": [
+"https://getroomstead.com/terms",
+"https://getroomstead.com/sitemap.xml"
+],
+"confidence": "low"
+},
+{
+"host": "creatorsjet.com",
+"operator": "CreatorsJet, co-founded by Thomas Roche and Flavien Roche; WHOIS registrant ROCHEGRUP SOFTWARES LLC; terms governed by Delaware law",
+"operator_kind": "small software company",
+"paid_by": "subscriptions to a creator platform (media kit, deal tracker, link in bio, CRM)",
+"started": "domain registered 2023-08-08; tool date not found",
+"tools_on_site": 39,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "14 calculators share one pattern per social network (pricing, money, engagement rate for Instagram, TikTok, YouTube, Facebook, Twitter), each copied into French, Spanish and Brazilian Portuguese; every one ends in the media kit sign-up.",
+"build_signs": "212 sitemap entries carry the same lastmod 2026-10-30; publishes an llms-full.txt; Next.js",
+"evidence": [
+"https://creatorsjet.com/ugc-rate-calculator",
+"https://www.creatorsjet.com/sitemap.xml",
+"https://creatorsjet.com/terms",
+"https://www.creatorsjet.com/blog/author/thomas-roche",
+"whois creatorsjet.com"
+],
+"confidence": "high"
+},
+{
+"host": "shiftflow.app",
+"operator": "ShiftFlow Inc., San Mateo, California",
+"operator_kind": "small software company",
+"paid_by": "subscriptions to employee scheduling and timesheet software",
+"started": "domain registered 2023-07-06; tool date not found",
+"tools_on_site": 105,
+"other_fronts": [],
+"fronts": "many trades, one product behind them",
+"how_it_repeats": "Over a hundred free tools under /free-tools (cost, labor, timesheet, templates) aimed at any business with shift workers; the pricing calculators for house cleaning and pest control share the layout and point to the same scheduling product.",
+"build_signs": "Astro site; 1,080 pages in one pages sitemap with each tool repeated in about 13 languages",
+"evidence": [
+"https://shiftflow.app/free-tools/free-house-cleaning-cost-calculator",
+"https://shiftflow.app/terms",
+"https://www.shiftflow.app/sitemap-pages-0.xml"
+],
+"confidence": "high"
+},
+{
+"host": "3dprintingcostcalculator.com",
+"operator": "3D Printing Control Center (3DPCC); no person or country named",
+"operator_kind": "small software company",
+"paid_by": "3DPCC print shop software (Mini $70/yr, PRO $150/yr) plus affiliate store links",
+"started": "domain registered 2024-10-28; parent 3dpcc.com registered 2013-12-09",
+"tools_on_site": 2,
+"other_fronts": [
+"3dpcc.com (paid shop software)",
+"3dpcc.news (3D printing news)",
+"3dpcc.com/etsy-calculator"
+],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Next.js; the one calculator is copied into 21 language paths in the sitemap",
+"evidence": [
+"https://3dprintingcostcalculator.com/",
+"https://3dprintingcostcalculator.com/sitemap.xml",
+"https://www.3dpcc.com/",
+"rdap.org/domain/3dprintingcostcalculator.com"
+],
+"confidence": "medium"
+},
+{
+"host": "gymdesk.com",
+"operator": "Gymdesk, founded by Eran Galperin; Five Elms Capital portfolio company; CEO Alex Cuevas",
+"operator_kind": "small software company",
+"paid_by": "gym and martial arts school management software",
+"started": "domain registered 2019-11-23; product launched 2016 per its founder story; the 22 tools all show sitemap lastmod 2026-11-24",
+"tools_on_site": 22,
+"other_fronts": [
+"Smoothcomp (acquired, competition platform)"
+],
+"fronts": "one field, many tools",
+"how_it_repeats": "Calculators for gym owners (break-even, pricing, retention, instructor pay), each also in Spanish and Japanese, each ending in the Gymdesk trial.",
+"build_signs": "Webflow site whose tools sit in iframes (footer code mentions a gymdesk-host-request message); the page source references Lovable; all 19 English tool entries share lastmod 2026-11-24",
+"evidence": [
+"https://gymdesk.com/tools/personal-training-rate-calculator",
+"https://gymdesk.com/sitemap.xml",
+"https://gymdesk.com/press/gymdesk-smoothcomp-acquisition",
+"https://gymdesk.com/blog/gymdesk-founder-journey"
+],
+"confidence": "high"
+},
+{
+"host": "calculator.academy",
+"operator": "Calculator Academy LLC, founder and CEO Patrick Myers; location not stated",
+"operator_kind": "publisher paid by ads",
+"paid_by": "display ads on free calculators (revenue model not stated by the site)",
+"started": "site launched 2018 per its press page; LLC formed 2022; domain registered 2019-04-05; egg profit page published 2026-11-10",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "platform",
+"how_it_repeats": "General calculator library across every subject (automotive to math); each page is a WordPress post with a formula, a form and an explainer.",
+"build_signs": "WordPress with WP Rocket; nine page sitemaps; tool count not tallied (thousands)",
+"evidence": [
+"https://calculator.academy/egg-profit-calculator",
+"https://calculator.academy/press/",
+"https://calculator.academy/sitemap_index.xml"
+],
+"confidence": "high"
+},
+{
+"host": "crunchmilk.pages.dev",
+"operator": "not found (CrunchMilk, crunchmilk.com; About page names no person or company)",
+"operator_kind": "unknown",
+"paid_by": "Google AdSense (ca-pub-4448238469960841)",
+"started": "crunchmilk.com registered 2026-03-10; 1,101 sitemap entries carry lastmod 2026-03-10",
+"tools_on_site": 2189,
+"other_fronts": [
+"crunchmilk.com (same site; pages.dev is the Cloudflare Pages mirror)"
+],
+"fronts": "platform",
+"how_it_repeats": "One static template for about 2,000 calculators in 50+ unrelated categories (3D printing, 401k, yarn, XRP); only the formula and labels change.",
+"build_signs": "burst: domain registered and 1,101 pages dated the same day (2026-03-10), 728 more on 03-11, 208 on 03-12; static HTML with no framework",
+"evidence": [
+"https://crunchmilk.pages.dev/tutoring-rate-calculator/",
+"https://crunchmilk.pages.dev/about/",
+"https://crunchmilk.pages.dev/sitemap.xml",
+"rdap.org/domain/crunchmilk.com"
+],
+"confidence": "medium"
+},
+{
+"host": "freelancerates.net",
+"operator": "Pond Software, a small independent studio; owner and place not found",
+"operator_kind": "solo maker",
+"paid_by": "display ads and affiliate links",
+"started": "domain registered 2026-04-20; terms dated July 2026",
+"tools_on_site": 60,
+"other_fronts": [
+"appliancecostcalculator.net",
+"biblegarden.net",
+"compoundinterestcalc.app",
+"debtmath.net",
+"evmath.net",
+"imageconverters.net",
+"imageresizers.net",
+"lendingcalculator.net",
+"photometadata.net",
+"printablepolly.com",
+"salaryconverter.net",
+"sidehustletaxcalculator.net"
+],
+"fronts": "many brands in unrelated fields",
+"how_it_repeats": "Each brand is its own domain and name (debt payoff, EV costs, Bible verses, printables, image tools) on the same Next.js stack with its own Google Analytics ID; some footers credit Pond Software and the freelancerates About page lists the rest. Inside freelancerates one rate page is repeated per role (about 50 roles) with a hire-side cost page for some.",
+"build_signs": "six of the domains (freelancerates.net, printablepolly.com, appliancecostcalculator.net, biblegarden.net, lendingcalculator.net, compoundinterestcalc.app) were registered the same day, 2026-04-20, within hours; debtmath.net 2026-05-12, evmath.net 2026-05-27",
+"evidence": [
+"https://www.freelancerates.net/about",
+"https://www.freelancerates.net/terms",
+"https://www.freelancerates.net/sitemap.xml",
+"https://debtmath.net",
+"https://evmath.net",
+"rdap.org/domain/printablepolly.com",
+"whois freelancerates.net"
+],
+"confidence": "high"
+},
+{
+"host": "igms.com",
+"operator": "AirGMS Technologies Inc.",
+"operator_kind": "small software company",
+"paid_by": "vacation rental host software (iGMS)",
+"started": "domain registered 2003-10-30; fee calculator page dated 2026-11-23",
+"tools_on_site": 2,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "The /go/ section is mostly comparison and pricing pages for competitors; two calculators (Airbnb fee and Airbnb profit) sit among them.",
+"build_signs": "a separate /go/ sitemap of templated comparison pages (X vs Y, X pricing, X alternatives)",
+"evidence": [
+"https://www.igms.com/go/airbnb-fee-calculator/",
+"https://www.igms.com/go/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "omnicalculator.com",
+"operator": "Omni Calculator sp. z o.o. (Poland)",
+"operator_kind": "publisher paid by ads",
+"paid_by": "display ads",
+"started": "domain registered 2014-11-13",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "platform",
+"how_it_repeats": "General calculator library in every subject; the 3D printing tool is one page among thousands, built on a shared calculator engine.",
+"build_signs": "",
+"evidence": [
+"https://www.omnicalculator.com/other/3d-printing",
+"rdap.org/domain/omnicalculator.com"
+],
+"confidence": "medium"
+},
+{
+"host": "raftlabs.com",
+"operator": "Raft Media Systems Pvt Ltd (RaftLabs), Dublin, Ireland and Ahmedabad, India",
+"operator_kind": "agency",
+"paid_by": "custom software and MVP development contracts",
+"started": "domain registered 2017-04-07; tool date not found",
+"tools_on_site": 72,
+"other_fronts": [],
+"fronts": "one widget copied across many trades",
+"how_it_repeats": "One price calculator page copied into dozens of small trades (car detailing, taxidermy, headstones, horse shoeing, drone shows); the trade name and the line about how that shop handles quotes change, and every page ends in the same 30-minute scoping call offer for custom software.",
+"build_signs": "identical page sections and closing copy across tools with only the trade nouns swapped",
+"evidence": [
+"https://www.raftlabs.com/tools/car-detailing-price-calculator",
+"https://www.raftlabs.com/tools/taxidermy-price-calculator",
+"https://www.raftlabs.com/tools/headstone-cost-calculator",
+"https://www.raftlabs.com/sitemaps/pages.xml"
+],
+"confidence": "high"
+},
+{
+"host": "theupsstore.com",
+"operator": "The UPS Store, Inc., San Diego, California (a UPS company)",
+"operator_kind": "large company",
+"paid_by": "shipping and franchise store services",
+"started": "not found",
+"tools_on_site": 4,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "",
+"build_signs": "",
+"evidence": [
+"https://theupsstore.com/tools/estimate-shipping-cost"
+],
+"confidence": "high"
+},
+{
+"host": "wyndy.com",
+"operator": "Wyndy.com, Inc.",
+"operator_kind": "marketplace",
+"paid_by": "babysitter and nanny booking marketplace",
+"started": "domain registered 2007-09-28",
+"tools_on_site": 1,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "The one pay calculator is repeated as city pages (Birmingham, Los Angeles and others) with local rates from its own bookings.",
+"build_signs": "",
+"evidence": [
+"https://www.wyndy.com/babysitter-pay-calculator",
+"https://www.wyndy.com/terms"
+],
+"confidence": "high"
+},
+{
+"host": "beverly.io",
+"operator": "Beverly US LLC, a California LLC",
+"operator_kind": "marketplace",
+"paid_by": "paid nanny search plans",
+"started": "babysitter cost guide published 2026-02-22",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Hundreds of blog and research pages on childcare cost, repeated per city (nanny cost New York, Los Angeles).",
+"build_signs": "943 sitemap entries, 608 blog and 303 research pages",
+"evidence": [
+"https://beverly.io/blog/babysitter-cost",
+"https://beverly.io/terms",
+"https://beverly.io/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "handybuddy.com",
+"operator": "API Technologies, Inc. dba HandyBuddy, Laguna Niguel, California",
+"operator_kind": "marketplace",
+"paid_by": "booking fees on handyman and assembly jobs",
+"started": "guide modified 2026-11-11",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "",
+"evidence": [
+"https://handybuddy.com/assembly-hub/furniture-assembly-cost/",
+"https://handybuddy.com/terms-of-service/"
+],
+"confidence": "high"
+},
+{
+"host": "serviceproshub.com",
+"operator": "ServicePros Hub, About page names founder Travis Hale; no legal entity found",
+"operator_kind": "small software company",
+"paid_by": "field service software, listed at $33 per month",
+"started": "domain registered 2025-04-12",
+"tools_on_site": 15,
+"other_fronts": [],
+"fronts": "many trades, one product behind them",
+"how_it_repeats": "One field service product sold to many trades through per-trade software pages, per-trade price guides (lawn, pressure washing, house cleaning) and per-trade calculators (roofing, mulch, pool chemistry).",
+"build_signs": "",
+"evidence": [
+"https://serviceproshub.com/lawn-care-prices/",
+"https://serviceproshub.com/about/",
+"https://serviceproshub.com/sitemap.xml",
+"https://www.goodfirms.co/software/servicepros-hub"
+],
+"confidence": "medium"
+},
+{
+"host": "contractrates.fyi",
+"operator": "Michael Patrick (Product Hunt maker, 'Building tiny/scrappy digital businesses'); place not found",
+"operator_kind": "solo maker",
+"paid_by": "nothing evident; a Pro waitlist with no price",
+"started": "launched 2022 per Product Hunt",
+"tools_on_site": 2,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Crowdsourced rate database repeated as one page per role (hourly rates, skills) plus a rate planner and income calculator.",
+"build_signs": "Astro site",
+"evidence": [
+"https://contractrates.fyi/Video-Editor/hourly-rates",
+"https://www.producthunt.com/products/contractrates-fyi/makers"
+],
+"confidence": "medium"
+},
+{
+"host": "fresh-eggs.com",
+"operator": "Not found by name. One person writing in the first person; support@fresh-eggs.com and a (509) phone number (eastern Washington area code)",
+"operator_kind": "solo maker",
+"paid_by": "Nothing visible: free map directory of egg sellers, free seller listings, no ads or fees shown",
+"started": "Domain registered 2025-01-24; calculator page undated, sitemap lastmod 2026-12-05",
+"tools_on_site": 1,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "Only repeat is a per-state page (e.g. /alabama/selling-eggs) for each of the 50 states, around one directory.",
+"build_signs": "Hand-made PHP site (register.php, contact.php, terms-and-conditions.php), egg jokes in the footer; no builder or template sign.",
+"evidence": [
+"https://fresh-eggs.com/egg-price-calculator/",
+"https://fresh-eggs.com/contact.php",
+"https://fresh-eggs.com/terms-and-conditions.php",
+"https://fresh-eggs.com/sitemap.xml",
+"whois.verisign-grs.com fresh-eggs.com"
+],
+"confidence": "medium"
+},
+{
+"host": "skillmammoth.com",
+"operator": "Skill Mammoth Digital, founder Alex Storey, Minneapolis MN",
+"operator_kind": "agency",
+"paid_by": "Websites, local SEO and ads for home-service trades (plans from $350 a month); Jobber affiliate commission; its own SaaS LawnScale.ai and RoofMammoth.ai",
+"started": "Domain registered 2023-03-27; lawn mowing post published 2026-11-19; house cleaning post 2026-08-31",
+"tools_on_site": 7,
+"other_fronts": [
+"https://lawnscale.ai (lawn pricing widget for lawn care sites, domain 2026-02-19)",
+"https://roofmammoth.ai (instant roof estimator, domain 2025-08-21)"
+],
+"fronts": "many trades, one product behind them",
+"how_it_repeats": "About 20 'how much to charge' and hourly-rate posts, one per trade (lawn, snow, gutters, window, house cleaning, HVAC, plumber, painter), all by Alex Storey with the same strategy-call and website-audit asks. Only some carry calculators: the lawn post has three (job price, break-even, search-volume explorer) while the house cleaning post has none.",
+"build_signs": "Large programmatic sections: 473 blog URLs, a /price-index/ page per competitor or vendor, 22 /top-rated/ pages; 390 sitemap entries share lastmod 2026-12-18 and 248 share 2026-10-31. Pages carry 'Ask an AI about Skill Mammoth' buttons and an AI chatbot.",
+"evidence": [
+"https://skillmammoth.com/about",
+"https://skillmammoth.com/tools/lawnscale",
+"https://skillmammoth.com/blog/how-much-to-charge-for-lawn-mowing",
+"https://skillmammoth.com/blog/how-much-to-charge-for-house-cleaning",
+"https://skillmammoth.com/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "alura.io",
+"operator": "Not found. Site says it began in the team's own Etsy shops and they run 15+ shops; no legal entity on About or Privacy pages",
+"operator_kind": "small software company",
+"paid_by": "Subscription SaaS and Chrome extension for Etsy sellers",
+"started": "Domain registered 2019-09-24; Alura 2.0 launched November 2023 per Chrome Web Store; craft pricing calculator undated",
+"tools_on_site": 30,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Every free tool is 'etsy-' plus a task (profit, shipping, tag, shop name, policy generator) under /tools/, each feeding the paid Etsy platform. The marketplace never changes; the task does.",
+"build_signs": "",
+"evidence": [
+"https://www.alura.io/about",
+"https://www.alura.io/privacy-policy",
+"https://www.alura.io/sitemap.xml",
+"https://chromewebstore.google.com/detail/nhbghfidknjdblpfcmkkdpcfigkkpgpi"
+],
+"confidence": "medium"
+},
+{
+"host": "homewyse.com",
+"operator": "Costwyse LLC (terms page); a third-party review names owner Melvin Badgett, not confirmed on the site",
+"operator_kind": "publisher paid by ads",
+"paid_by": "Free cost reference with paid PRO tier of Homewyse Lists; cookies used to match content",
+"started": "Footer copyright from 2006; domain record 2009-09-24",
+"tools_on_site": 1300,
+"other_fronts": [
+"https://app.homewyse.com (Homewyse Lists app)"
+],
+"fronts": "one widget copied across many trades",
+"how_it_repeats": "One customizable cost calculator page per home project (mow lawn, pressure wash, assembly), same layout with ZIP code and quantity inputs; only the task and its cost lines change. About 1,378 sitemap URLs.",
+"build_signs": "Long-running static .html pages from one generator template; no AI builder sign.",
+"evidence": [
+"https://homewyse.com/terms.html",
+"https://homewyse.com/about.html",
+"https://homewyse.com/sitemap.xml",
+"https://www.realestateskills.com/blog/homewyse"
+],
+"confidence": "medium"
+},
+{
+"host": "care.com",
+"operator": "Care.com, Inc. (footer); owned by IAC per public record",
+"operator_kind": "marketplace",
+"paid_by": "Caregiver marketplace memberships",
+"started": "Footer copyright from 2007",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "platform",
+"how_it_repeats": "Rate calculators per care type (babysitting, house cleaning, pet sitting) share one template; the care type and local rate data change.",
+"build_signs": "",
+"evidence": [
+"https://www.care.com/babysitting-rates"
+],
+"confidence": "high"
+},
+{
+"host": "dajimobiledetailing.com",
+"operator": "Daji Mobile Detailing, 1717 N Sepulveda Blvd, Manhattan Beach CA; owner not named",
+"operator_kind": "supplier or shop",
+"paid_by": "Mobile car detailing in the South Bay of Los Angeles",
+"started": "Domain registered 2026-05-27",
+"tools_on_site": 1,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "",
+"build_signs": "Next.js site with no builder credit; 153 sitemap URLs (service and area pages) all with lastmod 2026-12-17, likely a generated sitemap rather than a burst.",
+"evidence": [
+"https://dajimobiledetailing.com/tools/car-detailing-cost-calculator",
+"https://dajimobiledetailing.com/sitemap.xml",
+"whois.verisign-grs.com dajimobiledetailing.com"
+],
+"confidence": "high"
+},
+{
+"host": "getharvest.com",
+"operator": "Bending Spoons Operations S.p.A., Italy (homepage footer)",
+"operator_kind": "large company",
+"paid_by": "Harvest time tracking and invoicing subscriptions",
+"started": "Calculator pages all lastmod 2026-11 in sitemap",
+"tools_on_site": 1381,
+"other_fronts": [],
+"fronts": "one widget copied across many trades",
+"how_it_repeats": "One hourly rate calculator copied as 'hourly-rate-calculator-for-<trade>' 69 times (photographers, welders, nannies, dentists, babysitters), plus other calculator families, all translated into about 8 languages. The trade in the title changes; the widget does not.",
+"build_signs": "Burst: all 1,381 English /calculators/ URLs carry a 2026-11 lastmod; about 12,700 calculator URLs across languages.",
+"evidence": [
+"https://www.getharvest.com/",
+"https://www.getharvest.com/sitemap.xml",
+"https://www.getharvest.com/calculators/hourly-rate-calculator-for-photographers"
+],
+"confidence": "high"
+},
+{
+"host": "imagen-ai.com",
+"operator": "ImagenAI Ltd. or ImagenAI, Inc. (terms of use)",
+"operator_kind": "small software company",
+"paid_by": "AI photo editing software for photographers",
+"started": "Tool pages mostly lastmod July and August 2026",
+"tools_on_site": 675,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "All tools sit under /tools/ for photographers: crop ratios, converters, camera math, and several pricing calculators (day rate, wedding package, print pricing, photography pricing) that overlap each other.",
+"build_signs": "Burst: 675 tool URLs, 482 with lastmod 2026-07 and 179 with 2026-08; near-duplicate tools such as photographer-rate-calc and photographer-day-rate-calculator.",
+"evidence": [
+"https://imagen-ai.com/terms-of-use/",
+"https://imagen-ai.com/sitemap-tools-0.xml"
+],
+"confidence": "high"
+},
+{
+"host": "plutio.com",
+"operator": "Plutio Ltd, registered in England and Wales; founder and CEO Leo Bassam",
+"operator_kind": "small software company",
+"paid_by": "Freelancer business management SaaS",
+"started": "Company founded November 2017 (About page); rate calculator lastmod 2026",
+"tools_on_site": 14,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Generic freelancer calculators and generators (rate, tax, profit margin, invoice, contract, NDA) under /tools/, each leading to the Plutio signup.",
+"build_signs": "",
+"evidence": [
+"https://www.plutio.com/about",
+"https://www.plutio.com/terms",
+"https://www.plutio.com/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "rize.io",
+"operator": "Rize Labs, Inc, San Francisco CA",
+"operator_kind": "small software company",
+"paid_by": "Time tracking SaaS",
+"started": "Tool pages all lastmod 2026-12-18",
+"tools_on_site": 22,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "Freelancer and agency calculators and generators (rate, billable hours, retainer pricing, invoice, proposal) under /tools/, all leading to time tracking.",
+"build_signs": "Next.js site with Webflow references; 221 sitemap URLs share one lastmod date.",
+"evidence": [
+"https://rize.io/terms",
+"https://rize.io/sitemap.xml",
+"https://rize.io/"
+],
+"confidence": "high"
+},
+{
+"host": "timetopet.com",
+"operator": "Sweet Spearmint Software, LLC, Austin TX (terms); acquired by DaySmart Software in February 2024 per CB Insights",
+"operator_kind": "small software company",
+"paid_by": "Pet sitting and dog walking business software",
+"started": "Domain registered 2014-08-05; rate calculators lastmod 2026-11-16",
+"tools_on_site": 5,
+"other_fronts": [],
+"fronts": "one field, many tools",
+"how_it_repeats": "One rate calculator repeated per pet service (pet sitting, dog sitting, dog walking, cat sitting) plus a holiday fee calculator, all published within two days on a Webflow marketing subdomain.",
+"build_signs": "Webflow site; four calculators share lastmod 2026-11-16.",
+"evidence": [
+"https://marketing.timetopet.com/terms",
+"https://timetopet.com/sitemap.xml",
+"https://www.cbinsights.com/company/time-to-pet"
+],
+"confidence": "high"
+},
+{
+"host": "findhomegrown.com",
+"operator": "Innovation Harvesters Inc.; co-founders David Hollins and Evan Knox, Winter Garden FL and Atlanta GA",
+"operator_kind": "marketplace",
+"paid_by": "Zero-commission marketplace for home food vendors; paid vendor plans (Start Free Trial)",
+"started": "Founded 2025 per About page; domain registered 2021-11-13; sourdough post 2026-11-29",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "platform",
+"how_it_repeats": "Pricing posts per product (sourdough, eggs) built from their own vendor listings, e.g. 72 sellers' loaf prices on one date.",
+"build_signs": "",
+"evidence": [
+"https://findhomegrown.com/about",
+"https://findhomegrown.com/blog/how-much-to-sell-sourdough-for"
+],
+"confidence": "high"
+},
+{
+"host": "blackmontutoring.com",
+"operator": "Blackmon Tutoring, founder Jordan Blackmon (Houston Baptist University graduate); state of base not stated",
+"operator_kind": "supplier or shop",
+"paid_by": "Tutoring, test prep, camps and child care",
+"started": "Domain registered 2021-10-11",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "one field, one tool",
+"how_it_repeats": "94 location pages and 24 subject pages from one template; the city or subject changes.",
+"build_signs": "Next.js site with programmatic location pages.",
+"evidence": [
+"https://blackmontutoring.com/about",
+"https://blackmontutoring.com/sitemap.xml"
+],
+"confidence": "medium"
+},
+{
+"host": "influee.co",
+"operator": "Influee, Inc., a Delaware corporation, 228 Park Ave S, New York NY",
+"operator_kind": "marketplace",
+"paid_by": "UGC creator marketplace subscriptions for brands",
+"started": "Domain registered 2017-08-21; UGC price guide updated 2026-12-11",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "platform",
+"how_it_repeats": "Each blog post is copied under about 15 country prefixes (/ca/, /au/, /gb/), 7,249 blog URLs in the sitemap.",
+"build_signs": "Sitemap of 14,068 URLs from country copies of the same pages; written/edited/fact-checked byline block.",
+"evidence": [
+"https://influee.co/terms",
+"https://influee.co/blog/ugc-price",
+"https://influee.co/sitemap.xml"
+],
+"confidence": "high"
+},
+{
+"host": "sparrowshare.com",
+"operator": "Sparrow Living Inc., Canada; co-founders Oren Singer and Gavin Servai",
+"operator_kind": "marketplace",
+"paid_by": "Homesharing platform matching hosts with spare rooms to renters",
+"started": "Domain registered 2021-01-11; room rent post 2026-10-28",
+"tools_on_site": 0,
+"other_fronts": [],
+"fronts": "platform",
+"how_it_repeats": "",
+"build_signs": "WordPress site.",
+"evidence": [
+"https://sparrowshare.com/about/",
+"https://sparrowshare.com/blog/how-much-rent-to-charge-for-a-room/"
+],
+"confidence": "high"
+},
+{
+"host": "trustedcare.com",
+"operator": "Liaison, Inc. (footer); co-founders Tom Grupa (CEO), Paul Mazzola, Mac Lara",
+"operator_kind": "marketplace",
+"paid_by": "Lead marketplaces plus free booking software for providers",
+"started": "Domain registered 1999-04-22; babysitting article dated 2025-12-17",
+"tools_on_site": 0,
+"other_fronts": [
+"https://homeguide.com (home services hiring and cost guides, same founders, footer Liaison, Inc.)",
+"https://fash.com (wedding, event and beauty vendors with /costs/ guides, footer Liaison, Inc.)"
+],
+"fronts": "many brands in unrelated fields",
+"how_it_repeats": "Three separately branded sites (child care, home services, events and beauty) share one page shell: Explore / List your business / Free booking software header, identical footer and legal links, a cost or price guide section, and the same written-by, edited-by, fact-checked-by byline using the same staff names. The trade and the brand name change.",
+"build_signs": "Shared template across brands; identical 'How we get this data' boilerplate; same leadership list on each About page.",
+"evidence": [
+"https://trustedcare.com/articles/how-much-to-charge-for-babysitting",
+"https://trustedcare.com/about",
+"https://homeguide.com/about",
+"https://fash.com/",
+"https://fash.com/costs/"
+],
+"confidence": "high"
+}
+],
+"hands": [
+{
+"host": "fresh-eggs.com",
+"verdict": "clean",
+"at": 0.5,
+"note": "The calculator is on screen when the page opens, filled in, with the result showing. No email, no ads. The next step it offers is listing your eggs, which is what the site is for."
+},
+{
+"host": "absurd.design",
+"verdict": "clean",
+"at": 1.2,
+"note": "A heading, then the calculator, filled in, with a quote already showing. Nothing asked for. A cookie notice sits over the corner."
+},
+{
+"host": "blog.prusa3d.com",
+"verdict": "clean",
+"at": 1.4,
+"note": "A short introduction, then the whole form, filled in. Nothing asked for."
+},
+{
+"host": "bakeprofit.com",
+"verdict": "push",
+"at": 0.5,
+"note": "On screen at once and filled in. A pitch to sign up for the bakery app sits beside the result."
+},
+{
+"host": "alura.io",
+"verdict": "push",
+"at": 0.4,
+"note": "On screen at once with an example filled in. Prompts to sign up for the paid Etsy tools around it."
+},
+{
+"host": "creatorsjet.com",
+"verdict": "push",
+"at": 0.7,
+"note": "On screen at once, filled in, result showing. A 'start for free' button in the header."
+},
+{
+"host": "lawnly.com",
+"verdict": "push",
+"at": 0.7,
+"note": "On screen at once, filled in. Turning the price into a quote needs the paid app."
+},
+{
+"host": "shiftflow.app",
+"verdict": "push",
+"at": 0.7,
+"note": "On screen at once, filled in. A 'start free trial' button over it."
+},
+{
+"host": "thenewfarmstand.com",
+"verdict": "push",
+"at": 0.6,
+"note": "On screen at once, filled in. 'Start free' and two email boxes on the page."
+},
+{
+"host": "3dprintingcostcalculator.com",
+"verdict": "push",
+"at": 0.5,
+"note": "On screen at once, partly filled in. Saved quotes and PDFs need an account."
+},
+{
+"host": "zebracat.ai",
+"verdict": "push",
+"at": 1.5,
+"note": "A screen and a half down, filled in. The page ends in a push to the maker's video product."
+},
+{
+"host": "nuzzo.pet",
+"verdict": "push",
+"at": 1.3,
+"note": "Just below the first screen, filled in. Two 'start free trial' buttons above it."
+},
+{
+"host": "chargewhat.app",
+"verdict": "push",
+"at": 1.4,
+"note": "A 'calculate my rate' button first, then the calculator on the same page, filled in. An email is asked for only for a PDF."
+},
+{
+"host": "3dprintforce.com",
+"verdict": "push",
+"at": 0.8,
+"note": "On screen at once, filled in. 'Upgrade to Starter' appears inside the tool for anything past one part."
+},
+{
+"host": "thesoc.net",
+"verdict": "push",
+"at": 0.3,
+"note": "On screen at once, filled in, with two ad slots beside it."
+},
+{
+"host": "skillmammoth.com",
+"verdict": "buried",
+"at": 10.2,
+"note": "The calculator works and is filled in, but it sits ten screens down inside an article."
+},
+{
+"host": "thunderlightingsupply.com",
+"verdict": "buried",
+"at": 6.7,
+"note": "Filled in and open, but nearly seven screens down a contractor's guide."
+},
+{
+"host": "3dmakerengineering.com",
+"verdict": "buried",
+"at": 7.7,
+"note": "Filled in and open, but almost eight screens down a blog post."
+},
+{
+"host": "artincontext.org",
+"verdict": "buried",
+"at": 1.0,
+"note": "The calculator is a screen down and very good. A banner ad across the bottom and a floating video ad sat over it while it was used."
+},
+{
+"host": "fotostudio.io",
+"verdict": "withholds",
+"at": null,
+"note": "Nothing works when the page opens. A large 'calculate my rate for free' button starts a five-step wizard that shows one step at a time, and the full result and packages are kept back for an email."
+},
+{
+"host": "recipepricer.com",
+"verdict": "withholds",
+"at": null,
+"note": "Nothing works when the page opens. A 'calculate your cookie costs' button starts a wizard, and saving or exporting the result needs a paid licence."
+},
+{
+"host": "get.zenmaid.com",
+"verdict": "withholds",
+"at": 0,
+"note": "One box at a time. The final price for each kind of clean is kept back for an email and a newsletter sign-up."
+},
+{
+"host": "gymdesk.com",
+"verdict": "withholds",
+"at": null,
+"note": "The calculator is an app embedded in the page. The full report is kept back for an email."
+}
 ]
 };

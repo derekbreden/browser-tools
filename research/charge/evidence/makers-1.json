@@ -1,0 +1,309 @@
+[
+  {
+    "host": "artincontext.org",
+    "operator": "Faessler Media GmbH, Duernten (Zuercher Oberland), Switzerland; owner-run web agency of Thomas Faessler and Martina Faessler-Knecht",
+    "operator_kind": "publisher paid by ads",
+    "paid_by": "ad-supported content sites; the owners also run a design and web agency",
+    "started": "domain registered 1998-09-04 (may predate current owner); art pricing calculator page published 2026-10-17",
+    "tools_on_site": 22,
+    "other_fronts": [
+      "acrylgiessen.com (acrylic pouring, German; footer says published by Faessler Media; has resin, pouring and colour scheme calculators)",
+      "malen-lernen.org (painting, German; footer calls it a brand of Faessler Media; colour mixing and palette tools)",
+      "woodhappen.com (woodworking; footer calls it a brand of Faessler Media)",
+      "haustier-welt.de (pets; links to faesslermedia.ch)",
+      "meerschweinchen-haltung.com (guinea pigs; footer credits Faessler Media for the build)",
+      "faesslermedia.ch (the agency; portfolio also names artfilemagazine, Resin Expert, Fluid Painting, LoveOfHome, Bow Guide)"
+    ],
+    "fronts": "many brands in unrelated fields",
+    "how_it_repeats": "Every brand is a WordPress content site with the same footer line naming Faessler Media and a menu of small free tools loaded by one in-house plugin; the field and language change (English art, German acrylic pouring and painting, woodworking, pets) while the tool kind (calculator, generator) stays.",
+    "build_signs": "Tool assets use the same id prefix across brands: fm-tool-art-pricing-calculator, fm-tool-print-size-calculator on artincontext.org and fm-tool-resin-calculator on acrylgiessen.com. On artincontext.org the art tools appear as 22 posts, with publish dates in Oct to Nov 2026 for the ones checked.",
+    "evidence": [
+      "https://artincontext.org/art-pricing-calculator/",
+      "https://artincontext.org/print-size-calculator/",
+      "https://artincontext.org/free-art-tools/",
+      "https://artincontext.org/post-sitemap.xml",
+      "https://faesslermedia.ch/",
+      "https://acrylgiessen.com/",
+      "https://acrylgiessen.com/resin-rechner/",
+      "https://malen-lernen.org/",
+      "https://woodhappen.com/",
+      "https://meerschweinchen-haltung.com/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "nerdwallet.com",
+    "operator": "NerdWallet, Inc., San Francisco, USA",
+    "operator_kind": "large company",
+    "paid_by": "referral fees from financial and business software products it reviews",
+    "started": "bookkeeping pricing page published 2025-07-30, modified 2026-03-13",
+    "tools_on_site": 33,
+    "other_fronts": [],
+    "fronts": "platform",
+    "how_it_repeats": "Calculators sit under each product section (auto loans, banking, credit cards, savings) in one shared design; the finance topic and inputs change.",
+    "build_signs": "",
+    "evidence": [
+      "https://nerdwallet.com/business/software/learn/bookkeeping-pricing",
+      "https://www.nerdwallet.com/calculators"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "thunderlightingsupply.com",
+    "operator": "Thunder Lighting Supply, 162 Ocean Ave, Lindenhurst, New York, USA",
+    "operator_kind": "supplier or shop",
+    "paid_by": "wholesale holiday lighting products, trade accounts and installer training",
+    "started": "domain registered 2024-02-04; pricing calculator page published 2026-09-08",
+    "tools_on_site": 2,
+    "other_fronts": [],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "",
+    "build_signs": "WooCommerce shop on WordPress; the calculator page states it is free with a trade account and shows wholesale cost against retail.",
+    "evidence": [
+      "https://thunderlightingsupply.com/christmas-light-installation-pricing/",
+      "https://thunderlightingsupply.com/estimation-tool/",
+      "https://thunderlightingsupply.com/sitemap_index.xml"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "blog.prusa3d.com",
+    "operator": "Prusa Research a.s., Prague, Czech Republic",
+    "operator_kind": "large company",
+    "paid_by": "3D printers, filament and parts",
+    "started": "calculator introduced October 2020 (companion article dated 2020-10-13); earliest Wayback capture of this page 2022-04-07",
+    "tools_on_site": 1,
+    "other_fronts": ["prusa3d.com (shop)", "printables.com (model library)"],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "The same calculator is republished in Czech, German, French, Spanish and Japanese under the same post number.",
+    "build_signs": "",
+    "evidence": [
+      "https://blog.prusa3d.com/3d-printing-price-calculator_38905/",
+      "https://blog.prusa3d.com/how-to-calculate-printing-costs_38650/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "thesoc.net",
+    "operator": "BPPA Ltd, registered in England and Wales, company 03922894 (trades as The Societies of Photographers)",
+    "operator_kind": "trade body",
+    "paid_by": "photographer memberships, competitions, conventions and training",
+    "started": "domain registered 2015-02-12; tool dates not found",
+    "tools_on_site": 8,
+    "other_fronts": [
+      "swpp.co.uk (Society of Wedding and Portrait Photographers; the calculator page links to its join page)",
+      "sinwp.com", "sicip.net", "sifgp.com", "simpp.net", "sisep.net", "sislp.com", "sittp.com",
+      "thesocieties.net (convention and Professional Imagemaker magazine)"
+    ],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "One photography body runs about ten society brands, each a niche of photography; the tools live only on thesoc.net and each ends with a link to join SWPP.",
+    "build_signs": "Hand-written PHP pages with their own inline CSS each (one uses Roboto, the tools index uses Arial); no shared template or builder seen.",
+    "evidence": [
+      "https://thesoc.net/tools/wedding-photography-pricing-calculator.php",
+      "https://thesoc.net/tools/",
+      "https://thesoc.net/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "coldesi.com",
+    "operator": "ColDesi Inc., Tampa, Florida, USA (family-owned; offices in Tampa, Clearwater and New Jersey per a 2019 press release)",
+    "operator_kind": "supplier or shop",
+    "paid_by": "DTF, embroidery and UV printers and their consumables",
+    "started": "earliest Wayback capture of the calculator page 2026-04-12",
+    "tools_on_site": 1,
+    "other_fronts": ["Compress UV Printers (named a ColDesi brand in 2019)", "Mesa Supplies, Fort Worth (acquired 2022)"],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "",
+    "build_signs": "Calculator offers a preset ColDesi example and an equipment payback section that leads to buy-a-printer buttons.",
+    "evidence": [
+      "https://coldesi.com/dtf-printing/dtf-print-cost-roi-calculator-free/",
+      "https://prnewswire.com/news-releases/coldesi-inc-announces-custom-t-shirt-business-equipment-open-house-300908083.html",
+      "https://coldesi.com/2022/03/coldesi-mesa-supplies/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "host": "easyship.com",
+    "operator": "Easyship Inc. (an older notice on the page names Easyship Fulfillment Services Ltd)",
+    "operator_kind": "small software company",
+    "paid_by": "shipping software and discounted carrier labels",
+    "started": "not found for this page",
+    "tools_on_site": 1,
+    "other_fronts": [],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "The calculator URL carries a route (usa-to-usa), so one calculator is served under many origin and destination addresses.",
+    "build_signs": "",
+    "evidence": ["https://easyship.com/shipping-rate-calculator/usa-to-usa"],
+    "confidence": "medium"
+  },
+  {
+    "host": "goshippo.com",
+    "operator": "Shippo, San Francisco, USA",
+    "operator_kind": "small software company",
+    "paid_by": "shipping label software",
+    "started": "earliest Wayback capture of the calculator 2019-10-22",
+    "tools_on_site": 3,
+    "other_fronts": [],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "One rate calculator repeated per carrier (general, UPS, USPS).",
+    "build_signs": "",
+    "evidence": ["https://goshippo.com/shipping-calculator", "https://goshippo.com/ups-shipping-calculator", "https://goshippo.com/usps-shipping-calculator"],
+    "confidence": "medium"
+  },
+  {
+    "host": "junehomes.com",
+    "operator": "June Homes US, Inc. (California DRE 02161034)",
+    "operator_kind": "large company",
+    "paid_by": "furnished room and apartment rentals",
+    "started": "this calculator post dated 2025-03-21; earliest rent calculator post on the blog 2023-05-16",
+    "tools_on_site": 14,
+    "other_fronts": [],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "Rent calculators are blog posts on one WordPress template, each a variation (prorated, room, hourly pay, NYC, Boston, buy versus rent), mostly published in 2025.",
+    "build_signs": "",
+    "evidence": ["https://junehomes.com/blog/?p=20477", "https://junehomes.com/blog/?s=calculator"],
+    "confidence": "high"
+  },
+  {
+    "host": "printpal.io",
+    "operator": "Atlas Rodin LLC, 400 W Deming Place, Chicago, Illinois, USA; founder and CEO Peter Lebiedzinski",
+    "operator_kind": "small software company",
+    "paid_by": "AI image-to-3D and text-to-3D model generation subscriptions, plus an API",
+    "started": "domain registered 2021-04-07; tools suite announced 2026-03-16",
+    "tools_on_site": 53,
+    "other_fronts": ["printwatch.printpal.io", "blog.printpal.io"],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "Dozens of free 3D-printing utilities (calibration calculators, cost calculators, generators, viewers) share one nav and the call to try the paid AI generator; the subject changes per tool.",
+    "build_signs": "Page source carries a Creative Tim template licence notice; sitemaps also hold 44 model-tool pages and 21 guides.",
+    "evidence": [
+      "https://printpal.io/tools/3d-print-cost-calculator",
+      "https://printpal.io/terms",
+      "https://printpal.io/sitemap-pages.xml",
+      "https://3dprintingindustry.com/news/printpal-launches-browser-based-tool-suite-249934/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "shipstation.com",
+    "operator": "ShipStation, owned by Auctane (owned by Thoma Bravo)",
+    "operator_kind": "large company",
+    "paid_by": "shipping software subscriptions and labels",
+    "started": "earliest Wayback capture of the calculator 2026-05-04",
+    "tools_on_site": 1,
+    "other_fronts": ["Stamps.com", "ShippingEasy", "Packlink", "Metapack", "Endicia", "ShipWorks"],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "",
+    "build_signs": "",
+    "evidence": [
+      "https://shipstation.com/fulfillment/shipping/shipping-rates-calculator/",
+      "https://thomabravo.com/press-releases/auctane-acquires-leading-european-shipping-platform-packlink"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "host": "tutortab.net",
+    "operator": "Joshua Wetzel, Jawetzel LLC, Prairieville, Louisiana, USA (footer links to jawetzel.com; terms use Louisiana law)",
+    "operator_kind": "solo maker",
+    "paid_by": "TutorTab, scheduling, invoicing and Stripe Connect payments software for independent tutors",
+    "started": "domain registered 2026-03-16; sitemap dates from 2026-03-01 to 2026-05-11",
+    "tools_on_site": 1,
+    "other_fronts": [
+      "trainertab.net (the same engine relabelled for personal trainers; domain registered 2026-03-18)",
+      "jawetzel.com (consulting site with embroidery and image-to-SVG tools)",
+      "Weekend Plant (gardening content site, listed as his case study)",
+      "CookJunkie (recipe site migration, listed as his case study)"
+    ],
+    "fronts": "many trades, one product behind them",
+    "how_it_repeats": "One booking and billing engine is sold under a separate brand per trade (tutors, trainers); each brand carries rate guides, competitor comparison pages and feature pages aimed at that trade.",
+    "build_signs": "Next.js site; two trade brands registered two days apart in March 2026.",
+    "evidence": [
+      "https://tutortab.net/guides/how-much-to-charge-for-tutoring",
+      "https://tutortab.net/sitemap.xml",
+      "https://tutortab.net/terms",
+      "https://jawetzel.com",
+      "https://jawetzel.com/tools",
+      "https://trainertab.net/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "resources.review42.com",
+    "operator": "not found (site signs only as Review42; contact listings@review42.com)",
+    "operator_kind": "publisher paid by ads",
+    "paid_by": "affiliate commissions on reviewed products",
+    "started": "review42.com registered 2019-08-05; logo pricing guide dated 2026-07-18",
+    "tools_on_site": 0,
+    "other_fronts": [
+      "ai.review42.com", "business.review42.com", "education.review42.com", "finance.review42.com",
+      "hosting.review42.com", "proxy.review42.com", "security.review42.com", "software.review42.com", "trading.review42.com"
+    ],
+    "fronts": "platform",
+    "how_it_repeats": "One brand split into subdomains by unrelated field (proxies, trading, hosting, education); the resources subdomain holds about 134 statistics and cost articles, including gambling topics.",
+    "build_signs": "Astro build; 134 URLs in the resources sitemap.",
+    "evidence": [
+      "https://resources.review42.com/how-much-to-charge-for-logo-design/",
+      "https://resources.review42.com/sitemap.xml",
+      "https://review42.com/about-us/",
+      "https://review42.com/terms-of-use/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "host": "certifiedsourdough.com",
+    "operator": "Certified Sourdough Academy, says Chicago, Illinois; names founder Elias Fournier, who could not be found anywhere else",
+    "operator_kind": "unknown",
+    "paid_by": "sourdough courses and certificates, a Shopify store, payment by PayPal, CashApp or Venmo",
+    "started": "domain registered 2026-03-03, although the About page claims founding in 2021",
+    "tools_on_site": 0,
+    "other_fronts": [],
+    "fronts": "one field, one tool",
+    "how_it_repeats": "",
+    "build_signs": "Built with Readdy.ai: page loads the readdy.ai analytics script with a project id, and the social image is an AI image served from public.readdy.ai/ai/img_res. 104 blog posts in the sitemap; claims 12,000+ bakers on a domain about nine months old.",
+    "evidence": [
+      "https://certifiedsourdough.com/blog/how-to-price-sourdough-bread",
+      "https://certifiedsourdough.com/about",
+      "https://certifiedsourdough.com/sitemap.xml"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "host": "myhairsalons.com",
+    "operator": "Zoca Technologies, 360 S Baywood Ave, San Jose, California, USA",
+    "operator_kind": "small software company",
+    "paid_by": "Zoca's AI marketing subscription for salons; listed salons run on Zoca",
+    "started": "domain re-registered 2026-03-23 (an unrelated site used the name in 2008); braids price list dated 2026-10-20",
+    "tools_on_site": 9,
+    "other_fronts": ["zoca.com", "per-salon sites on zoca.com subdomains (for example giorgio-salon-llc.zoca.com)"],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "A salon directory for Houston with city pages starting in Los Angeles and Atlanta; price lists, best-of pages and tools all link listed salons to their Zoca-hosted sites.",
+    "build_signs": "Next.js; sitemap holds 2,935 URLs, 2,594 of them blog posts, and 1,689 share the lastmod date 2026-11-21. Tools include an AI crawler audit and an ask-AI page.",
+    "evidence": [
+      "https://myhairsalons.com/blog/knotless-braids-price-list/",
+      "https://myhairsalons.com/about/",
+      "https://myhairsalons.com/sitemap.xml",
+      "https://myhairsalons.com/tools/cost-calculator/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "host": "we.inc",
+    "operator": "We.Inc, 9887 Whalley Blvd, Surrey, British Columbia, Canada",
+    "operator_kind": "small software company",
+    "paid_by": "AI website builder plans ($20 to $99 a month) and a white-label reseller platform",
+    "started": "domain registered 2025-07-10; website pricing post dated 2026-09-18",
+    "tools_on_site": 332,
+    "other_fronts": [],
+    "fronts": "one field, many tools",
+    "how_it_repeats": "Page types repeat by template (pricing guides for each rival builder, compare, alternatives, best-of, tools such as an agency pricing calculator) and every set is copied into 18 languages.",
+    "build_signs": "Sitemap index lists per-language sitemaps for 18 locales; the English set alone has 332 tool URLs, 693 guides, 277 posts and 60 pricing guides, with 70 to 78 pages sharing single lastmod dates (2026-10-08, 2026-11-06, 2026-11-09).",
+    "evidence": [
+      "https://we.inc/blog/how-much-to-charge-for-a-website",
+      "https://we.inc/",
+      "https://we.inc/sitemap.xml",
+      "https://we.inc/sitemap-en-tools.xml",
+      "https://we.inc/sitemap-en-pricing-guides.xml"
+    ],
+    "confidence": "high"
+  }
+]
