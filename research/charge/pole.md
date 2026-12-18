@@ -4,6 +4,10 @@ A person types "how much should i charge for family photos" into Google. What th
 sits somewhere on a pole. Each step up means another kind of maker gave the question their
 attention, and the person is left with less of the work to do themselves.
 
+Derek's words for the top, 18 December 2026: "what a team of design and engineer and interchangeable-third-leg does", against "what an engineer with bootstrap does". The third leg changes with the subject: for family photos, someone who has shot families for money.
+
+Each step keeps what the one below it gave. A calculator at the top still has the designer's picture in it: the person reads the answer from the picture and operates the picture. More boxes and more explanation in text do not climb the pole. A form that shows its working in words is still a form.
+
 Score every page with exactly one step, the highest one it truly reaches.
 
 | Step | Code | What the person gets | Who had to be involved | What the person still does alone |
@@ -21,9 +25,10 @@ Score every page with exactly one step, the highest one it truly reaches.
 - A page is `numbers`, not `advice`, only if a reader could take a figure from it and say it to a customer.
 - A page is `picture` only if the picture carries the answer. A stock photo or a decorative header does not count.
 - A page is `form` or higher only if it takes something from the person and gives a result back on the page. A button that leads to a sign-up, a sales call or an app download before any result is shown counts as the step of whatever they can see without signing up.
-- `considered` needs all four: inputs in this job's own terms (per dozen, per session, per finished minute, per square foot), defaults already filled in, the working shown (a breakdown, not one bare figure), and a way to change an input and see the result move.
+- `considered` needs all five: inputs in this job's own terms (per dozen, per session, per finished minute, per square foot), defaults already filled in, the working shown (a breakdown, not one bare figure), a way to change an input and see the result move, and a picture that carries the answer and moves with it. The last is judged by looking at the page, never from a list of what it can do. An engineer alone can pass the first four; the fifth is where the designer shows.
 - `complete` needs `considered` plus at least two of: consequences shown (what this price means per month, per hour, after costs and tax), next steps named, something to take away (a quote, price list, invoice or message), a path to another tool for the next job.
-- A spreadsheet template to download is `form` if it only totals, `considered` if it meets the four tests above.
+- A spreadsheet template to download is `form` if it only totals, `considered` if it meets the tests above.
+- Pages scored on 17 December 2026 were scored before the picture test was written, so some marked `considered` or `complete` may be forms with explanations. Our own photo tool was one: six builds passed as `complete` with no designer in them.
 
 ## Also record
 
