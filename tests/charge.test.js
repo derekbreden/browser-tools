@@ -292,4 +292,38 @@ for (const f of ['site/charge/family-photos/index.html', 'site/charge/family-pho
   assert(r.msg.includes('up from $250'), r.msg);
 }
 
+// Outside the United States: the person's own hour and money, and none of the US figures.
+{
+  C.setSign('£');
+  const r = run({state: 'XX', currency: '£', shoots: 3, payer: 'friend', kind: 'wedding', minutes: 360, photos: 150, away: 40, stand: 'mine', amount: 300}, 'near Leeds');
+  assert.equal(r.w.basis.from, 'elsewhere');
+  assert.equal(r.w.cover.c.mileage, 0, 'no IRS mileage outside the US');
+  assert.equal(r.o.taxed, false, 'no US self-employment tax outside the US');
+  assert.equal(r.m.own, false);
+  assert.equal(r.m.six.length, 0);
+  assert(r.msg.includes('£300') && !r.msg.includes('$'), r.msg);
+  assert(r.msg.includes('your wedding'), r.msg);
+  const typed = run({state: 'XX', currency: '£', hour: 12, kind: 'wedding', minutes: 360, photos: 150, away: 40}, 'own hour');
+  assert.equal(typed.w.basis.from, 'yours');
+  C.setSign('$');
+}
+
+// A wedding is its own kind, and a long drive is counted at highway speed.
+{
+  const r = run({state: 'FL', shoots: 15, payer: 'client', kind: 'wedding', minutes: 240, photos: 150, away: 90}, 'wedding');
+  near(r.w.cover.c.miles, 1.5 * 55 * 2, 1e-9, 'an hour and a half of driving is highway miles');
+  assert(r.msg.includes('A 4-hour wedding') && /tell me the date and start time/i.test(r.msg), r.msg);
+  assert(!r.msg.includes('place you have in mind'));
+  assert.equal(r.m.own, false, 'no wedding prices are drawn');
+}
+
+// Business use is our guess, and the person's own figure replaces it.
+{
+  const job = {...door.job, state: 'MO', shoots: 80, payer: 'group', use: 'business', kind: 'event', minutes: 210, photos: 60, away: 10};
+  const a = C.work(job, door, D, R, {}), b = C.work(job, door, D, R, {useShare: 0});
+  assert(a.cover.use > 0 && b.cover.use === 0);
+  assert(a.floor > b.floor);
+  near(C.outcome(a.total, a, D, job).perHour, a.hour * (1 + 0.5), 0.6, 'the use right is set apart from the hour');
+}
+
 console.log('charge tests passed');

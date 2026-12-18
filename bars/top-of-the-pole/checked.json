@@ -284,6 +284,15 @@
      "again"
     ],
     "note": "Five situations at the edge of the page: a wedding, a bar night, five minutes to answer, England."
+   },
+   {
+    "build": "Sixth build",
+    "askers": [
+     "done",
+     "done",
+     "again"
+    ],
+    "note": "The message now sits with the price. A neighbor asking a beginner: done. Five minutes to answer: done, with the tool's own message. England: would still search, because nothing is collected there and the page says so."
    }
   ]
  }

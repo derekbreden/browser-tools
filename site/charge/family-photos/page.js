@@ -6,18 +6,18 @@
   const {money, cents, duration, lengthWords, plural} = C;
   const STORE = 'charge.family-photos';
 
-  const KEYS = {state: 'st', shoots: 'sh', skill: 'sk', extraKind: 'xk', extraSpread: 'xs', places: 'pl', between: 'bt', onClock: 'oc', rain: 'rn', secondWhere: 'sw', secondExtra: 'sx', payer: 'py', use: 'u', trips: 'tr', where: 'wh', amountIs: 'ai', wasFree: 'wf', second: 'sc', secondMinutes: 's1', secondPhotos: 's2', deliver: 'dv', offerMore: 'om', insists: 'in', kind: 'kd', families: 'f', people: 'pe', minutes: 'm', photos: 'ph',
+  const KEYS = {state: 'st', amountHigh: 'ah', currency: 'cu', shoots: 'sh', skill: 'sk', extraKind: 'xk', extraSpread: 'xs', places: 'pl', between: 'bt', onClock: 'oc', rain: 'rn', secondWhere: 'sw', secondExtra: 'sx', payer: 'py', use: 'u', trips: 'tr', where: 'wh', amountIs: 'ai', wasFree: 'wf', second: 'sc', secondMinutes: 's1', secondPhotos: 's2', deliver: 'dv', offerMore: 'om', insists: 'in', kind: 'kd', families: 'f', people: 'pe', minutes: 'm', photos: 'ph',
     away: 'aw', awayUnit: 'au', drives: 'dr', extra: 'ex', extraFor: 'ef', stand: 'sd', amount: 'am', price: 'pr',
     usual: 'us', usualMinutes: 'um', usualPhotos: 'up', hour: 'hr', editHours: 'eh',
     addMinutes: 'a1', addPhotos: 'a2', addPeople: 'a3', addFamilies: 'a4', rushDays: 'rd', rushCount: 'rc', rushFee: 'rf',
     often: 'of', oftenUnit: 'ou', weeks: 'wk', pay: 'pa'};
-  const TEXT = new Set(['state', 'payer', 'kind', 'awayUnit', 'stand', 'oftenUnit', 'pay', 'extraFor', 'use', 'trips', 'where', 'amountIs', 'second', 'deliver', 'skill', 'extraKind', 'secondWhere']);
+  const TEXT = new Set(['state', 'payer', 'kind', 'awayUnit', 'stand', 'oftenUnit', 'pay', 'extraFor', 'use', 'trips', 'where', 'amountIs', 'second', 'deliver', 'skill', 'extraKind', 'secondWhere', 'currency']);
   const BOOL = new Set(['insists', 'drives', 'wasFree', 'offerMore', 'onClock', 'rain']);
-  const NULLABLE = new Set(['amount', 'price', 'usual', 'hour', 'editHours', 'extra', 'rushDays', 'rushFee', 'secondExtra']);
+  const NULLABLE = new Set(['amountHigh', 'amount', 'price', 'usual', 'hour', 'editHours', 'extra', 'rushDays', 'rushFee', 'secondExtra']);
   const SECOND = {none: 'nothing else', ...Object.fromEntries(Object.entries(door.kinds).filter(([k]) => k !== 'familySenior').map(([k, x]) => [k, `a ${x.label} session later`]))};
   const CHOICES = {skill: door.skills, extraKind: door.extraKinds, secondWhere: door.wheres, payer: door.payers, kind: door.kinds, stand: door.stands, pay: door.payLabels, where: door.wheres, deliver: door.delivers, second: SECOND,
     use: {own: 1, business: 1}, trips: {one: 1, separate: 1}, amountIs: {each: 1, all: 1}};
-  const VALID = {state: v => D.wages['27-4021'][v], awayUnit: v => ['min', 'mi', 'hr'].includes(v), oftenUnit: v => ['once', 'month', 'week'].includes(v), extraFor: v => v.length <= 40};
+  const VALID = {currency: v => v.length <= 3, state: v => v === 'XX' || D.wages['27-4021'][v], awayUnit: v => ['min', 'mi', 'hr'].includes(v), oftenUnit: v => ['once', 'month', 'week'].includes(v), extraFor: v => v.length <= 40};
 
   let state = fresh();
   function fresh() { return {job: {...door.job}, set: {}, rows: null, title: null, trim: null, asked: null}; }
@@ -119,6 +119,7 @@
     const states = D.wages['27-4021'];
     const sel = $('state');
     sel.append(new Option('the United States', 'US'));
+    sel.append(new Option('outside the United States', 'XX'));
     for (const k of Object.keys(states).filter(k => k !== 'US').sort((a, b) => states[a].name.localeCompare(states[b].name))) sel.append(new Option(states[k].name, k));
     for (const [k, list] of Object.entries(CHOICES)) for (const [v, x] of Object.entries(list)) {
       if (typeof x === 'number') continue;
@@ -145,6 +146,7 @@
       else if (BOOL.has(k)) el.value = v ? '1' : '0';
       else if (k === 'hour') el.value = v ?? Math.round(w.basis.hour * 100) / 100;
       else if (k === 'rushFee') el.value = v ?? (w.grew ? w.grew.rule : '');
+      else if (k === 'amount') el.value = v == null ? '' : state.job.amountHigh ? `${v} to ${state.job.amountHigh}` : v;
       else el.value = v === null ? '' : v;
     }
     for (const el of document.querySelectorAll('[data-set]')) if (el !== document.activeElement) el.value = s[el.dataset.set];
@@ -171,8 +173,13 @@
     const w = C.work(state.job, door, D, R, state.set);
     const job = w.job;
     const F = w.F;
+    C.setSign(state.job.state === 'XX' ? (state.job.currency || '£') : '$');
+    for (const x of document.querySelectorAll('.sign')) x.textContent = state.job.state === 'XX' ? (state.job.currency || '£') : '$';
     const o = C.outcome(w.total, w, D, job);
     $('loading').hidden = true;
+    $('cur-wrap').hidden = state.job.state !== 'XX';
+    $('skill-wrap').hidden = state.job.shoots > 0;
+    summaries(state.job);
     const p = C.parts(job, door, D, w, w.total);
     const m = C.market(R, job, D);
     const near = door.payers[job.payer].near;
@@ -195,12 +202,15 @@
     $('spread-wrap').hidden = state.job.extraKind === 'fee' || (state.job.extraKind === 'gear' && state.job.payer === 'employer');
     $('clock-wrap').hidden = state.job.payer !== 'employer';
     $('often').hidden = job.oftenUnit === 'once';
-    const im = m.own && m.images ? m.images : R.published.images, mn = m.own && m.minutes ? m.minutes : R.published.minutes;
-    $('normal').textContent = `What ${m.own ? `${door.kinds[job.kind].label} ` : 'family '}session pages promise: most say ${mn.mid} minutes (${mn.n} pages give a length), and ${im.q1} to ${im.q3} edited photos, middle ${im.mid} (${im.n} pages give a count).`;
+    const im = m.own && m.images, mn = m.own && m.minutes;
+    $('normal').hidden = !(im && mn);
+    if (im && mn) $('normal').textContent = `What ${door.kinds[job.kind].label} session pages promise: most say ${mn.mid} minutes (${mn.n} pages give a length), and ${im.q1} to ${im.q3} edited photos, middle ${im.mid} (${im.n} pages give a count).`;
     fillInputs(w);
 
     renderAnswer(job, w, o, p, m);
     renderClose(job, w, m);
+    $('close-line').hidden = $('close').hidden;
+    if (!$('close').hidden) $('close-line').textContent = `${$('close-title').textContent} ${$('close-says').textContent.split(/(?<=[.?])\s/)[0]} The choices are under the message.`;
     renderWays(job, w, m, p);
     renderMarket(job, w, m);
     renderParts(job, w, p);
@@ -209,8 +219,37 @@
     renderNext(job, w, o);
     renderSources();
     $('dock-price').textContent = `${money(w.price)}${F > 1 ? ' each' : ''}`;
-    $('dock-hour').textContent = o.earned < 0 ? 'a loss' : `pays ${cents(o.perHour)} an hour`;
+    $('dock-hour').textContent = o.earned < 0 ? 'a loss' : `pays ${cents(w.hour)} an hour`;
     keep();
+  }
+
+  // Each line a person opens says what it holds now, so nothing assumed is out of sight.
+  function summaries(j) {
+    const F = Math.max(1, j.families);
+    $('sum-shape').textContent = `${F > 1 ? `${F} sessions, ` : ''}${plural(j.people, 'person', 'people')}, about ${j.photos} edited photos`;
+    $('sum-travel').textContent = j.away ? `${j.away} ${j.awayUnit === 'mi' ? 'miles' : j.awayUnit === 'hr' ? (j.away === 1 ? 'hour' : 'hours') : 'minutes'} away${j.drives ? '' : ', someone drives you'}${(j.places || 1) > 1 ? `, ${j.places} places` : ''}` : 'no travel';
+    $('sum-costs').textContent = `${j.extra ? `${money(j.extra)} for ${j.extraFor}` : 'nothing extra'}${j.use === 'business' ? ', business use' : ''}`;
+    $('sum-later').textContent = j.second === 'none' ? 'none' : `${door.kinds[j.second].label}, ${lengthWords(j.secondMinutes)}`;
+    $('sum-usual').textContent = j.usual ? `${money(j.usual)} for ${lengthWords(j.usualMinutes)}` : 'none';
+  }
+
+  // One sentence on a number someone brought: what it is against.
+  function against(job, w, m) {
+    const lo = C.amountEach(job), hi = job.amountHigh && job.amountIs === 'all' && w.F > 1 ? job.amountHigh / w.F : job.amountHigh;
+    const said = hi ? `${money(lo)} to ${money(hi)}` : money(lo);
+    const bits = [`covering your time is ${money(w.floor)}`];
+    if (job.state !== 'XX' && C.stage(job) !== 'years') bits.push(`people starting out say ${money(m.beginners.all.q1)} to ${money(m.beginners.all.q3)}`);
+    const whole = m.own ? m.sixWhole.map(r => r.price) : [];
+    const label = door.kinds[job.kind].label;
+    if (whole.length) bits.push(`${whole.length === 1 ? `the one ${label} page` : `the ${whole.length} ${label} pages`} we read in ${m.place} ${whole.length === 1 ? 'asks' : 'ask'} ${money(Math.min(...whole))}${whole.length > 1 ? ` to ${money(Math.max(...whole))}` : ''}`);
+    else if (m.own) bits.push(`${label} pages in all states ask ${money(m.all.q1)} to ${money(m.all.q3)} in the middle half`);
+    const top = hi || lo;
+    const low = whole.length ? Math.min(...whole) : m.own ? m.all.q1 : null;
+    const verdict = lo < w.floor ? (hi && hi >= w.floor ? 'The low end is below what covers your time; the high end covers it.' : 'It is below what covers your time.')
+      : low != null && top <= low ? 'It covers your time and stays under what established photographers ask, so it is fair for someone at your stage.'
+      : low != null ? 'It covers your time and reaches what established photographers ask.'
+      : 'It covers your time.';
+    return `Your ${said}: ${bits.join('; ')}. ${verdict}`;
   }
 
   function renderAnswer(job, w, o, p, m) {
@@ -221,7 +260,7 @@
     const grewRush = w.grew && w.grew.rushing && !typed;
     $('price-unit').textContent = grewRush && F > 1 ? `for each of the ${w.grew.rushing} who want it fast, ${money(w.total)} in all`
       : F > 1 ? `a session, ${money(w.total)} for all ${F}` : job.stand === 'done' ? 'for the work done' : '';
-    const spent = [c.mileage > 0 ? `${money(c.mileage)} for gas and car wear` : '', c.gear > 0 ? `${money(c.gear)} camera wear` : '', c.extra ? `${money(c.extra)} for ${job.extraFor}` : ''].filter(Boolean);
+    const spent = [w.cover.use ? `${money(w.cover.use)} for business use (our guess, ${w.s.useShare}%)` : '', c.mileage > 0 ? `${money(c.mileage)} for gas and car wear` : '', c.gear > 0 ? `${money(c.gear)} camera wear` : '', c.extra ? `${money(c.extra)} for ${job.extraFor}` : ''].filter(Boolean);
     const shoot = F > 1 ? `${F} sessions of ${lengthWords(job.minutes)}` : `${lengthWords(job.minutes)} of shooting`;
     const work = `${shoot} is about ${duration(h.total)} of work: ${duration(h.onSite)} on site, ${duration(h.edit)} picking and editing ${F > 1 ? F + ' × ' : ''}${job.photos} photos, ${job.away ? `${duration(h.drive)} on the road, ` : ''}${duration(h.plan)} planning and delivering.`;
     let why;
@@ -237,9 +276,11 @@
       why = bits.join(' ');
     } else if (w.offer && !typed) {
       const ph = (w.offer.amount * F - c.total) / h.total;
-      why = w.offer.covers
+      why = `${against(state.job, w, m)} ` + (w.offer.covers
         ? `Their ${money(w.offer.amount)} pays you ${cents(ph)} an hour after costs. ${work} It covers your time, so you can say yes.`
-        : `Their ${money(w.offer.amount)} pays you ${cents(Math.max(0, ph))} an hour after costs. ${work} Covering it takes ${money(w.floor)}.${w.offer.buys ? ` For ${money(w.offer.amount)} you could fairly do ${lengthWords(w.offer.buys.minutes)} with ${w.offer.buys.photos} photos.` : ''}`;
+        : `Their ${money(w.offer.amount)} pays you ${cents(Math.max(0, ph))} an hour after costs. ${work} Covering it takes ${money(w.floor)}.${w.offer.buys ? ` For ${money(w.offer.amount)} you could fairly do ${lengthWords(w.offer.buys.minutes)} with ${w.offer.buys.photos} photos.` : ''}`);
+    } else if (job.stand === 'mine' && job.amount && !typed) {
+      why = `${against(state.job, w, m)} ${work} ${money(w.price)}${F > 1 ? ' a session' : ''} pays you ${cents(w.hour)} an hour after ${money(c.total)} of costs.${state.job.amountHigh ? ` The message uses ${money(w.price)}; type the other end in the price box to use it instead.` : ''}`;
     } else if ((job.stand === 'mine' && job.amount) || typed) {
       why = w.price === 0 ? `A gift: ${duration(h.total)} of your time${c.total ? ` and ${money(c.total)} you spend` : ''}.`
         : `${work} Your ${money(w.price)}${F > 1 ? ' a session' : ''} pays you ${cents(w.hour)} an hour after ${money(c.total)} of costs. Covering your time at ${cents(w.basis.hour)} would be ${money(w.floor)}.`;
@@ -274,14 +315,14 @@
     $('reset').hidden = !typed;
     if (typed) $('reset').textContent = `Back to ${money(w.suggested)}`;
 
-    $('hour-why').textContent = job.hour ? 'Your own figure.' : w.basis.from === 'minimum' ? `${w.basis.note}${Math.abs(w.hour - w.basis.hour) >= 0.01 && w.hour > 0 ? ` Your price, rounded up to whole dollars, pays ${cents(w.hour)}.` : ''}`
+    $('hour-why').textContent = job.hour ? 'Your own figure.' : w.basis.from === 'elsewhere' ? w.basis.note : w.basis.from === 'minimum' ? `${w.basis.note}${Math.abs(w.hour - w.basis.hour) >= 0.01 && w.hour > 0 ? ` Your price, rounded up to whole dollars, pays ${cents(w.hour)}.` : ''}`
       : `From ${w.basis.why}. ${Math.abs(w.hour - w.basis.hour) >= 0.01 && w.hour > 0 ? `Your price, rounded to whole dollars, pays ${cents(w.hour)}. ` : ''}${w.basis.from === 'wage' ? 'U.S. Bureau of Labor Statistics, May 2025. ' : w.basis.from === 'market' ? `${R.published.n} pages read ${readable(R.read)}. ` : 'Change the time guesses further down if yours differ. '}Type your own.`;
     $('rush-wrap').hidden = !(w.grew && w.grew.rushing);
     if (w.grew) $('rush-why').textContent = `${job.rushFee != null ? 'Your figure. ' : ''}${door.rush.rests} For ${lengthWords(job.minutes)} and ${job.photos} photos that is ${money(w.grew.rule)}. To let one person off, set how many pay it and tell them it is on you.`;
 
     const tax = o.taxed
       ? `About ${money(o.se)} of it is self-employment tax, so you keep ${cents(o.keepPerHour)} an hour before income tax.`
-      : `At under $${D.tax.seFloor} a year from this work, no self-employment tax is owed.`;
+      : job.state === 'XX' ? 'Tax where you live is not counted here.' : `At under $${D.tax.seFloor} a year from this work, no self-employment tax is owed.`;
     $('pays').textContent = w.total <= 0 ? `This pays you nothing for ${duration(h.total)} of work.`
       : o.earned < 0 ? `At ${money(w.total)} you lose ${money(-o.earned)}: the costs alone are ${money(c.total)}.`
       : `${F > 1 ? `The ${money(w.total)} for all ${F}` : 'It'} pays you ${cents(w.hour)} for each real hour (${duration(h.total)} in all), after ${money(c.total)} of costs${c.extra ? `, ${job.extraFor} included` : ''}${w.cover.use ? `, with ${money(w.total - c.total - w.hour * h.total)} more for the right to use the photos` : ''}. ${tax}`;
@@ -341,7 +382,7 @@
       : 'It is your call. A gift is kind if you can spare the hours. If you charge, say plainly what it covers.');
     if (job.extra) said.push(`Whatever you choose, ${job.extraFor} is money you pay out for them. Asking them to cover it is fair even between friends who trade favors, because it was never yours.`);
     if (C.stage(job) === 'none') said.push('You have not been paid before, so asking for your time at a first-job wage is honest, not greedy.');
-    if (six.length) said.push(`From a photographer in ${m.place}, a family session costs ${money(m.low)} to ${money(m.high)} on the ${m.six.length} pages we read.`);
+    if (six.length) said.push(`From a photographer in ${m.place}, a ${door.kinds[job.kind].label} session costs ${money(Math.min(...six.map(r => r.price)))}${six.length > 1 ? ` to ${money(Math.max(...six.map(r => r.price)))}` : ''} on the ${plural(six.length, 'page')} we read that include the photos.`);
     $('close-says').textContent = said.join(' ');
     renderChoices(w, job);
   }
@@ -391,10 +432,10 @@
     const sixWhole = six.filter(r => !r.fee_only);
     const st = C.standing(price, m, group);
     const kind = door.kinds[job.kind];
-    const pro = C.stage(job) === 'years';
+    const pro = C.stage(job) === 'years' || job.state === 'XX';
     const fam = job.state !== 'US' ? (R.published.by_state[job.state] || []) : [];
     const ref = fam.length ? ` For reference only, family sessions in ${m.place} are ${money(Math.min(...fam.map(r => r.price)))} to ${money(Math.max(...fam.map(r => r.price)))} on the ${fam.length} pages we read; that is a different job.` : '';
-    $('market-sub').textContent = `${group ? 'Per session. ' : ''}What covers your time${pro ? '' : ', what people starting out say they charge'}${m.own ? `, and what photographers publish${six.length ? ` in ${m.place}` : ''}` : ''}. ${m.own ? (m.collected === 'some' ? 'These are family session prices; senior sessions are still being collected.' : `These are prices for a ${kind.label} session.`) : `We have not collected ${kind.label} session prices yet, so none are drawn here.${ref}`}`;
+    $('market-sub').textContent = `${group ? 'Per session. ' : ''}What covers your time${pro ? '' : ', what people starting out say they charge'}${m.own ? `, and what photographers publish${six.length ? ` in ${m.place}` : ''}` : ''}. ${m.own ? (m.collected === 'some' ? 'These are family session prices; senior sessions are still being collected.' : `These are prices for a ${kind.label} session.`) : `${job.state === 'XX' ? 'Nothing here is collected outside the United States: no prices, wages, mileage or tax. What still holds is the hours the job takes and your own hour, in your own money.' : `We have not collected ${kind.label} session prices yet, so none are drawn here.${ref}`}`}`;
 
     const b = m.beginners.all, nat = group ? m.mini : m.all;
     const top = Math.min(1500, Math.max(600, price * 1.25, w.floor * 1.25, ...six.map(r => r.price * 1.1), nat.q3 * 1.25));
@@ -440,7 +481,7 @@
       const fee = six.length - sixWhole.length;
       facts.push(group
         ? `${m.place}: the ${six.length} pages we read ask ${money(Math.min(...six.map(r => r.price)))} to ${money(Math.max(...six.map(r => r.price)))} for a full session.${m.minis.length ? ` ${m.minis.length} of them also list a mini session: ${m.minis.map(x => money(x.price)).join(', ')}.` : ' None of them lists a mini session.'}`
-        : `${m.place}: of the ${sixWhole.length} pages we read${fee ? ' that sell the session with its photos' : ''}, ${st.sixAbove} ask more than ${money(price)} and ${st.sixBelow} ask less.${fee ? ` ${fee === 1 ? 'One more page charges a sitting fee and sells the photos after, so it is' : `${fee} more pages charge a sitting fee and sell the photos after, so they are`} not comparable (hollow dot).` : ''} Six pages show you real prices near you. They are too few to call the rate in ${m.place}.`);
+        : `${m.place}: of the ${plural(sixWhole.length, 'page')} we read${fee ? ' that sell the session with its photos' : ''}, ${st.sixAbove} ask more than ${money(price)} and ${st.sixBelow} ask less.${fee ? ` ${fee === 1 ? 'One more page charges a sitting fee and sells the photos after, so it is' : `${fee} more pages charge a sitting fee and sell the photos after, so they are`} not comparable (hollow dot).` : ''} ${cap(plural(six.length, 'page'))} show you real prices near you; that is too few to call the rate in ${m.place}.`);
     } else if (m.own) facts.push('Choose your state above to see six photographers\' own pages there, with links.');
     if (m.own) facts.push(group
       ? `Mini sessions in all states: ${m.mini.n} of the ${m.n} pages list one, ${money(nat.q1)} to ${money(nat.q3)}, middle ${money(nat.mid)}. Yours is ${st.all}.`
@@ -478,10 +519,10 @@
     site: (s, job) => { const F = Math.max(1, job.families), T = C.trips(job), x = Math.min(Math.max(0, job.people - 4), 6); return `${F > 1 ? `${F} × ` : ''}${job.minutes} min shooting${x ? ` + ${x * s.person} min posing ${x} more people` : ''} + ${T > 1 ? `${T} × ` : ''}${s.setup} min setup${F > T ? ` + ${F - T} × ${s.gap} min between sessions` : ''}. Setup and changeovers are our guesses: ${door.time.setup.rests.replace('Our guess: ', '')}`; },
     edit: (s, job) => job.editHours != null ? 'Your own hours.' : `${job.families > 1 ? `${job.families} × (` : ''}${job.minutes} min shot × ${s.sort} min per hour to pick + ${job.photos} photos × ${s.edit} min to edit${job.families > 1 ? ')' : ''}. ${editBasis()}`,
     plan: (s, job) => `${s.prep} min settling a place and time + ${Math.max(1, job.families)} × ${s.deliver} min to export and send. Our guesses; change them below if yours differ.`,
-    travel: (s, job) => job.drives ? `Gas and car wear at the IRS rate of ${Math.round(D.mileage * 100)} cents a mile${job.awayUnit === 'min' ? `; minutes turned to miles at ${s.mph} mph, our guess` : ''}.` : 'Your time on the road still counts.',
+    travel: (s, job) => job.state === 'XX' ? 'Fuel is not counted outside the United States; add it under costs you pay.' : job.drives ? `Gas and car wear at the IRS rate of ${Math.round(D.mileage * 100)} cents a mile${job.awayUnit !== 'mi' ? `; time turned to miles at ${C.trip(job, s).speed} mph, our guess for ${C.trip(job, s).speed === s.mph ? 'town roads' : 'a drive of an hour or more'}` : ''}.` : 'Your time on the road still counts.',
     gear: s => `${s.camera ? `${money(s.camera)} camera ÷ ${s.cameraJobs} jobs` : ''}${s.camera && s.software ? ' + ' : ''}${s.software ? `${money(s.software)} software a month ÷ ${s.softwareJobs} jobs` : ''}, from what you typed.`,
     extra: () => 'What you told us you pay. It goes straight out again, so it is never counted as your pay.',
-    use: () => door.uses.rests,
+    use: s => `${s.useShare}% of the time part: our own guess, since nobody we read publishes what business use adds. Type your own percent in the box.`,
     rush: () => door.rush.rests
   };
 
@@ -522,6 +563,8 @@
     box.replaceChildren(el('h3', '', 'What photographers say the work takes'), list, src);
   }
 
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+
   function renderParts(job, w, p) {
     renderEvidence(job, w);
     const s = w.s;
@@ -530,6 +573,12 @@
       const li = el('li');
       const top = el('div', 'p'); top.append(el('span', '', x.text), el('b', '', money(x.amount)));
       li.append(top, el('small', '', NOTE[x.key](s, job)));
+      if (x.key === 'use') {
+        const lab = el('label', 'own-share');
+        const box = el('input'); box.type = 'number'; box.min = 0; box.max = 300; box.inputMode = 'numeric'; box.dataset.set = 'useShare'; box.dataset.focus = 'useShare'; box.value = s.useShare;
+        lab.append(document.createTextNode('Your own figure '), box, document.createTextNode(' %'));
+        li.append(lab);
+      }
       return li;
     }), (() => { const li = el('li', 'sum'); const top = el('div', 'p'); top.append(el('span', '', 'Total'), el('b', '', money(w.total))); li.append(top); return li; })());
   }
@@ -540,7 +589,7 @@
     $('moves-often').textContent = unit === 'once' ? 'You keep' : unit === 'week' ? 'A week' : 'A month';
     const opts = [{label: 'Covers your time, rounded up', price: w.floor}];
     if (F === 1) {
-      if (C.stage(job) !== 'years') opts.push({label: `Middle of ${m.beginners.n} starting-out posts`, price: m.beginners.all.mid});
+      if (C.stage(job) !== 'years' && job.state !== 'XX') opts.push({label: `Middle of ${m.beginners.n} starting-out posts`, price: m.beginners.all.mid});
       const whole = m.six.filter(r => !r.fee_only).map(r => r.price);
       if (whole.length) opts.push({label: `Lowest of the ${m.place} pages`, price: Math.min(...whole)});
       if (m.own) opts.push({label: `Lower quarter of all ${m.n} pages`, price: m.all.q1});
@@ -572,7 +621,7 @@
     if (job.stand === 'offer') return 'Reply to their offer';
     if (w.F > 1 && job.payer === 'each') return 'A post for everyone who might book';
     if (w.F > 1) return 'Message to the person organizing';
-    return {relative: 'Message to your relative', friend: 'Message to your friend', client: 'Message to the client', business: 'Message to the business'}[job.payer];
+    return {relative: 'Message to your relative', friend: 'Message to your friend', neighbor: 'Message to your neighbor', fof: 'Message to a friend of a friend', employer: 'Message to your manager'}[job.payer] || 'Message to the client';
   }
 
   function defaultRows(job) {
@@ -757,6 +806,13 @@
     }
     const k = t.dataset.k;
     if (!k) return;
+    if (k === 'amount') {
+      const nums = (t.value.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+      state.job.amount = nums.length ? nums[0] : null;
+      state.job.amountHigh = nums.length > 1 && nums[1] > nums[0] ? nums[1] : null;
+      state.job.price = null;
+      render(); return;
+    }
     if (t.type === 'checkbox') state.job[k] = t.checked;
     else if (BOOL.has(k)) state.job[k] = t.value === '1';
     else if (TEXT.has(k)) {
@@ -848,11 +904,12 @@
   $('copy-list').addEventListener('click', () => copy($('list').textContent, 'list-status', 'Copied'));
   $('save-list').addEventListener('click', save);
   $('copy-link').addEventListener('click', () => copy(link(state), 'link-status', 'Link copied. Save it in your notes or send it to yourself.'));
+  $('dock-copy').addEventListener('click', () => copy($('message').textContent, 'message-status', 'Copied. Paste it into your message.').then(() => { $('dock-copy').textContent = 'Copied'; setTimeout(() => { $('dock-copy').textContent = 'Copy message'; }, 2500); }));
   $('dock-up').addEventListener('click', () => $('answer').scrollIntoView({behavior: 'smooth', block: 'start'}));
   window.addEventListener('hashchange', () => {
     if (!location.hash.includes('=') || location.hash.slice(1) === encode(state)) return;
     state = decode(location.hash); render(); window.scrollTo(0, 0);
   });
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => $('dock').classList.toggle('show', !e.isIntersecting)).observe(document.querySelector('.ask'));
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => $('dock').classList.toggle('show', !e.isIntersecting)).observe($('copy-message'));
   render();
 })();

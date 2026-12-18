@@ -244,3 +244,25 @@ body{padding-bottom:70px}
 .evidence .ev li{margin:6px 0}
 .evidence details{margin-top:8px}
 .evidence .posts a{overflow-wrap:anywhere}
+.more{margin-top:6px;border-top:1px solid var(--line)}
+.more details{margin:0;padding:0;border-top:0;border-bottom:1px solid var(--line);font-size:inherit;color:var(--ink)}
+.more summary{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;padding:8px 0;line-height:1.4;font-size:15px;color:var(--dark)}
+.more summary b{font-weight:400;color:var(--mid);font-size:14px}
+.more details p{margin:2px 0 8px}
+.send-now{margin:12px 0 4px;padding:12px 0 0;border-top:1px solid var(--line)}
+.send-now h3{margin:0;font-size:16px}
+.send-now .line{align-items:end;gap:10px}
+.send-now .message{margin:10px 0}
+.send-now .actions .feedback{margin:0}
+.send-now .promise{font-size:14px}
+#cur-wrap input{width:3em;height:32px;text-align:center;border:1px solid var(--edge);border-radius:8px;background:var(--card);font-size:16px}
+.own-share{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:var(--mid)}
+.own-share input{width:4em;height:32px}
+.close-line{margin:4px 0 0;font-size:15px;font-weight:600;color:var(--dark)}
+#close{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);border-bottom:0}
+.more summary{padding:5px 0;font-size:14px}
+.more summary b{font-size:13px}
+.dock button{padding:6px 10px;font-size:14px}
+.dock #dock-copy{margin-left:auto;background:var(--on-dark);color:var(--dark);border-color:var(--on-dark)}
+.dock #dock-up{margin-left:0}
+@media(max-width:420px){.dock small{display:none}.dock{gap:8px;padding-left:12px;padding-right:12px}}

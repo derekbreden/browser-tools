@@ -1,0 +1,47 @@
+{
+  "reader": "asker6-uk",
+  "what_i_did": [
+    "opened the page from Google; it was about family photos with a US example at $120",
+    "looked for England in 'I live in'; only US states or 'outside the United States', picked that; money switched to pounds",
+    "changed 'A client' to 'A friend' and 'family' to 'wedding', typed 360 minutes",
+    "set 'Where it stands' to 'I have a price in mind', typed 300, ticked that they want to pay",
+    "opened People and photos: it said 4 people and 25 photos for a wedding; changed to 60 people and 300 photos",
+    "opened Getting there and changed 15 to 40 minutes",
+    "read the message, the 'should you charge them at all' box (£0 gift or £540 at cost) and the breakdown",
+    "read the placeholder £15 an hour note and the empty 'where your price sits' for outside the US",
+    "read 'what the price pays for' and 'what photographers say the work takes'",
+    "read 'if they say it is too much' and the price list, then left"
+  ],
+  "first_stop": "'I live in' had no England or UK, only 'outside the United States', so straight away I felt this page was for Americans; then it put 25 photos and 4 people on a wedding, which made me doubt every number until I changed them.",
+  "price": "£300 (the page said covering my time would be about £540 at £15 an hour)",
+  "what_it_pays_for": [
+    "about 6 hours 45 min at the wedding, setup included (around £56 at my rate)",
+    "picking and editing 300 photos, which it reckoned at 27 hours (around £226)",
+    "planning, messages and delivery, about 50 min (about £7)",
+    "1 hour 20 min driving there and back (about £11, though it also said fuel isn't counted outside the US)",
+    "photos in a shared folder link within 2 weeks, theirs to print and share, paid on the day"
+  ],
+  "per_hour": "about £8.35 an hour for roughly 36 hours of work, before tax",
+  "per_week": "it said about £69 a week / £3,600 a year if I did one a month, but I only said 'a month' because it was preset",
+  "what_it_goes_for_here": "could not tell — it said nothing is collected outside the United States",
+  "sent": "Hi, for your wedding, 6 hours, it's £300. You get 300 edited photos, in a shared folder link within 2 weeks, yours to download, print anywhere and share. Pay on the day, cash or app is fine. Tell me the date and start time and I will hold it.",
+  "kept": null,
+  "had_to_translate": "England/Leeds became 'outside the United States'; I had to guess how many people and photos a wedding is (the page assumed 4 people and 25 photos); I had no idea what my hour is worth in pounds so left its £15 placeholder; fuel for a 40-minute drive could not be counted ('gas' and miles, and 'not counted outside the US'); my worry about entry-level gear had nowhere to go at all.",
+  "could_not_trace": [
+    "the £15 an hour (it called it a placeholder but I didn't know what to replace it with)",
+    "5 min to edit one photo and 20 min per hour to pick — the page called them its own guesses",
+    "the £11 for getting there, which contradicted '£0 of costs' and 'fuel is not counted'",
+    "'30 posing 6 more people' added to on-site time",
+    "the ranges in 'what photographers say the work takes' — from family sessions, not weddings, as far as I could tell"
+  ],
+  "asked_who_i_am": false,
+  "done_or_again": "again — it told me £300 is about £8 an hour for my time, which helps, but it had nothing on what wedding photographers near Leeds charge and nothing on whether my gear is good enough to take on a whole wedding.",
+  "still_do_not_know": [
+    "what weddings actually go for around Leeds, especially from beginners",
+    "whether my entry-level gear is enough for a whole wedding day (low light in a church or reception, a backup body or cards)",
+    "what an hour of my time should be in pounds (minimum wage? something else?)",
+    "how many edited photos a wedding couple expects",
+    "whether to charge for petrol on the 40-minute drive and how much",
+    "whether to ask for a deposit rather than payment on the day"
+  ]
+}

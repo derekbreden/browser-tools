@@ -14,12 +14,14 @@
         couple: {label: 'couple', title: 'couple photos', list: 'Couple photos'},
         maternity: {label: 'maternity', title: 'maternity photos', list: 'Maternity photos'},
         newborn: {label: 'newborn', title: 'newborn photos', list: 'Newborn photos'},
-        event: {label: 'event', title: 'event photos', list: 'Event photos'},
+        event: {label: 'event', title: 'event photos', list: 'Event photos', noun: 'event', dated: true},
+        wedding: {label: 'wedding', title: 'wedding photos', list: 'Weddings', noun: 'wedding', dated: true},
         pets: {label: 'people and pets', title: 'pet photos', list: 'People and pets'}
       },
       payers: {
         relative: {label: 'a relative', near: true},
         friend: {label: 'a friend', near: true},
+        neighbor: {label: 'a neighbor', near: true},
         fof: {label: 'a friend of a friend'},
         client: {label: 'a client'},
         employer: {label: 'my own employer'},
@@ -58,7 +60,7 @@
         state: 'US', shoots: 3, skill: 'new', payer: 'client', insists: false, kind: 'family', use: 'own',
         families: 1, trips: 'one', people: 4, minutes: 60, photos: 25, away: 15, awayUnit: 'min', drives: true, where: 'theirs',
         extra: null, extraFor: 'the venue', extraKind: 'fee', extraSpread: 4, places: 1, between: 20, onClock: true, rain: false,
-        stand: 'ask', amount: null, amountIs: 'each', price: null, wasFree: false,
+        stand: 'ask', amount: null, amountHigh: null, amountIs: 'each', currency: '£', price: null, wasFree: false,
         usual: null, usualMinutes: 60, usualPhotos: 25, hour: null, editHours: null,
         addMinutes: 0, addPhotos: 0, addPeople: 0, addFamilies: 0, rushDays: null, rushCount: 1, rushFee: null,
         second: 'none', secondMinutes: 60, secondPhotos: 20, secondWhere: 'theirs', secondExtra: null,
@@ -73,7 +75,8 @@
         edit: {value: 5, unit: 'min', label: 'Editing each finished photo', rests: 'Our guess for a light edit of color and skin. Time your next one and type yours.'},
         prep: {value: 30, unit: 'min', label: 'Planning and messages before the day, per client', rests: 'Our guess: settling a place, a time and what to wear.'},
         deliver: {value: 20, unit: 'min', label: 'Exporting and delivering, per gallery', rests: 'Our guess: export, upload, send the link.'},
-        mph: {value: 30, unit: 'mph', label: 'Average driving speed', rests: 'Our guess for town roads. It turns minutes of driving into miles for gas.'}
+        mph: {value: 30, unit: 'mph', label: 'Average speed on a drive under an hour', rests: 'Our guess for town roads. It turns minutes of driving into miles for gas.'},
+        highway: {value: 55, unit: 'mph', label: 'Average speed on a drive of an hour or more', rests: 'Our guess: a drive that long is mostly highway.'}
       },
       // Gear is worked out from what the person pays, so it is never a number they cannot trace.
       costs: {
@@ -88,6 +91,8 @@
       typical: {minutes: 60, photos: 30, people: 4},
       // A usual price is taken to cover a local trip, up to this far one way.
       local: {min: 30, mi: 15, hr: 0.5},
+      // Outside the United States nothing here is collected; the hour is the person's own.
+      elsewhere: {hour: 15},
       maxPeople: 6
     }
   };
@@ -95,8 +100,11 @@
   const round5 = x => Math.round(x / 5) * 5;
   const ceil5 = x => Math.ceil(x / 5 - 1e-9) * 5;
   const floor5 = x => Math.floor(x / 5 + 1e-9) * 5;
-  const money = x => (x < 0 ? '-$' : '$') + Math.round(Math.abs(x)).toLocaleString('en-US');
-  const cents = x => '$' + x.toFixed(2);
+  // The currency sign is the person's own; outside the United States they type it.
+  let sign = '$';
+  const setSign = x => { sign = x || '$'; };
+  const money = x => (x < 0 ? '-' : '') + sign + Math.round(Math.abs(x)).toLocaleString('en-US');
+  const cents = x => sign + x.toFixed(2);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
   const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
   const low = t => t.charAt(0).toLowerCase() + t.slice(1);
@@ -125,15 +133,17 @@
     for (const k in door.time) s[k] = door.time[k].value;
     for (const k in door.costs) s[k] = door.costs[k].value;
     for (const k in over) if (over[k] !== undefined && over[k] !== null && over[k] !== '') s[k] = over[k];
+    if (s.useShare == null) s.useShare = door.uses.share;
     s.gear = (s.cameraJobs > 0 ? s.camera / s.cameraJobs : 0) + (s.softwareJobs > 0 ? s.software / s.softwareJobs : 0);
     return s;
   }
 
   // One way, in miles and in hours.
   function trip(job, s) {
-    if (job.awayUnit === 'mi') return {miles: job.away, hours: s.mph > 0 ? job.away / s.mph : 0};
-    if (job.awayUnit === 'hr') return {miles: job.away * s.mph, hours: job.away};
-    return {miles: job.away * s.mph / 60, hours: job.away / 60};
+    const hrs = job.awayUnit === 'hr' ? job.away : job.awayUnit === 'min' ? job.away / 60 : null;
+    if (hrs == null) return {miles: job.away, hours: s.mph > 0 ? job.away / (job.away >= 40 ? s.highway : s.mph) : 0, speed: job.away >= 40 ? s.highway : s.mph};
+    const speed = hrs >= 1 ? s.highway : s.mph;
+    return {miles: hrs * speed, hours: hrs, speed};
   }
 
   const trips = job => (job.trips === 'separate' ? Math.max(1, job.families) : 1);
@@ -154,7 +164,7 @@
   function cash(job, s, data) {
     const betweenMiles = Math.max(0, (job.places || 1) - 1) * (job.between || 0) * s.mph / 60 * Math.max(1, job.families);
     const miles = job.drives ? trip(job, s).miles * 2 * trips(job) + betweenMiles : 0;
-    const mileage = miles * data.mileage;
+    const mileage = job.state === 'XX' ? 0 : miles * data.mileage;
     const extra = extraShare(job);
     const gear = s.gear * trips(job);
     return {miles, mileage, gear, extra, total: mileage + gear + extra};
@@ -175,13 +185,13 @@
     return {p50: all.US.p50 * (here.rpp || 100) / 100, name: here.name, scaled: true, rpp: here.rpp};
   }
 
-  const useShare = (job, door) => (job.use === 'business' ? door.uses.share / 100 : 0);
+  const useShare = (job, door, s) => (job.use === 'business' ? (s && s.useShare != null ? s.useShare : door.uses.share) / 100 : 0);
 
   // The whole job at an hourly figure.
   function at(job, door, s, data, hour) {
     const h = hours(job, s), c = cash(job, s, data);
     const time = h.total * hour;
-    const use = time * useShare(job, door);
+    const use = time * useShare(job, door, s);
     return {h, c, time, use, total: time + use + c.total};
   }
 
@@ -203,6 +213,8 @@
       return {hour, from: 'usual', work: h.total,
         why: `your ${money(job.usual)} for ${lengthWords(job.usualMinutes)} and ${job.usualPhotos} photos, which is about ${duration(h.total)} of work`};
     }
+    if (job.state === 'XX') return {hour: door.elsewhere.hour, from: 'elsewhere', why: 'a placeholder, since we have no figures for where you live',
+      note: `This ${door.elsewhere.hour} an hour is only a placeholder. We have no wage or price figures outside the United States, so type what an hour of your time is worth where you live, in your own money.`};
     if (st === 'none') {
       const min = data.minimum[job.state] || data.minimum.US;
       const note = data.minimumNote[job.state];
@@ -224,7 +236,7 @@
   // Their usual price is for exactly this job, so it comes back exactly as typed.
   function isUsualJob(job, door) {
     return !!job.usual && job.families <= 1 && job.minutes === job.usualMinutes && job.photos === job.usualPhotos &&
-      job.away <= door.local[job.awayUnit] && !useShare(job, door) && job.editHours == null;
+      job.away <= door.local[job.awayUnit] && job.use !== 'business' && job.editHours == null;
   }
 
   // The job as agreed stays in the boxes above; what changed is added on top.
@@ -247,7 +259,7 @@
     const agreed = each * wasF;
     const grown = (job.addMinutes || 0) + (job.addPhotos || 0) + (job.addPeople || 0) + (job.addFamilies || 0) > 0;
     const a = at(was, door, s, data, 1);
-    const rate = (agreed - a.c.total) / (a.h.total * (1 + useShare(job, door)));
+    const rate = (agreed - a.c.total) / (a.h.total * (1 + useShare(job, door, s)));
     const covers = rate > 0;
     const useRate = covers ? rate : basis.hour;
     const added = at(now, door, s, data, useRate).h.total - a.h.total;
@@ -303,7 +315,7 @@
   // One hourly figure for one price: what each real hour is paid once costs are out, the use right set apart.
   function paysHour(w, door) {
     const rush = w.grew && w.job.price == null ? w.grew.fee * w.grew.rushing : 0;
-    return (w.total - rush - w.cover.c.total) / (w.cover.h.total * (1 + useShare(w.job, door)));
+    return (w.total - rush - w.cover.c.total) / (w.cover.h.total * (1 + useShare(w.job, door, w.s)));
   }
 
   // A later session for the same client, at the hour this price pays, and the two booked together.
@@ -343,7 +355,7 @@
   function parts(job, door, data, w, amount = w.total) {
     job = w.job || job;
     const {cover} = w, h = cover.h, c = cover.c;
-    const share = useShare(job, door);
+    const share = useShare(job, door, w.s);
     const rushTotal = w.grew && job.price == null ? w.grew.fee * w.grew.rushing : 0;
     const hour = amount === w.total ? w.hour : (amount - rushTotal - c.total) / (h.total * (1 + share));
     const kind = door.kinds[job.kind].label;
@@ -382,7 +394,7 @@
     const earned = amount - w.cover.c.total;
     const perHour = earned / w.cover.h.total;
     const perYear = job.oftenUnit === 'once' ? 1 : {month: 12, week: 52}[job.oftenUnit] * job.often;
-    const taxed = earned * perYear >= data.tax.seFloor;
+    const taxed = job.state !== 'XX' && earned * perYear >= data.tax.seFloor;
     const se = taxed ? Math.max(0, earned) * data.tax.seRate * data.tax.seBase : 0;
     const keep = earned - se;
     return {amount, earned, perHour, se, taxed, keep, keepPerHour: keep / w.cover.h.total, perYear, year: keep * perYear, week: keep * perYear / 52};
@@ -403,9 +415,9 @@
   // The collected prices, for the person's place.
   function market(rates, job, data) {
     const kinds = rates.kinds || {};
-    const own = job.kind === 'family' || job.kind === 'familySenior' ? rates.published : kinds[job.kind] || null;
+    const own = job.state === 'XX' ? null : job.kind === 'family' || job.kind === 'familySenior' ? rates.published : kinds[job.kind] || null;
     const p = own || rates.published;
-    const six = own && job.state !== 'US' ? (p.by_state[job.state] || []) : [];
+    const six = own && job.state !== 'US' && job.state !== 'XX' ? (p.by_state[job.state] || []) : [];
     const kind = job.kind;
     const whole = six.filter(r => !r.fee_only);
     return {
@@ -446,7 +458,7 @@
     if (short < job.minutes) out.push({key: 'minutes', text: `${lengthWords(short)} instead of ${lengthWords(job.minutes)}, the same ${job.photos} photos`, change: {minutes: short}});
     if (few < job.photos && short < job.minutes) out.push({key: 'both', text: `${lengthWords(short)} and ${few} photos`, change: {minutes: short, photos: few}});
     if (job.where === 'theirs' && job.away > (job.awayUnit === 'mi' ? 3 : job.awayUnit === 'hr' ? 0.1 : 5)) out.push({key: 'near', text: 'A place near me instead', change: {away: job.awayUnit === 'mi' ? 2 : job.awayUnit === 'hr' ? 0.1 : 5}});
-    if (useShare(job, door)) out.push({key: 'use', text: 'Photos for their own use only, not to promote themselves', change: {use: 'own'}});
+    if (job.use === 'business') out.push({key: 'use', text: 'Photos for their own use only, not to promote themselves', change: {use: 'own'}});
     const base = one(job);
     return out.map(t => {
       const price = Math.max(5, round5(amount - (base - one({...job, ...t.change}))));
@@ -496,7 +508,9 @@
     return two ? `at two places, about ${job.between} minutes apart` : '';
   }
 
-  function datesAsk(job) {
+  function datesAsk(job, door) {
+    const dated = door && door.kinds[job.kind].dated || job.payer === 'group' || job.payer === 'employer';
+    if (dated) return 'Tell me the date and start time and I will hold it.';
     return job.where === 'theirs' ? `Send me a couple of dates and the place${(job.places || 1) > 1 ? 's' : ''} you have in mind.` : 'Send me a couple of dates that work for you.';
   }
 
@@ -567,7 +581,7 @@
       lines.push(`${greet(name)} lovely to hear from you again.`);
       if (a.change > 0) lines.push(`This year a ${length(job.minutes)} ${kind} session is ${money(price)}, up from ${money(a.last)} last time, because the editing and travel cost me more than I was charging.`);
       else lines.push(`A ${length(job.minutes)} ${kind} session is still ${money(price)}.`);
-      lines.push(`That includes ${pr.join(', ')}.${moreWords(job, door, data, w)}`, pay, datesAsk(job));
+      lines.push(`That includes ${pr.join(', ')}.${moreWords(job, door, data, w)}`, pay, datesAsk(job, door));
       return lines.join(' ');
     }
     if (job.stand === 'grew' && w.grew) {
@@ -623,26 +637,26 @@
       return lines.join(' ');
     }
     if (near) {
-      const who = job.payer === 'relative' ? 'family' : 'a friend';
+      const who = {relative: 'family', neighbor: 'a neighbor'}[job.payer] || 'a friend';
       if (price === 0) lines.push(`${greet(name)} no charge, these are my gift to you.`);
       else if (extraShare(job) && price <= extraShare(job)) lines.push(`${greet(name)} just the ${money(price)} for ${job.extraFor}. My time is a gift.`);
       else {
-        lines.push(`${greet(name)} for ${lengthWords(job.minutes)} of ${kind} photos${where ? ` ${where}` : ''}, it's ${money(price)}.${extraWords(job, price)}`);
+        lines.push(`${greet(name)} for ${door.kinds[job.kind].dated ? `your ${door.kinds[job.kind].noun}, ${lengthWords(job.minutes)}` : `${lengthWords(job.minutes)} of ${kind} photos`}${where ? ` ${where}` : ''}, it's ${money(price)}.${extraWords(job, price)}`);
         if (job.usual && price < w.floor) lines.push(`That is less than I charge clients, because you are ${who}.`);
         else if (stage(job) === 'none') lines.push('That covers my time, most of it editing afterwards.');
       }
       lines.push(`You get ${pr.join(', ')}.${moreWords(job, door, data, w)}${extrasWords(job)}${secondWords(job, door, w)}`);
       if (price > 0) lines.push(pay.replace('You can pay', 'Pay').replace(', in cash or by a payment app', ', cash or app is fine'));
-      lines.push(datesAsk(job));
+      lines.push(datesAsk(job, door));
       return lines.join(' ');
     }
     lines.push(`${greet(name)} thanks for asking.`);
-    lines.push(`A ${length(job.minutes)} ${kind} session${where ? ` ${where}` : ''} is ${money(price)}.${extraWords(job, price)}`);
+    lines.push(`A ${length(job.minutes)} ${door.kinds[job.kind].noun || `${kind} session`}${where ? ` ${where}` : ''} is ${money(price)}.${extraWords(job, price)}`);
     if (stage(job) === 'none') lines.push('I am new to paid sessions, so my price is below what established photographers ask.');
     lines.push(`That includes ${pr.join(', ')}.${moreWords(job, door, data, w)}${extrasWords(job)}`);
-    if (job.away && job.where !== 'booked') lines.push(`Travel ${job.where === 'home' ? 'to you' : `to a place up to ${travelWords(job)} from me`} is included.`);
+    if (job.away && job.where !== 'booked') lines.push(door.kinds[job.kind].dated ? 'Travel there and back is included.' : `Travel ${job.where === 'home' ? 'to you' : `to a place up to ${travelWords(job)} from me`} is included.`);
     if (w.second) lines.push(secondWords(job, door, w).trim());
-    lines.push(pay, `If that works, ${low(datesAsk(job))}`);
+    lines.push(pay, `If that works, ${low(datesAsk(job, door))}`);
     return lines.join(' ');
   }
 
@@ -722,9 +736,9 @@
     lines.push(`Photos arrive ${pr[1]}, ${pr[2]}.${moreWords(job, door, data, w)}${extrasWords(job)}`);
     if (job.away && job.where !== 'booked') lines.push(`Travel ${job.where === 'home' ? 'to your home, up to' : 'to a place up to'} ${travelWords(job)} from me is included. Farther is ${money(farther(job, door, data, w))} for each extra 15 minutes of driving each way.`);
     lines.push(door.pays[job.pay]);
-    lines.push(`To book, ${low(datesAsk(job))}`);
+    lines.push(`To book, ${low(datesAsk(job, door))}`);
     return lines.join('\n');
   }
 
-  globalThis.Charge = {doors, round5, ceil5, floor5, money, cents, plural, duration, length, lengthWords, stageOf, settings, trip, trips, hours, cash, band, at, hourFor, usualJob, isUsualJob, after, extraShare, stage, paysHour, farther, grow, rushRule, amountEach, work, secondSession, buys, options, shorter, parts, outcome, extraEach, fewer, market, standing, quarter, trims, closeChoices, promises, message, invoice, invoiceText, pushback, priceList};
+  globalThis.Charge = {doors, setSign, round5, ceil5, floor5, money, cents, plural, duration, length, lengthWords, stageOf, settings, trip, trips, hours, cash, band, at, hourFor, usualJob, isUsualJob, after, extraShare, stage, paysHour, farther, grow, rushRule, amountEach, work, secondSession, buys, options, shorter, parts, outcome, extraEach, fewer, market, standing, quarter, trims, closeChoices, promises, message, invoice, invoiceText, pushback, priceList};
 })();
