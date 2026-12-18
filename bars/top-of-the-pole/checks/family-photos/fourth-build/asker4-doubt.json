@@ -1,0 +1,43 @@
+{
+  "reader": "asker4-doubt",
+  "what_i_did": [
+    "opened the page; at first every box and dropdown was blank and the logo broken, so I waited a few seconds",
+    "it filled in with an example (United States, family, 4 people, 1 hour, 25 photos, $120)",
+    "picked Oregon, 'A friend', 'portrait', typed 0 paid shoots",
+    "read the 'Should you charge them at all?' box: yes, three choices $0 / $15 / $90, $90 picked",
+    "read the $90 breakdown (about 5 hours of work at Oregon minimum wage plus gas)",
+    "looked at 'Where your price sits' chart: starting-out posts, Oregon pages, all states",
+    "skimmed the line-by-line 'what the price pays for' and the 'if you asked something else' table",
+    "read the message to a friend and the 'if they say it is too much' reply",
+    "scrolled to the price list (Portraits: 30 min / 1 hour / 1.5 hours) and would copy it",
+    "glanced at 'what comes next' and left"
+  ],
+  "first_stop": "The very first screen: the whole form was empty boxes and blank dropdowns with a broken logo, so for a moment it looked broken. Second stop: there is no pets option, and the Oregon prices are for family sessions, not portraits, so I was not sure they applied to me.",
+  "price": "$90 for a 1-hour portrait session with about 25 edited photos; price list roughly $75 for 30 minutes, $90 for an hour, $110 for an hour and a half",
+  "what_it_pays_for": [
+    "about an hour and a quarter at the shoot including setup, around $20",
+    "picking and editing the photos, the biggest part, around $38",
+    "planning, messages and sending the photos, around $13",
+    "driving there and back plus gas and car wear, around $19"
+  ],
+  "per_hour": "about $15.70 an hour before tax (Oregon minimum wage), about $13.50 after self-employment tax",
+  "per_week": "at one a month, about $16 a week, roughly $800 a year",
+  "what_it_goes_for_here": "Oregon photographers' pages (6 of them) ask about $475 to $695 for a family session; people starting out say $50 to $150; all states about $300 to $619",
+  "sent": "Thanks for asking. Here are my prices. Portraits: 30 minutes, 19 edited photos: $75. 1 hour, 25 edited photos: $90. 1.5 hours, 31 edited photos: $110. Photos arrive in a shared folder link within 2 weeks, yours to download, print anywhere and share. Travel to a place about 15 minutes away is included. You can pay on the day, in cash or by a payment app. To book, send me a couple of dates and the place you have in mind.",
+  "kept": "the copied price list text above (did not copy the job link)",
+  "had_to_translate": "People-and-pets portraits had to become 'portrait' (no pet option); 'a handful of free shoots' became 0 paid shoots and I am not sure the 'I first did it for free' box got used; 'friends of friends' became 'A friend' though they are closer to strangers; nobody is actually waiting but the form assumed a specific job, and the 'they have said they want to pay' box was ticked without my doing it; the $75-150 an hour figure I had seen had nowhere to go, and the page's numbers are per session, not per hour, so I could not tell if my figure matched.",
+  "could_not_trace": [
+    "the 5 minutes per photo editing and 20 minutes per hour picking (page says these are its guesses)",
+    "the 13 starting-out posts ($50 to $150) - did not open the list",
+    "the 6 Oregon pages - did not open the list",
+    "the 306 all-states pages"
+  ],
+  "asked_who_i_am": false,
+  "done_or_again": "done - I have a starting price and a list I can paste to the next person, though I would still Google whether my work is good enough to charge.",
+  "still_do_not_know": [
+    "whether my work is actually good enough to charge for - the page answered 'charge minimum wage' but never looked at or asked about the quality of my photos",
+    "whether $90 is too low given the $75-150 an hour I had seen, and whether pricing at minimum wage makes me look less serious",
+    "whether pets change anything",
+    "how to say the price without feeling like a fraud beyond the canned message"
+  ]
+}

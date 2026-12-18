@@ -19,13 +19,22 @@ You searched Google from your phone and tapped a result. It opened this page:
 Use it the way that person would, on a phone, in a real browser. Stop when they would stop.
 Leave when they would leave. Do not read the page's code to find answers; a person cannot.
 
-`/private/tmp/claude-501/s/837898842303/scratchpad/check/probe.mjs` is a working example of
-driving a phone-sized headless Chrome through Playwright: it opens a page, fills fields, reads
-text and saves a screenshot. Copy it into your own folder,
-`/private/tmp/claude-501/s/837898842303/scratchpad/check/own/NAME/`, and change it. Take a
-screenshot after each thing you do and look at it with the Read tool, as a person looks at
-their screen. Scroll by taking screenshots further down the page
-(`page.mouse.wheel(0, 700)`), not by reading the whole page at once.
+`/private/tmp/claude-501/s/837898842303/scratchpad/check/phone.mjs` is a working example of a
+phone-sized headless Chrome driven through Playwright: it opens a page, reads text, acts on it
+and saves a screenshot. It is given a folder that is your phone, and the phone keeps its own
+storage from one run to the next, as a real one does. Copy it into your own folder,
+`/private/tmp/claude-501/s/837898842303/scratchpad/check/own/NAME/`, change the marked part,
+and always run it with the same phone folder:
+
+    node phone.mjs /private/tmp/claude-501/s/837898842303/scratchpad/check/own/NAME/phone
+
+Take a screenshot after each thing you do and look at it with the Read tool, as a person looks
+at their screen. Scroll by taking screenshots further down the page
+(`page.mouse.wheel(0, 700)`), not by reading the whole page at once. Do nothing a person could
+not do: no reading or changing the page's storage, address or code by script.
+
+If the page ever opens with empty boxes or a broken picture, the test server dropped a file. Run
+your script again. That is not a finding.
 
 ## When you have left the page
 

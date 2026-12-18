@@ -34,7 +34,7 @@ which describes what Google's AI answer did on 25 real result pages.
 
 ## How to open and operate a page
 
-`/private/tmp/claude-501/s/837898842303/scratchpad/check/probe.mjs` is a working example: it
+`/private/tmp/claude-501/s/837898842303/scratchpad/check/phone.mjs` is a working example: it
 drives headless Google Chrome through Playwright at 390 by 844, fills fields, reads text and
 saves a screenshot. Copy it into your own folder and change it. Run scripts with `node`. Read a
 saved screenshot with the Read tool to look at it. Full-page screenshots

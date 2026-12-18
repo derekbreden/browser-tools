@@ -1,0 +1,10 @@
+{
+  "reader": "waiting4-doubt",
+  "first_reaction": "Okay, a little price list, the 1-hour one for $90 looks about right, but 19 and 31 photos are oddly specific numbers.",
+  "what_i_am_paying_for": ["a portrait session of 30 minutes, 1 hour or 1.5 hours", "19, 25 or 31 edited photos depending on length", "a shared folder link within 2 weeks", "downloading, printing anywhere and sharing", "travel to a place about 15 minutes away"],
+  "what_i_cannot_tell": ["15 minutes from where, and what happens if the place I want is farther", "whether more than one person can be in the portraits for the same price"],
+  "reads_as_written_for_me": "no, it's a general price list anyone would get, nothing about what I'd want photos of, though it's clear enough to pick from.",
+  "i_can": "ask one specific question",
+  "my_reply": "Thanks! The 1-hour one sounds good. I was thinking the riverfront park, is that within your 15 minutes, or is there an extra charge if it's farther?",
+  "pushback": "Thanks for sending these. It's a bit more than I was thinking for someone just starting out. Could you do the 1 hour for $70?"
+}

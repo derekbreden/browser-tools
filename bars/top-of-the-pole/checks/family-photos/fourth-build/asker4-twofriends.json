@@ -1,0 +1,44 @@
+{
+  "reader": "asker4-twofriends",
+  "what_i_did": [
+    "opened the page; saw a family-session example at $120",
+    "picked Arizona, 5 shoots, A friend, maternity; the title switched to maternity",
+    "changed 4 people to 1, 25 photos to 20, 15 minutes away to 40",
+    "typed $22 for editing software and photo storage, then saw it charged the whole month to one friend and changed it to $11 since two friends share this month",
+    "picked 'I have a price in mind' and typed 100",
+    "read 'Should you charge them at all?' and the four choices ($0, $11, $45, $140)",
+    "read the $100 breakdown, the hour rate, and 'Where your price sits'",
+    "read 'What the price pays for' line by line",
+    "skimmed 'If you asked something else' table",
+    "typed one friend's name in the message box and copied the message",
+    "glanced at the too-much reply and the price list, then left"
+  ],
+  "first_stop": "The 'For this job I also pay $' box: my software and storage are monthly bills, not per job, and I have two friends this month, so I did not know whether to type 22 or split it. The page took all $22 as one friend's cost until I halved it myself.",
+  "price": "$100 for each friend (the page said covering my time would be about $140)",
+  "what_it_pays_for": [
+    "about $30 of gas and car wear for the 40-minute drive each way",
+    "$11, half a month of my editing software and photo storage",
+    "the rest, about $59, is my time: roughly 5 and a half hours counting the shoot, setup, the drive, about 2 hours editing 20 photos, and planning and delivery",
+    "20 edited photos in a shared folder within 2 weeks"
+  ],
+  "per_hour": "about $10.82 an hour, around $9 after self-employment tax",
+  "per_week": "about $12 a week at one a month; with two friends this month maybe $100 total for the month after costs, but I did not set it to two",
+  "what_it_goes_for_here": "Arizona family sessions $375 to $750 on 6 pages; people starting out say $50 to $150. It said maternity prices were not collected.",
+  "sent": "Hi Jess, $100. $11 of that is editing software and photo storage, which I pay to book; the other $89 is for my time. You get 20 edited photos, in a shared folder link within 2 weeks, yours to download, print anywhere and share. Pay on the day, cash or app is fine. Send me a couple of dates and the place you have in mind.",
+  "kept": "the copied message only; I did not copy the job link",
+  "had_to_translate": "Monthly software and storage bills had to become a per-job dollar amount, and I split them across the two friends myself. Two separate friends had to be entered as one friend; I could not set up both at once. People in the photo: I guessed 1 for a maternity shoot.",
+  "could_not_trace": [
+    "the $17.77 hour (it named the Bureau of Labor Statistics but I could not see the figure there)",
+    "2 hours to pick and edit 20 photos and 50 minutes of planning, which it said were its own guesses",
+    "turning 40 minutes into about 40 miles at 30 mph",
+    "the 13 posts from people starting out and the 6 Arizona pages (I did not open those lists)"
+  ],
+  "asked_who_i_am": false,
+  "done_or_again": "done, because it told me $100 covers my costs with a little left for my time and that's fair for friends, though I would rewrite the message to sound like me.",
+  "still_do_not_know": [
+    "whether a message that opens 'Hi Jess, $100.' and itemizes 'software ... which I pay to book' will sound right to a close friend; it reads stiff and the 'pay to book' wording is odd",
+    "whether to charge both friends the same if one is closer or farther",
+    "what maternity sessions actually go for in Arizona, since it only showed family prices",
+    "why the price list showed 30 minutes at $120 but 1 hour at $100, which made me doubt the list"
+  ]
+}

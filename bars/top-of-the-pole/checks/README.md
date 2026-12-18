@@ -7,10 +7,10 @@ Every reader runs in a new session and is given one file and nothing else.
 | --- | --- | --- |
 | [asker.md](asker.md) | The asker | A card and the page's address. Uses the page on a phone-sized browser as that person, then answers from memory. |
 | [waiting.md](waiting.md) | The person waiting | Who they are and the exact words the asker would send. |
-| [return.md](return.md) | The return | Who they are, what the asker kept, and one change to the job. |
+| [return.md](return.md) | The return | Who they are, the phone the asker used, anything the asker kept, and one change to the job. |
 | [judge.md](judge.md) | A judge | A list of tools to operate and grade way by way. Generous next to the three above; use it to compare tools, never to pass one. |
 
-`probe.mjs` shows how a reader drives headless Chrome at phone size and saves screenshots.
+`phone.mjs` is the phone a reader uses: headless Chrome at phone size that keeps its own storage between runs, so the return reader can be handed the same phone.
 `tally.py` puts judges' verdicts side by side and writes `../checked.json` for the page.
 
 A card is a real situation from a post, in the form of [cases.md](../cases.md), with the details

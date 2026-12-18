@@ -1,0 +1,12 @@
+{
+  "reader": "return4-twofriends",
+  "my_numbers_were_there": "yes",
+  "what_was_missing": ["only one friend's job was there (1 maternity session, 1 person, 60 min, 20 photos, $100); nothing showed the other friend's job or which friend this one was", "the message I copied yesterday was not shown, so I could not check it matched"],
+  "what_i_did": ["opened the page; it said my last job was back as I left it", "scrolled the whole job to check it", "changed people 1 to 3 and photos 20 to 30 in the job itself", "set 'Where it stands' to 'we agreed a price, then it changed'", "saw a 'What changed' row ask for the added amounts, so put people and photos back to 1 and 20", "typed 2 more people and 10 more photos in 'What changed'", "read the new price, the breakdown and the 'Message about the change'"],
+  "first_stop": "Right at the top: the page holds one job, but I priced two friends. I wasn't sure if this $100 job was the friend who changed, or if editing it would wipe the other friend's price. Then a second stop: I typed the change into the job, and only after picking 'we agreed a price, then it changed' did I find the 'What changed' boxes. I had to undo my first edit.",
+  "had_to_start_over": "no; I only typed the change (2 more people, 10 more photos), after undoing my first edit of the job boxes",
+  "new_price": "$110",
+  "what_the_change_cost": "$10 more, said in so many words ('What was added is $10 more, at that same rate'). It looked low to me: the breakdown still listed 20 photos and 2 hours of editing, so the 10 added photos never showed up as time. The rate jumped from $10.82 to $12.66 an hour. The 'agreed' $100 was now said to pay $12.79 an hour, when it had shown $10.82 a minute before. And the price list lower down now said '1 hour, 20 edited photos: $110', so the change leaked into my regular price.",
+  "sent": "Hi, happy to do it. We agreed $100. With 2 more people, 10 more edited photos, it comes to $110 in all, $10 more, worked out at the same rate as what we agreed. If you would rather keep it as it was, that works too.",
+  "done_or_again": "done, though uneasy: the message is ready and fair to a friend, but the numbers under it don't add up, so I'd double-check the $10 before trusting it for a client."
+}

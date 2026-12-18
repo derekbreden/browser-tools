@@ -1,0 +1,338 @@
+{
+ "read": "2026-12-17",
+ "requests": 82,
+ "posts_read": 322,
+ "pages_read": 31,
+ "records": [
+  {
+   "source": "1utz2xa",
+   "kind": "maternity",
+   "what": "shot_and_delivered",
+   "value": 1000,
+   "unit": "photos_shot",
+   "value_high": null,
+   "session_minutes": 60,
+   "note": "about 1,000 shot; 450 left after culling"
+  },
+  {
+   "source": "1utz2xa",
+   "kind": "maternity",
+   "what": "shot_and_delivered",
+   "value": 70,
+   "unit": "photos_delivered",
+   "value_high": null,
+   "session_minutes": 60,
+   "note": "about 70 delivered"
+  },
+  {
+   "source": "1utz2xa",
+   "kind": "maternity",
+   "what": "editing_whole_session",
+   "value": 9,
+   "unit": "hours",
+   "value_high": null,
+   "session_minutes": 60,
+   "note": "one year in; editing after culling"
+  },
+  {
+   "source": "1utz2xa",
+   "kind": "maternity",
+   "what": "editing_per_photo",
+   "value": 7.7,
+   "unit": "minutes_per_photo",
+   "value_high": null,
+   "session_minutes": 60,
+   "note": "9 h x 60 / 70 delivered = 7.7"
+  },
+  {
+   "source": "1mb3iu7",
+   "kind": "family",
+   "what": "shot_and_delivered",
+   "value": 1000,
+   "unit": "photos_shot",
+   "value_high": null,
+   "session_minutes": 90,
+   "note": "close to 1,000 shot"
+  },
+  {
+   "source": "1mb3iu7",
+   "kind": "family",
+   "what": "shot_and_delivered",
+   "value": 200,
+   "unit": "photos_delivered",
+   "value_high": null,
+   "session_minutes": 90,
+   "note": "cannot get selection under 200; asks if too many"
+  },
+  {
+   "source": "1mb3iu7",
+   "kind": "family",
+   "what": "editing_whole_session",
+   "value": 8,
+   "unit": "hours",
+   "value_high": null,
+   "session_minutes": 90,
+   "note": "8+ hours, culling and editing together; calls it unsustainable"
+  },
+  {
+   "source": "1r2e64j",
+   "kind": "session in general",
+   "what": "turnaround",
+   "value": 3,
+   "unit": "days",
+   "value_high": null,
+   "session_minutes": 60,
+   "note": "contract promises 3 business days"
+  },
+  {
+   "source": "https://talitaspringerphotography.zenfolio.com/blog/2013/6/why-are-photographers-so-expensive",
+   "kind": "session in general",
+   "what": "editing_whole_session",
+   "value": 4,
+   "unit": "hours",
+   "value_high": 8,
+   "session_minutes": 60,
+   "note": "Photoshop time for a one-hour session; 2013 post"
+  },
+  {
+   "source": "https://talitaspringerphotography.zenfolio.com/blog/2013/6/why-are-photographers-so-expensive",
+   "kind": "session in general",
+   "what": "total_per_session",
+   "value": 13,
+   "unit": "hours",
+   "value_high": 25,
+   "session_minutes": 60,
+   "note": "all client time for one-hour session incl. viewing meeting"
+  },
+  {
+   "source": "https://talitaspringerphotography.zenfolio.com/blog/2013/6/why-are-photographers-so-expensive",
+   "kind": "newborn",
+   "what": "editing_whole_session",
+   "value": 6,
+   "unit": "hours",
+   "value_high": 12,
+   "session_minutes": 180,
+   "note": "session 3-4 hours"
+  },
+  {
+   "source": "https://talitaspringerphotography.zenfolio.com/blog/2013/6/why-are-photographers-so-expensive",
+   "kind": "newborn",
+   "what": "total_per_session",
+   "value": 30,
+   "unit": "hours",
+   "value_high": null,
+   "session_minutes": 180,
+   "note": "over 30 hours per newborn client"
+  },
+  {
+   "source": "https://kporterphoto.zenfolio.com/blog/2017/3/how-long-will-it-take-to-receive-my-photos",
+   "kind": "session in general",
+   "what": "turnaround",
+   "value": 56,
+   "unit": "days",
+   "value_high": null,
+   "session_minutes": null,
+   "note": "contract maximum 8 weeks (8x7), weddings included"
+  },
+  {
+   "source": "https://selina-cotton-96jt.squarespace.com/blogs/2021/1/15/how-much-work-goes-into-a-newborn-photo-session",
+   "kind": "newborn",
+   "what": "editing_per_photo",
+   "value": 30,
+   "unit": "minutes_per_photo",
+   "value_high": null,
+   "session_minutes": 180,
+   "note": "average per newborn photo"
+  },
+  {
+   "source": "https://selina-cotton-96jt.squarespace.com/blogs/2021/1/15/how-much-work-goes-into-a-newborn-photo-session",
+   "kind": "newborn",
+   "what": "shot_and_delivered",
+   "value": 20,
+   "unit": "photos_delivered",
+   "value_high": 30,
+   "session_minutes": 180,
+   "note": "20-30 images"
+  },
+  {
+   "source": "https://kazoo-puma-sa2g.squarespace.com/blog/2020/01/newborn-photography-pricing-why-is-it-so-expensive",
+   "kind": "newborn",
+   "what": "shot_and_delivered",
+   "value": 30,
+   "unit": "photos_delivered",
+   "value_high": 80,
+   "session_minutes": 180,
+   "note": "30-80 to choose from; shoot 3-4 hours"
+  },
+  {
+   "source": "https://kimforresterphotography.squarespace.com/blog/why-photography-is-not-cheap-vancouver-family-maternity-and-newborn-photographer",
+   "kind": "newborn",
+   "what": "editing_per_photo",
+   "value": 20,
+   "unit": "minutes_per_photo",
+   "value_high": null,
+   "session_minutes": null,
+   "note": "custom hand editing, studio newborn or composites"
+  },
+  {
+   "source": "https://bulldog-salamander-w4cm.squarespace.com/blog/tag/editing",
+   "kind": "maternity",
+   "what": "turnaround",
+   "value": 42,
+   "unit": "days",
+   "value_high": 56,
+   "session_minutes": null,
+   "note": "6-8 weeks after selection appointment; heavy retouching"
+  },
+  {
+   "source": "https://emilygraser.squarespace.com/blog/how-long-does-it-take-to-get-your-photos-back",
+   "kind": "session in general",
+   "what": "turnaround",
+   "value": 14,
+   "unit": "days",
+   "value_high": 21,
+   "session_minutes": null,
+   "note": "aims for 2-3 weeks"
+  },
+  {
+   "source": "https://emilygraser.squarespace.com/blog/how-long-does-it-take-to-get-your-photos-back",
+   "kind": "session in general",
+   "what": "shot_and_delivered",
+   "value": 75,
+   "unit": "photos_delivered",
+   "value_high": 200,
+   "session_minutes": 60,
+   "note": "sessions run 1-3 hours"
+  },
+  {
+   "source": "https://hopetaylor.com/2023/02/20/how-to-cull-a-full-senior-session-in-10-minutes-or-less/",
+   "kind": "senior",
+   "what": "culling",
+   "value": 0.17,
+   "unit": "hours",
+   "value_high": 0.25,
+   "session_minutes": null,
+   "note": "10-15 minutes (/60); once took as long as editing"
+  },
+  {
+   "source": "https://carol-deanda.squarespace.com/portraitfaq",
+   "kind": "family",
+   "what": "turnaround",
+   "value": 14,
+   "unit": "days",
+   "value_high": null,
+   "session_minutes": null,
+   "note": "portrait and family within two weeks"
+  },
+  {
+   "source": "https://mycreativestudiony.squarespace.com/faqs",
+   "kind": "session in general",
+   "what": "turnaround",
+   "value": 7,
+   "unit": "days",
+   "value_high": null,
+   "session_minutes": null,
+   "note": "proof gallery within one week"
+  },
+  {
+   "source": "https://mycreativestudiony.squarespace.com/faqs",
+   "kind": "session in general",
+   "what": "turnaround",
+   "value": 14,
+   "unit": "days",
+   "value_high": 21,
+   "session_minutes": null,
+   "note": "finals 2-3 weeks after client selects"
+  },
+  {
+   "source": "https://urbangracephotography.blogspot.com/2011/08/",
+   "kind": "family",
+   "what": "total_per_session",
+   "value": 12,
+   "unit": "hours",
+   "value_high": 15,
+   "session_minutes": 90,
+   "note": "start to finish; shoots 1.5-2 hours; 2011"
+  },
+  {
+   "source": "https://urbangracephotography.blogspot.com/2011/08/",
+   "kind": "family",
+   "what": "shot_and_delivered",
+   "value": 350,
+   "unit": "photos_shot",
+   "value_high": null,
+   "session_minutes": 90,
+   "note": "approximately 350"
+  },
+  {
+   "source": "https://urbangracephotography.blogspot.com/2011/08/",
+   "kind": "family",
+   "what": "shot_and_delivered",
+   "value": 20,
+   "unit": "photos_delivered",
+   "value_high": 25,
+   "session_minutes": 90,
+   "note": "best 20-25 presented"
+  },
+  {
+   "source": "https://urbangracephotography.blogspot.com/2011/08/",
+   "kind": "family",
+   "what": "editing_per_photo",
+   "value": 10,
+   "unit": "minutes_per_photo",
+   "value_high": 30,
+   "session_minutes": 90,
+   "note": "depends on Photoshop work"
+  },
+  {
+   "source": "https://kaitlin-roten.squarespace.com/blog/2018/5/29/why-does-photography-cost-so-much",
+   "kind": "session in general",
+   "what": "editing_whole_session",
+   "value": 2,
+   "unit": "hours",
+   "value_high": null,
+   "session_minutes": 60,
+   "note": "culling plus minor adjustments; sales-viewing studio"
+  },
+  {
+   "source": "https://kaitlin-roten.squarespace.com/blog/2018/5/29/why-does-photography-cost-so-much",
+   "kind": "session in general",
+   "what": "total_per_session",
+   "value": 8.5,
+   "unit": "hours",
+   "value_high": 10.5,
+   "session_minutes": 60,
+   "note": "includes 2-3 hour viewing meeting"
+  },
+  {
+   "source": "https://annmcraephotography.blogspot.ca/",
+   "kind": "family",
+   "what": "total_per_session",
+   "value": 3,
+   "unit": "hours",
+   "value_high": null,
+   "session_minutes": 30,
+   "note": "half-hour session is minimum 3 hours of work"
+  },
+  {
+   "source": "https://cindiwithaneye.blogspot.com/2009/",
+   "kind": "session in general",
+   "what": "editing_whole_session",
+   "value": 3,
+   "unit": "hours",
+   "value_high": 6,
+   "session_minutes": 60,
+   "note": "scenario for 60-90 min location session; 2009"
+  },
+  {
+   "source": "https://cindiwithaneye.blogspot.com/2009/",
+   "kind": "session in general",
+   "what": "total_per_session",
+   "value": 11,
+   "unit": "hours",
+   "value_high": 17,
+   "session_minutes": 60,
+   "note": "scenario incl. travel and ordering; 2009"
+  }
+ ]
+}

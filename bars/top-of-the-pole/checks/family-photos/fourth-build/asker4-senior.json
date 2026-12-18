@@ -1,0 +1,44 @@
+{
+  "reader": "asker4-senior",
+  "what_i_did": [
+    "opened the page: a family-photos example at $120",
+    "picked Pennsylvania, 0 paid shoots, a client, senior",
+    "set 1 person, 150 minutes, 30 photos, 25 minutes away",
+    "price dropped to $80 at Pennsylvania minimum wage, $7.25",
+    "scrolled to where the price sits: Pennsylvania pages $125 to $450, starting-out posts $50 to $150, all states around $300 to $600",
+    "opened the 6 Pennsylvania pages list",
+    "opened the time guesses, looking for somewhere to put the second place; found none",
+    "added 20 minutes to setup for the move between places",
+    "typed $22 as my hour, near what the page first said staff photographers earn",
+    "price became $200",
+    "copied the message and copied the job link"
+  ],
+  "first_stop": "After I set 0 paid shoots the price fell to $80 because it switched my hour to minimum wage. I shoot on staff for a living; minimum wage felt wrong for me, and 'paid shoots' didn't say whether my staff work counts. Right after that: there was nowhere to say the session is at two places 20 minutes apart.",
+  "price": "$200",
+  "what_it_pays_for": [
+    "about 3 hours on site with your daughter, including setting up and moving between the two places",
+    "about 3 hours 20 minutes picking and editing 30 photos",
+    "about 50 minutes driving there and back, plus about $19 for gas and car wear",
+    "about 50 minutes planning beforehand and delivering the photos"
+  ],
+  "per_hour": "about $22 an hour, about $19 after self-employment tax",
+  "per_week": "about $36 a week (around $1,800 a year) if I did one a month",
+  "what_it_goes_for_here": "The page listed 6 Pennsylvania pages, $125 to $450: four that include photos ask $300 to $450, two charge a sitting fee and sell photos after. It said those are family-session prices, since senior sessions were not collected, and too few to call the Pennsylvania rate.",
+  "sent": "Hi, thanks for reaching out. A senior session of about 2.5 hours at two places of your choosing is $200. That includes 30 edited photos in a shared folder link within 2 weeks, yours to download, print anywhere and share. Travel is included. You can pay on the day, in cash or by a payment app. If that works, send me a couple of dates and the two places you have in mind.",
+  "kept": "http://localhost:8795/charge/family-photos/#st=PA&sh=0&kd=senior&pe=1&m=150&ph=30&aw=25&hr=22&t.setup=35",
+  "had_to_translate": "Two places 20 minutes apart: there is no field for this, so I added 20 minutes to 'setting up and packing up on site' and did nothing about the extra miles. '2 to 3 hours' became 150 minutes. 'Paid shoots' didn't say whether my staff job counts; I entered 0. My hour: I typed $22 instead of the minimum wage it picked. I had to rewrite the copied message myself, because it said 'a 150-minute session' and 'a place about 25 minutes away' and never mentioned the second place.",
+  "could_not_trace": [
+    "the 13 starting-out posts, $50 to $150 (I didn't open them)",
+    "all states, 306 pages, $300 to $619",
+    "the pick and edit minutes, which it says are its own guesses",
+    "the IRS 76 cents a mile; turning minutes into miles at 30 mph is its own guess"
+  ],
+  "asked_who_i_am": false,
+  "done_or_again": "done, but uneasy: I have a price and a message to send tonight, but $200 sits below every Pennsylvania page that includes photos, and I'd probably look up a couple of local senior photographers before sending.",
+  "still_do_not_know": [
+    "what senior sessions specifically go for near me; it only had family prices",
+    "whether two places should add more than my travel time between them",
+    "whether a staff photographer with years of experience should price as 'starting out' or closer to the $300 local pages",
+    "whether to charge for the extra miles between the two places"
+  ]
+}

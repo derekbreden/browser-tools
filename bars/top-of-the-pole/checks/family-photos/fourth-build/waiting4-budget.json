@@ -1,0 +1,10 @@
+{
+  "reader": "waiting4-budget",
+  "first_reaction": "Wait, I thought the first one was volunteer work, so is the $120 for both promotions or just the second one?",
+  "what_i_am_paying_for": ["photos of school promotions, $120 total, but from the message alone I can't tell if that's one promotion or both"],
+  "what_i_cannot_tell": ["whether $120 covers both promotions or only the second, since it says the first photos were volunteer", "what is delivered for the money (how many photos, already handed over or still coming)", "whether 'glad to talk about it' means the amount is still open, which I'd need settled before I file it"],
+  "reads_as_written_for_me": "partly, it answers my request for an invoice and offers a tax form, but the volunteer line and 'what the work is worth' leave me unsure what I'm actually being billed for.",
+  "i_can": "ask one specific question",
+  "my_reply": "Thanks for sending this over. Quick question before I file it: is the $120 for both promotions, or just the second one since you did the first as a volunteer? And yes, please send a W-9 with it.",
+  "pushback": "Thanks for this. Our photo budget is pretty small and $120 is more than we expected for a student. Since the first one was volunteer, could we do $60 for just the second promotion?"
+}

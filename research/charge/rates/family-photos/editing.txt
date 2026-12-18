@@ -1,0 +1,10 @@
+33 records from 3 Reddit posts and 14 photographer pages; "middle" is the median of the low ends; "highest" counts range tops.
+culling: 1 record (senior, 10-15 min, 0.17-0.25 h); far too thin to show, and it is a "cull fast" teaching post.
+editing_per_photo: 4 records, lowest 7.7, middle 15, highest 30 min per photo; three of four are newborn or heavy Photoshop retouching, so this runs high for a family gallery.
+editing_whole_session: 6 records, lowest 2, middle 5, highest 12 hours; some include culling (Reddit 1mb3iu7, kaitlin-roten), and two are 2009/2013 Photoshop-era posts.
+total_per_session: 6 records, lowest 3, middle 11.5, highest 30 hours; most add an in-person viewing/ordering meeting, travel and product delivery that a digital-only gallery skips.
+shot_and_delivered: 3 shot (350, 1000, 1000) and 6 delivered (lowest 20, middle 50, highest 200); the 200 is someone saying they deliver too many.
+turnaround: 7 records, lowest 3, middle 14, highest 56 days; the 56 is a contract maximum that covers weddings, and 42-56 is after a selection appointment.
+Session lengths vary (30 min to 4 hours for newborn); only 11 records are tied to a one-hour session, so do not show these as "per hour of shooting" without saying so.
+Several blog posts are old (2009-2013) and many are written to justify prices to clients, which pushes figures up.
+Reddit archive: 82 requests, 605 posts (322 with a body) read; only 3 bodies gave portrait-session numbers, and comments are not in the archive.
