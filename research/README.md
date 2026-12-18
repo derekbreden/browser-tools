@@ -1,6 +1,6 @@
 # Browser jobs
 
-Open the [private research notebook](index.html) from disk. Only the sibling site directory is for the public host. The notebook works offline and keeps its examples in the file. Links to sources and searches open externally.
+Open the [research notebook](index.html) from disk. Only the sibling site directory is for the public host. The notebook works offline and keeps its examples in the file. Links to sources and searches open externally.
 
 **A good lead lets another person try the job and recognize a plausible wrong result without needing the researcher to explain it.**
 
@@ -27,6 +27,16 @@ The four states express the next action. Use `try` for a concrete head-to-head e
 Rebuild the notebook from this directory with `python3 build.py`. It uses the standard library. Changes to the rendered copy alone will be lost. Search for the id in the [notebook](index.html) or append its fragment, for example [the shirts case](index.html#job/shirt-tally).
 
 ## Search evidence
+
+[All eight samples](index.html#searches) cover 52,299 distinct phrases and 55,422 source rows. A Google suggestion records wording on one collection date. A Keyword Planner row can supply a monthly band. The CSV keeps those observations separate. A blank band belongs to a suggestion.
+
+[The first batch](index.html#searches?set=plain) includes all 20,149 distinct suggestions in the [original question map](plain-questions/index.html). Choose any of 80 openings or type one in the search box with the filters cleared. Family cards include the original grouping, interpretation, possible software and next question. The 1,696 families were assigned by model readers. Search frequency cannot be inferred from their size.
+
+[The pricing opening](index.html#searches?opening=o05) has 259 suggestions across 19 families. Of these, 191 continue the exact opening and 68 use different wording. Each phrase is assigned to its first opening, so the shared babysitting question appears under “how much should I” and in the overlap disclosure. This leaves 192 exact continuations in the first collection. [Starts with](index.html#searches?q=how+much+should+i+charge+for&view=prefix) finds 1,654 across collections. Any order checks each word of the selected opening separately. The family CSV uses only the first batch. The phrase CSV has one row for each matching source.
+
+The build reads the first collection and its family map, the [pricing study](charge/index.html) with 7,239 suggestions and the field-service collection with 7,048 suggestions. All include unexpected wording. The December 18 snapshot in `searches/` comes from the [pricing report’s source data](https://github.com/derekbreden/howmuchshouldichargefor.com/tree/b1f0f3afaaa1c3903aa14db42533786fc0b3e709/research/atlas). It includes 4,212 unique suggestions from 639 prompts, the labels for exact continuations, and 1,591 US all-language Planner observations including comparison terms. Only answers actually returned by Google count as suggestions. To reproduce that snapshot from a checkout of that revision, run `python3 suggestions.py /path/to/howmuchshouldichargefor.com/research/atlas`. The normal notebook build requires only this repository.
+
+### Keyword Planner
 
 The archive contains the keyword, discovery group and US search band from the December 17 Google search ideas export. The first browser study contributes 60 tested phrases. The field sample adds six groups of ten supplied phrases transcribed from Google Ads Keyword Planner on December 17, 2026, using English, the United States, Google only and December 2025 through November 2026. The browser did not return a separate supplied-term row for 23 of the 60 new phrases. Treat absent rows as unknown. There are 15,183 observations and 15,180 distinct normalized phrases in these three samples. CSV exports preserve separate observations. Google groups close variants, so do not sum the bands. They do not measure ad clicks, users, purchases or retention.
 

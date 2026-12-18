@@ -1,4 +1,4 @@
-"""Build a self-contained, private research notebook from sourced records and Planner samples."""
+"""Build a self-contained, research notebook from sourced records, suggestions and Planner samples."""
 from pathlib import Path
 from urllib.parse import urlsplit
 from collections import Counter
@@ -13,6 +13,7 @@ import zipfile
 
 from certificates import certificates
 from examples import examples
+from suggestions import add_collections
 
 HOME = Path(__file__).resolve().parent
 LANES = {
@@ -111,7 +112,9 @@ def assemble():
         require(group, f"No inquiry for {key}")
         for title, phrase, question in group:
             require(title and question and (not phrase or phrase in bank), f"Review inquiry {title}")
-    return dict(jobs=jobs,words=words,sets=meta,lanes=LANES,states=STATES,kits=kits,bands=BANDS,inquiries=inquiries)
+    questions = add_collections(words, meta)
+    return dict(jobs=jobs, words=words, sets=meta, lanes=LANES, states=STATES, kits=kits,
+                bands=BANDS, inquiries=inquiries, **questions)
 
 
 def build(dest):

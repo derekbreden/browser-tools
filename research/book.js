@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id)
-const {jobs,words,states,lanes,bands,sets,kits,inquiries}=JSON.parse($('data').textContent)
+const {jobs,words,states,lanes,bands,sets,kits,inquiries,openings,families,repeats,pricingNames,pricingLabels}=JSON.parse($('data').textContent)
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const link=(url,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">'+safe(title)+' ↗</a>'
 const options=(obj,first)=>'<option value="">'+first+'</option>'+Object.entries(obj).map(([k,s])=>'<option value="'+safe(k)+'">'+safe(s)+'</option>').join('')
@@ -29,17 +29,16 @@ $('termsN').textContent=fmt(queries.size)
 const categories=(obj,key)=>Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,v+' · '+jobs.filter(j=>j[key]===k).length]))
 $('lane').innerHTML=options(categories(lanes,'lane'),'All six approaches')
 $('decision').innerHTML=options(categories(states,'state'),'All next actions')
-$('set').innerHTML=options(Object.fromEntries(Object.entries(sets).map(([k,v])=>[k,v.label])),'All samples')
+const labels=Object.fromEntries(Object.entries(sets).sort(([,a],[,b])=>Number(!!b.suggestions)-Number(!!a.suggestions)).map(([k,v])=>[k,v.label]))
+$('set').innerHTML=options(labels,'All samples')
 $('band').innerHTML=options(Object.fromEntries(bands.map(b=>[b,b])),'Any monthly band')
-const firstSet=Object.keys(sets)[0]
-$('set').value=firstSet
 function save(name,data,type='text/plain;charset=utf-8'){
  const url=URL.createObjectURL(new Blob([data],{type}))
  const a=document.createElement('a')
  a.href=url;a.download=name;document.body.append(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(url),20000)
 }
-function bandText(q){return [...new Set(queries.get(q).map(r=>r[2]))].join(' / ')}
+function bandText(q){return [...new Set(queries.get(q).map(r=>r[2]).filter(Boolean))].join(' / ')}
 const badge=b=>'<span class="band '+(b.match(/Unreported|No separate/)?'na':'')+'">'+safe(b)+'</span>'
 const pill=j=>'<span class="pill '+j.state+'">'+states[j.state]+'</span>'
 function note(title,s){return '<div><b class="caption">'+title+'</b>'+safe(s)+'</div>'}
@@ -68,7 +67,7 @@ function brief(j){
  const lines=['# '+j.title,'',j.who,'Input — '+j.input,'Useful output — '+j.output,'','What the evidence supports',j.signal,j.rival,...j.sources.map(([s,u])=>'- '+s+' · '+u)]
  if(j.check)lines.push('',j.check.kind,j.check.trial,j.check.next)
  lines.push('','Hypothesis',j.bet,'Trial — '+j.test,'Workload to test — '+j.cost,'Possible next visit — '+j.again,'Possible search wording — '+j.query)
- for(const q of j.phrases||[]) for(const r of queries.get(q)) lines.push('- '+q+' · '+r[2]+' · '+sets[r[3]].market+' · '+sets[r[3]].period)
+ for(const q of j.phrases||[]) for(const r of queries.get(q)) lines.push('- '+q+' · '+evidence(r))
  if(j.interpretation)lines.push(j.interpretation)
  if(kits[j.id])lines.push('Test kit — '+kits[j.id].files.join(', '))
  return lines.join('\n')+'\n\n'+assign(routes[j.lane][0]+'. '+routes[j.lane][1])
@@ -139,30 +138,148 @@ const categoriesOfPhrase={
  paper:s=>/\b(template|print|printing|printable|label|labels|sheet|pages)\b/.test(s),
  studied:s=>byTerm.has(s),open:s=>!byTerm.has(s)
 }
+const kinds={yours:'Depends on their situation',decide:'A choice to weigh',steps:'A string of steps',wrong:'Something is wrong',fact:'One answer for everyone',other:'Other'}
+const byOpening=new Map(Object.entries(openings).map(([id,text])=>[text,{id,text,groups:[],shared:[],total:0}]))
+for(const [i,f] of families.entries()){
+ f.rows=[]
+ f.index=i
+ byOpening.get(openings[f.o]).groups.push(f)
+}
+for(const row of words){
+ if(row[3]!=='plain')continue
+ const f=families[row[4]]
+ f.rows.push(row)
+ byOpening.get(openings[f.o]).total++
+ for(const text of repeats[row[0]]||[])byOpening.get(text).shared.push([row[0],f])
+}
+const factOrOther=f=>Number(f.k==='fact'||f.k==='other')
+for(const o of byOpening.values())o.groups.sort((a,b)=>factOrOther(a)-factOrOther(b)||b.rows.length-a.rows.length)
+const firstTotal=[...byOpening.values()].reduce((n,o)=>n+o.total,0)
+$('summary').innerHTML='<a href="#searches?set=plain">First batch · '+fmt(firstTotal)+'</a> &nbsp; / &nbsp; <a href="#searches">All collections · '+fmt(queries.size)+'</a>'
+$('opening').innerHTML=options(Object.fromEntries([...byOpening.values()].sort((a,b)=>a.text.localeCompare(b.text)).map(o=>[o.id,o.text+' … ('+o.total+')'])),'Browse '+byOpening.size+' openings')
+const google=q=>link('https://www.google.com/search?q='+encodeURIComponent(q),q)
+function evidence([q,group,band,id,i]){
+ const source=sets[id]
+ return [source.label,source.market,source.period,i==null?'':openings[families[i].o],group,band].filter(Boolean).join(' · ')
+}
+const tidy=s=>s.toLowerCase().trim().replace(/\s+/g,' ')
+const asOpening=s=>s.replace(/[?.…\s]+$/,'')
 const pageSize=35
-let filtered=[],p=0
-function searchData(){
- const source=$('set').value,kind=$('slice').value,b=$('band').value,words=$('words').value
- const data=new Map()
- for(const [q,rows] of queries){
-  if(kind&&!categoriesOfPhrase[kind](q)||!search(q,words))continue
-  const matches=rows.filter(r=>(!source||r[3]===source)&&(!b||b===r[2]))
-  if(matches.length)data.set(q,matches)
+let filtered=[],p=0,mode='',activeOpening=null
+function rememberSearch(){
+ const params=new URLSearchParams()
+ if(mode==='first'){
+  params.set('opening',activeOpening.id)
+  if($('set').value)params.set('set',$('set').value)
  }
- filtered=[...data]
+ else{
+  if($('words').value)params.set('q',$('words').value)
+  if(mode==='prefix'||activeOpening)params.set('view',mode)
+  for(const k of ['set','slice','band'])if($(k).value)params.set(k,$(k).value)
+ }
+ const hash='#searches'+(params.size?'?'+params:'')
+ if(hash!==location.hash)history.replaceState(null,'',hash)
+ document.querySelector('[data-page=searches]').setAttribute('href',hash)
+}
+function readSearch(){
+ const params=new URLSearchParams(location.hash.split('?')[1]||'')
+ const opening=Object.hasOwn(openings,params.get('opening'))?openings[params.get('opening')]:null
+ $('words').value=opening||params.get('q')||''
+ for(const k of ['set','slice','band'])$(k).value=params.get(k)||''
+ if(sets[$('set').value]?.suggestions)$('band').value=''
+ searchData(opening?'first':params.get('view'))
+}
+function searchData(view){
+ const source=$('set').value,kind=$('slice').value,b=$('band').value,query=tidy($('words').value)
+ activeOpening=byOpening.get(asOpening(query))
+ $('opening').value=''
+ const group=activeOpening
+ const useFirst=group&&(view==='first'||(!view&&(!source||source==='plain')&&!kind&&!b))
+ mode=useFirst?'first':group&&view==='prefix'?'prefix':'words'
+ const first=mode==='first'
+ $('modes').hidden=!group
+ $('ideas').hidden=!!query||!!source||!!kind||!!b
+ $('familyView').hidden=!first
+ $('phraseView').hidden=first
+ $('band').disabled=!!sets[source]?.suggestions
+ const parts=(group?.text||query).split(' ')
+ const matches=[],starts=[]
+ for(const [q,rows] of queries){
+  if(query&&!parts.every(t=>q.includes(t)))continue
+  if(group){
+   const tokens=q.split(/[^\p{L}\p{N}]+/u)
+   if(!parts.every(t=>tokens.includes(t)))continue
+  }
+  if(kind&&!categoriesOfPhrase[kind](q))continue
+  const saved=source||b?rows.filter(r=>(!source||r[3]===source)&&(!b||b===r[2])):rows
+  if(!saved.length)continue
+  matches.push([q,saved])
+  if(group && q.startsWith(group.text+' '))starts.push([q,saved])
+ }
+ if(group){
+  const buttons=[['first','First batch',group.total,'suggestions'],['prefix','Starts with',starts.length,'continuations'],['words','Any order',matches.length,'matches']]
+  $('modes').innerHTML=buttons.map(([id,name,count,unit])=>'<button data-mode="'+id+'" aria-pressed="'+(mode===id)+'"><span>'+name+'</span><b>'+fmt(count)+'</b> <small>'+unit+'</small></button>').join('')
+ }
  p=0
- $('num').textContent=fmt(filtered.length)+(filtered.length===1?' distinct phrase':' distinct phrases')
- $('scope').textContent=source?sets[source].market+' · '+sets[source].period:'All samples · see research guide for periods'
- $('search-note').textContent=(source?sets[source].desc:'Phrases are deduplicated by wording. A term can appear in more than one sample.')+' Google may group close variants. Do not add the bands.'
+ if(first)showFamilies(group)
+ else{
+  filtered=mode==='prefix'?starts:matches
+  $('num').textContent=fmt(filtered.length)+(filtered.length===1?' distinct phrase':' distinct phrases')
+  const observations=filtered.reduce((n,[,rows])=>n+rows.length,0)
+  $('scope').textContent=source?sets[source].market+' · '+sets[source].period:fmt(observations)+' source rows in CSV'
+  $('search-note').textContent=source?sets[source].desc:mode==='prefix'?'Across collections, each phrase starts with these words followed by a space and more text.':group?'All of these words appear, sometimes separated or rearranged.':'Each phrase appears once. Only Keyword Planner supplies US monthly bands.'
+  showPage()
+ }
  $('exportList').disabled=!filtered.length
- showPage()
+ rememberSearch()
+}
+function showFamilies(o){
+ const rows=o.groups.flatMap(f=>f.rows)
+ filtered=rows.map(row=>[row[0],[row]])
+ const literal=rows.filter(([q])=>q.startsWith(o.text+' ')).length
+ const extra=o.shared.length
+ $('familyStats').textContent=o.groups.length+' families · '+rows.length+' suggestions'
+ $('familyNote').innerHTML=literal+' start with these words. '+(literal===rows.length?'':'Google returned '+(rows.length-literal)+' with different wording. ')+
+  (extra?'<details class="overlap"><summary>'+fmt(o.total+extra)+' returned · '+extra+' filed under '+(extra===1?'an earlier opening':'earlier openings')+'</summary>'+
+   o.shared.map(([q,f])=>'<p>'+google(q)+' · <a href="#searches?opening='+f.o+'">'+safe(openings[f.o])+' …</a> · '+safe(f.n)+'</p>').join('')+'</details>':'')
+ const max=Math.max(...o.groups.map(f=>f.rows.length))
+ $('familyList').innerHTML=o.groups.map(f=>{
+  const n=f.rows.length
+  const examples=f.rows.slice(0,3).map(([q])=>safe(q.startsWith(o.text+' ')?q.slice(o.text.length+1):q)).join(' · ')
+  return '<details class="family"><summary><span class="familyTitle"><b>'+safe(f.n)+'</b><span class="tally"><i style="width:'+100*n/max+'%"></i></span><b>'+n+'</b></span>'+
+   '<span class="examples">'+examples+'</span></summary>'+
+   '<div class="familyBody"><span class="hint">'+safe(f.a)+' · '+safe(kinds[f.k])+(f.r?' · May recur':'')+'</span>'+
+   (f.sit?'<p>'+safe(f.sit)+'</p>':'')+(f.cb?'<p><b>Possible tool</b> &nbsp;'+safe(f.cb)+'</p>':'')+
+   (f.nx?'<p><b>Next question</b> &nbsp;'+safe(f.nx)+'</p>':'')+
+   '<div class="row"><span class="caption">'+n+' suggestions</span><button class="sm" data-family="'+f.index+'">Save family CSV ↓</button></div>'+
+   f.rows.map(([q])=>'<div class="exampleQuery">'+google(q)+(q.startsWith(o.text+' ')?'':'<small>Different wording</small>')+'</div>').join('')+
+   '</div></details>'
+ }).join('')
+ expandLabel(false)
+}
+function expandLabel(all){
+ $('expandAll').textContent=all?'Collapse all':'Expand all'
+ $('expandAll').setAttribute('aria-expanded',String(all))
+}
+$('expandAll').onclick=()=>{
+ const open=$('expandAll').getAttribute('aria-expanded')!=='true'
+ for(const el of $('familyList').children)el.open=open
+ expandLabel(open)
+}
+$('familyList').addEventListener('toggle',()=>expandLabel([...$('familyList').children].every(el=>el.open)),true)
+function sourceInfo(row){
+ const [,group,,set,i]=row
+ return (set==='plain'?'<a href="#searches?opening='+families[i].o+'">First batch · '+safe(openings[families[i].o])+' …</a>':'<b>'+safe(sets[set].label)+'</b>')+' · '+safe(group)
 }
 function showPage(){
- let head='<div class="phrase"><b>Search phrase</b><b>US monthly</b><b>Discovery group</b><b>Next step</b></div>'
+ const head='<div class="phrase"><b>Search phrase</b><b>US monthly</b><b>Source and group</b><b>Next step</b></div>'
  const body=filtered.slice(p*pageSize,p*pageSize+pageSize).map(([q,rows],i)=>{
   const found=byTerm.get(q)
   const action=found?found.map(j=>'<a href="#job/'+j.id+'">'+safe(j.title)+'</a>').join(' · '):'<button data-i="'+(p*pageSize+i)+'" class="sm">Save inquiry ↓</button>'
-  return '<div class="phrase"><strong>'+link('https://www.google.com/search?q='+encodeURIComponent(q),q)+'</strong><div>'+[...new Set(rows.map(r=>r[2]))].map(badge).join(' ')+'</div><small>'+safe([...new Set(rows.map(r=>r[1]))].join(' • '))+'</small><div>'+action+'</div></div>'
+  const volumes=[...new Set(rows.map(r=>r[2]).filter(Boolean))]
+  const family=pricingNames[pricingLabels[q]]
+  const title=family && rows.some(r=>['charge','expansion','pricing-ads'].includes(r[3]))?'<small class="pricing">'+safe(family)+'</small>':''
+  return '<div class="phrase"><strong>'+google(q)+title+'</strong><div>'+(volumes.map(badge).join(' ')||'<span class="band na">Suggestion</span>')+'</div><small>'+rows.map(sourceInfo).join('<br>')+'</small><div>'+action+'</div></div>'
  }).join('')
  $('termList').innerHTML=head+(body||'<p class="story">No phrase in this selection. Try all samples or fewer words.</p>')
  $('pagen').textContent=filtered.length?'Page '+(p+1)+' of '+Math.ceil(filtered.length/pageSize):'No results'
@@ -171,21 +288,45 @@ function showPage(){
 $('termList').onclick=e=>{
  const b=e.target.closest('[data-i]');if(!b)return
  const [q,rows]=filtered[Number(b.dataset.i)]
- save('investigate-'+q.replace(/[^a-z0-9]+/g,'-').slice(0,72)+'.md',assign('Search wording — '+q+'\n'+rows.map(r=>[r[2],sets[r[3]].label,sets[r[3]].market,sets[r[3]].period].join(' · ')).join('\n')+'\nThis is a lead. Find out which words change what someone actually needs, and check a different interpretation.'))
+ save('investigate-'+q.replace(/[^a-z0-9]+/g,'-').slice(0,72)+'.md',assign('Search wording — '+q+'\n'+rows.map(evidence).join('\n')+'\nThis is a lead. Find out which words change what someone actually needs, and check a different interpretation.'))
 }
 for(const [id,d] of [['prev',-1],['more',1]])$(id).onclick=()=>{p+=d;showPage();$('searches').scrollIntoView({block:'start'})}
 const csvCell=x=>'"'+(/^[\s]*[=+@-]/.test(x)?"'":'')+x.replaceAll('"','""')+'"'
-$('exportList').onclick=()=>{
- const rows=[['Phrase','Group','US monthly band','Sample','Period','Setting','Linked jobs']]
- for(const [q,list] of filtered)for(const [,group,b,set] of list)rows.push([q,group,b,sets[set].label,sets[set].period,sets[set].market,(byTerm.get(q)||[]).map(j=>j.id).join(' ')])
- save('keyword-evidence.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')
+function exportPhrases(selection,filename='keyword-evidence'){
+ const rows=[['Phrase','Group','US monthly band','Sample','Period','Setting','Linked jobs','Opening','Also returned under','Area','Kind','May recur','Pricing family']]
+ for(const [q,list] of selection)for(const [,group,b,set,i] of list){
+  const f=families[i]
+  rows.push([q,group,b,sets[set].label,sets[set].period,sets[set].market,(byTerm.get(q)||[]).map(j=>j.id).join(' '),
+   f?openings[f.o]:'',f?(repeats[q]||[]).join(' | '):'',f?.a||'',f?kinds[f.k]:'',f?String(f.r):'',['charge','expansion','pricing-ads'].includes(set)?pricingNames[pricingLabels[q]]||'':''])
+ }
+ save(filename+'.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')
 }
-function fields(q='',set=''){for(const k of ['slice','band'])$(k).value='';$('set').value=set;$('words').value=q}
-function findPhrase(q){fields(q);if(location.hash==='#searches')searchData();else location.hash='searches'}
-$('words').oninput=searchData
-for(const id of ['set','slice','band'])$(id).onchange=searchData
-$('rreset').onclick=()=>{fields();searchData()}
-$('ideas').innerHTML=['separate sheets','one sheet','how many','starting','printable','split','calculator'].map(s=>'<button>'+s+'</button>').join('')
+$('exportList').onclick=()=>exportPhrases(filtered,mode==='first'?'first-batch-'+activeOpening.text.replaceAll(' ','-'):'keyword-evidence')
+$('familyList').onclick=e=>{
+ const b=e.target.closest('button[data-family]')
+ if(b)exportPhrases(families[b.dataset.family].rows.map(r=>[r[0],[r]]),'family-'+b.dataset.family)
+}
+function clearFilters(){for(const k of ['slice','band','set'])$(k).value=''}
+function findPhrase(q){
+ clearFilters()
+ $('words').value=q
+ if(location.hash.startsWith('#searches'))searchData()
+ else location.hash='searches?'+new URLSearchParams({q})
+}
+$('words').oninput=()=>searchData()
+$('opening').onchange=()=>findPhrase(openings[$('opening').value]||'')
+$('modes').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.mode==='first')clearFilters()
+ searchData(b.dataset.mode)
+}
+for(const id of ['set','slice','band'])$(id).onchange=()=>{
+ if(sets[$('set').value]?.suggestions)$('band').value=''
+ searchData(mode)
+}
+$('rreset').onclick=()=>findPhrase('')
+$('ideas').innerHTML=['how much should i charge for','what size','how to keep track of','separate sheets','one sheet','printable','calculator'].map(s=>'<button>'+s+'</button>').join('')
 $('ideas').onclick=e=>{if(e.target.matches('button'))findPhrase(e.target.textContent)}
 let round=0
 const rounds=Math.max(...Object.values(inquiries).map(g=>g.length))
@@ -213,7 +354,7 @@ $('rotate').onclick=()=>{round=(round+1)%rounds;drawRound()}
 drawRound()
 $('sets').innerHTML=Object.entries(sets).map(([k,s])=>'<div class="researchSet"><h3>'+safe(s.label)+' · '+fmt(words.filter(r=>r[3]===k).length)+'</h3><p>'+safe(s.desc)+'</p><p class="hint">'+safe([s.market,s.period,'Collected '+s.collected].join(' · '))+'</p></div>').join('')
 function route(){
- const [key,id]=location.hash.slice(1).split('/')
+ const [key,id]=location.hash.slice(1).split('?')[0].split('/')
  const tab=['method','searches'].includes(key)?key:'jobs'
  for(const s of ['jobs','searches','method'])$(s).hidden=tab!==s
  for(const b of document.querySelectorAll('[data-page]'))b.classList.toggle('active',b.dataset.page===tab)
@@ -222,7 +363,7 @@ function route(){
   cards(id||current)
   if(id&&mapById.has(id))selectCard(id)
  }
- if(tab==='searches')searchData()
+ if(tab==='searches')readSearch()
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route)

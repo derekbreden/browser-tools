@@ -11,7 +11,7 @@
 <body>
 <header><div class="wrap bar"><a href="#jobs" class="brand"><i></i> Browser jobs</a>
 <nav><a href="#jobs" data-page="jobs">Situations <small id="jobsN"></small></a><a href="#searches" data-page="searches">Searches <small id="termsN"></small></a><a href="#method" data-page="method">How we find them</a></nav>
-<span class="date">17 DEC 2026 &nbsp; / &nbsp; PRIVATE</span></div></header>
+<span class="date">17–18 DEC 2026 &nbsp; / &nbsp; RESEARCH</span></div></header>
 <main class="wrap">
 <section id="jobs">
 <div class="intro"><div><h1>Where people get stuck</h1><p>Pick a job. See the evidence, try the files and give another agent a test.</p></div><button id="next" class="plain">Next situation →</button></div>
@@ -19,12 +19,27 @@
 <div class="work"><aside><div class="row listhead"><b id="found" role="status"></b><span class="mini">By next action</span></div><div id="items"></div></aside><article id="detail" tabindex="-1"></article></div>
 </section>
 <section id="searches" hidden>
-<div class="intro"><div><h1>What people type</h1><p>Look for a word that changes the output. Try “separate sheets” beside “one sheet”.</p></div><button id="exportList">Save filtered CSV ↓</button></div>
-<div class="tools"><input type="search" id="words" aria-label="Find phrases" placeholder="Words in any order" autocomplete="off"><select id="set" aria-label="Search sample"></select><select id="slice" aria-label="Type of wording"><option value="">All wording</option><option value="long">5+ words</option><option value="instruction">Asking how</option><option value="sequence">One, many or per item</option><option value="limits">Size or format constraints</option><option value="money">Calculate or compare</option><option value="paper">Print and templates</option><option value="studied">Linked to a situation</option><option value="open">No linked situation yet</option></select><select id="band" aria-label="US searches monthly"></select><button id="rreset" class="plain">Reset</button></div>
+<div class="intro"><div><h1>What people type</h1><p id="summary"></p></div><button id="exportList">Save filtered CSV ↓</button></div>
+<div class="tools" id="queryBar">
+<input type="search" id="words" aria-label="Find phrases" placeholder="Search all collections…" autocomplete="off">
+<select id="opening" aria-label="Browse the first batch by opening"></select>
+<button id="rreset" class="plain">Reset</button>
+</div>
+<div id="modes" hidden></div>
+<div id="ideas" class="row chips"></div>
+<section id="familyView" hidden>
+<div class="row familyBar"><strong id="familyStats" role="status"></strong><button class="sm" id="expandAll" aria-expanded="false">Expand all</button></div>
+<p id="familyNote" class="hint"></p>
+<div id="familyList"></div>
+</section>
+<div id="phraseView">
+<div class="tools" id="filters">
+<select id="set" aria-label="Search sample"></select><select id="slice" aria-label="Type of wording"><option value="">All wording</option><option value="long">5+ words</option><option value="instruction">Asking how</option><option value="sequence">One, many or per item</option><option value="limits">Size or format constraints</option><option value="money">Calculate or compare</option><option value="paper">Print and templates</option><option value="studied">Linked to a situation</option><option value="open">No linked situation yet</option></select><select id="band" aria-label="US searches monthly"></select>
+</div>
 <div class="row searchmeta"><strong id="num" role="status"></strong><span id="scope"></span></div>
 <div id="search-note"></div>
-<div class="row chips" id="ideas"></div>
 <div id="termList"></div><div class="row pages"><button id="prev">← Previous</button><span id="pagen"></span><button id="more">Next →</button></div>
+</div>
 </section>
 <section id="method" hidden>
 <div class="intro"><div><h1>How we find the next job</h1><p>Start with a real obstacle. Get all the way to a file someone can actually use.</p></div><button class="primary" id="scout">Save six briefs ↓</button></div>
@@ -45,9 +60,9 @@
 <p>“Try next” calls for a hands-on comparison. “Investigate” marks an assumption worth testing. “Strong alternative” preserves a useful benchmark. “In development” links the research to the first two tools. These are judgments, independent of search volume.</p>
 <p>Cards cover a deliberately varied sample. Multiple phrases can describe one job, and one phrase can hide several. Google Ads keyword bands include close variants. Missing rows do not prove no one searches. No totals are implied and no browsing behavior is tracked here.</p>
 </div></div>
-<h2>Where the search data came from</h2><div id="sets"></div>
+<h2>Where the search data came from</h2><p>Autocomplete records suggestions Google returned. Only Keyword Planner supplies monthly bands. Each distinct phrase appears once in the list. The CSV preserves each matching collection separately.</p><div id="sets"></div>
 </section>
-<footer class="row"><span>Private field notes · Synthetic examples · Runs offline</span><a href="#method">Research guide ↗</a></footer>
+<footer class="row"><span>Research notebook · Synthetic examples · Runs offline</span><a href="#method">Research guide ↗</a></footer>
 </main>
 <script type="application/json" id="data">{{DATA}}</script>
 <script>{{SCRIPT}}</script></body></html>
