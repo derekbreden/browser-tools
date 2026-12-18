@@ -1,0 +1,344 @@
+[
+ {
+  "need": "They typed the job in their own unit and count (3 kids, overnight, a dozen, per gram of filament, per reel, per load of laundry, per window) and need the answer in that same shape, not an hourly range for a generic case they then have to convert.",
+  "who": "Everyone, most visibly sitters, bakers, 3D printers, creators, cleaners",
+  "moment": "On arrival, before quoting",
+  "evidence": "census.json: the opening 'how much should i charge per' returns 35 completions in its own form, among them per gram of filament, per reel, per load of laundry, per window, per km nz, per mile for using my car. Within 'how much should i charge for' (638 on-prefix completions, counted with a regex script), 14 carry a count (babysitting 2, 3, 4, 5 kids; a 4 or 5 page website; editing a 1 minute video; 4 hours of cleaning) and 12 are overnight or weekly. askers-*.tsv unit column over 494 on-topic posts: per_job 184, per_hour 64, per_session 51, per_item 51, per_day_or_night 33, other 22, per_area 9.",
+  "today": "Google's AI Overview opens all 25 first pages with a highlighted range, usually per hour or per job. The care.com and Rover pages for Q05 and Q20 give hourly or per visit averages. Nothing on the first pages takes '3 kids overnight' as typed.",
+  "met": "A sitter who searched 'babysitting 3 kids overnight' sees a total for three children from 6pm to 9am, with the sleeping hours and the extra-child amount already in it, and can change 3 to 2 and watch the total drop.",
+  "weight": "many"
+ },
+ {
+  "need": "Who they are changes the right answer (a kid raking leaves, a 15 year old babysitter, a student making a logo, a beginner nail tech or DJ) and they need an answer that starts from that, including what is fair for someone at their stage and what the adults around them will expect.",
+  "who": "Kids, teens, students, first-timers",
+  "moment": "On arrival",
+  "evidence": "census.json: 'how much should i charge for' includes raking leaves as a kid, shoveling snow as a kid, mowing lawns as a kid, dog walking as a kid, babysitting as a 15 year old, a logo as a student (6) and 12 beginner forms (wedding photography, gel x nails, makeup, senior photos, website design). 'how much should i charge as a' returns 29 roles, including beginner dj, beginner nail tech, beginner photographer. askers-*.tsv: 83 of 494 on-topic posts coded first_paid_job. Q02, Q06, Q07 were searched with 'as a beginner'.",
+  "today": "Beginner pages on Q06 and Q07 are advice or threads (fdphotostudio, annabelwilliams, quora). The AI Mode test gave a three-level table with a beginner rate, but in words and with no way to move between levels.",
+  "met": "A 12 year old searching raking leaves as a kid sees what neighbors around them typically pay a kid per yard, a per-bag or per-hour figure sized for their yard, and a line they can say at the door.",
+  "weight": "some"
+ },
+ {
+  "need": "The person being charged is often someone they live with or love (a son paying rent, a boyfriend moving in, an elderly mother, friends sharing gas, a lodger), so they need a figure built from the household's real costs and the relationship, not a market rate for strangers.",
+  "who": "People renting a room or charging family, friends sharing rides",
+  "moment": "Before the conversation",
+  "evidence": "census.json: 'how much should i charge my' returns 58 on-prefix completions; outside the phone and car charging ones they are adult child for rent, son for room and board, disabled child for room and board, boyfriend to live with me, elderly mother to live with me, roommate for rent, friends for gas money, client for mileage. 'how much should i charge a' adds lodger, friend to live with me, family member for babysitting, tenant for late rent. askers-*.tsv who_asked: friend_or_family 48, neighbor_or_acquaintance 31 of 494.",
+  "today": "Q24 first pages: Zillow's rent estimate, SmartAsset and room-share blogs, all about market rent for a stranger. Nothing for a son or a mother.",
+  "met": "A parent charging a 20 year old son sees the share of mortgage, utilities and food his room actually costs, a market rent beside it, and where between the two they choose to land, with a sentence to explain the number to him.",
+  "weight": "some"
+ },
+ {
+  "need": "Many need to decide whether to charge at all (for a quote, for house sitting a friend's place, for shipping, for tutoring a classmate, for an extra task) before any number matters.",
+  "who": "Care workers most, then creatives; friends and family jobs",
+  "moment": "Before quoting, or when the job grows",
+  "evidence": "askers-*.tsv asks_for whether_to_charge: 55 of 494 on-topic posts (care 29, creative 18, jobs 5, goods 3). census.json 'should i charge for' on-prefix: house sitting, quotes, shipping, shipping on depop, tutoring. Posts 1rxa41o (watching five nieces unpaid), 1mzrb4x (eye drops every five hours overnight), 1thm9z7 (guest turned unpaid wedding photographer).",
+  "today": "Every first page answers a number question. No page in the 198 scored treats 'should I charge' as its own decision.",
+  "met": "A sitter whose client's dog now needs drops every five hours overnight sees that this turns a night of sleep into a night of work, what that is worth at their own rate, and two ways to raise it with the owner.",
+  "weight": "some"
+ },
+ {
+  "need": "They need to land on a page written for the seller. Many first results are written for the customer who pays, so the seller reads what a customer hopes to pay and takes it as what they should charge.",
+  "who": "Sitters, braiders, assemblers, pressure washers, photographers",
+  "moment": "On arrival",
+  "evidence": "pageone-*.json side field: 47 of 198 first-page results answer the customer's question, on 16 of the 25 searches. For Q17 (furniture assembly, angi.com) and Q22 (knotless braids, a reddit thread asking what people would pay) the first result is for the customer. Q05 has 5 customer pages, Q17 5, Q22 5. google-own-answer.md: for family photos the first source cited by Google's AI answer was a parents' forum on what they are willing to pay.",
+  "today": "Angi, Thumbtack, Homewyse, TaskRabbit, care.com, Sittercity and The Knot cost guides, which show what a buyer pays a company, not what a solo seller needs to earn.",
+  "met": "A braider sees what clients in their area pay for small knotless braids, clearly marked as the buyer's view, beside what that price means per hour of their own chair time.",
+  "weight": "many"
+ },
+ {
+  "need": "They need to know where a number came from (how many sellers, which place, which year) so they can trust it and say it with a straight face.",
+  "who": "Everyone, especially those who already got a figure from a chatbot",
+  "moment": "Before quoting",
+  "evidence": "google-own-answer.md: the AI Mode test did not show where its figures came from or how the number was reached. pageone-*.json outputs fields for all 198 results were searched for source, sample, survey or data from: none. One exception is visible only in a title: Q08 findhomegrown.com says its prices come from 72 bakers.",
+  "today": "Ranges with a year in the title (2026 Guide) and no sample, place or method.",
+  "met": "An egg seller sees that the $6 figure comes from a named set of farm stands within driving distance, how many, and when they were checked.",
+  "weight": "many"
+ },
+ {
+  "need": "They need a number they can defend to the client, because a bare figure from Google or a chatbot fell apart the moment the client pushed back.",
+  "who": "Creators, tradespeople, tutors, artists",
+  "moment": "After quoting, when the client balks; or just before sending",
+  "evidence": "askers-*.tsv gists mentioning a chatbot, ChatGPT, AI, Google or online (12 posts): 1x5ocxc (ChatGPT range for a first UGC deal, cannot judge it), 1pu656q (ChatGPT gave a figure for a goat painting, cannot justify it), 1w5vjs6 (chatbot said 1,200 to 1,500, client balked), 1wwh7u1 (checking rates an AI gave), 1xknyzs (asked chatbots before a first fence quote). google-own-answer.md: several askers already had a figure and could not defend it.",
+  "today": "AI Overview gives a range and a sentence of reasoning. The best considered tools show their working to the seller but none produces the explanation in a form the client sees.",
+  "met": "The worker in 1w5vjs6 shows the client two days broken into hours, disposal and drive time, and the client sees why it is not 800.",
+  "weight": "some"
+ },
+ {
+  "need": "They want the going rate where they live, in their currency and units, and to know whether what they see has been tuned to their town or not.",
+  "who": "Everyone; visible for UK, NZ, Canada, Philippines askers",
+  "moment": "On arrival",
+  "evidence": "google-own-answer.md: the AI Overview named Lincoln or the Midwest on 8 of 25 pages, with a link to an unpersonalized version. Q20 first page has three Lincoln-specific pages (care.com, rover.com). census.json completions include per km nz, per mile uk, mile for delivery uk, board nz, printing per page philippines, late payment of invoices uk. askers-care.json lists city or region as answerable on the spot.",
+  "today": "City-specific pages exist for a few care jobs on marketplaces written for the payer. Most other pages are national US ranges.",
+  "met": "A New Zealand delivery driver sees a per km figure in NZD built from local fuel and the rates other NZ drivers state, with the place named.",
+  "weight": "some"
+ },
+ {
+  "need": "Having been asked for their details, they need to see what each detail does to the number, rather than describe their situation in a chat and get back a different paragraph of words.",
+  "who": "Everyone who reaches Google's AI answer",
+  "moment": "On arrival",
+  "evidence": "google-own-answer.md: on 16 of 25 pages the AI Overview ended by asking for details, usually three (for family photos, experience, what is delivered, bookings wanted). On no page did it offer anything to move or fill in. The AI Mode test answered in words; a first attempt failed with a message to try again in a few minutes.",
+  "today": "A tighter range in prose. To see the effect of one change they must ask again.",
+  "met": "The neighbor-photographer from the AI Mode test changes digital-only to digital plus five prints and watches the price move by the print cost and time, without retyping the situation.",
+  "weight": "many"
+ },
+ {
+  "need": "They need to see the whole answer the moment the page opens, without pressing a start button, walking a one-box-at-a-time wizard with no view of what is ahead, or handing over an email, a phone number or an account.",
+  "who": "Photographers, cleaners, bakers, field service owners",
+  "moment": "On arrival",
+  "evidence": "hands-on.json: 4 of 23 tools opened by hand withhold the result: fotostudio.io (start button, five-step wizard one step at a time, full result for an email), recipepricer.com (start button, wizard, save needs a paid licence), get.zenmaid.com (one box at a time, prices for an email and newsletter), gymdesk.com (report for an email). sellers.json: Jobber's lawn calculator wants name and contact details before showing the measurement and price; Breasy's guide wants a form. pageone-*.json: 43 of 57 forum and group threads sit behind a sign-in wall or prompt.",
+  "today": "Only 3 of 23 opened tools were clean (fresh-eggs.com, absurd.design, blog.prusa3d.com).",
+  "met": "A beginner family photographer arrives and the price for their case is already on screen, every question visible at once, and nothing asked of them.",
+  "weight": "many"
+ },
+ {
+  "need": "They need to reach the tool without scrolling through an article to find it, and without ads sitting over it while they use it.",
+  "who": "Lawn, holiday lighting, 3D printing, art",
+  "moment": "On arrival",
+  "evidence": "hands-on.json: 4 of 23 buried: skillmammoth.com 10.2 screens down, 3dmakerengineering.com 7.7, thunderlightingsupply.com 6.7, artincontext.org with a banner and a floating video ad over the tool. pageone-*.json gates include wall of text before the tool (selfmadewebdesigner.com, Q07), heavy ads (craftylifemom.com, Q13).",
+  "today": "Some of the best calculators found (Thunder Lighting's year-one quote, Skill Mammoth's break-even) are the hardest to find on their own page.",
+  "met": "A Christmas light installer lands and the year-one quote calculator is the first thing on the page.",
+  "weight": "some"
+ },
+ {
+  "need": "What the page offers next should be for them, not a trial button laid over the result or a pitch for the maker's app.",
+  "who": "Trades and makers using vendor tools",
+  "moment": "Right after the number",
+  "evidence": "hands-on.json: 12 of 23 opened tools are 'push': a start free trial button over the result (shiftflow.app), two trial buttons above it (nuzzo.pet), an app pitch beside the result (bakeprofit.com), upgrade inside the tool past one part (3dprintforce.com). sellers.json: the open calculators of Lawnly, ShiftFlow and QuoteIQ end in a trial button.",
+  "today": "A number, then a sales funnel for software that costs $25 to $59 a month (sellers.txt).",
+  "met": "A cleaner gets their price and the next thing offered is a free quote they can send to this customer.",
+  "weight": "many"
+ },
+ {
+  "need": "They want to hear what people doing the same work charge, from peers, without signing in to a forum or a Facebook group to read the replies.",
+  "who": "Everyone",
+  "moment": "On arrival",
+  "evidence": "census.json: 'how much do you charge for' returns 111 on-prefix completions, a question aimed at peers. pageone-*.json: 57 of 198 results are threads, at least one on all 25 searches, and 43 of the 57 carry a sign-in wall or prompt.",
+  "today": "Reddit, Quora and Facebook group threads, mostly behind sign-in, with scattered opinions and no summary.",
+  "met": "A sourdough baker sees the prices other home bakers state for a plain loaf, how many, where, and the spread, in one view.",
+  "weight": "some"
+ },
+ {
+  "need": "They need to keep what they worked out and come back to it next time, without making an account.",
+  "who": "Anyone who prices more than once: makers, recurring service workers",
+  "moment": "Next time",
+  "evidence": "google-own-answer.md: the AI Mode answer did not hold the result to come back to. pageone-*.json gates: recipepricer.com save and export need a paid licence key; 3dprintforce.com and 3dprintingcostcalculator.com need sign-up to save; thunderlightingsupply.com's full sheet needs a trade account.",
+  "today": "Prusa's calculator offers a shareable link (pageone-b Q09). Most tools forget everything on reload or charge for saving.",
+  "met": "A 3D printer comes back a month later to the same page and finds their printer, filament cost and labor rate still there, ready for the next part.",
+  "weight": "some"
+ },
+ {
+  "need": "They need the words to send the price to this particular person, often a friend, neighbor or family they like, without sounding greedy or souring the relationship.",
+  "who": "Sitters, makers selling to friends, neighbor jobs",
+  "moment": "Right after the number, reply often due within the hour",
+  "evidence": "askers-*.tsv fear: awkward 40, both 43 of 494. askers-care.json: they want a line to say the price without souring things. askers-goods.json: a number they can say without guilt and a softer version for family. Post 1te6fi3 drafts the message switching a client to live-in pricing. google-own-answer.md: AI Mode offered to draft the text message and suggested a neighbor discount.",
+  "today": "Google's AI Mode offers to draft one if asked. No calculator on the first pages produces a message.",
+  "met": "The neighbor photographer leaves with a short text that names the session, what is included, the standard rate and the neighbor discount, ready to paste.",
+  "weight": "many"
+ },
+ {
+  "need": "They need to answer a counteroffer or a client who says it is too much, without dropping the price by reflex or losing the job.",
+  "who": "Creators facing brands, tradespeople after a site visit",
+  "moment": "After quoting",
+  "evidence": "askers-*.tsv asks_for check_my_number 98 of 494. Posts 1ylqhgu (brand added raw footage, ad use and whitelisting after agreeing $200; plans a $400 counter), 1w5vjs6 (client balked at chatbot range), 1xzxw35 (crew owner losing bids at $300 an hour with $198 break-even), 1u7ihem (client disputes every line item). askers-jobs.json: some are pricing after the client already pushed back.",
+  "today": "Advice threads. No tool shows which parts of the price can move and which cannot.",
+  "met": "The UGC creator in 1ylqhgu sees the original $200 against each added item and sends back a counter that prices each one.",
+  "weight": "some"
+ },
+ {
+  "need": "They need a written quote the customer can read and say yes to, listing what is included and what costs extra, without paying for an app to send it.",
+  "who": "Trades, cleaners, detailers, photographers",
+  "moment": "Right after the price",
+  "evidence": "sellers.txt: turning a price into a quote the customer accepts, with a deposit and a follow-up, only works inside the apps; Joist's cheapest plan is $10 for 5 documents a month and its free plan ended in 2026. hands-on.json: Lawnly's price needs the paid app to become a quote. pageone-*.json: only creatorsjet.com (copy quote) and thunderlightingsupply.com (proposal behind a trade account) produce a quote; myquoteiq.com's estimate download needs an email.",
+  "today": "Free estimate templates to fill in by hand, or a quote inside a 14-day trial.",
+  "met": "A pressure washer who priced a 184 foot fence leaves with a one-page quote naming the surface, the price, what happens if the algae is worse than the photos, and a line to accept.",
+  "weight": "many"
+ },
+ {
+  "need": "They need terms set in writing before the job (cancellation, late pickup, rescheduling, revisions, what the client may do with the work) so there is something to point to later.",
+  "who": "Care workers, creatives",
+  "moment": "Before the job, or right after a bad experience",
+  "evidence": "askers-*.tsv next contract: 17 posts (creative 10, care 5, jobs 2), e.g. 1ylqhgu, 1xj1g7e (volunteer photos ended up in a book with no contract), 1m6zmwm, 1x76fi4. askers-care.json pattern: clients cancel late, change times or come home very late, and the sitter has no written policy. census.json completions: cancellation fee, late fees, late invoice payment. google-own-answer.md: AI Mode offered to outline a print release and booking agreement.",
+  "today": "Generic contract templates; Square Free includes contracts but needs an account (sellers.json).",
+  "met": "A pet sitter leaves with a short policy page: what a late cancellation costs, the late return fee, meet and greet terms, matched to the prices they just set.",
+  "weight": "some"
+ },
+ {
+  "need": "They need to know what to charge when the client wants to use the work further (paid ads, whitelisting, raw footage, merch, book covers, full copyright) on top of the making fee.",
+  "who": "Creators, photographers, illustrators",
+  "moment": "When the brand's email or contract arrives, often after the base price is agreed",
+  "evidence": "askers-*.tsv next usage_rights: 31 posts, all creative (1yn8ym9, 1ylqhgu, 1x5ocxc, 1sheszi, 1rkzzu1, 1q5hois). census.json completions: usage rights, perpetual usage rights, ad rights, raw footage, raw footage ugc.",
+  "today": "creatorsjet.com prices creation, paid usage and raw footage separately (pageone-c Q11) with a trial button in the header. Photography and illustration licensing have nothing comparable on the first pages.",
+  "met": "The illustrator in 1sheszi sees the eight-page base fee, the commercial use share as a separate line, and what a perpetual buyout would add.",
+  "weight": "some"
+ },
+ {
+  "need": "They need to turn the drive, mileage, gas or overnight travel into a charge the client accepts.",
+  "who": "Sitters, photographers, mobile trades, delivery",
+  "moment": "Before quoting, when the job is far",
+  "evidence": "askers-*.tsv next travel: 40 posts, the most of any next item (care 18, jobs 11, creative 10, goods 1), e.g. 1ykyth3, 1yilqn4, 1td6020, 1t2tb5i. census.json: 32 travel, mileage, gas or delivery completions under 'how much should i charge for' (gas money, mileage per mile, travel per km, fuel per mile), plus per mile for using my car, client for mileage, friends for gas money.",
+  "today": "Mileage rate pages and shipping carriers; no first-page pricing tool includes travel as an input outside a few trade calculators.",
+  "met": "A babysitter asked to do pet check-ins 30 minutes away (1td6020) sees the visit fee plus an hour of driving and fuel, and a per-visit total.",
+  "weight": "many"
+ },
+ {
+  "need": "They need to bill for materials and supplies they bought, and for money they already paid out of pocket, including after the job is over.",
+  "who": "Trades, cleaners, makers",
+  "moment": "Before quoting and after the job",
+  "evidence": "askers-*.tsv next materials: 34 posts (jobs 21, goods 7, creative 5, care 1). Posts 1xk2fg9 (11 hours and $100 of supplies, billing after the job), 1t2uluk (two nights, paid own gas and food, no price set). askers-care.json odd: the tool must work after the fact and include reimbursements.",
+  "today": "Jobs-group not_answerable list: disposal and dump fees, overhead. Calculators for bakers and printers count ingredients and filament; service pages rarely do.",
+  "met": "The cleaner in 1xk2fg9 enters 11 hours and $100 of supplies and gets a bill with labor and supplies on separate lines.",
+  "weight": "many"
+ },
+ {
+  "need": "When they sell things that travel, they need to know what to charge the buyer for shipping or local delivery, not just what the carrier will charge them.",
+  "who": "Etsy, Depop, eBay, Vinted sellers, artists, bakers delivering",
+  "moment": "Before listing, at checkout",
+  "evidence": "census.json: shipping on depop, on ebay, on etsy, on shopify, on vinted, international shipping, local delivery, delivery fee, delivery facebook marketplace, delivery per mile. Q25 first page: all seven non-thread results are carrier rate calculators (USPS, UPS, ShipStation, Shippo, Easyship). Post 1ugiqfk asks what to charge for shipping prints and originals.",
+  "today": "Carrier price lookups that say what postage costs, not whether to fold it into the price, charge it, or offer free shipping.",
+  "met": "The print seller in 1ugiqfk sees the postage for a tube and a framed original to the US and Canada and what to list as the shipping charge for each.",
+  "weight": "some"
+ },
+ {
+  "need": "Creatives need to settle how many files, when, in what form, and whether they can show the work in their portfolio, and what giving that up is worth.",
+  "who": "Photographers, designers, illustrators",
+  "moment": "Before quoting and at delivery",
+  "evidence": "askers-*.tsv next file_delivery 5 (1y1j3tx, 1x3n9ml, 1wzm2gh, 1tr9lki, 1t5zvxn) and portfolio 11 (creative 10). askers-creative.json odd: 1q5hois, work for hire with no credit or portfolio use should cost more.",
+  "today": "Nothing on the first pages.",
+  "met": "A logo designer asked for no credit sees the fee with and without portfolio rights and a delivery list (files, formats, date) to send with the quote.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "After the work is done they need a bill that lists hours, extras and reimbursements, made in a minute and without opening an account or a payment processor.",
+  "who": "Sitters, cleaners, trades billing after the fact",
+  "moment": "After the work",
+  "evidence": "askers-jobs.json: about one in six jobs askers are pricing after the work is done. askers-*.tsv next invoice 7 (1pbz7bj: after 16 nights the owner asks for an invoice; 1npx1fh; 1rxgj6u). sellers.txt: invoices are the best covered free (Square Free, Wave, Zoho Invoice) but all need an account and a processor.",
+  "today": "Free invoicing that starts with a sign-up and business and bank details (Square).",
+  "met": "The sitter in 1pbz7bj enters 16 nights, the injury vet trip and extra care, and leaves with an invoice to send the owner tonight.",
+  "weight": "some"
+ },
+ {
+  "need": "They need a way to take a deposit or payment and to know what the payment fee takes out of their price.",
+  "who": "Trades, care, trainers selling programs",
+  "moment": "Booking and after the work",
+  "evidence": "askers-*.tsv next deposit 2 (1us7dgo, 1m6zmwm). Post 1nc2qib asks how to take payment for online programs. sellers.json: Lawn Buddy Lite charges 4.8% plus 30c, Square 3.3% plus 30c online, Yardbook reportedly adds 1%; ServiceM8's free plan includes deposits.",
+  "today": "Payment only inside an account with a processor; fees appear on pricing pages, not next to the price they set.",
+  "met": "A detailer sees that a $125 interior paid by card nets about $121 and sets a $25 deposit to hold the booking.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need to know what tax, 1099 or W-9, sales tax and insurance mean for the price before they agree it.",
+  "who": "Trades, self-employed creatives",
+  "moment": "Before agreeing, or right after a W-9 request",
+  "evidence": "askers-*.tsv next taxes 4 (1qkxkr2: contractor asked for a W-9 after agreeing price; 1p03df8: whether to charge family sales tax), insurance 3. askers-jobs.json not_answerable: sales tax and 1099 obligations. askers-creative.json: whether sales tax applies to digital deliverables. census.json: per hour self employed, per mile self employed.",
+  "today": "Tax pages are separate from pricing pages; no first-page tool counts tax in the price.",
+  "met": "The worker in 1qkxkr2 sees that the agreed price now carries self-employment tax and what the price would need to be to net the same.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "Home food sellers and some trades need to know whether a permit, license or label rule applies before they sell.",
+  "who": "Bakers, egg sellers, cottage food",
+  "moment": "Before the first sale",
+  "evidence": "askers-*.tsv next license_or_permit 2 (1r5x324, 1rdn37p). askers-goods.json not_answerable: cottage food or labeling rules in their state. Q08 first page includes a CottageFoodBusiness Facebook group.",
+  "today": "A Facebook group behind a sign-in wall.",
+  "met": "A sourdough baker in Nebraska sees the price and, beside it, whether home sale is allowed and what the label must say.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "When the job grows after the price was set (more kids, worse site, extra chores, more days), they need to re-price it mid-job and tell the client.",
+  "who": "Sitters, trades, painters",
+  "moment": "Mid-job",
+  "evidence": "askers-care.json pattern: the job grew after the price was set. askers-jobs.json pattern: scope grew or the site was worse than shown. Posts 1sgqdss (quoted 250 to 325 from photos, wants 400), 1tjpr2e (change order on a friend price job), 1mbbrxu (short cat jobs become 12 days with meds and 20 planters), 1rm2flk (surprises blew past contingency).",
+  "today": "Nothing on the first pages; every tool prices the job once.",
+  "met": "The worker in 1sgqdss sees the photo quote and the site-visit price side by side with what changed, and a message to the client explaining the difference.",
+  "weight": "some"
+ },
+ {
+  "need": "They need a plan and the words to raise prices for existing clients, often loyal ones, or to fix a price that was set too low.",
+  "who": "Established workers, makers who undercharged",
+  "moment": "Next time, or between seasons",
+  "evidence": "askers-*.tsv next raising_prices: 16 posts (care 8, creative 4, goods 2, jobs 2): 1nnab00 (going independent, must raise on loyal clients), 1w6rrod (four years at $150 an hour), 1t8qs5h (two years at $40), 1x4nk6x (detailer at $125). askers-goods.json pattern: charged too low and want to raise next time. census.json: almost no raise or increase completions across 7,239 (one unrelated), so this need does not show in search suggestions.",
+  "today": "Nothing on the first pages.",
+  "met": "The detailer in 1x4nk6x sees what $125 for two to three hours pays after supplies, a new price, and a note to send regulars with a date it starts.",
+  "weight": "some"
+ },
+ {
+  "need": "They need help saying no, or walking away from a client or a job that will not pay what it costs.",
+  "who": "Care workers most",
+  "moment": "After quoting or mid-relationship",
+  "evidence": "askers-*.tsv next saying_no: 11 posts (care 7, creative 3, jobs 1), e.g. 1u7ihem (client disputes every line), 1y1ulux, 1vqqon0.",
+  "today": "Nothing.",
+  "met": "A sitter sees that the family's offered figure works out below their floor per hour and leaves with a polite decline that leaves the door open.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "For work that repeats every week or season, they need a per-visit price that is right for the routine (weekly mow, biweekly clean, monthly lessons, year-one lights install and takedown), not a one-off price repeated.",
+  "who": "Lawn, cleaning, lessons, pet care, holiday lighting, website maintenance",
+  "moment": "Setting up a recurring client, and each season",
+  "evidence": "askers-*.tsv: 25 on-topic gists mention weekly, monthly, recurring, every, season or ongoing work (counted with a regex), e.g. 1tpfpbn (mowing every 7 to 10 days), 1t9o784 (beds every two weeks), 1q6gpyt (weekly deep clean), 1wyr3mt (commercial mow every two weeks), 1otu51d and 1vrwqdo (website monthly fee). census.json: office cleaning a week, babysitting in my home weekly, a week of dog sitting. pageone Q16: thunderlightingsupply.com prices year one with install and takedown.",
+  "today": "Per-job ranges; recurring pricing lives inside paid scheduling apps.",
+  "met": "A new mower with a client every 7 to 10 days sees a per-cut price, what the season adds up to, and how to handle a skipped week or a long-grass cut.",
+  "weight": "many"
+ },
+ {
+  "need": "They need to keep the schedule of return visits and the day's route without signing up for field service software.",
+  "who": "One-truck trades, cleaners, pet sitters",
+  "moment": "Every week",
+  "evidence": "sellers.txt: nothing found lets a one-truck tradesperson schedule, plan a route or set up return visits in a browser without signing up. sellers.json: free tiers all need an account (Yardbook, LawnPro Solo up to 25 customers, ServiceM8 30 jobs a month, Lawn Buddy Lite, Connecteam, Zoho FSM); routes start at $149 on Housecall Pro. askers-*.tsv next scheduling 13.",
+  "today": "An account-based free plan with caps, or $25 to $59 a month.",
+  "met": "A mower with twelve weekly lawns opens one page and sees this week's order of stops and who is due, with prices already set.",
+  "weight": "some"
+ },
+ {
+  "need": "For ongoing clients they need to pick a billing structure (monthly or per term, prorated first month, retainer, setup plus monthly) that matches how the work actually runs.",
+  "who": "Music teachers, tutors, web designers, creators seeking retainers",
+  "moment": "Setting up an ongoing client",
+  "evidence": "Posts 1xhvoy7 (monthly versus semester billing), 1tknjwa (prorate a new student's first month), 1yn8ym9 (brand retainers), 1otu51d and 1vrwqdo (setup plus monthly maintenance). askers-*.tsv asks_for structure: 45 of 494.",
+  "today": "Advice articles.",
+  "met": "A piano teacher sees a semester fee and the equal monthly amount, and what to charge a student starting mid-month.",
+  "weight": "some"
+ },
+ {
+  "need": "They need to decide whether to charge for a quote, a site visit or a minimum trip, before they spend time driving out to look.",
+  "who": "Trades, handymen",
+  "moment": "Before the first visit",
+  "evidence": "census.json: 'should i charge for quotes'; 'how much do contractors charge for estimates'. askers-jobs.json pattern: minimum trip charge among structure questions. Customer-side post 1xd1nfz: homeowner charged a $90 dispatch fee with no fix asks if that was fair.",
+  "today": "Nothing on the first pages.",
+  "met": "A handyman sees what a 40 minute round trip and a half hour look cost them, and a trip charge credited toward the job if hired.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need an answer within minutes, because the client is waiting on a text or the job starts soon, and some are already halfway through it.",
+  "who": "Sitters especially, also creatives with a reply due",
+  "moment": "On arrival",
+  "evidence": "askers-care.json: some have a sitting starting in minutes, many are mid-job. askers-creative.json: the reply is due soon. google-own-answer.md: the first AI Mode attempt failed with a message to try again in a few minutes.",
+  "today": "Reading threads and articles, or retrying the AI.",
+  "met": "A sitter whose parents just texted gets a total and a reply line in under a minute on their phone.",
+  "weight": "some"
+ },
+ {
+  "need": "When the buyer names the amount first, they need to work backwards: is that offer fair, and what does that budget buy.",
+  "who": "Sitters, makers",
+  "moment": "Right after the offer",
+  "evidence": "askers-care.json pattern: the family names a figure first. askers-goods.json odd: 1q8adp0, buyer fixed $25 and the question became how many items that buys.",
+  "today": "Every tool runs from inputs to a price; none from a price to what it covers.",
+  "met": "The maker in 1q8adp0 enters $25 and sees how many pieces that pays for at their cost and time.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need the tool they come to rely on to stay free and stay theirs, not disappear behind a paywall after they have built their routine on it.",
+  "who": "Small trades on free plans",
+  "moment": "Months later",
+  "evidence": "sellers.txt: Joist ended its free plan in 2026 and long-time users wrote angry reviews; Yardbook's free users say they never thought of leaving; Housecall Pro cancels by phone call with charges after canceling; Jobber's cost climbs with users. No open web tool was found that anyone speaks of with attachment.",
+  "today": "Free plans that can end, trials that bill.",
+  "met": "A detailer who has quoted from the same page for a year still finds it there, free, with their prices intact.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "The buyer also arrives with the same search habits: holding two quotes (120 and 175, 1,250 and 3,750) and unable to tell which is fair. The seller's page is the one they will be judged against.",
+  "who": "Homeowners, parents, brands (the paying side)",
+  "moment": "Comparing quotes",
+  "evidence": "askers-*.tsv: 30 of 558 posts are customers, among them 1yn6tul (lawn quotes 120 and 175), 1sir7pi (1,250 and 3,750 to paint one room), 1w10v3k (3,100 and 800 for pavers), 1pj6gh5 (HOA weekly mowing 7,500 a year), 1ot138h (contractor added 300 after signing).",
+  "today": "Marketplace cost guides written to sell leads (Angi, Thumbtack, Homewyse).",
+  "met": "A homeowner sees both lawn quotes broken into the same parts and which assumptions explain the gap.",
+  "weight": "few but telling"
+ }
+]

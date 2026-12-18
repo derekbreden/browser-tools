@@ -1,0 +1,308 @@
+[
+ {
+  "need": "They want to be told whether their price will sell where they live, next to the price that covers their costs, in one view. Today they get either a cost-built number or a list of going rates, never both against each other.",
+  "who": "Every kind of work; sharpest for goods sold locally (eggs, cookies, sourdough) and local services (lawns, cleaning, pressure washing).",
+  "moment": "Before quoting, right after a calculator hands them a number.",
+  "evidence": "Market or local fit is the most common thing left over: 69 of 273 left_to_them sentences (keyword: market, local, area, town, city, will pay, bear). It is named in missing_everywhere for care ('market data and cost-based math in the same place'), creative (linking market price to own costs, 'only Fotostudio tries both, for UK/EU'), goods ('none of the tools knows what eggs, cookies or firewood sell for nearby') and jobs ('local market data is rare'). Even the step 6 tools leave it: fresh-eggs.com and thenewfarmstand.com leave the choice between break-even and local prices; artincontext.org leaves 'which rate their local market will bear'; ChargeWhat leaves whether the market for their trade and city will pay.",
+  "today": "Cost tools (Prusa, recipepricer, BakeProfit, Alura) stop at cost plus markup. Market pages (Care.com city pages, Thumbtack, TaskRabbit) stop at an average. ZenMaid alone places the rate against a range adjusted by state price parity, and holds the per-clean result for an email.",
+  "met": "A hen keeper in Lincoln enters flock size, feed and cartons and sees break-even per dozen, the median a dozen sells for nearby with where that figure came from, and their chosen price marked between the two, with the plain consequence of standing at each point.",
+  "weight": "many"
+ },
+ {
+  "need": "They need to know how much money and time a price adds up to over a week, month or year, and how many jobs, loaves or sales it takes to reach what they want to earn.",
+  "who": "Side sellers of goods (sourdough, cookies, 3D prints, Etsy crafts), pet sitters, cleaners, lawn workers, artists.",
+  "moment": "Before committing to a price, and again when deciding whether the side work is worth continuing.",
+  "evidence": "26 of 273 left_to_them sentences (keyword: per week, month, how many, income, living, take-home, volume). Named per tool: recipepricer cookie ('no view of what it means per week or month'), BakeProfit sourdough ('nothing says how many loaves a week this pays for'), nuzzo.pet ('what the price means for their weekly income'), Alura ('how many sales a month it takes to matter'), artincontext.org ('how many pieces they must sell to make a living'), 3dmakerengineering ('no profit, hourly or volume view'), ZenMaid ('how many homes to fill a schedule'). Listed in missing_everywhere for goods (volume) and jobs (jobs a week a goal needs).",
+  "today": "Rivals: 29 of 75 show any consequence at all; most are a per-item profit. Only SNS Auto Supply's detailing model shows break-even job count, and its fields start blank.",
+  "met": "A sourdough baker who sells 12 loaves on Saturdays sees, beside the loaf price, what Saturday pays after ingredients and hours, what a month of Saturdays pays, and how many loaves a week would reach the 400 dollars a month they hoped for.",
+  "weight": "many"
+ },
+ {
+  "need": "They need someone to say which of many conflicting strangers' answers fits them, because a forum thread is usually the first thing Google shows.",
+  "who": "Everyone; most acute for first-timers in crafts, care and beauty work.",
+  "moment": "The first minute after the search.",
+  "evidence": "57 of 198 first-page results are threads (pageone code 'thread'); 18 of the 25 searches open with a thread in first position; 43 of the threads have a sign-in wall or prompt (Facebook, Quora, Reddit). 23 pageone sentences leave 'everything' or 'all the thinking' to the person.",
+  "today": "A pile of anecdotes from other places and years, often behind a Facebook or Quora sign-in.",
+  "met": "A beginner braider sees the spread of what other braiders say they charge for medium knotless at mid-back, grouped by where they are and how experienced, with their own likely spot marked and why.",
+  "weight": "many"
+ },
+ {
+  "need": "They need the price turned around to their side. Most of what they find is written for the customer who pays, so they have to reverse a buyer's cost range into a worker's price after their own costs.",
+  "who": "Local services (furniture assembly, cleaning, pressure washing, detailing, Christmas lights, babysitting, dog sitting), bookkeepers, braiders, family photographers.",
+  "moment": "Before quoting; at the first page they open.",
+  "evidence": "47 of 198 first-page results are side 'customer' and 14 'both'; 16 of the 25 searches have at least one customer-side result on page one. 42 of 273 sentences are about flipping a buyer's figure (keyword). Care missing_everywhere: 'every babysitting calculator answers the parent'. Homewyse appears three times (lawn, driveway, assembly) built for the buyer, with rates that cannot be edited. Liaison's ten fronts (deep-liaison.txt) show one price set per service and city, written for the buyer. Google's own answer cited a parents' forum first for family photos (google-own-answer.md).",
+  "today": "Cost guides from Angi, Thumbtack, TaskRabbit, Homewyse, Care.com, Snappr: what clients pay, with booking buttons.",
+  "met": "A handyman searching furniture assembly sees the same TaskRabbit-style 32 to 80 dollar per item figures, but turned around: what they keep after the drive, the platform fee they are not paying, and the flat price per piece that gives them their hourly target.",
+  "weight": "many"
+ },
+ {
+  "need": "They do not know what hourly rate or per-unit rate to start from, and most tools ask for exactly that number as an input.",
+  "who": "First-timers in every group; artists, wedding photographers, website designers, notaries, lawn workers.",
+  "moment": "Before they can even use a calculator.",
+  "evidence": "21 of 273 sentences (keyword: hourly rate, what rate, already know, guessed rate). Named per tool: Wedding Photography Pricing Calculator UK ('what hourly rate to use, which is the real question'), Imagen ('assumes they already know'), EarnifyHub (only checks a per-minute rate already picked), selfmadewebdesigner ('the market rate box asks them to already know the answer'), pxpcontemporary (picks a career multiplier with no guidance), Jobber lawn ('the price comes from them'), RaftLabs notary ('which is the actual question'), Rize (works forward from a guessed rate). Jobs missing_everywhere: 'most provider tools expect the person to already know their rate per unit'.",
+  "today": "A calculator that multiplies their guess by hours; RaftLabs and Jobber start every field at zero.",
+  "met": "A new wedding photographer is shown a starting hourly figure built from what they want to earn and how many weddings they can shoot, beside what beginners near them charge, and can move either and watch the other.",
+  "weight": "many"
+ },
+ {
+  "need": "They need to price the job the way it is actually sold in their trade: overnights, extra pets, holidays, braid size and length, sessions versus prints, monthly retainers by transactions, minimums and travel. An hourly rate does not answer these.",
+  "who": "Care work (babysitting, dog sitting), braiders, photographers, bookkeepers, handymen, pressure washers, face painters.",
+  "moment": "When a specific request comes in.",
+  "evidence": "37 of 273 sentences (keyword: overnight, extra pets, holiday, size, length, package, minimum, travel, retainer). Time To Pet leaves 'overnights, extra pets, holidays, travel'; Wyndy names overnights and driving but does not compute them; Care.com leaves overnights and extra duties; Harvest for bookkeepers knows nothing of transactions or retainers; Everhour handyman leaves a flat price for a ceiling fan. Care missing_everywhere: 'jobs priced per job not per hour'; braiding: no tool takes size, length, hours and hair packs.",
+  "today": "Hourly rate or average lookups. Braiders get one broad full-head range (hairstyleatlas.com).",
+  "met": "A dog sitter asked for a four-night stay with two dogs over Christmas sees the total, broken into nights, the second dog and the holiday, with each part's reason, ready to send.",
+  "weight": "many"
+ },
+ {
+  "need": "They need to see how the number was reached, and why the range is what it is, before they can trust it or defend it to a client.",
+  "who": "Babysitters, tutors, video editors, website designers, room renters, bookkeepers.",
+  "moment": "Before quoting, and when a client pushes back.",
+  "evidence": "10 of 273 sentences (keyword: no breakdown, no explanation, why the number, trust one number). care.com babysitting ('no explanation of how it was reached'), freelancerates.net video editor ('wide range with no breakdown'), tutortab ('how the range was set'), June Homes room rent ('a figure with no breakdown'), Xenett ('why the range is what it is'), websiteprofitcourse ('shows no hours or rate behind its figure'). Rivals: change_and_see is True for 30 of 75, False for 17, unknown for 28. google-own-answer.md: Google's AI Mode did not show where figures came from or how the number was reached.",
+  "today": "A bare figure or range from a form, or a chatbot range.",
+  "met": "A tutor sees that 45 dollars came from three things (local median for their subject, their two years, travel to the home) with each one's share, and can point to it when a parent asks why.",
+  "weight": "some"
+ },
+ {
+  "need": "They need something to hand the customer once they know the price: a quote, a price list or menu, a price card, a message, a deposit and cancellation policy.",
+  "who": "Every group; named in all five missing_everywhere lists.",
+  "moment": "Right after deciding; the moment the customer asks.",
+  "evidence": "Missing_everywhere in care (price list, client message, deposit and cancellation policy), creative ('outside illustration and UGC'), goods (order form, menu or price card for food), jobs ('no open quote, price sheet or message' without sign-up or email), rates ('outside ChargeWhat and the one bookkeeping firm'). Rivals takeaway: 53 of 75 offer nothing to take away, 7 more hold it behind an email or sign-up, 15 give it openly. skillmammoth.com mowing (step 6) leaves 'nothing to send a customer'.",
+  "today": "Open take-aways exist only at absurd.design, artincontext.org, Brevl, ChargeWhat, CreatorsJet, Zebracat, Prusa, Peak Bookkeeping, Tune Hustle.",
+  "met": "A cookie baker leaves with a one-page price card for a dozen, half dozen and custom sets, plus a short reply to paste to the neighbor who asked, with no email asked.",
+  "weight": "many"
+ },
+ {
+  "need": "They need the whole result without giving an email, phone number, account or payment. When the useful part is held back, the tool has used them.",
+  "who": "Cleaners, photographers, gym trainers, bakers, 3D printers, pressure washers, Christmas light installers.",
+  "moment": "At the end of the tool, after they have already put in their numbers.",
+  "evidence": "hands-on.json: 4 of 23 'withholds' (fotostudio.io, recipepricer.com, get.zenmaid.com, gymdesk.com), all keeping the full result or saving for an email or paid licence. Rivals gates: 13 of 75 mention an email or contact detail. Housecall Pro's cleaning calculator wants name, phone, email, company and consent to sales calls. QuoteIQ asks a name and email to copy or print. Jobber lawn asks contact details before measurements. Printavo embroidery asks a form fill before the calculator opens. 3dprintforce, 3dprintingcostcalculator lock saving and quotes behind an account; recipepricer behind a paid licence. Imagen puts a sign-up wall over a blurred result (deep-factories.txt).",
+  "today": "The number on screen, the packages, PDF or per-type menu after an email.",
+  "met": "A new cleaner gets ZenMaid's per-clean menu on the page, can print or save it, and is never asked who they are.",
+  "weight": "many"
+ },
+ {
+  "need": "They need the tool working when the page opens, filled in with a sensible example, not a big button that starts something.",
+  "who": "Anyone arriving from Google.",
+  "moment": "The first seconds on the page.",
+  "evidence": "hands-on.json: 3 of 23 tools have nothing working on load (fotostudio.io 'calculate my rate for free' button, recipepricer.com 'calculate your cookie costs' button, gymdesk.com embedded app); chargewhat.app also puts a 'calculate my rate' button first. deep-offshoot.txt: RecipePricer's per-food pages show a frozen example then a step wizard. Rivals that start blank: RaftLabs (all fields zero), SNS Auto Supply (blank placeholders), Aftershoot (every cost from blank), Tune Hustle (no filled-in defaults).",
+  "today": "The 15 best-behaved tools in hands-on.json show a filled result at once.",
+  "met": "A photographer lands and already sees a worked example for a one-hour family session with a price, and changes the first box that is wrong for them.",
+  "weight": "some"
+ },
+ {
+  "need": "They need to see every question the tool will ask before they start, so they can judge whether it fits them and gather what they need. A wizard that shows one step at a time hides what is ahead and where it ends.",
+  "who": "Photographers, cookie bakers, cleaners.",
+  "moment": "The first minute in the tool.",
+  "evidence": "hands-on.json: fotostudio.io (five-step wizard, one at a time, ending in an email for the full result and packages), recipepricer.com (wizard after a button), get.zenmaid.com (one box at a time, final price per clean for an email). In all three the hidden end was an email or paid gate.",
+  "today": "Wizards whose last step is a gate.",
+  "met": "A cleaner sees all of ZenMaid's questions on one screen, with the price per clean type filling in as they go.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need the tool not to be buried in an article or covered by ads while they use it.",
+  "who": "Lawn workers, Christmas light installers, 3D printers, artists, embroiderers, pressure washers.",
+  "moment": "While using it.",
+  "evidence": "hands-on.json: 4 of 23 'buried' (skillmammoth.com ten screens down, 3dmakerengineering.com almost eight, thunderlightingsupply.com nearly seven, artincontext.org with a banner and floating video ad over it). thesoc.net has two ad slots beside it. Pageone gates naming ads: 14 of 198 (heavy ads at homewyse driveway, craftylifemom embroidery, hairstyleatlas, smartasset). selfmadewebdesigner has a wall of text before the tool. deep-faessler.txt: every Faessler tool sits inside a long article under a full ad stack. deep-pond.txt: resizer pages put the tool below the article.",
+  "today": "Some of the best tools on the pole are the hardest to reach.",
+  "met": "A mower lands on skillmammoth's calculator at the top of the page, nothing over it, with the article below for anyone who wants it.",
+  "weight": "some"
+ },
+ {
+  "need": "They need what the tool offers next to be for them, the next thing they will have to work out, not a trial of the maker's software.",
+  "who": "Every group; field service and time tracking most.",
+  "moment": "After the number.",
+  "evidence": "Rivals next_tool: 32 of 75 point to the maker's own product, trial, demo, store or sales call; 22 to another tool or guide; 21 to nothing. hands-on.json: 12 of 23 'push' (sign-up pitches, 'start free trial', 'upgrade to Starter' inside the tool, lawnly's quote needs the paid app). Zebracat's next step is its AI ad maker, 'which replaces the creator'. deep-factories.txt: all good factory tools are sold by software for the same trade.",
+  "today": "fresh-eggs.com is the clean case: its next step is listing the eggs for sale.",
+  "met": "After pricing a mow, a lawn worker is offered the next real question (a route of five lawns and what the day pays) and a quote to send, with the software link last.",
+  "weight": "many"
+ },
+ {
+  "need": "They need a tool that knows their trade, not one generic freelancer widget retitled for babysitters, bookkeepers, notaries, dentists or welders.",
+  "who": "Babysitters, tutors, trainers, bookkeepers, notaries, handymen, photographers.",
+  "moment": "On arrival; they think they found their tool.",
+  "evidence": "deep-factories.txt: Harvest (12,349 URLs in 8 languages) and Everhour (1,384 pages in a day) change only title and prose; widget and defaults identical for welders and dentists. CrunchMilk 2,037 pages in three days, labels only. Rivals: Harvest babysitter 'defaults describe a consultant, not a teen sitter' with a 100,000 dollar income default; Harvest bookkeepers 'nothing about transactions'; Harvest photographers 'everything specific to photography'. rates surprises name this flooding. 7 of 75 rivals sentences say the tool knows nothing of the trade (keyword).",
+  "today": "A page whose title promises the trade and whose fields never mention it.",
+  "met": "A 15-year-old sitter lands on a babysitting page that asks how many kids, their ages, and whether bedtime is included, and starts from what sitters their age earn nearby.",
+  "weight": "many"
+ },
+ {
+  "need": "They need a starting point that matches who they are: a teen, a kid mowing, a neighbor raking leaves, a friend doing a brake job. Every tool assumes a business with overhead and payroll.",
+  "who": "Teens and casual first-timers in care and jobs.",
+  "moment": "Before the first job.",
+  "evidence": "Care missing_everywhere: 'nothing starts from what a 15-year-old sitter or a new tutor actually knows'. Jobs missing_everywhere: nothing for the casual or first-time worker; 'every tool assumes a business with overhead and payroll'. Gymdesk prices a gym's trainer program, so a solo trainer must translate gym rent and trainer pay.",
+  "today": "Business calculators (Gymdesk, SNS, ZenMaid) or a parent's lookup.",
+  "met": "A kid with a push mower is asked only about their mower, how long their own yard takes and how far they will walk, and gets a per-yard price and what a Saturday of four yards pays.",
+  "weight": "some"
+ },
+ {
+  "need": "They need help with pricing a friend, neighbor or family member, including what to do when the customer supplies the parts, without feeling they are overcharging or giving it away.",
+  "who": "Casual workers, room renters taking in an adult child, gas money between friends, a first neighbor client.",
+  "moment": "When the request comes from someone they know.",
+  "evidence": "Jobs missing_everywhere: 'no tool covers charging a friend or family member, or what a fair price is when the customer supplies parts'. Rates missing_everywhere: room rent for 'an adult child' and 'what a family discount gives up'; gas money 'the driver's share'. Omni carpooling leaves 'how to bring it up'. google-own-answer.md: AI Mode offered a neighbor discount line for a family session.",
+  "today": "Nothing beyond Google's suggestion of a neighbor discount.",
+  "met": "Someone asked to change a friend's brakes, with the friend buying the pads, sees a fair labor-only figure, what a shop would charge for the same, and a sentence they can say to the friend.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need to know what to do with a beginner's price over time: what to charge now while building a portfolio, and when and how to raise it as bookings come.",
+  "who": "Beginner photographers, logo designers, website designers.",
+  "moment": "First paid jobs, and the next time someone asks.",
+  "evidence": "Creative missing_everywhere: 'a beginner's honest path: what to charge now for portfolio building and when and how to raise, tied to number of bookings'. Three of the 25 searches say 'as a beginner' (Q02, Q06, Q07); their best asker-side results are step 3, 2 and 4.",
+  "today": "One beginner range or one blogger's figure (paigebrunton's 4,000 dollar average, annabelwilliams' figure for one reader's budget).",
+  "met": "A beginner wedding photographer sees a starting package price for the next three weddings, the price for weddings four to ten, and what each step pays per hour, so the raise is planned before they start.",
+  "weight": "some"
+ },
+ {
+  "need": "They need their real take-home after self-employment and income tax and costs, not a gross number.",
+  "who": "Freelancers, nail and lash techs, service workers.",
+  "moment": "Before setting a rate; at tax time.",
+  "evidence": "Jobs missing_everywhere: 'no tool turns the price into take-home after self-employment tax' except SNS at business level. Rates: Harvest, Clockify leave taxes; Everhour has no tax field; Plutio's article explains taxes but the tool ignores them. ChargeWhat alone splits gross into take-home, SE tax, income tax, expenses and buffer for 50 states. Tune Hustle splits profit from take-home.",
+  "today": "Gross per hour or per job.",
+  "met": "A Nebraska house cleaner sees what 120 dollars a clean leaves after supplies, drive, SE tax and income tax, and what is set aside per clean.",
+  "weight": "some"
+ },
+ {
+  "need": "They need the tool to estimate how long the job will take them, from their own equipment, speed and drive, because time is what they cannot guess.",
+  "who": "Lawn workers, cleaners, detailers, handymen, embroiderers, 3D printers.",
+  "moment": "Before quoting a job they have not done before.",
+  "evidence": "Jobs missing_everywhere: 'no tool estimates time per job from the person's own equipment and drive time and then prices it' (Omni estimates mowing time for homeowners; LawnStarter in prose). skillmammoth leaves 'timing their own lawns'; lawnly leaves 'timing their own crew'; ZenMaid tells them to time the next 10 cleans. Prusa is the counter-example: it reads a sliced G-code file for print time and grams (rivals-goods surprises).",
+  "today": "They time it themselves or guess.",
+  "met": "A mower enters deck width and lot size and sees minutes on the lawn plus drive, and the price follows; after the first week they replace the estimate with their real time.",
+  "weight": "some"
+ },
+ {
+  "need": "They need to pull figures out of a video into something they can use; video results give method and numbers in speech only.",
+  "who": "All groups; 20 of 198 first-page results are YouTube, Shorts or TikTok.",
+  "moment": "The first minutes after the search.",
+  "evidence": "14 of 198 pageone sentences say they must pull figures out of a video or spoken advice (keyword 'video|spoken'); 20 results are video URLs.",
+  "today": "Spoken advice with no figures to copy.",
+  "met": "Under the same search, the figures a video would speak are on screen, applied to the person's own costs.",
+  "weight": "some"
+ },
+ {
+  "need": "They need prices that are current and from a market like theirs, not a chart from 2012 or one company's prices in another city.",
+  "who": "Cookie bakers, pressure washers, braiders, website designers, tutors.",
+  "moment": "Before quoting.",
+  "evidence": "11 of 273 sentences (keyword). sweetsugarbelle.com 2012 cookie chart; wwofwa.com Seattle-area pricing; websnoogie's own 300 dollar price; one family photographer's price list; blackmontutoring's price list; myhairsalons with two conflicting medians; lemon8 inconsistent prices; Time To Pet says it shows sample data, not live rates (rivals-care surprises); detailpilot's income table does not match its own assumptions.",
+  "today": "Single-source prices with no date or place shown.",
+  "met": "A braider sees medium knotless prices with their source, place and date, and anything older than a year marked.",
+  "weight": "some"
+ },
+ {
+  "need": "They need the tool's own defaults to be right for the job, and to be able to see where each default came from.",
+  "who": "Bakers, everyone trusting a pre-filled tool.",
+  "moment": "While using a pre-filled tool.",
+  "evidence": "deep-factories.txt: BakeProfit focaccia defaults labor to 8 minutes against its own 2 to 3.5 hour hint; 'none checks its own defaults against its hints'. Zebracat lists a source and check date for every default (rivals-creative surprises); deep-offshoot.txt suggests citing the source on every default; Farmstand puts a sourced typical value under each box.",
+  "today": "Defaults with no source, sometimes contradicting the page.",
+  "met": "A focaccia baker sees labor prefilled at two and a half hours with a note saying where that came from, and a warning if they set it far from typical.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need one place for everything they sell, not one calculator per product.",
+  "who": "Market sellers with several goods (eggs and honey, cookies and loaves), crafters.",
+  "moment": "When setting up a stall or price sheet.",
+  "evidence": "deep-factories.txt main weakness: 'none combines a person's several products'. Each factory (Farmstand, BakeProfit, Brevl) stops at its own field and template.",
+  "today": "One page per item.",
+  "met": "A farm-stand seller enters eggs, honey and sourdough once and leaves with one price board for the stand and what a market morning pays across all three.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need legal and channel rules in front of them where they affect the price: cottage food rules, market fees, local sales tax, Etsy versus in person, a notary's state per-act cap.",
+  "who": "Home bakers, egg sellers, Etsy sellers, notaries.",
+  "moment": "Before selling, and when choosing where to sell.",
+  "evidence": "Goods missing_everywhere: 'cottage food rules, market fees, local sales tax, Etsy versus in-person, all left out or only mentioned'. Rates missing_everywhere: notary tools that know each state's per-act cap; JKC and RaftLabs leave the state cap. Alura solves through Etsy fees (rivals-goods surprises).",
+  "today": "Notes in articles, if any.",
+  "met": "A Nebraska notary sees the state's per-signature cap fixed in the tool and builds their mobile fee from travel and time on top of it.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need help with risk and loss: unsold or wasted product, failed prints, a heavy winter on a fixed seasonal snow contract.",
+  "who": "Bakers, 3D printers, snow removal, DTF printers.",
+  "moment": "Before committing to a price or a contract.",
+  "evidence": "Goods missing_everywhere: unsold or wasted product left out 'except the gated bread tool and the DTF waste field'. RaftLabs snow removal leaves 'the risk of a heavy winter on a seasonal contract'. Prusa's markup covers only failed prints, so profit is still left (pageone Q09, rivals-goods).",
+  "today": "A waste field in one tool; nothing on contract risk.",
+  "met": "A snow plower sees what a 3,000 dollar season contract pays per push in a light, normal and heavy winter, beside per-push pricing.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need usage, licensing and rights priced in plain terms: what a client may do with the photos or video, exclusivity, whitelisting.",
+  "who": "Photographers, UGC creators, illustrators.",
+  "moment": "When the client asks for rights.",
+  "evidence": "Creative missing_everywhere: usage rights for photographers for a small client (fotoQuote-style is paid software). CreatorsJet leaves 'exclusivity or whitelisting'. absurd.design separates making fee from licence and is the exception.",
+  "today": "Paid software, or nothing outside illustration.",
+  "met": "A UGC creator sees their base video price, then the added amount for 30 days of paid usage and 90 days of exclusivity, each explained in one line they can send.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They want to keep their numbers and come back, or share them, without an account.",
+  "who": "Repeat users: 3D printers, bakers, anyone quoting many jobs.",
+  "moment": "The next job, next season.",
+  "evidence": "3dprintforce: sign-up to save, Starter plan for more than one part; 3dprintingcostcalculator: account for saved quotes and PDFs; recipepricer: save and export need a paid licence. Open alternatives exist: artincontext share link in the URL fragment, ChargeWhat link, absurd.design shareable link, SNS saves in the browser; deep-pond.txt keeps state in the URL. google-own-answer.md: AI Mode did not hold the result to come back to.",
+  "today": "Save locked behind an account or licence, or nothing kept.",
+  "met": "A 3D print seller quotes a fourth model and their filament, power and margin are still there from last time, kept by a link, no account.",
+  "weight": "some"
+ },
+ {
+  "need": "Shipping sellers need to know what to charge the buyer, not what the label costs them.",
+  "who": "Resellers and small online sellers.",
+  "moment": "When listing.",
+  "evidence": "Q25: all five reachable tools are carrier calculators (USPS, UPS Store with a CAPTCHA, ShipStation, Shippo, Easyship); each leaves 'what to charge buyers'. Voolist makes them type shipping in. Rates missing_everywhere: shipping price from weight and size.",
+  "today": "Postage cost only.",
+  "met": "A reseller sees label cost for a 2 pound box, and what free shipping, flat 6.99, or pass-through each do to their price and margin.",
+  "weight": "some"
+ },
+ {
+  "need": "Those with a spare room, a guest fee or a car share need a fair figure for a personal arrangement, not a whole-home or business rule.",
+  "who": "Homeowners taking in a roommate or adult child, Airbnb hosts, carpoolers.",
+  "moment": "Before the conversation.",
+  "evidence": "Q24 best asker-side result is step 2; smartasset adapts the 1% whole-home rule to a room; getroomstead's example numbers are invented. June Homes gives a figure with no breakdown; Landlord Studio only splits a total; iGMS has no field for an extra guest or early check-in fee; Omni carpool leaves wear and tear and the driver's share. Rates missing_everywhere lists all four.",
+  "today": "Articles and split calculators.",
+  "met": "A homeowner sees what the room's share of mortgage, utilities and wear comes to, what rooms nearby rent for, and what a family discount gives up per month.",
+  "weight": "some"
+ },
+ {
+  "need": "They need any tool at all in several common trades where page one has none for the worker.",
+  "who": "Family and wedding photographers, logo designers, embroiderers, pressure washers, furniture assemblers, detailers, braiders, bookkeepers, room renters.",
+  "moment": "The search itself.",
+  "evidence": "Best asker-side step per search (pageone, side asker or both): 10 of 25 searches top out at step 3 or below (Q01 family photos 3, Q02 logo 3, Q06 wedding 2, Q13 embroidery 2, Q15 pressure washing 1, Q17 furniture assembly 2, Q18 car detailing 2, Q22 knotless braids 1, Q23 bookkeeping 2, Q24 room rent 2). Only 9 searches have an asker-side tool at step 5 or 6.",
+  "today": "Threads, video and articles.",
+  "met": "A braider searching knotless braids gets a working price tool for size, length, hours and hair packs on page one.",
+  "weight": "many"
+ },
+ {
+  "need": "They need a tool for their trade that does not cost money to use. Several makers sell pricing spreadsheets or memberships, and some search results charge to see anything.",
+  "who": "Photographers, home bakers, craft sellers.",
+  "moment": "On arrival.",
+  "evidence": "Photography Pricing Calculator and Profit Planner: 27 dollars, free page is a static preview. Crust and Crumb: 5 dollars a month membership. Prusa offers a paid 6 dollar spreadsheet. Goods surprises: pricing spreadsheets sold for 5 to 47 dollars on Etsy, Payhip and Stan. The best video editing quote tool is a paid desktop app (creative missing_everywhere).",
+  "today": "Paid spreadsheets and apps.",
+  "met": "A video editor enters footage length, deliverables and revision rounds on a free page and gets a quote.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need pages that load and are not blocked. Several first-page results never showed anything.",
+  "who": "Anyone; cost guides most.",
+  "moment": "The search itself.",
+  "evidence": "17 of 198 pageone results are 'unseen' (would not load, bot block, bot check); The UPS Store puts a CAPTCHA before results; Dribbble's promised calculator does not render; Facebook showed only the word Facebook for Q11.",
+  "today": "Dead or blocked results among ten.",
+  "met": "Every result they open shows the thing its title promised.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need a link from one calculator to the next one they will need, carrying their numbers, instead of separate tools that do not talk.",
+  "who": "Lawn workers, artists, freelancers.",
+  "moment": "Right after the first answer.",
+  "evidence": "skillmammoth mowing (step 6) 'the two calculators are not linked'. Faessler's 80 tools link by site, not by the person's numbers (deep-faessler.txt). Tune Hustle offers sibling calculators but each starts again.",
+  "today": "Lists of related calculators.",
+  "met": "A mower's per-lawn price carries into a route planner that shows the day's pay without re-entering anything.",
+  "weight": "few but telling"
+ },
+ {
+  "need": "They need to know they are getting an answer for them, not a page whose title copies their search over the same template. Thousands of near-identical pages make it hard to tell which one actually knows the trade.",
+  "who": "Anyone landing from Google on a factory page.",
+  "moment": "On arrival.",
+  "evidence": "deep-factories.txt: CrunchMilk 2,037 pages in three days with filler then an empty form; Imagen 331 tools in a day behind a sign-up wall; Harvest and Everhour as above. deep-pond.txt: about half of Pond's per-role rate pages have only tables, no calculator, under titles that copy the search. deep-liaison.txt: the year rewritten in every title yearly; every page ends in a quote request or pay-per-contact sign-up.",
+  "today": "Titles that promise a field the numbers never touch.",
+  "met": "The page says plainly what it knows about their trade and shows it in the first screen.",
+  "weight": "some"
+ }
+]
