@@ -1,0 +1,43 @@
+{
+  "reader": "asker2-aunt",
+  "what_i_did": [
+    "opened the page, saw an example saying $135 for a client",
+    "picked Ohio, only free shoots so far, A relative, 5 people, someone else drives me",
+    "left 60 minutes, 25 photos, 15 minutes away, 'they asked what I charge' as they were",
+    "read 'Should you charge them at all?' and the $0 / $15 / $70 choices; $70 was picked",
+    "scrolled past the price bars and the list of what the price pays for",
+    "looked at the 'if you asked something else' table",
+    "typed my aunt's name into the message box and copied the message",
+    "glanced at the 'if they say it is too much' reply, then left"
+  ],
+  "first_stop": "'5 hours 5 min of your work' for what I thought was a one-hour shoot. I didn't know where five hours came from until I scrolled down to the breakdown (most of it picking and editing). Also I had to guess the number of edited photos; I left it at 25 without knowing if that is normal.",
+  "price": "$70",
+  "what_it_pays_for": [
+    "about an hour and 20 minutes with the family including setup, around $14",
+    "picking and editing 25 photos, a bit over 2 hours, around $27",
+    "planning, messages and delivering the gallery, around $9",
+    "the drive there and back (my time, no gas since someone drives me), around $5",
+    "camera and editing software wear, $15",
+    "all of my time paid at Ohio minimum wage, $11 an hour"
+  ],
+  "per_hour": "about $10.82 an hour after costs, and about $9.29 after self-employment tax",
+  "per_week": "if once a month, about $11 a week, roughly $560-something a year",
+  "what_it_goes_for_here": "Ohio photographers: $250 to $595 from 6 pages; people starting out say $50 to $150, middle about $100",
+  "sent": "Hi Aunt Lisa, thank you for offering to pay. For 1 hour of family photos, $70. That is what my time comes to: about 5 hours 5 min in all, most of it picking and editing the photos afterwards. You get 25 edited photos in an online gallery within 2 weeks, and the right to print and share them with family and friends. Send me a couple of dates and the place you have in mind.",
+  "kept": "the copied message only; I did not tap 'Keep this job: copy its link'",
+  "had_to_translate": "'A relative' fit my aunt and 'only free shoots so far' fit me. I had no idea how many edited photos to promise, so I kept 25. 'Someone else drives me' was my best guess for getting a ride. Nothing asked that I'm a teenager, so the minimum-wage note about 'larger employers' vs $7.25 for smaller ones left me unsure which applies to me.",
+  "could_not_trace": [
+    "the $15 for camera and software wear (labelled 'our guess')",
+    "the time guesses: 15 min setup, 20 min picking per hour shot, 5 min to edit each photo, 30 min planning, 20 min delivering",
+    "the 13 starting-out posts and the 6 Ohio pages (I did not open those lists)",
+    "the self-employment tax amount"
+  ],
+  "asked_who_i_am": false,
+  "would_search_again": "yes, because it told me straight out that taking a fair price from my aunt is fine and gave me a number and a message I could send today.",
+  "still_do_not_know": [
+    "whether I can really edit 25 photos well, or if I should promise fewer",
+    "whether the 'within 2 weeks' and print-and-share rights in the message are something I should promise",
+    "if my aunt would think $70 is too low or too high compared to a real photographer",
+    "whether $11 or $7.25 is the right hourly for someone my age"
+  ]
+}

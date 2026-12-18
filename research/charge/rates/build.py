@@ -60,7 +60,7 @@ def build(door):
             "price": r["price"], "from": r["price_is"] == "starting_at", "city": r["city"],
             "metro": r["metro"], "minutes": r.get("minutes"), "images": r.get("images"),
             "whole": r["model"] == "all_in", "fee_only": r["model"] == "session_fee_plus_products",
-            "url": r["url"],
+            "mini": r.get("mini"), "url": r["url"],
         })
     b = HERE / door / "beginners.json"
     if b.exists():
@@ -73,7 +73,9 @@ def build(door):
             "first": quarters([r["price"] for r in rec if r.get("stage") == "first"]),
             "known": quarters([r["price"] for r in rec if r.get("who") == "friend_or_family"]),
             "free_or_token": sum(1 for r in rec if r["price"] <= 25),
-            "posts": [r["id"] for r in rec],
+            "posts": [{"id": r["id"], "month": r.get("month"), "price": r["price"], "price_high": r.get("price_high"),
+                       "said": r.get("price_is"), "kind": r.get("kind"), "stage": r.get("stage"), "who": r.get("who"),
+                       "minutes": r.get("minutes"), "images": r.get("images")} for r in sorted(rec, key=lambda r: r["price"])],
         }
     dest = SITE / door / "rates.js"
     body = json.dumps(out, separators=(",", ":"))

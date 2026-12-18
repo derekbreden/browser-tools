@@ -47,7 +47,7 @@ Close it. Then, without opening it again and without looking back at your screen
   "had_to_translate": "anything about your situation you had to turn into the page's terms, or could not enter at all; or null",
   "could_not_trace": ["any figure the page supplied whose source you could not see"],
   "asked_who_i_am": false,
-  "would_search_again": "yes or no, and why in one sentence",
+  "done_or_again": "'done' if you would act on what you have and stop looking, 'again' if you would go back to Google for this job; then why, in one sentence",
   "still_do_not_know": ["what you still do not know that you need to act"]
 }
 ```
@@ -56,8 +56,7 @@ Answer from memory, as the person would have to. Where you do not remember, say 
 finding. Be honest about confusion: the team would rather hear where you stopped than be told
 it went well.
 
-No subagents. Reply in two lines at most: whether you would search again, and the first place
-you stopped.
+No subagents. Reply in two lines at most: done or again, and the first place you stopped.
 
 ## Your card
 

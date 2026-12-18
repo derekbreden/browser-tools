@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put the judges' verdicts side by side and write ../checked.json for the page.
 
-    python3 bars/top-of-the-pole/checks/tally.py checks/existing-tools [checks/a-build]
+    python3 bars/top-of-the-pole/checks/tally.py checks/existing-tools [checks/family-photos/first-build]
 
 Each judge-*.json in the first folder is one reader's verdicts on a list of tools, way by way,
 made as judge.md asks. A tool several readers judged gets one row: a verdict where they agree,
@@ -86,9 +86,10 @@ def askers(folder):
     out = []
     for f in sorted(glob.glob(os.path.join(folder, "asker-*.json"))):
         d = json.load(open(f))
-        card = open(f.replace("asker-", "card-").replace(".json", ".md")).read()
+        who = re.sub(r"^asker\d*-", "", os.path.basename(f)).replace(".json", ".md")
+        card = open(os.path.join(os.path.dirname(os.path.abspath(folder)), "cards", who)).read()
         title = re.search(r"### (.*?) \(", card).group(1)
-        out.append({"case": title, "first_stop": d.get("first_stop"), "again": d.get("would_search_again"),
+        out.append({"case": title, "first_stop": d.get("first_stop"), "again": d.get("done_or_again") or d.get("would_search_again"),
                     "still": d.get("still_do_not_know", [])})
     return out
 
