@@ -1,0 +1,44 @@
+{
+  "reader": "asker-seven",
+  "what_i_did": [
+    "opened the page; for a moment it showed as plain unstyled text, then styled",
+    "read the top: $125 for 1 hour, 25 photos, somewhere in the US",
+    "scrolled through the whole page once to see what was there",
+    "set Where you live to Tennessee, edited photos to 20, paid shoots to 3, Someone I don't know",
+    "read the new price: $110 for an hour, $17 an hour, Careful tier picked from my 3 shoots",
+    "looked at the Careful / Typical / Confident buttons and the price slider",
+    "read 'When the job changes shape' table and 'A day of short sessions'",
+    "read the text message and the Price list (30 min $80, 1 hr $110, 1.5 hr $140)",
+    "read 'What comes next' and 'How this price is built' with its sources",
+    "left without copying anything"
+  ],
+  "first_stop": "Right after entering Tennessee: it said $110 for an hour. I was planning $225 and had heard established people near me get $300-450. The page never mentions what portrait photographers actually charge, only what employed photographers earn per hour, so I could not tell whether $110 means I'm too high or the page is just pricing me like a wage worker.",
+  "price": "Page said about $110 for 1 hour with 20 photos and about $80 for 30 minutes (with only 8 photos, I think). I would not send those; I'd still lean toward my own $150 / $225 but with less confidence than before.",
+  "what_it_pays_for": [
+    "about an hour and a quarter with the family including setup, around $21",
+    "sorting and editing 20 photos, about 2 hours, around $34",
+    "planning, messages and delivery, about 50 minutes, around $14",
+    "driving 20 miles round trip, around $26",
+    "camera and software wear, $15"
+  ],
+  "per_hour": "about $17 an hour at $110, roughly $14 after self-employment tax; nearly 5 real hours behind a 1-hour session",
+  "per_week": "could not tell for regular weeks; it only showed one 'day of short sessions' bringing in about $180 from 6 families, about $129 take-home",
+  "what_it_goes_for_here": "could not tell — it only said employed photographers in Tennessee earn about $16 to $25 an hour; nothing about what portrait or senior sessions sell for in Tennessee",
+  "sent": "Hi! Thanks for asking. Family or senior portraits: 30 minutes, about 20 edited photos, $150. 1 hour, about 20+ edited photos, $225. Photos delivered online within 2 weeks. Send me a couple of dates and a place you have in mind.",
+  "kept": null,
+  "had_to_translate": "My packages are 30 min and 1 hour both with about 20 photos; the page's short option gave 8 photos, so my 30-minute package didn't fit its price list. Senior portraits aren't a choice anywhere, only family. I only typed the 1-hour case; I didn't know how to get a 30-min-with-20-photos price besides changing the session length.",
+  "could_not_trace": [
+    "Careful / Typical / Confident hourly rates — I saw they come from employed photographer wages, but not why that is the right yardstick for a portrait session",
+    "the 8 and 32 photo counts in the Short and Full price list packages",
+    "the raise schedule after 5 and 15 paid shoots (the page itself calls it a suggestion)",
+    "the 5 minutes per photo editing and 20 minutes sorting defaults (labeled assumptions)"
+  ],
+  "asked_who_i_am": false,
+  "would_search_again": "yes — the page explained my hours well but never told me what portrait photographers near me charge, which is the thing I actually needed to judge $150 and $225.",
+  "still_do_not_know": [
+    "whether $150 / $225 is too high or too low next to what Tennessee portrait photographers really charge",
+    "whether the $300-450 I heard is normal for established people here",
+    "how to price senior portraits versus family",
+    "whether to trust $110 when it is so far below what I'd heard"
+  ]
+}

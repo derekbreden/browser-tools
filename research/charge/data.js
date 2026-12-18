@@ -6,6 +6,48 @@ window.CHARGE = {
 "suggestions": 7239,
 "phrasings": 20
 },
+"standard": {
+"sentence": "Anyone who arrives with a job in front of them leaves ready to act on it: their own case worked through in reasons they can stand behind, the thing they need to send, and no reason to search again.",
+"url": "https://claude.ai/artifact/JQwcGtkTgkceZSmUP2wrp6",
+"ways": [
+{
+"name": "It starts from the job as they hold it",
+"claim": "The person can describe their job on the spot, in its own unit and at whatever point they are in it. The tool takes the job in that shape and works from there in either direction: forward from the job to a price, or back from a number they already hold, typed in as a number.",
+"needs": 21
+},
+{
+"name": "It knows who is asking and who is paying",
+"claim": "The same job has a different right answer for a fifteen year old and for a veteran, and for a stranger, a sister, a brand or a wealthy neighbor. The tool learns who both people are, stands on the seller's side of the deal, and lets the answer change with them.",
+"needs": 18
+},
+{
+"name": "It brings what they cannot know, and says where it came from",
+"claim": "The person knows their job. The tool supplies what they cannot know on the spot (how long it will take, what it goes for near them, what is customary) and shows, for every figure it brings, where it came from, how many, where and when. A figure that is the tool's own assumption says so and says what it rests on.",
+"needs": 14
+},
+{
+"name": "It shows its working, in parts they can say out loud",
+"claim": "The price arrives as parts the person can name to the client: their hours, the hidden hours, travel, materials, each right granted. Each part moves when they change what drives it, and when the client pushes back they can see which part gives and which holds.",
+"needs": 15
+},
+{
+"name": "It shows what the choice means for them",
+"claim": "Beside the price the person sees what it pays them per hour, per week and per year after costs and tax, and where it sits between what covers them and what buyers near them pay. The choice stays theirs, made with its consequences in view.",
+"needs": 17
+},
+{
+"name": "It ends with what they send, and leads to what they will face next",
+"claim": "The person leaves holding the thing the waiting person will read (a text, a quote, a bill, a price list, a policy, a counter or a decline) written for that relationship. Then the tool takes their numbers into the next question the job raises.",
+"needs": 14
+},
+{
+"name": "It is on their side from the first second to the next visit",
+"claim": "The page opens on the working tool, filled in with an example and every question in view. The whole result and the thing to send come without an email, an account, a payment or an ad in the way. Whatever it offers next serves them, and their numbers are there when they come back.",
+"needs": 13
+}
+],
+"open": 6
+},
 "groups": {
 "creative": "Photos, design, video",
 "goods": "Things made to sell",

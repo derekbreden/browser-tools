@@ -140,6 +140,11 @@ footer { color: var(--ink-3); font-size: 14px; display: flex; flex-direction: co
   .way .n { font-size: 24px; }
   .way .body { padding: 16px 14px 18px; }
   h2 { font-size: 23px; }
+  .matrix { font-size: 13px; }
+  .matrix th, .matrix td { padding: 7px 2px; }
+  .matrix th[scope="row"] { white-space: normal; padding-left: 10px; min-width: 96px; }
+  .dot, .split { width: 14px; height: 14px; }
+  .matrix td:last-child, .matrix th:last-child { padding-right: 10px; }
 }
 </style>
 </head>
@@ -162,6 +167,7 @@ footer { color: var(--ink-3); font-size: 14px; display: flex; flex-direction: co
 
   <section aria-labelledby="check-title">
     <h2 id="check-title">How to tell</h2>
+    <p class="sub" id="check-judging"></p>
     <p class="sub" id="check-intro"></p>
     <div class="cards" id="readers"></div>
     <p class="sub" id="check-fail"></p>
@@ -249,6 +255,7 @@ function renderWays() {
 }
 
 function renderCheck() {
+  $("check-judging").textContent = S.check.judging;
   $("check-intro").textContent = S.check.intro;
   $("readers").innerHTML = S.check.readers.map(r => `<div class="card"><h3>${esc(r.name)}</h3><p>${fmt(r.body)}</p></div>`).join("");
   $("check-fail").textContent = S.check.fail;
@@ -265,7 +272,7 @@ function renderChecked() {
   const rows = c.rows.map(r => `<tr><th scope="row">${esc(r.tool)}<small>${esc(r.note || "")}</small></th>${r.ways.map(v => `<td>${cell(v)}</td>`).join("")}</tr>`).join("");
   $("matrix").innerHTML = head + `<tbody>${rows}</tbody>`;
   $("matrix-key").innerHTML = `<span><span class="dot d-met"></span>met</span><span><span class="dot d-partly"></span>partly</span><span><span class="dot d-not"></span>not met</span><span><span class="dot d-cannot_tell"></span>could not tell</span><span><span class="split"></span>readers disagreed</span>`;
-  $("checked-notes").innerHTML = paras(c.notes || [], "sub");
+  $("checked-notes").innerHTML = paras(c.notes || [], "sub") + ((c.askers || []).length ? `<h3 style="margin-top:12px">Our first build, used by three people</h3><div class="cards">${c.askers.map(a => `<div class="card"><span class="label">${esc(a.case)}</span><p style="color:var(--ink)">${fmt(a.first_stop || "")}</p><p><b>Would they search again?</b> ${fmt(a.again || "")}</p></div>`).join("")}</div>` : "");
 }
 
 function renderOpen() {

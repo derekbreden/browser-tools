@@ -70,6 +70,7 @@ for w in WAYS:
     nm = sum(len(e['src']) for e in w['entries'])
     r.append(f"Needs under this way: {len(w['entries'])} entries holding {nm} needs, in [the ledger](needs.md#{anchor(w)}).\n")
 r.append("## How to tell\n")
+r.append(JUDGING + "\n")
 r.append(CHECK_INTRO + "\n")
 for name, body in CHECK:
     r.append(f"**{name}.** {body}\n")
@@ -131,7 +132,7 @@ std = {
         "needs": [jn(e) for e in w["entries"]], "met": w["met"],
         "falls_short": [{"who": a, "how": b} for a, b in w["falls_short"]], "tell": w["tell"],
     } for w in WAYS],
-    "check": "\n\n".join([CHECK_INTRO] + [f"{a}. {b}" for a, b in CHECK] + [CHECK_FAIL, CHECK_SPREAD, CHECK_COUNTS]),
+    "check": "\n\n".join([JUDGING, CHECK_INTRO] + [f"{a}. {b}" for a, b in CHECK] + [CHECK_FAIL, CHECK_SPREAD, CHECK_COUNTS]),
     "unanswered": [dict(jn(e), open=UNANSWERED_WHY[e["src"][0]]) for e in none],
 }
 
@@ -166,7 +167,7 @@ page = {
         "falls_short": [{"who": a, "how": b} for a, b in w["falls_short"]], "tell": w["tell"],
         "needs": [dict(jn(e), n=len(e["src"])) for e in w["entries"]], "count": sum(len(e["src"]) for e in w["entries"]),
     } for w in WAYS],
-    "check": {"intro": CHECK_INTRO, "readers": [{"name": a, "body": b} for a, b in CHECK],
+    "check": {"judging": JUDGING, "intro": CHECK_INTRO, "readers": [{"name": a, "body": b} for a, b in CHECK],
               "fail": CHECK_FAIL, "spread": CHECK_SPREAD, "counts": CHECK_COUNTS},
     "unanswered": std["unanswered"], "applies": APPLIES, "cases": cases(),
     "totals": {"needs": 118, "entries": n_entries, "merged": len(merged), "open": len(none)},

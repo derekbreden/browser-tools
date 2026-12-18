@@ -46,13 +46,13 @@ Seven ways the bar is raised. Each comes from needs in the evidence; together th
 
 ### 1. It starts from the job as they hold it
 
-**The person can describe their job on the spot, in its own unit and at whatever point they are in it. The tool takes the job in that shape and works from there, in either direction.**
+**The person can describe their job on the spot, in its own unit and at whatever point they are in it. The tool takes the job in that shape and works from there in either direction: forward from the job to a price, or back from a number they already hold, typed in as a number.**
 
 Of 494 people who asked strangers what to charge, 359 stated none of their own costs or hours. Almost all of them could say what the job was: how many children and how old, how many nights, the square feet, the photos and the hours on site, who was asking (askers-*.tsv). They speak in the job's own unit. The posts price per job 184 times, per hour 64, per session 51, per item 51 and per night or day 33. Google's suggestions carry the count and shape inside the search itself: babysitting 3 kids, a 4 page website, per gram of filament, per load of laundry (census.json). Most calculators found ask for a business, with an hourly rate, overhead and a margin. The person brings a job.
 
 The job is often not ahead of them. 32 posts, in every kind of work, had a job finished or half finished with no price agreed and gas or supplies already paid; in trade work that was about one in six. 31 had a price set and then the job grew: a second family's child joined, the dog went to the vet, the brand added ad rights. 35 had a working rate and a new shape of job it would not stretch to, such as an overnight, a 28 hour stretch, or the last partial day of a stay. 98 already had a number and wanted it checked. 16 had already been paid and wanted to know whether it was right. 18 had been handed a figure or a fixed budget by the buyer. A tool that only runs from fresh inputs to a new price serves the first moment and leaves all of these to the person.
 
-Taking the job as they hold it means the first screen asks what this trade asks. For a sitter that is the number and ages of the children, the hours and which of them are asleep. For a braider it is size, length, hours and packs of hair. For a 3D printer it is grams and run time. A number is accepted as readily as it is produced: the price they already have, the amount the buyer offered, the hours already worked. A job that changes after it starts stays the same job, carried forward, with the change priced as its own part. Recurring work is priced as a routine, with the season in view.
+Taking the job as they hold it means the first screen asks what this trade asks. For a sitter that is the number and ages of the children, the hours and which of them are asleep. For a braider it is size, length, hours and packs of hair. For a 3D printer it is grams and run time. A number is accepted as readily as it is produced: the price they already have, the amount the buyer offered, the hours already worked. A job that changes after it starts stays the same job, carried forward, with the change priced as its own part. Recurring work is priced as a routine, with the season in view. One job for many buyers at once, such as seven families in an afternoon, is priced as the group it is.
 
 For illustration, from the posts. The nanny paid 25 an hour who is asked for a 28 hour stretch with 8 hours asleep sees the total counted under two or three common ways of treating sleeping hours, side by side, and picks one (1yj9o4t). The crocheter handed 25 dollars sees how many dishcloths that fairly buys (1q8adp0). The cleaner who already worked 11 hours and spent 100 dollars on supplies starts from those two figures (1xk2fg9). None of them first has to translate their job into the tool's terms.
 
@@ -67,7 +67,7 @@ Today the shape is lost on arrival. Google's own answer opened all 25 first page
 - Time To Pet, Care.com and Wyndy: Leave overnights, extra pets, holidays and travel to the sitter; Wyndy names overnights and driving and does not compute them (rivals-care.json).
 - Every pricing tool found: Runs from inputs to a fresh price. None starts from an amount the buyer named, a finished job, or a job that grew (askers-goods.json and askers-care.json, odd cases 1q8adp0 and 1t2uluk).
 
-**Failing looks like this.** Hand a fresh reader a case in the person's own words. If they must turn it into something else before the tool can use it (their count into a generic case, a finished job into a quote for a future one, the buyer's offer into a price to check, a grown job into a new job from scratch), the way is not met.
+**Failing looks like this.** Hand a fresh reader a case in the person's own words. If they must turn it into something else before the tool can use it (their count into a generic case, a finished job into a quote for a future one, the buyer's offer into a price to check, a grown job into a new job from scratch), the way is not met. A tool made for a neighboring job, such as a mowing crew's calculator in front of a teenager raking leaves, fails here however good it is at its own.
 
 Needs under this way: 17 entries holding 21 needs, in [the ledger](needs.md#1-it-starts-from-the-job-as-they-hold-it).
 
@@ -85,7 +85,7 @@ Meeting this means the tool learns early and plainly who the seller is and who t
 
 For illustration. The aunt watching five nieces three afternoons a week for nothing sees what that care would cost from a sitter each week, and a reduced but real weekly amount to propose (1rxa41o). The fifteen year old raking leaves for wealthy elderly neighbors sees a per-yard price that is fair for a teen and does not move with the neighbors' means (1x9bbro).
 
-**When it is met.** The person can tell from the screen that the tool knows who they are and who they are dealing with, and the answer and its wording change when either changes.
+**When it is met.** The person can tell from the screen that the tool knows who they are and who they are dealing with, and the answer and its wording change when either changes. Where their real question is whether to charge at all, that question is answered before the price is.
 
 **Where the best today stops.**
 
@@ -100,7 +100,7 @@ Needs under this way: 11 entries holding 18 needs, in [the ledger](needs.md#2-it
 
 ### 3. It brings what they cannot know, and says where it came from
 
-**The person knows their job. The tool supplies what they cannot know on the spot (how long it will take, what it goes for near them, what is customary) and shows, for every figure it brings, where it came from, how many, where and when.**
+**The person knows their job. The tool supplies what they cannot know on the spot (how long it will take, what it goes for near them, what is customary) and shows, for every figure it brings, where it came from, how many, where and when. A figure that is the tool's own assumption says so and says what it rests on.**
 
 Each group of askers has a short list of things they cannot answer in the moment, and the lists agree (askers-*.json, not_answerable): how long the work will take, what the going rate is here, which extras are customary, what rights are worth, what their own overhead comes to. 17 posts faced unfamiliar work and could not estimate the hours, which every method needs. Photographers leave editing out. The tools ask for exactly these unknowns as inputs: 21 of 273 notes on what strong tools leave undone say the tool wants the rate the person came to find (rivals-*.json).
 
@@ -121,7 +121,7 @@ A few tools show what this looks like in one corner. Prusa's print calculator re
 - Reddit, Quora and Facebook groups: 57 of 198 results, 43 of them behind a sign-in wall or prompt, scattered figures with no summary (pageone-*.json).
 - ZenMaid and most service calculators: Ask for the hours or the rate the person came to find; ZenMaid says to time the next ten cleans (rivals-*.json).
 
-**Failing looks like this.** Point at any figure the tool supplied and ask the reader where it came from. If the screen cannot say how many, where and when, or a default contradicts the tool's own hint, the way is not met.
+**Failing looks like this.** Point at any figure the tool supplied and ask the reader where it came from. If the screen cannot say how many, where and when, or calls a figure an assumption without saying what it rests on, or a default contradicts the tool's own hint, the way is not met. A tool that brings none of what the person cannot know has nothing to trace, and that does not meet it either.
 
 Needs under this way: 10 entries holding 14 needs, in [the ledger](needs.md#3-it-brings-what-they-cannot-know-and-says-where-it-came-from).
 
@@ -148,7 +148,7 @@ Some tools reach this in one corner. CreatorsJet prices creation, paid usage and
 - CreatorsJet: The best found for rights, with creation, paid usage and raw footage as lines; exclusivity and whitelisting are left out and a trial button sits in the header (pageone-c.json, rivals-creative.json).
 - Google's answer: For family photos it asked for experience, what is delivered and how many bookings, and nothing about distance; one wedding photographer worked out 512 dollars of mileage by hand (google-own-answer.md, 1v4p1qa).
 
-**Failing looks like this.** A second reader, playing the client, says it is too much. If the first reader cannot name what the money pays for, or cannot see what removing one part would do, the way is not met.
+**Failing looks like this.** A second reader, playing the client, says it is too much. If the first reader cannot name what the money pays for, or cannot see what removing one part would do, the way is not met. It is also not met when the parts do not add up to the price shown, when two figures on the page disagree, or when part of the page ignores a number the person set.
 
 Needs under this way: 10 entries holding 15 needs, in [the ledger](needs.md#4-it-shows-its-working-in-parts-they-can-say-out-loud).
 
@@ -177,7 +177,7 @@ ChargeWhat comes closest on pay. It splits a rate into take-home, self-employmen
 - ChargeWhat: Splits take-home and tax for 50 states and leaves whether the trade and city will pay (rivals-rates.json).
 - ZenMaid: Places the rate against a state-adjusted range and holds the per-clean result for an email (hands-on.json).
 
-**Failing looks like this.** After using it, ask the reader what this price pays them per hour and per week, and which way they would move it and what that would cost them. If they cannot answer from the screen, the way is not met.
+**Failing looks like this.** After using it, ask the reader what this price pays them per hour and per week, and which way they would move it and what that would cost them. If they cannot answer from the screen, the way is not met. What sells near them means what sellers like them charge there, with its basis shown; a wage survey or a national average does not stand in for it. When the person arrives with a figure they have heard and the tool's suggestion sits far from it with no word on why, the way is not met.
 
 Needs under this way: 13 entries holding 17 needs, in [the ledger](needs.md#5-it-shows-what-the-choice-means-for-them).
 
@@ -206,7 +206,7 @@ A few tools point the way. Brevl's cookie page offers a price sheet PDF with no 
 - 32 of 75 strong tools: The next step offered is the maker's product, trial, demo or sales call (rivals-*.json).
 - Skill Mammoth: A price calculator and a route calculator on one site that do not share numbers (pageone-*.json).
 
-**Failing looks like this.** Give what the reader left with, and nothing else, to a second reader playing the person waiting. If they cannot say yes, counter on a named line or ask one specific question, or it reads as written for a different relationship, the way is not met.
+**Failing looks like this.** Give what the reader left with, and nothing else, to a second reader playing the person waiting. If they cannot say yes, counter on a named line or ask one specific question, or it reads as written for a different relationship, the way is not met. A next step that is a link to a general page, with the person's numbers left behind, does not meet the second half.
 
 Needs under this way: 10 entries holding 14 needs, in [the ledger](needs.md#6-it-ends-with-what-they-send-and-leads-to-what-they-will-face-next).
 
@@ -218,7 +218,7 @@ Derek opened one of the most built tools in the study on his phone and met a lar
 
 The person is often on a phone with a reply due, sometimes minutes before a sitting starts. A start button, a wizard that hides where it ends, a form that wants contact details before the measurements (Jobber's lawn calculator), or ten screens of article above the calculator (Skill Mammoth) each spend the minute they have. Pricing spreadsheets sell for 5 to 47 dollars. 17 of 198 first-page results never showed anything at all. Factory sites copy the search into thousands of titles over one template, so arriving on a page that names your trade says nothing about whether it knows it.
 
-Meeting this takes the five tests in research/charge/pole.md as the floor and goes past them. The first screen shows what the tool knows about this trade, so the person can tell it from a retitled template. Nothing about the person is asked for, kept on a server or needed to come back: their numbers stay in a link or in their own browser, so next month's quote starts from this month's figures. It works on a phone in the minute they have. The next thing offered is the next thing they will need.
+Meeting this takes five tests as the floor (research/charge/pole.md) and goes past them. The tool is working on the screen when the page opens, with no button first. Everything it will ask is in view from the start. The whole result comes with no email, account, phone number or payment. Nothing covers it, neither an ad nor an article to scroll past. What it offers next is for the person. Past the floor, what the page says about itself is true, and the example it opens with says plainly that it is an example of a named job, so nobody reads it as a verdict on them. The first screen shows what the tool knows about this trade, so the person can tell it from a retitled template. Nothing about the person is asked for, kept on a server or needed to come back: their numbers stay in a link or in their own browser, so next month's quote starts from this month's figures. It works on a phone in the minute they have. The next thing offered is the next thing they will need.
 
 For illustration. A beginner family photographer lands and the price for a one hour session is already on the screen, every question visible, nothing asked of them. A 3D printer who returns a month later finds their printer, filament cost and labor rate still there for the next part.
 
@@ -234,11 +234,13 @@ Three of the strongest tools found passed all five tests when opened by hand: th
 - skillmammoth.com and artincontext.org: A working calculator ten screens down an article; a floating video ad over another while it is used (hands-on.json).
 - Imagen and CrunchMilk: A sign-up wall over a blurred result; thousands of filler pages ending in an empty form (deep-factories.txt).
 
-**Failing looks like this.** Open it on a phone as someone arriving from the search. A button before any result, a hidden step, a request for who they are, a payment or an ad over the tool fails at once, and passing all of these is only the floor. The judgment no count gives: a week later, would this person come back here before searching again.
+**Failing looks like this.** Open it on a phone as someone arriving from the search. A button before any result, a hidden step, a request for who they are, a payment or an ad over the tool fails at once, and passing all of these is only the floor. The judgment no count gives: a week later, would this person come back here before searching again. The return reader in the check stands in for that week.
 
 Needs under this way: 9 entries holding 13 needs, in [the ledger](needs.md#7-it-is-on-their-side-from-the-first-second-to-the-next-visit).
 
 ## How to tell
+
+A way is met when everything in its "When it is met" line is true for the person in the case. When part of that line is true, it is partly met. Where two ways touch the same thing, each asks something different of it. Way 3 asks that the going rate is brought, with its basis; way 5 asks that the person's own price is placed against it. Way 4 asks what the price is made of; way 5 asks what it does to their week. Way 1 asks that the job is taken in its own shape; way 2 asks that the answer changes with the two people in it. Way 6 asks that a next step exists and carries their numbers; way 7 asks whom it serves.
 
 Every check is run by readers in fresh sessions who have never seen the study, this standard, the tool's code or its history. Give each reader only what their part needs.
 

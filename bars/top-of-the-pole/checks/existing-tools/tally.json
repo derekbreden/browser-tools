@@ -1,0 +1,347 @@
+{
+ "ways": [
+  "It starts from the job as they hold it",
+  "It knows who is asking and who is paying",
+  "It brings what they cannot know, and says where it came from",
+  "It shows its working, in parts they can say out loud",
+  "It shows what the choice means for them",
+  "It ends with what they send, and leads to what they will face next",
+  "It is on their side from the first second to the next visit"
+ ],
+ "rows": [
+  {
+   "tool": "fresh-eggs.com",
+   "note": "egg prices, 3 readers",
+   "ways": [
+    "split",
+    "not",
+    "partly",
+    "split",
+    "split",
+    "split",
+    "met"
+   ],
+   "readers": 3,
+   "stopped": [],
+   "act": [
+    "partly",
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "tool": "absurd.design",
+   "note": "illustration",
+   "ways": [
+    "partly",
+    "partly",
+    "partly",
+    "met",
+    "not",
+    "partly",
+    "partly"
+   ],
+   "readers": 1,
+   "stopped": [],
+   "act": [
+    "partly"
+   ]
+  },
+  {
+   "tool": "Thunder Lighting",
+   "note": "Christmas lights",
+   "ways": [
+    "partly",
+    "not",
+    "partly",
+    "met",
+    "partly",
+    "not",
+    "not"
+   ],
+   "readers": 1,
+   "stopped": [
+    "the full estimation sheet needs a login"
+   ],
+   "act": [
+    "partly"
+   ]
+  },
+  {
+   "tool": "ChargeWhat",
+   "note": "freelance rates, 3 readers",
+   "ways": [
+    "not",
+    "not",
+    "partly",
+    "partly",
+    "partly",
+    "partly",
+    "split"
+   ],
+   "readers": 3,
+   "stopped": [
+    "the PDF rate report asked for an email ('Where should we send tax-season reminders?'); I did not give one",
+    "the PDF rate report asks for an email; I stopped there",
+    "the rate report PDF asked for an email; stopped there"
+   ],
+   "act": [
+    "partly",
+    "no",
+    "partly"
+   ]
+  },
+  {
+   "tool": "Farmstand",
+   "note": "egg prices",
+   "ways": [
+    "partly",
+    "not",
+    "partly",
+    "partly",
+    "partly",
+    "not",
+    "partly"
+   ],
+   "readers": 1,
+   "stopped": [],
+   "act": [
+    "partly"
+   ]
+  },
+  {
+   "tool": "Nuzzo",
+   "note": "pet sitting, 3 readers",
+   "ways": [
+    "split",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "not",
+    "partly"
+   ],
+   "readers": 3,
+   "stopped": [],
+   "act": [
+    "partly",
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "tool": "Fotostudio",
+   "note": "photography",
+   "ways": [
+    "partly",
+    "partly",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "not"
+   ],
+   "readers": 1,
+   "stopped": [
+    "the full report and the three packages asked for an email ('Send me the report'); I did not give one. Tennessee or the US is not offered as a location (UK and European choices only, I picked 'Rest of country')"
+   ],
+   "act": [
+    "no"
+   ]
+  },
+  {
+   "tool": "Google's own answer",
+   "note": "from the record of 25 result pages, 3 readers",
+   "ways": [
+    "split",
+    "partly",
+    "not",
+    "not",
+    "not",
+    "partly",
+    "partly"
+   ],
+   "readers": 3,
+   "stopped": [
+    "not operated; judged from the record of 25 result pages and one AI Mode test",
+    "not operated; judged from the record",
+    "not operated; judged from the record"
+   ],
+   "act": [
+    "partly",
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "tool": "Prusa",
+   "note": "3D prints",
+   "ways": [
+    "not",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "partly",
+    "partly"
+   ],
+   "readers": 1,
+   "stopped": [],
+   "act": [
+    "no"
+   ]
+  },
+  {
+   "tool": "The SOC",
+   "note": "wedding photography",
+   "ways": [
+    "partly",
+    "not",
+    "not",
+    "partly",
+    "not",
+    "not",
+    "partly"
+   ],
+   "readers": 1,
+   "stopped": [],
+   "act": [
+    "partly"
+   ]
+  },
+  {
+   "tool": "RecipePricer",
+   "note": "cookies",
+   "ways": [
+    "partly",
+    "not",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "not"
+   ],
+   "readers": 1,
+   "stopped": [],
+   "act": [
+    "partly"
+   ]
+  },
+  {
+   "tool": "Lawnly",
+   "note": "mowing",
+   "ways": [
+    "not",
+    "not",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "partly"
+   ],
+   "readers": 1,
+   "stopped": [
+    "declined the cookie banner; no way to enter raking or a per-yard figure, so stopped at the default one-time result"
+   ],
+   "act": [
+    "no"
+   ]
+  },
+  {
+   "tool": "ShiftFlow",
+   "note": "house cleaning",
+   "ways": [
+    "not",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "not",
+    "partly"
+   ],
+   "readers": 1,
+   "stopped": [],
+   "act": [
+    "no"
+   ]
+  },
+  {
+   "tool": "Our first build",
+   "note": "family photos, before the standard, 3 readers",
+   "ways": [
+    "split",
+    "partly",
+    "split",
+    "split",
+    "partly",
+    "split",
+    "met"
+   ],
+   "readers": 3,
+   "stopped": [],
+   "act": [
+    "yes",
+    "partly",
+    "yes"
+   ]
+  }
+ ],
+ "readers": [
+  "judge-creative",
+  "judge-goods",
+  "judge-trades"
+ ],
+ "met_per_way": [
+  0,
+  0,
+  0,
+  2,
+  0,
+  0,
+  1
+ ],
+ "feedback": {
+  "could_not_apply": [
+   "Way 7: 'a week later, would this person come back here before searching again' asks me to predict, and nothing on screen settles it, so it became my opinion of the tool overall.",
+   "Way 5: 'where it sits between what covers them and what buyers near them pay'. When a tool places the price against employed workers' wages (the family photos page) or against national listings (eggs), I could not tell whether that counts as 'buyers near them'.",
+   "Way 3: 'how many, where and when' for figures that are rules of thumb: a box labelled 'Assumption. Change it to your own.' has no count or place, and I could not tell whether that label passes.",
+   "Way 2: 'stands on the seller's side of the deal' cannot be seen on most screens. I fell back on whether any question about either party existed.",
+   "Way 7: 'Meeting this takes the five tests in research/charge/pole.md as the floor' — I was not given pole.md, so I could not check the five tests.",
+   "Way 7: 'a week later, would this person come back here before searching again' — a single visit can't judge it.",
+   "Way 3: estimated hours marked only 'Assumption' with no source (row 1) — the sentence allows 'which rule of thumb and who uses it', so I couldn't tell if a bare 'assumption' label counts.",
+   "Way 1: 'works from there, in either direction' — unclear whether a price dial counts as taking a number in (row 1).",
+   "Way 3's 'how many, where and when' for figures that are rules of thumb or the tool's own assumptions: I could not tell whether a label like 'Assumption. Change it to your own.' meets it or fails it.",
+   "Way 7's 'passing all of these is only the floor' and 'the five tests in research/charge/pole.md': the tests are not in the files a reader is given, so I judged only the counts named in the paragraph.",
+   "Way 7's 'a week later, would this person come back here before searching again' cannot be observed in one visit; I read it as 'are the numbers kept'.",
+   "Way 6's 'leads to what they will face next': no line says how specific the next step must be, so a generic 'List my eggs free' and the family-photos tool's job-specific steps were hard to grade apart from the thing to send."
+  ],
+  "could_not_tell_apart": [
+   "Way 4 and Way 5 both claim the per-hour line. A tool that shows '$41 per real hour' under its breakdown is answering both, and I scored it twice.",
+   "Way 3 and Way 5 both claim the local market: way 3 'what it goes for near them' and way 5 'what buyers near them pay'.",
+   "Way 1 and Way 2 on experience: the number of paid shoots is part of the job as held and also who is asking.",
+   "Way 4 and way 5 for one-number tools: whether a 'pays $X per hour' line is working (4) or consequence (5).",
+   "Way 6's 'leads to what they will face next' and way 7's 'whatever it offers next serves them' cover the same next-step link.",
+   "Way 4 and way 5 when the breakdown itself ends in a per-hour figure (family photos, Thunder's profit per man-hour).",
+   "Way 3 and way 5 on the market comparison: 'what it goes for near them' is in both.",
+   "Way 1 and way 2 when who is paying is part of the job's shape (an aunt insisting, a coworker)."
+  ],
+  "not_covered": [
+   "Whether the figures are right and agree with each other: thesoc's lines do not sum to its total, and fotostudio showed 1.5 h after I set 1 h and said 'you plan 11' sessions when its own field said 7. Only 'defaults agree with hints' touches this.",
+   "A tool's suggestion that contradicts what the person already heard locally (family photos: $110 suggested against 300–450 nearby). No way says the tool must face that number and explain the gap.",
+   "One job asked by many buyers at once (seven parents): group or mini-session pricing appears only as a by-product of way 6's 'next question'.",
+   "A tool reached from a US search that only knows UK or European places and currency. Way 2's 'place and currency follow the person' covers it, but in one sentence that is easy to miss.",
+   "Agreement between sections: row 1's day-of-sessions ignored the price the person set above it, and Prusa showed 0.00 because sections were off by default. No way says one tool's sections must agree with each other and with the person's chosen number.",
+   "Whether the tool answers the question asked: row 1 had the right box, but never set the two options the person was weighing (seven times the usual price vs a day rate) side by side.",
+   "A bot-check interstitial (fresh-eggs 'Checking your browser') and animated count-up figures that misread if you look too early.",
+   "Feelings that decide the deal: the aunt insisting and the teen's guilt are not a price question, and way 2 names fear of charging family but asks only that the screen change.",
+   "Whether a tool fits the job the search brought: Lawnly is good for mowing crews and wrong for a teen raking, and no way says that a tool for a neighboring job fails way 1 or should be judged on a different case.",
+   "Correctness and internal consistency of the arithmetic (I checked the family-photos lines sum; no way asks).",
+   "Pages that claim 'no upsell' next to a trial banner: honesty of the page's own claims is not named."
+  ],
+  "met_vs_partly": [
+   "Not without guessing at the edges. The 'when it is met' sentences say 'every figure' and 'every dollar', so one exception sends a strong tool to partly, and how many exceptions I find depends on how long I look. I gave met only where I found no exception after using the tool to its end.",
+   "Not without some guessing: every way joins two or three demands (send and next; first second and return), and I used partly whenever any one was missing. The standard doesn't say whether partly means some parts fully done or all parts done weakly.",
+   "Mostly yes, by reading each way's 'When it is met' line; but ways 5 and 7 list several things at once (hour, week, year, tax, both ends of the range), so any one missing forces partly and met becomes nearly unreachable without the standard saying whether all are required."
+  ]
+ }
+}

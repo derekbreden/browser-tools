@@ -120,9 +120,15 @@ def main():
 
     deep = [json.load(open(path, encoding="utf-8")) for path in sorted(glob.glob(os.path.join(EV, "deep-*.json")))]
 
+    bar = json.load(open(os.path.join(HERE, "..", "..", "bars", "top-of-the-pole", "standard.json"), encoding="utf-8"))
+    standard = {"sentence": bar["sentence"], "url": "https://claude.ai/artifact/JQwcGtkTgkceZSmUP2wrp6",
+                "ways": [{"name": w["name"], "claim": w["claim"], "needs": sum(len(n["from"].split(", ")) for n in w["needs"])} for w in bar["ways"]],
+                "open": len(bar["unanswered"])}
+
     data = {
         "meta": {"date": "17 December 2026", "place": "Lincoln, Nebraska", "kinds": len(kinds), "suggestions": different,
                  "phrasings": len(census)},
+        "standard": standard,
         "groups": GROUPS, "searches": searches, "rivals": rivals, "missing": missing, "askers": askers, "kinds": kinds, "makers": makers, "hands": list(hands.values()), "deep": deep,
     }
     out = os.path.join(HERE, "data.js")

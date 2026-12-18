@@ -1,0 +1,379 @@
+{
+  "reader": "judge-creative",
+  "tools": [
+    {
+      "tool": "What to charge: family photos (ours, local)",
+      "url": "http://localhost:8795/charge/family-photos/",
+      "case": "own: a person with three paid portrait sessions in Tennessee, seven parents asking what an hour of family photos with about 20 edited pictures costs, 225 dollars in mind, told established photographers nearby charge 300 to 450",
+      "operated": true,
+      "stopped_at": null,
+      "ways": {
+        "It starts from the job as they hold it": {
+          "verdict": "met",
+          "saw": "I chose Tennessee and entered 20 photos and 3 shoots, and the first line read 'A 1-hour session with 20 edited photos in Tennessee: $110'. Dragging the price to my 225 re-worked everything at that number ($41 per real hour)."
+        },
+        "It knows who is asking and who is paying": {
+          "verdict": "partly",
+          "saw": "My 3 shoots changed the step ('Careful … picked from your 3 paid shoots') and known/stranger changed the discount, but 'seven parents' fits neither box well, and nothing sets my experience against the 300–450 established photographers charge."
+        },
+        "It brings what they cannot know, and says where it came from": {
+          "verdict": "partly",
+          "saw": "Wages, tax and mileage carry BLS/BEA/IRS sources with dates, and the editing times are marked as assumptions, but nothing shows what sellers near me actually charge. So its $110 sits against the 300–450 I heard and the page never addresses it."
+        },
+        "It shows its working, in parts they can say out loud": {
+          "verdict": "met",
+          "saw": "Each line has a cause I can change: time with the family $21, editing 20 photos $34, planning $14, travel $26, gear $15, then '+$115 above the suggested'. The 'when the job changes shape' table moves each change by its own amount."
+        },
+        "It shows what the choice means for them": {
+          "verdict": "partly",
+          "saw": "It shows $41 per real hour, about $35 after self-employment tax, and where 225 sits against employed photographers' pay ('more than 3 in 4'), but nothing per week or per year, and nothing about what buyers near me pay."
+        },
+        "It ends with what they send, and leads to what they will face next": {
+          "verdict": "met",
+          "saw": "A text message at $225 with what is included, a three-tier price list I can copy or save, a link holding my numbers, a 'day of short sessions' block that fits seven parents with my numbers already in, and next steps (rain plan, backup, delivery, tax at $400)."
+        },
+        "It is on their side from the first second to the next visit": {
+          "verdict": "met",
+          "saw": "The result is on screen when the page loads. Nothing is asked of me, no ad. The link brought back Tennessee/20/3/$225 on a second open. One early load with a phone user agent showed blank, unstyled fields, and I could not reproduce it in two retries."
+        }
+      },
+      "could_act_today": "yes",
+      "left_to_them": "Whether to send 225 or move toward the 300–450 they heard, because the tool's own suggestion is $110 from employed wages and it never shows what local photographers charge, so that judgment is left to them.",
+      "screens": [
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fp-first.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fp-tn-top.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fp-225-top.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fp-225-full.png"
+      ]
+    },
+    {
+      "tool": "fresh-eggs.com egg price calculator",
+      "url": "https://fresh-eggs.com/egg-price-calculator/",
+      "case": "own: a backyard keeper in Tennessee with 8 laying hens whose coworker asked to buy eggs every week and what they cost; they have the flock and the feed bag price, not their cost per dozen",
+      "operated": true,
+      "stopped_at": null,
+      "ways": {
+        "It starts from the job as they hold it": {
+          "verdict": "met",
+          "saw": "It asks hens, eggs per hen, eggs kept, the feed bag and carton cost, which is how a keeper knows the flock, and it opened with an example already worked."
+        },
+        "It knows who is asking and who is paying": {
+          "verdict": "not",
+          "saw": "Nothing asks who is buying (a coworker, a stranger at the roadside), and the answer reads the same for any buyer."
+        },
+        "It brings what they cannot know, and says where it came from": {
+          "verdict": "partly",
+          "saw": "It shows the seller comparison as '$2.00–$7.99 a dozen (median $5.00, 19 sellers)' and says Tennessee has too few. The ¼ lb feed default is labelled a rule of thumb, but the listings carry no date and the feed price no source."
+        },
+        "It shows its working, in parts they can say out loud": {
+          "verdict": "met",
+          "saw": "A dozen splits into feed $2.64, other supplies $0.99 and cartons $0.40 as bars. Changing hens to 8 moved them and the break-even ($4.03)."
+        },
+        "It shows what the choice means for them": {
+          "verdict": "met",
+          "saw": "At $5.00 a dozen it says '$12 a week … make $2 a week (about $118 a year) after costs', set between my break-even and the sellers' range."
+        },
+        "It ends with what they send, and leads to what they will face next": {
+          "verdict": "partly",
+          "saw": "The next step is 'List my eggs free', which is a real next step, plus a link to my numbers, but there is no message for the coworker."
+        },
+        "It is on their side from the first second to the next visit": {
+          "verdict": "met",
+          "saw": "The working tool is on the first screen with an example. There is no gate or ad over it, and 'Copy link to my numbers' keeps the figures."
+        }
+      },
+      "could_act_today": "partly",
+      "left_to_them": "Writing what to tell the coworker, and judging whether a Tennessee coworker will pay the national median.",
+      "screens": [
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fresh_eggs_com-first.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/eggs-result.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/eggs-full.png"
+      ]
+    },
+    {
+      "tool": "ChargeWhat freelance rate calculator",
+      "url": "https://chargewhat.app/",
+      "case": "1xnuzwa",
+      "operated": true,
+      "stopped_at": "the PDF rate report asked for an email ('Where should we send tax-season reminders?'); I did not give one",
+      "ways": {
+        "It starts from the job as they hold it": {
+          "verdict": "not",
+          "saw": "It asks for a target annual take-home, billable days and hours, and monthly expenses, which are business terms. There is nowhere to start from past day rates or an on-call arrangement."
+        },
+        "It knows who is asking and who is paying": {
+          "verdict": "not",
+          "saw": "It learns my state and filing status but nothing about who is paying. The rate and the quote would read the same to a menswear brand as to anyone."
+        },
+        "It brings what they cannot know, and says where it came from": {
+          "verdict": "partly",
+          "saw": "The tax maths cites IRS Rev. Proc. 2025-32 and 'state rates verified June 2026', but the market ranges by discipline have no source or sample, and it brings no estimate of hours or of what on-call work goes for."
+        },
+        "It shows its working, in parts they can say out loud": {
+          "verdict": "partly",
+          "saw": "Gross revenue splits into take-home, SE tax, income tax, expenses and buffer, and the project quote shows base cost, buffered hours and expenses. Those are parts about my taxes, not lines I would say to a brand."
+        },
+        "It shows what the choice means for them": {
+          "verdict": "partly",
+          "saw": "It shows the take-home per year at $110, $130 and $150 an hour and splits out tax. It does not say whether the market for this work will pay that."
+        },
+        "It ends with what they send, and leads to what they will face next": {
+          "verdict": "partly",
+          "saw": "'Copy my rate', 'Copy project quote' with a deposit, and a link to my numbers, but nothing on on-call terms. The fuller one-page report waits behind an email."
+        },
+        "It is on their side from the first second to the next visit": {
+          "verdict": "partly",
+          "saw": "On a phone the calculator sits about two screens below a hero with a 'Calculate my rate' button. It works without a gate, but the report needs an email for tax reminders. The link keeps my numbers."
+        }
+      },
+      "could_act_today": "partly",
+      "left_to_them": "Turning an hourly minimum built from an income goal into a day rate and on-call terms the brand will accept, and wording them.",
+      "screens": [
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/chargewhat_app-first.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/cw-1.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/cw-3.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/cw-4.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/cw-gate.png"
+      ]
+    },
+    {
+      "tool": "Nuzzo pet sitter rates calculator",
+      "url": "https://nuzzo.pet/tools/pet-sitting-pricing-calculator",
+      "case": "own: a newer pet sitter in a small town asked by a neighbor to stay four nights with two dogs, one of which needs a vet visit midway; they have the nights and the pets, not a rate",
+      "operated": true,
+      "stopped_at": null,
+      "ways": {
+        "It starts from the job as they hold it": {
+          "verdict": "partly",
+          "saw": "It takes market, service (overnight) and an extra-pet fee, but not the number of nights, the vet trip or a total for the stay."
+        },
+        "It knows who is asking and who is paying": {
+          "verdict": "not",
+          "saw": "Nothing asks whether the sitter is new or experienced, or who the client is."
+        },
+        "It brings what they cannot know, and says where it came from": {
+          "verdict": "partly",
+          "saw": "The rate table names Rover (Nov 2026), Catster, Care.com and PSI (2024), but the calculator's '$85 overnight baseline' comes from 'aggregated self-reported rates' with no count, place or date."
+        },
+        "It shows its working, in parts they can say out loud": {
+          "verdict": "partly",
+          "saw": "'Service baseline $85 × 0.85 small town = $72, +$5 additional pet' is readable, but nothing for the vet trip, and no total for four nights."
+        },
+        "It shows what the choice means for them": {
+          "verdict": "not",
+          "saw": "No per-hour, week or take-home figure. Its advice is to 'ask three local sitters'."
+        },
+        "It ends with what they send, and leads to what they will face next": {
+          "verdict": "not",
+          "saw": "Nothing to send. The next things offered are videos and 'Start free trial' for the maker's software."
+        },
+        "It is on their side from the first second to the next visit": {
+          "verdict": "partly",
+          "saw": "No email gate, but the calculator sits two screens down under a table, a 'Start free trial' button stays in the header, and nothing keeps my numbers."
+        }
+      },
+      "could_act_today": "partly",
+      "left_to_them": "Multiplying out the four nights, pricing the vet trip, and writing the reply to the neighbor.",
+      "screens": [
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/nuzzo_pet-first.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/nuzzo-result.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/nuzzo-full.png"
+      ]
+    },
+    {
+      "tool": "absurd.design illustration pricing calculator",
+      "url": "https://absurd.design/tools/illustration-pricing-calculator",
+      "case": "own: an early illustrator asked by a small café for one spot illustration for its website and social posts, which the owner also wants on printed menus; the café is waiting for a quote",
+      "operated": true,
+      "stopped_at": null,
+      "ways": {
+        "It starts from the job as they hold it": {
+          "verdict": "partly",
+          "saw": "Market, piece type, quantity and grant of rights fit the job, but 'web, social and menus' had to be translated into its grant list (I picked 'Unlimited use across all media')."
+        },
+        "It knows who is asking and who is paying": {
+          "verdict": "partly",
+          "saw": "Region and currency follow me, and a conservative-to-premium stance slider stands in for experience. Nothing asks what kind of client this is beyond the market."
+        },
+        "It brings what they cannot know, and says where it came from": {
+          "verdict": "partly",
+          "saw": "It gives a typical range per piece ($200–$900) and a licence as '175% of making fee', but shows no source, count or date for either."
+        },
+        "It shows its working, in parts they can say out loud": {
+          "verdict": "met",
+          "saw": "The copied quote reads 'Making fee: $550', 'Usage licence (All media): $963', 'TOTAL: $1,513', and each line moved when I changed the grant."
+        },
+        "It shows what the choice means for them": {
+          "verdict": "not",
+          "saw": "Nothing turns the $1,513 into pay per hour, per week or after tax."
+        },
+        "It ends with what they send, and leads to what they will face next": {
+          "verdict": "partly",
+          "saw": "'Copy quote', 'Copy scope description', a kill-fee option and Print/Save PDF give me something to send, but it is a worksheet with an 'envelope $400–$3,150', not a note to the café. Nothing about what comes next."
+        },
+        "It is on their side from the first second to the next visit": {
+          "verdict": "partly",
+          "saw": "An analytics cookie banner covered the bottom half of the first screen until I chose 'Opt out'. After that the quote sat above the inputs with no gate, and 'Copy link' carries every setting in the URL."
+        }
+      },
+      "could_act_today": "partly",
+      "left_to_them": "Choosing which rights grant 'web plus menus' really is, and writing the message to the café around the copied worksheet.",
+      "screens": [
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/absurd_design-first.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/ab-grant.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/ab-quote.png"
+      ]
+    },
+    {
+      "tool": "fotostudio.io photography price calculator",
+      "url": "https://fotostudio.io/en/photography-price-calculator",
+      "case": "own: a person with three paid portrait sessions in Tennessee, seven parents asking what an hour of family photos with about 20 edited pictures costs, 225 dollars in mind, told established photographers nearby charge 300 to 450",
+      "operated": true,
+      "stopped_at": "the full report and the three packages asked for an email ('Send me the report'); I did not give one. Tennessee or the US is not offered as a location (UK and European choices only, I picked 'Rest of country')",
+      "ways": {
+        "It starts from the job as they hold it": {
+          "verdict": "partly",
+          "saw": "It asks for shoot type, level, location, hours and costs, but one step at a time. There is no box for the 20 edited photos, no US location, and nowhere to check the 225 I already have."
+        },
+        "It knows who is asking and who is paying": {
+          "verdict": "partly",
+          "saw": "Choosing Beginner applied a ×0.60 multiplier, but nothing asks who is paying."
+        },
+        "It brings what they cannot know, and says where it came from": {
+          "verdict": "not",
+          "saw": "The market figures 'Entry €59 / Standard €108 / High end €205' and the location multipliers carry no source, count, place or date."
+        },
+        "It shows its working, in parts they can say out loud": {
+          "verdict": "partly",
+          "saw": "'Costs per job €42, target net income per job €200, real hours 4.5 h, so €308' is a sum, but I could not say its parts to a parent."
+        },
+        "It shows what the choice means for them": {
+          "verdict": "partly",
+          "saw": "It says '≈ €44 net per hour worked' and 'at €108 you'd need 34 sessions a month to earn €2,200', in euros for a UK/European market."
+        },
+        "It ends with what they send, and leads to what they will face next": {
+          "verdict": "not",
+          "saw": "The packages are shown only as tier names, the full report with them waits for an email, and nothing can be sent to the parents."
+        },
+        "It is on their side from the first second to the next visit": {
+          "verdict": "not",
+          "saw": "A 'Calculate my rate for free' start button, a five-step wizard that showed one step at a time and jumped ahead on its own, an email box over the report, a chat bubble and a reCAPTCHA badge."
+        }
+      },
+      "could_act_today": "no",
+      "left_to_them": "Converting a UK/euro answer (€308, against a €59–205 market) into a Tennessee dollar price, and writing anything for the seven parents.",
+      "screens": [
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fotostudio_io-first.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fs-1b.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fs-4.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fs-5.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fs-result.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/fs-result-full.png"
+      ]
+    },
+    {
+      "tool": "thesoc.net wedding photography pricing calculator (UK)",
+      "url": "https://thesoc.net/tools/wedding-photography-pricing-calculator.php",
+      "case": "1v4p1qa",
+      "operated": true,
+      "stopped_at": null,
+      "ways": {
+        "It starts from the job as they hold it": {
+          "verdict": "partly",
+          "saw": "It takes coverage hours, editing hours, a travel cost (I entered 512) and extras, but has no field for drive hours or a hotel, and prices only in pounds."
+        },
+        "It knows who is asking and who is paying": {
+          "verdict": "not",
+          "saw": "Nothing about the photographer's standing or the couple."
+        },
+        "It brings what they cannot know, and says where it came from": {
+          "verdict": "not",
+          "saw": "Its defaults (£75 an hour, 20 editing hours) and the FAQ's '£1,200 and £3,500' carry no source."
+        },
+        "It shows its working, in parts they can say out loud": {
+          "verdict": "partly",
+          "saw": "It shows Shooting £600, Editing £1500 and Profit £642, but travel, the second shooter and album are folded into the £3854 total without their own lines, so the parts on screen do not add up to the price."
+        },
+        "It shows what the choice means for them": {
+          "verdict": "not",
+          "saw": "Nothing on hourly pay, a week or a year, or the market."
+        },
+        "It ends with what they send, and leads to what they will face next": {
+          "verdict": "not",
+          "saw": "Nothing to copy or send. Below the result it offers a membership ('Become a Member Today') and a directory."
+        },
+        "It is on their side from the first second to the next visit": {
+          "verdict": "partly",
+          "saw": "The fields are on the first screen and the result updates with no gate, but nothing keeps my numbers and the next thing offered is the membership."
+        }
+      },
+      "could_act_today": "partly",
+      "left_to_them": "Whether to add a hotel and charge the nine drive hours, how to show travel as its own line in the couple's quote, and writing it.",
+      "screens": [
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/thesoc_net-first.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/soc-result.png",
+        "/private/tmp/claude-501/s/837898842303/scratchpad/check/judge-creative/thesoc_net-full.png"
+      ]
+    },
+    {
+      "tool": "Google's own answer (AI Overview and AI Mode)",
+      "url": "from the record: /Users/derekbredensteiner/Developer/browser-tools/research/charge/evidence/google-own-answer.md",
+      "case": "own: a person with three paid portrait sessions in Tennessee, seven parents asking what an hour of family photos with about 20 edited pictures costs, 225 dollars in mind, told established photographers nearby charge 300 to 450",
+      "operated": false,
+      "stopped_at": "not operated; judged from the record of 25 result pages and one AI Mode test",
+      "ways": {
+        "It starts from the job as they hold it": {
+          "verdict": "not",
+          "saw": "On all 25 pages it opened with a generic range and on 16 asked for details it gave no box to enter. Only the AI Mode test worked from a described situation, in words."
+        },
+        "It knows who is asking and who is paying": {
+          "verdict": "partly",
+          "saw": "In AI Mode it suggested a beginner rate and a neighbor discount, but for family photos its first cited source was a parents' forum about what buyers will pay."
+        },
+        "It brings what they cannot know, and says where it came from": {
+          "verdict": "not",
+          "saw": "The record says it did not show where its figures came from."
+        },
+        "It shows its working, in parts they can say out loud": {
+          "verdict": "not",
+          "saw": "One price with a sentence of reasoning and nothing to move. Each change means asking again."
+        },
+        "It shows what the choice means for them": {
+          "verdict": "not",
+          "saw": "Nothing on pay per hour or week, costs or tax in the record."
+        },
+        "It ends with what they send, and leads to what they will face next": {
+          "verdict": "partly",
+          "saw": "It offered to draft the text and outline a print release if asked, but no calculator or next tool holds the person's numbers."
+        },
+        "It is on their side from the first second to the next visit": {
+          "verdict": "partly",
+          "saw": "It sits at the top with no gate, but nothing can be moved or held for a return, and one first attempt failed with 'try again in a few minutes'."
+        }
+      },
+      "could_act_today": "partly",
+      "left_to_them": "Why the range is what it is, and where it comes from. Whether 225 holds against 300–450. And any number they can defend when a parent pushes back.",
+      "screens": []
+    }
+  ],
+  "standard": {
+    "could_not_apply": [
+      "Way 7: 'a week later, would this person come back here before searching again' asks me to predict, and nothing on screen settles it, so it became my opinion of the tool overall.",
+      "Way 5: 'where it sits between what covers them and what buyers near them pay'. When a tool places the price against employed workers' wages (the family photos page) or against national listings (eggs), I could not tell whether that counts as 'buyers near them'.",
+      "Way 3: 'how many, where and when' for figures that are rules of thumb: a box labelled 'Assumption. Change it to your own.' has no count or place, and I could not tell whether that label passes.",
+      "Way 2: 'stands on the seller's side of the deal' cannot be seen on most screens. I fell back on whether any question about either party existed."
+    ],
+    "could_not_tell_apart": [
+      "Way 4 and Way 5 both claim the per-hour line. A tool that shows '$41 per real hour' under its breakdown is answering both, and I scored it twice.",
+      "Way 3 and Way 5 both claim the local market: way 3 'what it goes for near them' and way 5 'what buyers near them pay'.",
+      "Way 1 and Way 2 on experience: the number of paid shoots is part of the job as held and also who is asking."
+    ],
+    "not_covered": [
+      "Whether the figures are right and agree with each other: thesoc's lines do not sum to its total, and fotostudio showed 1.5 h after I set 1 h and said 'you plan 11' sessions when its own field said 7. Only 'defaults agree with hints' touches this.",
+      "A tool's suggestion that contradicts what the person already heard locally (family photos: $110 suggested against 300–450 nearby). No way says the tool must face that number and explain the gap.",
+      "One job asked by many buyers at once (seven parents): group or mini-session pricing appears only as a by-product of way 6's 'next question'.",
+      "A tool reached from a US search that only knows UK or European places and currency. Way 2's 'place and currency follow the person' covers it, but in one sentence that is easy to miss."
+    ],
+    "met_vs_partly": "Not without guessing at the edges. The 'when it is met' sentences say 'every figure' and 'every dollar', so one exception sends a strong tool to partly, and how many exceptions I find depends on how long I look. I gave met only where I found no exception after using the tool to its end."
+  }
+}

@@ -1,0 +1,229 @@
+{
+ "sub": "3 readers who had never seen this standard applied opened 12 existing tools on a phone, each as a real person from the situations below, used them to the end and judged them way by way. Google's own answer is judged from the record of 25 result pages.",
+ "rows": [
+  {
+   "tool": "fresh-eggs.com",
+   "note": "egg prices, 3 readers",
+   "ways": [
+    "split",
+    "not",
+    "partly",
+    "split",
+    "split",
+    "split",
+    "met"
+   ]
+  },
+  {
+   "tool": "absurd.design",
+   "note": "illustration",
+   "ways": [
+    "partly",
+    "partly",
+    "partly",
+    "met",
+    "not",
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "tool": "Thunder Lighting",
+   "note": "Christmas lights",
+   "ways": [
+    "partly",
+    "not",
+    "partly",
+    "met",
+    "partly",
+    "not",
+    "not"
+   ]
+  },
+  {
+   "tool": "ChargeWhat",
+   "note": "freelance rates, 3 readers",
+   "ways": [
+    "not",
+    "not",
+    "partly",
+    "partly",
+    "partly",
+    "partly",
+    "split"
+   ]
+  },
+  {
+   "tool": "Farmstand",
+   "note": "egg prices",
+   "ways": [
+    "partly",
+    "not",
+    "partly",
+    "partly",
+    "partly",
+    "not",
+    "partly"
+   ]
+  },
+  {
+   "tool": "Nuzzo",
+   "note": "pet sitting, 3 readers",
+   "ways": [
+    "split",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "not",
+    "partly"
+   ]
+  },
+  {
+   "tool": "Fotostudio",
+   "note": "photography",
+   "ways": [
+    "partly",
+    "partly",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "not"
+   ]
+  },
+  {
+   "tool": "Google's own answer",
+   "note": "from the record of 25 result pages, 3 readers",
+   "ways": [
+    "split",
+    "partly",
+    "not",
+    "not",
+    "not",
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "tool": "Prusa",
+   "note": "3D prints",
+   "ways": [
+    "not",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "partly",
+    "partly"
+   ]
+  },
+  {
+   "tool": "The SOC",
+   "note": "wedding photography",
+   "ways": [
+    "partly",
+    "not",
+    "not",
+    "partly",
+    "not",
+    "not",
+    "partly"
+   ]
+  },
+  {
+   "tool": "RecipePricer",
+   "note": "cookies",
+   "ways": [
+    "partly",
+    "not",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "not"
+   ]
+  },
+  {
+   "tool": "Lawnly",
+   "note": "mowing",
+   "ways": [
+    "not",
+    "not",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "partly"
+   ]
+  },
+  {
+   "tool": "ShiftFlow",
+   "note": "house cleaning",
+   "ways": [
+    "not",
+    "not",
+    "partly",
+    "partly",
+    "not",
+    "not",
+    "partly"
+   ]
+  },
+  {
+   "tool": "Our first build",
+   "note": "family photos, before the standard, 3 readers",
+   "ways": [
+    "split",
+    "partly",
+    "split",
+    "split",
+    "partly",
+    "split",
+    "met"
+   ]
+  }
+ ],
+ "notes": [
+  "No existing tool meets ways 1, 2, 3, 5 or 6. 2 of the 13 meet way 4. 1 of the 13 meets way 7.",
+  "3 of the 12 that were opened asked for an email or a login before the whole result: Thunder Lighting, ChargeWhat and Fotostudio.",
+  "Grading way by way from one visit is the generous reading. Our own first build looks strong in this table, and the three readers below, who each had to be one person with it, still found reasons to search again. The check that counts is theirs."
+ ],
+ "askers": [
+  {
+   "case": "An aunt who insists on paying",
+   "first_stop": "The text message it wrote for me says 'My usual price for a 1-hour family photo session is $115.' I don't have a usual price, and my aunt knows I've never been paid. Sending that to her would feel like a lie. Before that, I paused at the top: it gave me $125 and $100 before I had told it anything, so I wasn't sure the number was about me.",
+   "again": "Yes, maybe: I got a number and a reason I can explain, but nothing helped with whether to charge my aunt at all, so I'd still search 'should I charge family for photos'.",
+   "still": [
+    "whether it's okay to take money from my aunt at all, or whether to say 'pay what you want'",
+    "whether $90 is normal for a beginner around here; the page never said what people near me actually charge for a session",
+    "whether I should count travel if someone else drives me",
+    "whether editing 25 photos will really take me two and a half hours",
+    "how to word the message without claiming a 'usual price' I don't have"
+   ]
+  },
+  {
+   "case": "Seven families in one afternoon",
+   "first_stop": "The day-of-short-sessions box: it says $75 a family and $525 for the afternoon, and that did not change when I set my own price to $400 — so I could not tell whose rates it was built from, and it pays $30 an hour against the $53 it said my $400 pays. It also sits way down the page under an unrelated table; I nearly missed it.",
+   "again": "yes — it had the right box for a group afternoon, but its number ignored my price and gave me no group message, so I'd still need another source.",
+   "still": [
+    "whether to quote 7 x my rate, a day rate, or something between, and why",
+    "a per-family price consistent with my $400 usual",
+    "one group figure I can defend to the organizer",
+    "words to send the organizer for a group afternoon",
+    "what others in Colorado charge for mini sessions or group days"
+   ]
+  },
+  {
+   "case": "Seven inquiries after shooting for free",
+   "first_stop": "Right after entering Tennessee: it said $110 for an hour. I was planning $225 and had heard established people near me get $300-450. The page never mentions what portrait photographers actually charge, only what employed photographers earn per hour, so I could not tell whether $110 means I'm too high or the page is just pricing me like a wage worker.",
+   "again": "yes — the page explained my hours well but never told me what portrait photographers near me charge, which is the thing I actually needed to judge $150 and $225.",
+   "still": [
+    "whether $150 / $225 is too high or too low next to what Tennessee portrait photographers really charge",
+    "whether the $300-450 I heard is normal for established people here",
+    "how to price senior portraits versus family",
+    "whether to trust $110 when it is so far below what I'd heard"
+   ]
+  }
+ ]
+}

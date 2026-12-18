@@ -213,7 +213,7 @@ section { display: flex; flex-direction: column; gap: 16px; }
 
   <section aria-labelledby="take-h" id="take-sec">
     <h2 id="take-h">What the top of the pole would take here</h2>
-    <p class="sub">Read off the askers and off what the best tools still leave undone.</p>
+    <p class="sub" id="take-sub"></p>
     <div class="cards" id="take"></div>
   </section>
 
@@ -334,22 +334,10 @@ function renderGrid() {
 }
 
 function renderTake() {
-  const a = D.askers;
-  if (!a.on_topic) { $("take-sec").hidden = true; return; }
-  const t = Object.fromEntries(Object.entries(a.tally).map(([k, v]) => [k, Object.fromEntries(v)]));
-  const p = n => pct(n || 0, a.on_topic);
-  const near = (t.who_asked.friend_or_family || 0) + (t.who_asked.neighbor_or_acquaintance || 0);
-  const items = [
-    ["Start from the job, not the business", `${p((t.knows_costs.no || 0))} of askers state none of their own costs or hours. They can describe the job on the spot: what it is, how big, who it is for, where. Nearly every calculator found asks for costs, overhead and a margin first.`],
-    ["Bring what they cannot know", "How long this kind of job takes, what it goes for where they live, and which extras are customary. The posts name these as the unknowns in every kind of work."],
-    ["One number, in parts they can say", `${p(t.asks_for.a_number)} ask for a number and ${p(t.asks_for.check_my_number)} want a number they already have checked. ${p(a.proposed)} name a price in the post. Several had a range from a chatbot or a search and could not defend it to the client.`],
-    ["Know who is paying", `${p(near)} are pricing for a friend, a relative or a neighbor, and ${p(t.asks_for.whether_to_charge)} ask whether to charge at all. A softer price for people they know, shown beside the real one, is asked for in every group.`],
-    ["Handle the job that changes shape", "Overnights and extra children for sitters, usage rights and raw files for photographers, a site worse than the photos for trades, and a price set after the work is done, which is about one in six trade posts."],
-    ["End with words to send", "The reply is usually due today, to a person who just asked. A text, a quote or a price list is the thing they walk away needing."],
-    ["Lead to what comes next", `After the price they mention ${["travel", "materials", "usage_rights", "contract"].filter(k => t.next[k]).map(k => WORDS.next[1][k].toLowerCase()).join(", ")}. For work made of files the next job is delivery.`],
-    ["Put nothing in the way", "Among the tools on these first pages, sign-ups, email walls, paid saves and heavy ads are common. The asker is often a teenager or a first-timer with a reply to send."]
-  ];
-  $("take").innerHTML = items.map(([h, body]) => `<div class="card"><h3>${esc(h)}</h3><p>${esc(body)}</p></div>`).join("");
+  const s = D.standard;
+  const total = s.ways.reduce((n, w) => n + w.needs, 0) + s.open;
+  $("take-sub").innerHTML = `${esc(s.sentence)} That is the standard every tool we build is held to, written from ${total} unmet needs in this evidence. <a href="${s.url}">Read it in full</a>.`;
+  $("take").innerHTML = s.ways.map((w, i) => `<div class="card"><h3>${i + 1}. ${esc(w.name)}</h3><p>${esc(w.claim)}</p><p style="color:var(--ink-3);font-size:13px">${w.needs} needs under it</p></div>`).join("");
 }
 
 function renderFacts() {

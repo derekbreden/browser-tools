@@ -41,7 +41,7 @@ File names refer to [research/charge/evidence](../../research/charge/evidence). 
 
 ## 1. It starts from the job as they hold it
 
-The person can describe their job on the spot, in its own unit and at whatever point they are in it. The tool takes the job in that shape and works from there, in either direction.
+The person can describe their job on the spot, in its own unit and at whatever point they are in it. The tool takes the job in that shape and works from there in either direction: forward from the job to a price, or back from a number they already hold, typed in as a number.
 
 **1.1** They name the job in its own unit and count (three kids overnight, a dozen, a gram of filament, braid size and length, a four page website) and need the answer in that same shape, priced the way their trade sells it.
 
@@ -217,7 +217,7 @@ The same job has a different right answer for a fifteen year old and for a veter
 
 ## 3. It brings what they cannot know, and says where it came from
 
-The person knows their job. The tool supplies what they cannot know on the spot (how long it will take, what it goes for near them, what is customary) and shows, for every figure it brings, where it came from, how many, where and when.
+The person knows their job. The tool supplies what they cannot know on the spot (how long it will take, what it goes for near them, what is customary) and shows, for every figure it brings, where it came from, how many, where and when. A figure that is the tool's own assumption says so and says what it rests on.
 
 **3.1** They cannot estimate how long a job they have not done will take, which every method needs, and want the estimate from their own equipment, pace and drive.
 
