@@ -1,0 +1,48 @@
+{
+  "group": "jobs",
+  "posts_read": 170,
+  "on_topic": 141,
+  "five_minutes_before": "Usually a homeowner or business has just shown them a yard, house or surface and asked for a quote, or they have already finished the work and the invoice is still unsent. About one in six are pricing after the fact, sometimes after the client has already pushed back. Several have already asked a chatbot or Google, got a wide range, and still do not trust it.",
+  "what_they_have": "They hold photos, a task list, a location and one rough size (square feet, acres, linear feet, rooms, number of trees). If the job is done they know the hours it took and the crew size. Few know their own costs: only 12 of 141 stated them, 32 partly. They rarely have a target hourly wage, overhead, disposal or drive costs, or a time estimate for work they have not done before.",
+  "what_they_want_to_leave_with": "One number, or a yes or no on the number they already have, that they can say to the client today without losing the job or feeling cheated. Ideally with a sense of whether to quote flat or hourly and how to handle a site that turns out worse than described.",
+  "answerable_on_the_spot": [
+    "Kind of job and a list of tasks",
+    "Location (city or region)",
+    "One size measure: square feet, acres, linear feet, rooms, number of plants or trees",
+    "Condition: overgrown, heavy buildup, pets, never cleaned",
+    "Hours spent, if the work is already done",
+    "Crew size and whether they work alone",
+    "Who supplies materials, paint, chemicals or equipment",
+    "Drive time to the site and haul-away distance",
+    "The number they had in mind, and any number the client or a rival named",
+    "Who the buyer is: neighbor, family, homeowner, HOA, business, contractor",
+    "One-off or recurring, and how often"
+  ],
+  "not_answerable_on_the_spot": [
+    "How long the job will take (production rates per square foot, per tree, per room)",
+    "Local going rates for this kind of work",
+    "Their own overhead per hour: fuel, wear on equipment, insurance, tools",
+    "Disposal and dump fees",
+    "How much extra for heavy buildup, steep ground, height or surprises behind walls",
+    "Whether commercial, HOA or large-area work should be priced up or down per unit",
+    "Sales tax and 1099 obligations"
+  ],
+  "what_replies_tell_them": "Only partly visible: posters report being told they undercharge, that they should charge a flat rate for the result rather than man-hours plus materials, and that AI tools gave ranges clients balked at.",
+  "patterns": [
+    "Photos of a yard, house or surface with the question what would you charge, and few numbers attached.",
+    "The job is done or half done and they want to know what to bill, often before sending the invoice.",
+    "Beginners such as teens, side-job workers and the unemployed pricing first jobs from a low sense of their own hourly worth.",
+    "They already have a number and want it confirmed, split between fear of scaring the client and fear of selling short.",
+    "Scope grew or the site was worse than shown, and they need to re-quote or price a change order without souring the client.",
+    "First commercial, HOA or very large area job, unsure how per square foot pricing scales and whether travel adds.",
+    "The buyer is a neighbor, friend or family member who expects a deal, so the price is also about the relationship.",
+    "Structure questions: hourly or square foot or day rate, minimum trip charge, billing supplies and new tools, tax and W-9."
+  ],
+  "odd_but_telling": [
+    "1w5vjs6: a chatbot said 1,200 to 1,500, the client said too much, and the worker had meant 800 to 1,000; a tool needs to show why a number holds up in front of the client.",
+    "1vdxb1p: profit was 4k at 10k using man-hours plus materials while others say the patio is worth 20k; cost-plus and market value need to sit side by side.",
+    "1ryras7: a slow hand worker at 25 an hour charged 150 for a driveway and the neighbor was still upset; hourly pricing punishes slowness, and a tool should price the result.",
+    "1sgqdss: quoted 250 to 325 from photos, the site was far worse, and they want 400 without losing a multi-site client; handling a re-quote after a site visit is a real need.",
+    "1xs9xdj: someone is already building an offline cleaning quote calculator and asking cleaners what is hardest about pricing."
+  ]
+}

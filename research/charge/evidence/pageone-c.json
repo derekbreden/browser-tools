@@ -1,0 +1,582 @@
+{
+  "Q11": {
+    "query": "how much should i charge for ugc content",
+    "results": [
+      {
+        "pos": 1,
+        "title": "UGC creators how much did you charge when first starting ...",
+        "url": "reddit.com/r/UGCcreators/comments/1sy9csb/ugc_creators_how_much_did_you_charge_when_first/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Weighs strangers' starting rates and decides which apply to them.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "How Much Should I Charge for UGC Content",
+        "url": "facebook.com/fb-answers/how-much-should-i-charge-for-ugc-content/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Facebook answers page",
+        "gate": "sign-in wall",
+        "left_to_them": "Everything; the page showed only the word Facebook.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Fetch returned a bare Facebook shell; scored as a Facebook page by kind."
+      },
+      {
+        "pos": 3,
+        "title": "UGC Rates 2027: The Ultimate Guide With Real Numbers",
+        "url": "influee.co/blog/ugc-price",
+        "step": 2,
+        "code": "numbers",
+        "side": "both",
+        "maker": "UGC marketplace for brands, marketing blog",
+        "gate": "none",
+        "left_to_them": "Picks a figure from averages ($90 to $180 per video) and adjusts for usage and bundles by hand.",
+        "how_checked": "read the page",
+        "note": "Links to a brief generator for brands, not a pricing tool."
+      },
+      {
+        "pos": 4,
+        "title": "How Much Should You Charge for UGC in 2026? (Real Rates)",
+        "url": "youtube.com/watch",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "YouTube creator",
+        "gate": "video",
+        "left_to_them": "Writes down the rates and applies them to their own deal.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Listed only as youtube.com/watch; scored from the title."
+      },
+      {
+        "pos": 5,
+        "title": "Free UGC Rate Calculator: Price Videos & Usage Rights",
+        "url": "creatorsjet.com/ugc-rate-calculator",
+        "step": 6,
+        "code": "complete",
+        "side": "asker",
+        "maker": "Creator platform's free tool that markets its media kit product",
+        "gate": "none",
+        "inputs": [
+          "experience level",
+          "video length (15, 30, 60 s)",
+          "number of videos",
+          "months of paid ad usage",
+          "base rate per 30-second video",
+          "raw footage yes/no"
+        ],
+        "outputs": [
+          "project total",
+          "breakdown: creation, paid usage, raw footage",
+          "copy quote button",
+          "rate table by experience and length",
+          "three next steps (deliverables, separate usage, send quote with terms)",
+          "links to rate card generator, pitch email generator, media kit"
+        ],
+        "left_to_them": "Checks whether the preset base rate covers their own time and costs, then negotiates.",
+        "how_checked": "read the HTML and script",
+        "note": "Defaults filled (experienced, 30 s, 1 video, $250 base); formula shown; no take-home or tax view."
+      },
+      {
+        "pos": 6,
+        "title": "How much to charge for your UGC videos Rates are ...",
+        "url": "instagram.com/p/Cu7FvuWrweg/",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Instagram creator post",
+        "gate": "sign-in wall",
+        "left_to_them": "Applies someone's posted rates to their own work.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Title promises figures."
+      },
+      {
+        "pos": 7,
+        "title": "UGC Rates: How Much to Charge for UGC Content",
+        "url": "1dsmgmt.com/blog/how-much-to-charge-for-ugc",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Creator management agency blog",
+        "gate": "none",
+        "left_to_them": "Builds a cost floor from their hours by hand and picks from cited rate tables.",
+        "how_checked": "read the page",
+        "note": "Tables of published base rates and a method written out, no tool."
+      }
+    ]
+  },
+  "Q12": {
+    "query": "how much should i charge for farm fresh eggs",
+    "results": [
+      {
+        "pos": 1,
+        "title": "What is a fair price for farm fresh eggs?",
+        "url": "facebook.com/groups/692124331951538/posts/1206741173823182/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Facebook group",
+        "gate": "sign-in wall",
+        "left_to_them": "Sorts through members' local prices.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "How to Price Farm Fresh Eggs Per Dozen: $5-$8 (2026)",
+        "url": "findhomegrown.com/blog/how-to-price-eggs-farm-stand",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Farm stand selling platform's blog",
+        "gate": "none",
+        "left_to_them": "Works out their own cost per dozen by hand and chooses within $5 to $8.",
+        "how_checked": "read the page",
+        "note": "Price table by sales channel with sources; five-step method in prose."
+      },
+      {
+        "pos": 3,
+        "title": "How much are you selling your eggs for? Pics of comments ...",
+        "url": "reddit.com/r/chickens/comments/11rluk5/how_much_are_you_selling_your_eggs_for_pics_of/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Reads scattered local prices and decides which match their area.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 4,
+        "title": "How to price farm fresh eggs when selling",
+        "url": "hpj.com/2025/09/15/how-to-price-farm-fresh-eggs-when-selling/",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Farm newspaper, personal column by a backyard keeper",
+        "gate": "ads",
+        "left_to_them": "Totals their own feed and carton costs and picks a price.",
+        "how_checked": "read the page",
+        "note": "Mostly questions to ask yourself; gives the writer's $3 to $4 a dozen and local store prices."
+      },
+      {
+        "pos": 5,
+        "title": "Egg Price Calculator \u2014 free farm tool | Farmstand",
+        "url": "thenewfarmstand.com/tools/egg-price-calculator",
+        "step": 6,
+        "code": "complete",
+        "side": "asker",
+        "maker": "Farm store software company's free tool",
+        "gate": "none",
+        "inputs": [
+          "laying hens",
+          "eggs per hen per week",
+          "feed per hen per day (lb)",
+          "feed bag price",
+          "bag weight",
+          "carton cost per dozen",
+          "other monthly costs",
+          "target margin %",
+          "price you plan to charge"
+        ],
+        "outputs": [
+          "monthly dozens and feed",
+          "feed cost and total cost per dozen",
+          "break-even and target price",
+          "profit per dozen, margin and monthly profit at planned price",
+          "advice on what to change if cost is high",
+          "links to egg production, feed and subscription capacity calculators and a free store"
+        ],
+        "left_to_them": "Compares the target price with local prices and decides.",
+        "how_checked": "read the HTML and script",
+        "note": "Defaults filled (25 hens, 5 eggs a week, $22 bag); formula and worked example shown; no quote or price list to take away."
+      },
+      {
+        "pos": 6,
+        "title": "How much do you charge or pay for fresh chicken eggs?",
+        "url": "permies.com/t/40/10090/charge-pay-fresh-chicken-eggs",
+        "step": 0,
+        "code": "thread",
+        "side": "both",
+        "maker": "Homesteading forum",
+        "gate": "none",
+        "left_to_them": "Reads opinions from sellers and buyers.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 7,
+        "title": "How much do you sell YOUR eggs for?",
+        "url": "backyardchickens.com/threads/how-much-do-you-sell-your-eggs-for.606074/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Backyard chicken forum",
+        "gate": "none",
+        "left_to_them": "Reads many local prices across years.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 8,
+        "title": "Egg Price Calculator: How Much Should I Charge for ...",
+        "url": "fresh-eggs.com/egg-price-calculator/",
+        "step": 6,
+        "code": "complete",
+        "side": "asker",
+        "maker": "Egg seller directory's free tool, recruits sellers to list",
+        "gate": "none",
+        "inputs": [
+          "laying hens",
+          "eggs per hen per week",
+          "eggs kept per week",
+          "feed bag price and size",
+          "feed per hen per day",
+          "other supplies per month",
+          "carton cost",
+          "optional coop cost and payback years",
+          "optional chore minutes per day and hourly rate",
+          "state"
+        ],
+        "outputs": [
+          "lowest price covering costs per dozen",
+          "cost per dozen, dozens to sell and costs per week",
+          "cost breakdown bars",
+          "weekly take and weekly and yearly profit or loss at chosen price",
+          "local sellers' price range and median",
+          "steps: winter check, compare sellers, state rules",
+          "copy link to numbers, list eggs free"
+        ],
+        "left_to_them": "Chooses a price between break-even and local sellers' median.",
+        "how_checked": "read the HTML and script",
+        "note": "Defaults filled (10 hens, $22 bag); state comparison from its own listings; shareable link to their numbers."
+      },
+      {
+        "pos": 9,
+        "title": "Deciding How Much to Charge For Farm Fresh Eggs",
+        "url": "youtube.com/watch",
+        "step": 1,
+        "code": "advice",
+        "side": "asker",
+        "maker": "YouTube creator",
+        "gate": "video",
+        "left_to_them": "Turns spoken advice into a price.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Listed only as youtube.com/watch; scored from the title."
+      }
+    ]
+  },
+  "Q13": {
+    "query": "how much should i charge for embroidery",
+    "results": [
+      {
+        "pos": 1,
+        "title": "what do people charge for work done?",
+        "url": "reddit.com/r/Machine_Embroidery/comments/1jcg4yo/what_do_people_charge_for_work_done/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Weighs strangers' rates.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "How much SHOULD I charge for my Embroidery? Machine ...",
+        "url": "youtube.com/watch",
+        "step": 1,
+        "code": "advice",
+        "side": "asker",
+        "maker": "YouTube creator",
+        "gate": "video",
+        "left_to_them": "Turns spoken advice into a price.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Listed only as youtube.com/watch; scored from the title."
+      },
+      {
+        "pos": 3,
+        "title": "Pricing Embroidery Work guidelines when starting ...",
+        "url": "craftylifemom.com/pricing-embroidery-work-guidelines-when-starting-an-embroidery-business/",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Hobbyist craft blog paid by ads",
+        "gate": "heavy ads",
+        "left_to_them": "Adds up their own costs and time to get past the $1 per 1,000 stitches rule.",
+        "how_checked": "read the page",
+        "note": "Suggests searching the web for a calculator."
+      },
+      {
+        "pos": 4,
+        "title": "how much should I charge to embroidery things that people ..",
+        "url": "facebook.com/groups/brothersewing/posts/1390742832650939/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Facebook group",
+        "gate": "sign-in wall",
+        "left_to_them": "Sorts through members' replies.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 5,
+        "title": "What should I charge for my embroidery?",
+        "url": "echidnasewing.com.au/article/business/what-should-i-charge-for-my-embroidery",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Sewing machine retailer's guide",
+        "gate": "none",
+        "left_to_them": "Works their own costs through the written example and finds their row in the table.",
+        "how_checked": "read the page",
+        "note": "Price table by garment count and stitch count, worked hourly example, in AUD."
+      },
+      {
+        "pos": 6,
+        "title": "Embroidery Charges Per Stitch: The Complete Pricing Guide",
+        "url": "maggieframes.com/blogs/embroidery-blogs/embroidery-charges-per-stitch-the-complete-pricing-guide",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Embroidery hoop seller's blog",
+        "gate": "none",
+        "left_to_them": "Applies the per-stitch formula and setup fees by hand.",
+        "how_checked": "read the page",
+        "note": "Names a third-party spreadsheet template but has no tool on the page."
+      },
+      {
+        "pos": 7,
+        "title": "The Ultimate Custom Embroidery Pricing Guide",
+        "url": "threadlogic.com/blogs/logo-embroidery/custom-embroidery-pricing-guide",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "Logo embroidery shop selling to buyers",
+        "gate": "none",
+        "left_to_them": "Still has to set their own price; the page explains costs to buyers and promotes the shop's flat rate.",
+        "how_checked": "read the page"
+      }
+    ]
+  },
+  "Q14": {
+    "query": "how much should i charge for my art",
+    "results": [
+      {
+        "pos": 1,
+        "title": "How Much Should You Charge for Your Art? (Pricing Made ...",
+        "url": "youtube.com/watch",
+        "step": 1,
+        "code": "advice",
+        "side": "asker",
+        "maker": "YouTube creator",
+        "gate": "video",
+        "left_to_them": "Turns spoken advice into a price.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Listed only as youtube.com/watch; scored from the title."
+      },
+      {
+        "pos": 2,
+        "title": "How much should I charge for my art? Looking for price ...",
+        "url": "reddit.com/r/DigitalArt/comments/1n7htwl/how_much_should_i_charge_for_my_art_looking_for/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Weighs strangers' opinions.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 3,
+        "title": "Art Pricing Calculator | How to Price Your Art Made Simple",
+        "url": "pxpcontemporary.com/blogs/news/art-pricing-calculator",
+        "step": 4,
+        "code": "form",
+        "side": "asker",
+        "maker": "Online gallery's blog, promotes a book",
+        "gate": "none",
+        "inputs": [
+          "A: materials cost, hourly rate, hours",
+          "B: length, width, career multiplier",
+          "C: length, width, career multiplier"
+        ],
+        "outputs": [
+          "one artwork price per calculator"
+        ],
+        "left_to_them": "Picks an hourly rate or career multiplier with no guidance beyond a suggested range, then trusts one number.",
+        "how_checked": "read the HTML and script",
+        "note": "Three small calculators with empty boxes and no breakdown, so not considered."
+      },
+      {
+        "pos": 4,
+        "title": "Dos and Don'ts of Pricing Your Artwork",
+        "url": "artworkarchive.com/blog/dos-and-don-ts-of-pricing-your-artwork",
+        "step": null,
+        "code": "unseen",
+        "side": "asker",
+        "maker": "Art inventory software company's blog",
+        "gate": "unknown",
+        "left_to_them": "Unknown.",
+        "how_checked": "would not load",
+        "note": "403 to both WebFetch and curl."
+      },
+      {
+        "pos": 5,
+        "title": "How much should I charge for my artwork?",
+        "url": "facebook.com/groups/acrylicpaintingtutorials/posts/1304262666930457/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Facebook group",
+        "gate": "sign-in wall",
+        "left_to_them": "Sorts through members' replies.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 6,
+        "title": "Ask the Experts: I'm Just Starting Out as an Artist. How ...",
+        "url": "news.artnet.com/art-world/ask-the-experts-how-should-an-artist-just-starting-out-price-their-work-20",
+        "step": null,
+        "code": "unseen",
+        "side": "asker",
+        "maker": "Art news site",
+        "gate": "unknown",
+        "left_to_them": "Unknown.",
+        "how_checked": "would not load",
+        "note": "403 to both WebFetch and curl."
+      },
+      {
+        "pos": 7,
+        "title": "How much should I charge for art commissions",
+        "url": "careervillage.org/questions/398162/how-much-should-i-charge-for-art-commissions",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Career Q&A site, volunteer answers",
+        "gate": "none",
+        "left_to_them": "Weighs volunteers' answers.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Q&A forum; the page also returned 403."
+      },
+      {
+        "pos": 8,
+        "title": "How to Price Your Artwork: A Beginner's Guide",
+        "url": "theartleague.org/blog/2016/05/20/how-to-price-your-artwork-a-beginners-guide/",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Nonprofit art school and gallery",
+        "gate": "none",
+        "left_to_them": "Chooses their own hourly wage and runs the hours plus materials formula by hand.",
+        "how_checked": "read the page",
+        "note": "Formula with a worked example (10 h at $15 plus $45); read through WebFetch after curl got 403."
+      }
+    ]
+  },
+  "Q15": {
+    "query": "how much should i charge for pressure washing a driveway",
+    "results": [
+      {
+        "pos": 1,
+        "title": "What is a fair price for power washing a driveway?",
+        "url": "reddit.com/r/pressurewashing/comments/10vco5u/what_is_a_fair_price_for_power_washing_a_driveway/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Weighs operators' per-square-foot opinions.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "Cost to Power Wash Driveway",
+        "url": "homewyse.com/services/cost_to_power_wash_driveway.html",
+        "step": 5,
+        "code": "considered",
+        "side": "customer",
+        "maker": "Home cost estimate site paid by ads",
+        "gate": "heavy ads",
+        "inputs": [
+          "zip code",
+          "square feet"
+        ],
+        "outputs": [
+          "labor, supplies and equipment lines, low and high",
+          "total and cost per square foot",
+          "notes on what is and is not included"
+        ],
+        "left_to_them": "Converts a homeowner's cost range into their own price with their own costs, minimums and travel.",
+        "how_checked": "read the HTML and script",
+        "note": "Meets all four tests but answers what a homeowner should pay; low and high line items by zip and square feet, re-run with an Update button."
+      },
+      {
+        "pos": 3,
+        "title": "Pressure Washing Pricing: How Much to Charge for Driveways .",
+        "url": "youtube.com/watch",
+        "step": 1,
+        "code": "advice",
+        "side": "asker",
+        "maker": "YouTube creator",
+        "gate": "video",
+        "left_to_them": "Turns spoken advice into a price.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Listed only as youtube.com/watch; title does not clearly promise figures."
+      },
+      {
+        "pos": 4,
+        "title": "How Much Does It Cost to Pressure Wash a Driveway? ...",
+        "url": "angi.com/articles/cost-to-pressure-wash-driveway.htm",
+        "step": null,
+        "code": "unseen",
+        "side": "customer",
+        "maker": "Contractor lead marketplace cost guide",
+        "gate": "unknown",
+        "left_to_them": "Unknown.",
+        "how_checked": "would not load",
+        "note": "403 to both WebFetch and curl; side taken from the title."
+      },
+      {
+        "pos": 5,
+        "title": "What would you charge for pressure washing a driveway?",
+        "url": "facebook.com/groups/173750747824373/posts/296952388837541/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Facebook group",
+        "gate": "sign-in wall",
+        "left_to_them": "Sorts through members' replies.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 6,
+        "title": "How Much Does It Cost To Pressure Wash A Driveway?",
+        "url": "wwofwa.com/blog/driveway-pressure-washing-cost",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "Local pressure washing company selling to homeowners",
+        "gate": "none",
+        "left_to_them": "Translates one company's Seattle-area prices into their own market and costs.",
+        "how_checked": "read the page",
+        "note": "Prices from 108 of its own jobs ($500 to $1,000 for 1,000 sq ft); measuring diagram does not carry the price."
+      },
+      {
+        "pos": 7,
+        "title": "Pressure Washing Driveway Cost 2026: $125 to $275 Typical",
+        "url": "joinbreasy.com/knowledge/power-washing-driveway-cost/",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "Property service marketplace for property managers",
+        "gate": "none",
+        "left_to_them": "Turns buyer-side per-square-foot ranges into their own price.",
+        "how_checked": "read the page",
+        "note": "$0.30 to $0.55 per sq ft; ends in a get-a-quote form for buyers."
+      }
+    ]
+  }
+}

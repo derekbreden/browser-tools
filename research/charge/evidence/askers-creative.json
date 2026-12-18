@@ -1,0 +1,28 @@
+{
+  "group": "creative",
+  "posts_read": 170,
+  "on_topic": 153,
+  "five_minutes_before": "Someone just asked them for a price: a brand emailing for rates, a friend or relative who insists on paying, an employer who liked their photos, or a client adding usage, raw files or travel to the job. Often they already quoted, did the work, or got a counteroffer, and the reply is due soon.",
+  "what_they_have": "They know the job in outline (hours on site, number of photos or videos, who the client is, follower counts, sometimes a local going rate found online or from ChatGPT) and their gear. They rarely know their own hours for editing, their costs, or what usage rights, licensing, raw files and travel are worth, and they have no sense of where they sit among other sellers.",
+  "what_they_want_to_leave_with": "One defensible number or package they can send today, broken into parts (shooting or making, editing, usage rights, extras, travel) so they can explain it, plus a sense of whether it is too low or too high for this client.",
+  "answerable_on_the_spot": ["what kind of work and who the client is (friend, small business, big brand, label, author)", "hours on site or shoot length", "number of finished photos, videos, pages or pieces", "where the work will be used and for how long (organic, paid ads, merch, book, perpetual)", "whether raw files or full copyright are requested", "distance to the job and whether an overnight is likely", "their follower count and typical views for creators", "any price already offered, quoted or counter-offered", "their usual rate if they have one", "gear rental or materials they must buy for this job"],
+  "not_answerable_on_the_spot": ["how long editing or culling will actually take per image", "what the local or niche market rate is for this kind of job", "what usage rights, licensing or buyouts are usually worth as a share of the base fee", "what a big client normally budgets for this", "a fair friend or family discount", "their cost of doing business per hour once gear, software, storage and taxes are counted", "whether sales tax applies to digital deliverables"],
+  "what_replies_tell_them": "",
+  "patterns": [
+    "A beginner photographer is asked to shoot an event, portrait session or small business job and has never set a price.",
+    "A UGC creator or influencer gets a brand email asking for rates on a few videos with paid ad usage, whitelisting or perpetual rights.",
+    "A friend or relative insists on paying for a shoot or a wedding and the asker feels guilty naming a fee.",
+    "A client wants extra rights after the fact: commercial use, merch, book covers, raw files or full copyright, and the asker does not know what licensing is worth.",
+    "An artist is asked for a commercial commission (book illustrations, game art, merch) after only pricing small personal pieces.",
+    "Someone already quoted or was offered a figure and wants to know if it was too low or too high, often after the client pushed back.",
+    "A working professional faces an unusual extra: travel hours, rush delivery, rescheduling, revisions, or turning a free favor into paid work.",
+    "A web designer has built or scoped a site and wants a project fee plus a monthly fee."
+  ],
+  "odd_but_telling": [
+    "1ylqhgu: a brand quietly added raw footage, posting, ad use and whitelisting to the contract at the original price, so a tool should price each add-on separately.",
+    "1xnuzwa: an experienced fashion photographer whose agent used to set rates still cannot price; experience does not remove the need.",
+    "1x5ocxc and 1pu656q: askers already got a number from ChatGPT but could not judge or defend it, so the gap is justification, not a figure.",
+    "1q5hois: work for hire with no credit or portfolio use should cost more, and the client keeps pushing down; a tool should show what giving up rights is worth.",
+    "1xj1g7e: a volunteer's event photos ended up in a published book with no contract; pricing after the fact and fear of being blacklisted."
+  ]
+}

@@ -1,0 +1,32 @@
+# The totem pole
+
+A person types "how much should i charge for family photos" into Google. What they get back
+sits somewhere on a pole. Each step up means another kind of maker gave the question their
+attention, and the person is left with less of the work to do themselves.
+
+Score every page with exactly one step, the highest one it truly reaches.
+
+| Step | Code | What the person gets | Who had to be involved | What the person still does alone |
+|---|---|---|---|---|
+| 0 | `thread` | Strangers' replies: a forum, Reddit, Quora, a Facebook group, a comment section | Nobody | Reads many opinions, decides whom to believe, does all the thinking |
+| 1 | `advice` | An article of advice in prose, with at most a rule of thumb | A writer | Turns general advice into their own numbers |
+| 2 | `numbers` | An article with real going rates, a price table, or a formula written out to apply by hand. A marketplace "cost guide" and an AI summary of such articles belong here | A writer who gathered numbers | Finds their place in a range, does the arithmetic |
+| 3 | `picture` | An infographic, chart or visual guide. A designer shaped it, and it is still the same for everyone | A designer | Reads themselves into someone else's picture |
+| 4 | `form` | A form that returns a number: a few boxes, one result, little or no explanation | An engineer, briefly | Trusts a number they cannot inspect, then works out what to do with it |
+| 5 | `considered` | A calculator designed around this kind of work: asks what this person actually knows, in their own units, starts from sensible defaults, shows how it reached the number, and lets them change one thing and watch what happens | A designer and an engineer who understand the work | Decides, with the tradeoffs in front of them |
+| 6 | `complete` | Goes past the number: shows what each choice means for them (take-home pay, hours, how many jobs), names the next steps, hands them something to use (a quote, a price list, a message to send), and leads to the next tool they need | A team that stayed with the problem | Acts |
+
+## Telling the steps apart
+
+- A page is `numbers`, not `advice`, only if a reader could take a figure from it and say it to a customer.
+- A page is `picture` only if the picture carries the answer. A stock photo or a decorative header does not count.
+- A page is `form` or higher only if it takes something from the person and gives a result back on the page. A button that leads to a sign-up, a sales call or an app download before any result is shown counts as the step of whatever they can see without signing up.
+- `considered` needs all four: inputs in this job's own terms (per dozen, per session, per finished minute, per square foot), defaults already filled in, the working shown (a breakdown, not one bare figure), and a way to change an input and see the result move.
+- `complete` needs `considered` plus at least two of: consequences shown (what this price means per month, per hour, after costs and tax), next steps named, something to take away (a quote, price list, invoice or message), a path to another tool for the next job.
+- A spreadsheet template to download is `form` if it only totals, `considered` if it meets the four tests above.
+
+## Also record
+
+- `maker`: who made it and why, in a few words (a blog paid by ads, a marketplace, a software company's marketing page, a trade association, a working professional, a hobbyist, a forum).
+- `gate`: anything between the person and the result: sign-up, email, payment, app install, heavy ads, a wall of text before the tool. `none` if nothing.
+- `left_to_them`: one sentence on what the asker still has to work out alone after this page.

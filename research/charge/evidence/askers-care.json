@@ -1,0 +1,44 @@
+{
+  "group": "care",
+  "posts_read": 170,
+  "on_topic": 160,
+  "five_minutes_before": "Usually a parent or pet owner has just texted asking what they charge, or the job has just changed from what they quoted: a second family's child joins, the parents stay out until 3am, the dog needs vet care, the sit runs a day longer than the nights counted. Many are mid-job or already finished with no price agreed, and some have a sitting starting in minutes.",
+  "what_they_have": "They know the job well: ages and number of kids or pets, hours, nights, drive time, special care, and often their current hourly or nightly rate and what the family paid before. They rarely state their own costs beyond gas or a day job's wage, and they do not know the local going rate, how to turn hours into an overnight or multi-day total, or what extras are customary.",
+  "what_they_want_to_leave_with": "One defensible figure or rule they can text back today, worked out from their own base rate (per extra kid, per night versus per 24 hours, sleeping hours, last partial day, late fee), plus permission to charge it and a line to say it without souring a relationship with a family they like.",
+  "answerable_on_the_spot": [
+    "number and ages of children or pets, and any special needs or medical care",
+    "start and end times, number of nights, and which hours the kids or pets sleep",
+    "their current rate and what this family has paid before",
+    "drive time and whether they do school runs or vet trips",
+    "extra duties: meals, baths, house chores, plants, lawn",
+    "how close they are to the family and whether the family offered a figure",
+    "city or region",
+    "what they would earn instead, such as a day job wage they give up"
+  ],
+  "not_answerable_on_the_spot": [
+    "the local going rate for this kind of care and how it scales with experience and certifications",
+    "customary add-ons per extra child or pet, and holiday or late night premiums",
+    "how others price overnights, sleeping hours and the last partial day of a stay",
+    "typical cancellation, late pickup, meet and greet and damage policies",
+    "how much discount is normal for long stays, friends or family",
+    "mileage and travel time conventions"
+  ],
+  "what_replies_tell_them": "Comment counts run high on babysitting overnight, family and late-fee posts, and askers often cite what friends, boyfriends, Google or an AI told them; the posts suggest the usual advice is that they are undercharging and should set policies in advance. Several pet sitting posts note the subreddit bans naming prices, so they ask for structure instead.",
+  "patterns": [
+    "A regular hourly or nightly rate exists, but a new shape of job (overnight, multi-day trip, live-in) needs a total they cannot derive.",
+    "The job grew after the price was set: more kids, a second family, harder animals, medical care, extra chores, so they ask whether and how to charge more.",
+    "Family members, friends and neighbors ask for care and the sitter fears both being used and seeming greedy.",
+    "First-time or teen sitters with some experience or certifications want a starting hourly rate and fear asking too much.",
+    "Clients cancel late, change times or come home very late, and the sitter has no written policy to point to.",
+    "Per night versus per day versus per 24 hours billing for pet sits, with partial first and last days.",
+    "The family or client names a figure first and the sitter wants to know if it is fair or too generous.",
+    "Established workers raising rates or moving clients to a new pricing model and dreading pushback."
+  ],
+  "odd_but_telling": [
+    "1rzhvzr: prices a vacation sitting job by the wages lost from a day job, a cost-based anchor a tool could offer directly.",
+    "1t2uluk: the job is already done with gas and food paid out of pocket and no price set, so the tool must work after the fact and include reimbursements.",
+    "1rmn2ch: about $5 an hour for 12 hour shifts but asks what to charge, never doing the per hour math; a tool should show the effective hourly rate.",
+    "1lrjl0b: per pet nightly pricing gives a total that feels too big because the sitter could not afford it themselves; a tool should separate their own budget from the client's.",
+    "1yilqn4: someone pricing on behalf of a parent, with drive time that makes the off-duty gaps useless, a hidden cost of constant care."
+  ]
+}

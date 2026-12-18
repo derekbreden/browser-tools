@@ -1,0 +1,28 @@
+{
+  "group": "goods",
+  "posts_read": 48,
+  "on_topic": 40,
+  "five_minutes_before": "Someone saw or ate the thing they made and asked to buy one, often a relative, friend, coworker or neighbor. A specific request is now on the table, sometimes already agreed or delivered, with no price set.",
+  "what_they_have": "They hold a photo of the piece, its size or servings, and often the material cost or what they spent on yarn, flour or filament. Some know hours or machine run time. They rarely know their labor rate, local going prices, how long a new or harder design will take, or what overhead like power and tools adds.",
+  "what_they_want_to_leave_with": "One number they can say out loud without guilt, with a reason behind it, and often a softer version for family plus permission to charge strangers more.",
+  "answerable_on_the_spot": ["what the item is and its size or servings or quantity", "who is buying and how close they are", "material cost or amount used", "hours spent or expected, or print run time", "price they were already thinking of", "whether they want profit or just to cover costs", "currency and rough city or region"],
+  "not_answerable_on_the_spot": ["a fair hourly labor rate", "what similar items sell for locally", "time for a design they have never made", "electricity and machine wear per hour", "how many servings a cake size feeds", "cottage food or labeling rules in their state"],
+  "what_replies_tell_them": "",
+  "patterns": [
+    "A friend or family member asks for something and the maker is torn between covering materials and charging for time.",
+    "A hobbyist starts getting requests from coworkers, schoolmates or neighbors and names a tentative price to check.",
+    "A baker or crocheter has a usual price but a new, larger or more intricate request breaks it.",
+    "Makers who know their hours compute an hourly rate below minimum wage and still feel the price is too high.",
+    "Crafters asked to teach a class or lesson have no idea how to price a session or whether to charge per person.",
+    "3D printers have filament grams and print hours but do not know how to turn machine time into a labor charge.",
+    "Sourdough bakers want only to cover ingredients for friends and debate a per loaf price with or without inclusions.",
+    "A price was already charged or agreed too low and they want a way to raise it next time."
+  ],
+  "odd_but_telling": [
+    "1q8adp0: buyer fixed the amount at $25 and the question became how many items that buys, so a tool should work in both directions.",
+    "1yfrsal: same stitch count but double run time, showing a simple per unit rate misses machine time.",
+    "1npx1fh: the friend insists on paying and the maker resists; the need is a bill that still feels like a gift.",
+    "1wucsyj: a school mascot would lock the only good printer for two to three months, so tied up capacity is a cost.",
+    "1xa7iwd: selling a whole used printer and filament stock in a divorce; pricing goods can mean liquidating gear, not making items."
+  ]
+}

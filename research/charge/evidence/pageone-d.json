@@ -1,0 +1,623 @@
+{
+  "Q16": {
+    "query": "how much should i charge for christmas light installation",
+    "results": [
+      {
+        "pos": 1,
+        "title": "How much to install and remove christmas lights?",
+        "url": "reddit.com/r/ChristmasLights/comments/17vlabf/how_much_to_install_and_remove_christmas_lights/",
+        "step": 0,
+        "code": "thread",
+        "side": "both",
+        "maker": "Reddit forum",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Which replies apply to their roof, region and costs.",
+        "how_checked": "not opened, scored by kind",
+        "note": "title does not say whether the poster is installer or homeowner"
+      },
+      {
+        "pos": 2,
+        "title": "Christmas Light Installation Cost 2026",
+        "url": "thumbtack.com/p/christmas-light-installation-prices",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "Thumbtack marketplace cost guide, drives estimate requests",
+        "gate": "none to read; repeated estimate and sign-up buttons",
+        "left_to_them": "Turn homeowner price ranges (about $1.25 to $3 per foot to install) into their own rate after costs.",
+        "how_checked": "read the page"
+      },
+      {
+        "pos": 3,
+        "title": "Holiday Lighting Installation by Pro Referral at ...",
+        "url": "homedepot.com/services/c/christmas-light-installation/314fddada",
+        "step": null,
+        "code": "unseen",
+        "side": "customer",
+        "maker": "Home Depot service booking page",
+        "gate": "unknown",
+        "left_to_them": "Everything; the page sells the service to homeowners.",
+        "how_checked": "would not load",
+        "note": "403 to both WebFetch and curl; side judged from title"
+      },
+      {
+        "pos": 4,
+        "title": "Best Free Christmas Light Installation Cost Calculator (2026",
+        "url": "myquoteiq.com/free-tools/christmas-light-installation-cost-calculator/",
+        "step": 4,
+        "code": "form",
+        "side": "asker",
+        "maker": "QuoteIQ, a contractor CRM, as lead bait for its quoting software",
+        "gate": "email to download the estimate; timed promo pop-up; long sales copy",
+        "inputs": [
+          "one-story or two-story/steep",
+          "roofline linear feet",
+          "service level: labor only, full service, premium",
+          "trees, bushes, windows counts",
+          "discount percent",
+          "business name and phone for the estimate"
+        ],
+        "outputs": [
+          "low-high total range",
+          "range after discount",
+          "amount saved",
+          "estimate document preview listing items (download needs email)"
+        ],
+        "left_to_them": "Whether the vendor's fixed per-foot rates cover their own labor, materials and minimum charge.",
+        "how_checked": "read the HTML and script",
+        "note": "Rates are fixed in code and not editable; roofline length starts blank; result is a bare low-high range. A branded estimate preview lists items but the PDF needs an email. Misses step 5 on defaults and shown working."
+      },
+      {
+        "pos": 5,
+        "title": "How Much Does Professional Christmas Light Installation ...",
+        "url": "angi.com/articles/how-much-does-christmas-light-installation-cost.htm",
+        "step": null,
+        "code": "unseen",
+        "side": "customer",
+        "maker": "Angi homeowner cost article",
+        "gate": "unknown",
+        "left_to_them": "Everything.",
+        "how_checked": "would not load",
+        "note": "403 to both WebFetch and curl; side judged from title"
+      },
+      {
+        "pos": 6,
+        "title": "How Much to Charge for Christmas Light Installation in 2026",
+        "url": "youtube.com/watch",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "YouTube video, maker unknown",
+        "gate": "video",
+        "left_to_them": "Pull figures out of a video and fit them to their own jobs.",
+        "how_checked": "not opened, scored by kind",
+        "note": "listed only as youtube.com/watch; scored from title"
+      },
+      {
+        "pos": 7,
+        "title": "How much does everyone typically pay to get Christmas ...",
+        "url": "facebook.com/groups/CitizensofLittleElm/posts/2829613200559295/",
+        "step": 0,
+        "code": "thread",
+        "side": "customer",
+        "maker": "Local Facebook group of residents",
+        "gate": "Facebook sign-in",
+        "left_to_them": "Whether what neighbors paid in one town covers their costs.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 8,
+        "title": "Christmas Light Pricing Guide & Calculator",
+        "url": "thunderlightingsupply.com/christmas-light-installation-pricing/",
+        "step": 6,
+        "code": "complete",
+        "side": "asker",
+        "maker": "Thunder Lighting Supply, a wholesale light supplier, to win installer accounts",
+        "gate": "none for the calculator; full estimation sheet and printable proposal need a free trade account",
+        "inputs": [
+          "standard roofline feet (200)",
+          "difficult roofline feet (40)",
+          "ground stake feet",
+          "garland sticks",
+          "3, 4 and 6 foot wreath counts",
+          "canopy and branch wrap sets",
+          "install rate per foot, standard and difficult (3.57, 4.57)",
+          "takedown percent (44)",
+          "roofline material per foot (2.28)",
+          "crew size (2)",
+          "burdened crew rate per hour (28)",
+          "target profit per man-hour (75)"
+        ],
+        "outputs": [
+          "year-one quote total",
+          "line items: install and takedown dollars and hours",
+          "labor totals",
+          "gross profit per man-hour",
+          "whether it clears the target and by how much it falls short",
+          "crew hours on site to install and take down",
+          "what to change when short: raise rate, cut scope, bill travel"
+        ],
+        "left_to_them": "Material for greenery, timers and cords, and whether their market bears the default rates.",
+        "how_checked": "read the HTML and script",
+        "note": "Editable defaults per foot and per item, line-item table of install and takedown dollars and crew hours, recalculates on every input. Consequences: profit per man-hour against a target, crew hours on site, and a named fix when short. Links to the full estimation sheet and a contract and proposal template post. Take-away proposal is gated."
+      }
+    ]
+  },
+  "Q17": {
+    "query": "how much should i charge for furniture assembly",
+    "results": [
+      {
+        "pos": 1,
+        "title": "Furniture Assembly Cost",
+        "url": "angi.com/articles/furniture-assembly-cost.htm",
+        "step": null,
+        "code": "unseen",
+        "side": "customer",
+        "maker": "Angi homeowner cost article",
+        "gate": "unknown",
+        "left_to_them": "Everything.",
+        "how_checked": "would not load",
+        "note": "403 to both WebFetch and curl; side judged from title"
+      },
+      {
+        "pos": 2,
+        "title": "Furniture assembly charges? : r/handyman",
+        "url": "reddit.com/r/handyman/comments/1ucm5c3/furniture_assembly_charges/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum of handymen",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Which strangers' rates fit their speed and market.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 3,
+        "title": "How Much Does Furniture Assembly Cost?",
+        "url": "taskrabbit.com/cost-guides/assemble-furniture",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "Taskrabbit marketplace cost guide, drives bookings",
+        "gate": "none to read; booking buttons",
+        "left_to_them": "Whether marketplace averages ($34 an hour, $32 to $80 per item) leave them a living after travel and fees.",
+        "how_checked": "read the page",
+        "note": "has a state map of hourly ranges, but the tables carry the answer"
+      },
+      {
+        "pos": 4,
+        "title": "2026 Furniture Assembly Cost | Get Estimates",
+        "url": "thumbtack.com/p/furniture-assembly-cost",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "Thumbtack marketplace cost guide, drives estimate requests",
+        "gate": "none to read; estimate and sign-up buttons",
+        "left_to_them": "Pick per-piece or hourly and place themselves in a national range.",
+        "how_checked": "read the page"
+      },
+      {
+        "pos": 5,
+        "title": "Cost to Assemble Furniture - 2026 Cost Calculator ...",
+        "url": "homewyse.com/maintenance_costs/cost_to_assemble_furniture.html",
+        "step": 5,
+        "code": "considered",
+        "side": "customer",
+        "maker": "Homewyse, an ad-supported cost-estimate site using one template across many trades",
+        "gate": "cookie notice",
+        "inputs": [
+          "ZIP code (prefilled)",
+          "number of items (1)"
+        ],
+        "outputs": [
+          "line items with low and high cost: basic labor, job supplies, debris disposal, unused minimum labor",
+          "total range",
+          "average cost per item"
+        ],
+        "left_to_them": "Their own hourly rate and per-item times; the tool's rates are not editable and are built for the buyer.",
+        "how_checked": "read the HTML and script",
+        "note": "Passes the four tests narrowly: items count and ZIP prefilled, line-item low and high table (labor, supplies, disposal, unused minimum labor), Update button recalculates. Generic template, not shaped for an assembler."
+      },
+      {
+        "pos": 6,
+        "title": "Furniture Assembly Cost (2026): From $70.95 per Item",
+        "url": "handybuddy.com/assembly-hub/furniture-assembly-cost/",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "HandyBuddy assembly booking marketplace",
+        "gate": "address needed to get a price; sign-in prompts",
+        "left_to_them": "Whether a platform's per-item list prices suit an independent worker.",
+        "how_checked": "read the page"
+      },
+      {
+        "pos": 7,
+        "title": "What hourly rate to charge for furniture assembly service?",
+        "url": "facebook.com/groups/1773536586898519/posts/2080412072877634/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Facebook group",
+        "gate": "Facebook sign-in",
+        "left_to_them": "Weigh unverified replies against their own costs.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 8,
+        "title": "How Much Should Furniture Assemblers Charge? The Real ...",
+        "url": "tiktok.com/@remodelschool/video/7558202298086722846",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "TikTok creator selling trade training",
+        "gate": "video; app prompts",
+        "left_to_them": "Take spoken figures and apply them to their own market.",
+        "how_checked": "not opened, scored by kind",
+        "note": "scored from title"
+      }
+    ]
+  },
+  "Q18": {
+    "query": "how much should i charge for car detailing",
+    "results": [
+      {
+        "pos": 1,
+        "title": "How much should I charge for interior and exterior? (I'm a .",
+        "url": "reddit.com/r/AutoDetailing/comments/1nwptvi/how_much_should_i_charge_for_interior_and/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum of detailers",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Sort conflicting opinions into a price.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "Car Detailing Cost Calculator: Instant Estimate",
+        "url": "dajimobiledetailing.com/tools/car-detailing-cost-calculator",
+        "step": 4,
+        "code": "form",
+        "side": "customer",
+        "maker": "A South Bay mobile detailer, to book its own flat-rate jobs",
+        "gate": "none",
+        "inputs": [
+          "service tier (6)",
+          "vehicle type (6)",
+          "condition (5)",
+          "region (5, large metro preselected)",
+          "add-ons (9)"
+        ],
+        "outputs": [
+          "estimated market price range",
+          "estimated time",
+          "the shop's own flat rate for comparison"
+        ],
+        "left_to_them": "How a detailer's own time and supplies map to a price; the tool prices for buyers.",
+        "how_checked": "read the HTML and script",
+        "note": "Choices start preselected and are in the job's terms, but the result is a bare low-high market range plus a time label and the shop's flat rate after a Calculate click. No breakdown."
+      },
+      {
+        "pos": 3,
+        "title": "What's a good starting price for car detailing services?",
+        "url": "facebook.com/groups/226043429672219/posts/1282881180655100/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Facebook group",
+        "gate": "Facebook sign-in",
+        "left_to_them": "Everything past strangers' opinions.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 4,
+        "title": "Car Detailing Prices 2026: Price List & How Much to Charge",
+        "url": "housecallpro.com/resources/how-much-to-charge-for-car-detailing/",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Housecall Pro, field-service software, as marketing",
+        "gate": "pop-ups, gift-card offer, trial and demo prompts",
+        "left_to_them": "Redo the static cost-plus-margin example with their own labor, supplies and overhead.",
+        "how_checked": "read the page",
+        "note": "A revenue benchmark widget asks industry, team size and ZIP but returns annual revenue, not a price. Includes a copyable price-increase message."
+      },
+      {
+        "pos": 5,
+        "title": "How to Price Your Car Detailing Services the BEST Way",
+        "url": "youtube.com/watch",
+        "step": 1,
+        "code": "advice",
+        "side": "asker",
+        "maker": "YouTube video, maker unknown",
+        "gate": "video",
+        "left_to_them": "Turn method advice into numbers.",
+        "how_checked": "not opened, scored by kind",
+        "note": "listed only as youtube.com/watch; scored from title"
+      },
+      {
+        "pos": 6,
+        "title": "Car Detailing Pricing Guide: How Much to Charge in 2026",
+        "url": "detailpilot.com/resources/car-detailing-pricing-guide",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "DetailPilot, booking software for detailers, as marketing",
+        "gate": "none to read; trial prompts",
+        "left_to_them": "Run the hourly-target formula by hand; the page's own income table does not match its stated assumptions.",
+        "how_checked": "read the page",
+        "note": "Price tables by vehicle size and a 7-step action plan, but no inputs."
+      },
+      {
+        "pos": 7,
+        "title": "How Much Does Interior Car Detailing Cost? | Ride & Shine",
+        "url": "rideshinedetail.com/how-much-does-interior-car-detailing-cost/",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "A New Jersey detailing shop marketing its services",
+        "gate": "quote form for a custom price",
+        "left_to_them": "How a buyer's price range becomes their own rate.",
+        "how_checked": "read the page"
+      }
+    ]
+  },
+  "Q19": {
+    "query": "how much should i charge for house cleaning",
+    "results": [
+      {
+        "pos": 1,
+        "title": "How much should I be charging for a deep clean?",
+        "url": "reddit.com/r/CleaningTips/comments/16aymsz/how_much_should_i_be_charging_for_a_deep_clean/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Sort strangers' numbers into a price for their home sizes.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "House Cleaning Cost Guide",
+        "url": "taskrabbit.com/cost-guides/house-cleaning",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "Taskrabbit marketplace cost guide, drives bookings",
+        "gate": "none to read; booking buttons",
+        "left_to_them": "Find their row in tables by bedrooms, baths and square feet and add their costs.",
+        "how_checked": "read the page"
+      },
+      {
+        "pos": 3,
+        "title": "How Much To Charge For House Cleaning: Average Cost ...",
+        "url": "youtube.com/watch",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "YouTube video, maker unknown",
+        "gate": "video",
+        "left_to_them": "Apply spoken averages to their own jobs.",
+        "how_checked": "not opened, scored by kind",
+        "note": "listed only as youtube.com/watch; scored from title"
+      },
+      {
+        "pos": 4,
+        "title": "2026 House Cleaning Cost",
+        "url": "thumbtack.com/p/house-cleaning-prices",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "Thumbtack marketplace cost guide, drives estimate requests",
+        "gate": "none to read; estimate and sign-up buttons",
+        "left_to_them": "Place themselves in buyer price ranges and check them against their costs.",
+        "how_checked": "read the page"
+      },
+      {
+        "pos": 5,
+        "title": "House Cleaning Pricing Guide 2026: Rates by Hour, Size ...",
+        "url": "housecallpro.com/resources/house-cleaning-prices/",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Housecall Pro, field-service software, as marketing",
+        "gate": "pop-ups, gift-card offer, trial and demo prompts",
+        "left_to_them": "Work the written minimum, hourly, flat and per-foot formulas by hand.",
+        "how_checked": "read the page",
+        "note": "Revenue benchmark widget returns annual revenue, not a price."
+      },
+      {
+        "pos": 6,
+        "title": "What is the average cost per hour for House Cleaning",
+        "url": "facebook.com/groups/44555226446/posts/10163487538881447/",
+        "step": 0,
+        "code": "thread",
+        "side": "both",
+        "maker": "Facebook group",
+        "gate": "Facebook sign-in",
+        "left_to_them": "Everything past strangers' replies.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 7,
+        "title": "Free House Cleaning Cost Calculator | Price by Size",
+        "url": "shiftflow.app/free-tools/free-house-cleaning-cost-calculator",
+        "step": 6,
+        "code": "complete",
+        "side": "asker",
+        "maker": "ShiftFlow, workforce scheduling software, as lead bait",
+        "gate": "none; trial prompts",
+        "inputs": [
+          "sq ft (1500) or bedrooms, baths, living rooms (3, 2, 1)",
+          "clean type (standard)",
+          "frequency (biweekly)",
+          "add-ons: oven, fridge, baseboards, cabinets, blinds, pet hair, windows, laundry loads",
+          "hourly rate per cleaner (market default)",
+          "cleaners on the job (1)",
+          "reference market and adjustment"
+        ],
+        "outputs": [
+          "price range per visit",
+          "breakdown: base clean, add-ons, recurring discount",
+          "monthly total",
+          "time on site in hours",
+          "labor cost"
+        ],
+        "left_to_them": "Whether the U.S. average rate bands fit their local market and costs.",
+        "how_checked": "read the HTML and script",
+        "note": "Prefilled 1,500 sq ft biweekly standard clean, breakdown of base, add-ons and discount, updates on input. Consequences: monthly total, time on site and labor cost for their crew. Links to quote and proposal generator tools. No next steps named, no download on this page."
+      },
+      {
+        "pos": 8,
+        "title": "What to Charge for House Cleaning? Setting Your Rates",
+        "url": "care.com/c/setting-cleaning-rates/",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Care.com caregiver marketplace article",
+        "gate": "none to read; join prompts",
+        "left_to_them": "Turn city hourly averages and a list of factors into a rate.",
+        "how_checked": "read the page"
+      }
+    ]
+  },
+  "Q20": {
+    "query": "how much should i charge for dog sitting",
+    "results": [
+      {
+        "pos": 1,
+        "title": "How much are you charging? : r/petsitting",
+        "url": "reddit.com/r/petsitting/comments/14bdtuu/how_much_are_you_charging/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum of sitters",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Sort strangers' rates into their own.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "Pet Sitting Rate Calculator",
+        "url": "timetopet.com/pet-sitting-rate-calculator",
+        "step": 4,
+        "code": "form",
+        "side": "asker",
+        "maker": "Time To Pet, pet-care business software, as marketing",
+        "gate": "none",
+        "inputs": [
+          "ZIP code",
+          "visit length: 15, 30, 45, 60 min"
+        ],
+        "outputs": [
+          "average rate for ZIP, region, state and nation"
+        ],
+        "left_to_them": "Turn a local average into their own price for overnights, extra pets and holidays.",
+        "how_checked": "read the HTML and script",
+        "note": "Returns four averages (ZIP, region, state, national) for a 15 to 60 minute visit after Calculate. Page also says it shows sample data and live rates are coming soon; the script has a server endpoint set and fake per-ZIP figures as a fallback, so results may not be real."
+      },
+      {
+        "pos": 3,
+        "title": "Typical dog sitter rates for feeding, walking, and overnight",
+        "url": "facebook.com/groups/676291043116508/posts/2045595979519334/",
+        "step": 0,
+        "code": "thread",
+        "side": "both",
+        "maker": "Facebook group",
+        "gate": "Facebook sign-in",
+        "left_to_them": "Everything past strangers' replies.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 4,
+        "title": "How much does a dog sitter cost in Lincoln, NE?",
+        "url": "care.com/cost/dog-sitters/lincoln-ne",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "Care.com marketplace cost page from sitters' listed rates",
+        "gate": "none to read; join prompts",
+        "left_to_them": "Turn hourly starting rates into per-visit and per-night prices.",
+        "how_checked": "read the page",
+        "note": "A bar chart repeats the three-row table."
+      },
+      {
+        "pos": 5,
+        "title": "How Much Do Dog Sitters Charge? We Explain the Rates",
+        "url": "rover.com/blog/dog-sitting-rates-national/",
+        "step": null,
+        "code": "unseen",
+        "side": "customer",
+        "maker": "Rover marketplace blog",
+        "gate": "unknown",
+        "left_to_them": "Everything.",
+        "how_checked": "would not load",
+        "note": "403 to both WebFetch and curl; side judged from title"
+      },
+      {
+        "pos": 6,
+        "title": "Pet Sitter Rates Calculator: Overnight, Drop-In & Walk Rates",
+        "url": "nuzzo.pet/tools/pet-sitting-pricing-calculator",
+        "step": 6,
+        "code": "complete",
+        "side": "asker",
+        "maker": "Nuzzo, pet-care business software, as lead bait",
+        "gate": "none; trial prompts",
+        "inputs": [
+          "market tier (major metro)",
+          "service: 30 or 60 min walk, drop-in, overnight, boarding (30 min walk)",
+          "duration in minutes (30)",
+          "fee per additional pet (5)"
+        ],
+        "outputs": [
+          "recommended range and single price per visit",
+          "working: service baseline, market multiplier, extra-pet fee",
+          "next steps text",
+          "links to holiday rate calculator and contract template"
+        ],
+        "left_to_them": "What the price means for their weekly income; the tool stops at a per-visit range.",
+        "how_checked": "read the HTML and script",
+        "note": "Prefilled inputs in visits and minutes, shows baseline times market multiplier and extra-pet fee, slider updates the result. Names next steps (check three local sitters and Rover rates, when and how to raise rates) and links a holiday rate calculator and a client contract template. Shows no income or cost consequences, so it clears step 6 only on next steps and a path to another tool."
+      },
+      {
+        "pos": 7,
+        "title": "I am pet sitting. How much should I charge per hour?",
+        "url": "quora.com/I-am-pet-sitting-How-much-should-I-charge-per-hour",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Quora Q and A",
+        "gate": "sign-in wall",
+        "left_to_them": "Everything past strangers' answers.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 8,
+        "title": "How Much Does House Sitting for Pets Cost in Lincoln, NE?",
+        "url": "rover.com/blog/lincoln-ne-house-sitting-price/",
+        "step": null,
+        "code": "unseen",
+        "side": "customer",
+        "maker": "Rover marketplace blog",
+        "gate": "unknown",
+        "left_to_them": "Everything.",
+        "how_checked": "would not load",
+        "note": "403 to both WebFetch and curl; side judged from title"
+      },
+      {
+        "pos": 9,
+        "title": "How much does a pet sitter cost in Lincoln, NE?",
+        "url": "care.com/cost/pet-sitters/lincoln-ne",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "Care.com marketplace cost page from sitters' listed rates",
+        "gate": "none to read; join prompts",
+        "left_to_them": "Turn hourly starting rates into per-visit and per-night prices.",
+        "how_checked": "read the page",
+        "note": "A bar chart repeats the three-row table."
+      }
+    ]
+  }
+}

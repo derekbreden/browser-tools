@@ -1,0 +1,738 @@
+{
+  "Q06": {
+    "query": "how much should i charge for wedding photography as a beginner",
+    "results": [
+      {
+        "pos": 1,
+        "title": "How much should I charge as a beginner wedding ...",
+        "url": "reddit.com/r/AskPhotography/comments/1op36fv/how_much_should_i_charge_as_a_beginner_wedding/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "sign-in wall likely",
+        "left_to_them": "Sorting strangers' opinions into a price they can defend.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "How much do you charge for your first wedding? I'm ...",
+        "url": "facebook.com/groups/beginnersphotographygroup/posts/7232533063461230/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Facebook group",
+        "gate": "sign-in",
+        "left_to_them": "Everything; replies are anecdotes from other beginners.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 3,
+        "title": "How to Price Wedding Photography",
+        "url": "bergreenphotography.com/how-to-price-wedding-photography/",
+        "step": 2,
+        "code": "numbers",
+        "side": "both",
+        "maker": "working wedding photographer's blog, promotes their YouTube series",
+        "gate": "none",
+        "left_to_them": "Turning market ranges ($300 to $10,000) and an hourly rate discussion into their own package price.",
+        "how_checked": "read the page",
+        "note": "Mixes couple-facing cost averages with pricing steps for photographers; bare domain has a certificate error, www works."
+      },
+      {
+        "pos": 4,
+        "title": "How Much Should You Charge for Wedding Photography?",
+        "url": "youtube.com/watch",
+        "step": 1,
+        "code": "advice",
+        "side": "asker",
+        "maker": "YouTube video",
+        "gate": "none",
+        "left_to_them": "Their own numbers; title promises a method, not figures.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Listed only as youtube.com/watch; scored from title."
+      },
+      {
+        "pos": 5,
+        "title": "How much should I charge my clients as a novice wedding ...",
+        "url": "quora.com/How-much-should-I-charge-my-clients-as-a-novice-wedding-photographer",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Quora Q&A",
+        "gate": "sign-in wall",
+        "left_to_them": "Deciding which answer to trust.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 6,
+        "title": "How to Price Your Photography as a Beginner",
+        "url": "fdphotostudio.com/how-to-price-your-photography-as-a-beginner/",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "LA and NY studio rental company, article promotes hourly studio rental",
+        "gate": "none",
+        "left_to_them": "Gathering their own yearly costs and session count to run the written break-even formula by hand.",
+        "how_checked": "read the page",
+        "note": "Gives beginner wedding range $300 to $1,000 full day and a costs plus income divided by sessions formula."
+      },
+      {
+        "pos": 7,
+        "title": "The Average Wedding Photographer Cost, Explained",
+        "url": "theknot.com/content/average-cost-wedding-photographer",
+        "step": null,
+        "code": "unseen",
+        "side": "customer",
+        "maker": "wedding planning marketplace",
+        "gate": "bot block",
+        "left_to_them": "Unknown; title is written for couples paying.",
+        "how_checked": "would not load",
+        "note": "HTTP 403 to curl and WebFetch; side judged from title only."
+      },
+      {
+        "pos": 8,
+        "title": "Assignment Photography Pricing Guide for Beginners",
+        "url": "cradocfotosoftware.com/assignment-photography-pricing-guide-for-beginners/",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "photo pricing software company marketing fotoQuote ($4.99/month)",
+        "gate": "none",
+        "left_to_them": "Choosing a spot inside wide hourly and package ranges ($50 to $250 an hour, $1,000 to $5,000 a wedding).",
+        "how_checked": "read the page"
+      },
+      {
+        "pos": 9,
+        "title": "How do I charge for my first wedding? - Annabel Williams",
+        "url": "annabelwilliams.com/photography-training/archive/i-charge-first-wedding",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "portrait photographer and trainer's advice column",
+        "gate": "none",
+        "left_to_them": "Whether a figure suggested for one reader's $700 to $1,000 budget fits their own wedding.",
+        "how_checked": "read the page",
+        "note": "Q&A letter; suggests $750 for a first wedding with no album. Close to advice."
+      }
+    ]
+  },
+  "Q07": {
+    "query": "how much should i charge for website design as a beginner",
+    "results": [
+      {
+        "pos": 1,
+        "title": "How to know how much to charge for a website? : r/webdev",
+        "url": "reddit.com/r/webdev/comments/vwpphp/how_to_know_how_much_to_charge_for_a_website/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "none",
+        "left_to_them": "Sorting conflicting replies into a price.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "How Much Should I Charge for a Website Design? (Free ...",
+        "url": "selfmadewebdesigner.com/how-much-should-i-charge-for-a-website-design/",
+        "step": 4,
+        "code": "form",
+        "side": "asker",
+        "maker": "web design course creator's blog, ads and email list",
+        "gate": "wall of text before the tool",
+        "inputs": [
+          "monthly overhead (band)",
+          "projects per month (1 to 4+)",
+          "market rate for your service (band)",
+          "demand level",
+          "project complexity"
+        ],
+        "outputs": [
+          "one price band, e.g. $2,000 to $3,000"
+        ],
+        "left_to_them": "Trusting a bracketed range with no breakdown; the market rate box asks them to already know the answer.",
+        "how_checked": "read the HTML and script",
+        "note": "Five dropdowns, button to calculate; result is a band such as $1,000 to $2,000; no working shown, no live update."
+      },
+      {
+        "pos": 3,
+        "title": "How Much Should I Charge for a Website (Complete Pricing ...",
+        "url": "youtube.com/watch",
+        "step": 1,
+        "code": "advice",
+        "side": "asker",
+        "maker": "YouTube video",
+        "gate": "none",
+        "left_to_them": "Their own numbers.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Listed only as youtube.com/watch; scored from title."
+      },
+      {
+        "pos": 4,
+        "title": "How Much to Charge for a Website",
+        "url": "wix.com/studio/blog/how-much-to-charge-for-a-website",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "website builder's marketing blog for Wix Studio",
+        "gate": "none",
+        "left_to_them": "Running the written cost-of-living to hourly rate formula with their own figures and estimating hours.",
+        "how_checked": "read the page",
+        "note": "Worked example reaches $62.50 an hour; $500 templated versus $10,000 multi-page example."
+      },
+      {
+        "pos": 5,
+        "title": "How much can I charge as a Squarespace Website ...",
+        "url": "paigebrunton.com/blog/how-much-charge-web-designer",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "Squarespace design course seller's blog",
+        "gate": "none",
+        "left_to_them": "Whether a US $4,000 average for a newer designer's 5-page site fits their skill and market.",
+        "how_checked": "read the page",
+        "note": "Mostly mindset and student success stories."
+      },
+      {
+        "pos": 6,
+        "title": "How Much to Charge for a Website? 2026 Pricing Guide",
+        "url": "we.inc/blog/how-much-to-charge-for-a-website",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "AI website builder's marketing blog",
+        "gate": "none",
+        "left_to_them": "Estimating hours and running the hourly rate times hours times 1.2 formula by hand.",
+        "how_checked": "read the page",
+        "note": "Price table by site type and level, worked formula; links out to a separate freelance rate calculator."
+      },
+      {
+        "pos": 7,
+        "title": "How Much to Charge for a Website: 2026 Pricing Guide",
+        "url": "websiteprofitcourse.com/how-much-should-i-charge-for-website/",
+        "step": 4,
+        "code": "form",
+        "side": "both",
+        "maker": "web design course creator's blog with affiliate links",
+        "gate": "heavy affiliate callouts",
+        "inputs": [
+          "number of pages",
+          "template or custom layout",
+          "logo design yes/no",
+          "copywriting yes/no",
+          "SEO yes/no",
+          "e-commerce yes/no",
+          "expert management yes/no"
+        ],
+        "outputs": [
+          "setup cost",
+          "recurring cost per month"
+        ],
+        "left_to_them": "Turning a client-side setup and monthly estimate into their own rate; the tool shows no hours or rate behind its figure.",
+        "how_checked": "read the HTML and script",
+        "note": "Article is for the designer (numbers, hourly times hours formula), but the embedded calculator prices a site by features like a client quote. Live update and defaults, but only two bare totals, so it fails the working-shown test."
+      },
+      {
+        "pos": 8,
+        "title": "I have my first client who want me to create a website. How ...",
+        "url": "quora.com/I-have-my-first-client-who-want-me-to-create-a-website-How-much-do-I-should-charge-him-for-this-simp",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Quora Q&A",
+        "gate": "sign-in wall",
+        "left_to_them": "Deciding which answer to trust.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 9,
+        "title": "How Much Should I Charge for Web Design?",
+        "url": "websnoogie.com/web-design-tips/how-much-should-i-charge-for-web-design/",
+        "step": 2,
+        "code": "numbers",
+        "side": "both",
+        "maker": "Omaha web design firm selling its own $300 sites and a reseller program",
+        "gate": "checkout form on page",
+        "left_to_them": "Judging whether this firm's own $300 price is a fair benchmark for them.",
+        "how_checked": "read the page",
+        "note": "The form on the page is a checkout for buying the firm's services, not a pricing tool."
+      }
+    ]
+  },
+  "Q08": {
+    "query": "how much should i charge for a loaf of sourdough",
+    "results": [
+      {
+        "pos": 1,
+        "title": "How much would you charge for your bread? : r/Sourdough",
+        "url": "reddit.com/r/Sourdough/comments/divqx5/how_much_would_you_charge_for_your_bread/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "none",
+        "left_to_them": "Everything past other bakers' anecdotes.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "What is a fair price for a plain loaf of sourdough bread?",
+        "url": "facebook.com/groups/CottageFoodBusiness/posts/1729355537675158/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Facebook group",
+        "gate": "sign-in",
+        "left_to_them": "Everything past other bakers' anecdotes.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 3,
+        "title": "How to Price Sourdough Bread: Why Most Bakers ...",
+        "url": "bakeprofit.com/blog/pricing/how-to-price-sourdough",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "bakery software company's marketing blog",
+        "gate": "none",
+        "left_to_them": "Applying the cost times multiplier formula by hand, unless they follow the link to the calculator.",
+        "how_checked": "read the page",
+        "note": "Links to the BakeProfit calculator at result 8."
+      },
+      {
+        "pos": 4,
+        "title": "How Much to Sell Sourdough For: 2026 Prices From 72 Bakers",
+        "url": "findhomegrown.com/blog/how-much-to-sell-sourdough-for",
+        "step": 3,
+        "code": "picture",
+        "side": "asker",
+        "maker": "local food marketplace, uses its own vendor listings",
+        "gate": "none",
+        "left_to_them": "Checking the market price against their own costs, which the page does not compute.",
+        "how_checked": "read the HTML and script",
+        "note": "Bar chart of 72 vendors by price band plus fee table; same for every reader. The prose also states $10 to $14."
+      },
+      {
+        "pos": 5,
+        "title": "How I Price My Sourdough Loaf",
+        "url": "youtube.com/shorts/nwBNsJUSzzI",
+        "step": 1,
+        "code": "advice",
+        "side": "asker",
+        "maker": "YouTube Short",
+        "gate": "none",
+        "left_to_them": "Their own numbers.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 6,
+        "title": "I built a free sourdough pricing calculator after years ...",
+        "url": "thefreshloaf.com/node/79500/i-built-free-sourdough-pricing-calculator-after-years-guessing-what-charge",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "baking forum; post by a hobbyist engineer announcing a tool on another site",
+        "gate": "none",
+        "left_to_them": "Following the link off-page and judging the tool; replies only discuss it.",
+        "how_checked": "read the page",
+        "note": "Forum thread, so scored as thread; the linked sourdoughpricer.com is not on the results page."
+      },
+      {
+        "pos": 7,
+        "title": "How Much Does Sourdough Cost? $3 to $5 a Loaf (2026)",
+        "url": "brevl.co/blog/how-much-does-sourdough-cost/",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "bakery order software marketing blog ($20/month)",
+        "gate": "none",
+        "left_to_them": "Totaling ingredients, labor and overhead and choosing a margin by hand.",
+        "how_checked": "read the page",
+        "note": "Worked example: $8.90 cost, sell at $14."
+      },
+      {
+        "pos": 8,
+        "title": "Sourdough Bread Pricing Calculator",
+        "url": "bakeprofit.com/tools/sourdough-bread-pricing-calculator",
+        "step": 5,
+        "code": "considered",
+        "side": "asker",
+        "maker": "bakery software company's free tool leading to its app",
+        "gate": "app sign-up pitch beside result",
+        "inputs": [
+          "loaves in batch",
+          "ingredient cost for batch",
+          "hours of work",
+          "hourly wage",
+          "overhead %",
+          "complexity multiplier slider",
+          "profit markup slider"
+        ],
+        "outputs": [
+          "price per loaf",
+          "order total",
+          "ingredient, labor, overhead, complexity lines",
+          "total cost",
+          "gross profit",
+          "margin %",
+          "effective hourly",
+          "market rate bands"
+        ],
+        "left_to_them": "Deciding the markup and checking it against the local market; nothing says how many loaves a week this pays for.",
+        "how_checked": "read the HTML and script",
+        "note": "Live inputs with defaults and full breakdown. Shows effective hourly pay (one complete test); the only further path is a sign-up for the company's app, and Share/Print is not a quote. Default labor of 0.12 hours conflicts with the page's own 2 to 4 hours."
+      },
+      {
+        "pos": 9,
+        "title": "How to Price Sourdough Bread: A Home Baker's Guide",
+        "url": "certifiedsourdough.com/blog/how-to-price-sourdough-bread",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "online baking course seller",
+        "gate": "none",
+        "left_to_them": "Running the cost times markup formula with their own figures.",
+        "how_checked": "read the page",
+        "note": "Raw HTML is an app shell; read via WebFetch. Gives $8 to $14 market and $16 to $24 online."
+      }
+    ]
+  },
+  "Q09": {
+    "query": "how much should i charge for 3d prints",
+    "results": [
+      {
+        "pos": 1,
+        "title": "3D Printing Price Calculator - Prusa Blog",
+        "url": "blog.prusa3d.com/3d-printing-price-calculator_38905/",
+        "step": 5,
+        "code": "considered",
+        "side": "asker",
+        "maker": "printer maker's free tool, marketing its printers and slicer",
+        "gate": "none",
+        "inputs": [
+          "gcode file or print time and filament grams",
+          "copies",
+          "filament type, spool price, spool weight",
+          "failure markup %",
+          "printer watts and kWh price",
+          "prep and post-processing minutes and hourly rate",
+          "printer cost, payback years, daily hours, repair %",
+          "other cost lines",
+          "VAT %"
+        ],
+        "outputs": [
+          "filament cost",
+          "electricity cost",
+          "labor cost",
+          "machine and upkeep cost",
+          "other costs",
+          "final price",
+          "shareable link and print summary"
+        ],
+        "left_to_them": "Choosing a profit on top, since markup here only covers failed prints, and judging the price against buyers.",
+        "how_checked": "read the HTML and script",
+        "note": "Loads a gcode file or takes print time and grams; most fields prefilled; costs shown per section; share link and printable summary (one complete test)."
+      },
+      {
+        "pos": 2,
+        "title": "Pricing your prints? : r/3Dprinting",
+        "url": "reddit.com/r/3Dprinting/comments/6heiea/pricing_your_prints/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "none",
+        "left_to_them": "Everything past others' rules of thumb.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 3,
+        "title": "How Much Should You Charge for 3D Printed Products ...",
+        "url": "youtube.com/watch",
+        "step": 1,
+        "code": "advice",
+        "side": "asker",
+        "maker": "YouTube video",
+        "gate": "none",
+        "left_to_them": "Their own numbers.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Listed only as youtube.com/watch; scored from title."
+      },
+      {
+        "pos": 4,
+        "title": "Free 3D Print Cost & Price Calculator",
+        "url": "3dprintforce.com/3d-printing-calculator",
+        "step": 5,
+        "code": "considered",
+        "side": "asker",
+        "maker": "3D print seller software company's free tool",
+        "gate": "sign-up to save; per-marketplace prices locked",
+        "inputs": [
+          "print hours and minutes",
+          "models per plate",
+          "printer profile and electricity per hour",
+          "filament type, grams, $ per kg",
+          "labor minutes and rate",
+          "packaging",
+          "shipping",
+          "marketplace fee %",
+          "desired margin %"
+        ],
+        "outputs": [
+          "recommended sale price",
+          "total cost of goods",
+          "fees",
+          "profit",
+          "margin %",
+          "cost split by filament, printer, labor, supplies"
+        ],
+        "left_to_them": "Whether the price sells, and what to do across many models without paying for the Starter plan.",
+        "how_checked": "read the HTML and script",
+        "note": "Live as you type, filled defaults, cost lines and a worked example. Shows profit after marketplace fees (one complete test); saving, marketplace pricing and catalog need an account."
+      },
+      {
+        "pos": 5,
+        "title": "3D Print Cost Calculator",
+        "url": "printpal.io/tools/3d-print-cost-calculator",
+        "step": 4,
+        "code": "form",
+        "side": "asker",
+        "maker": "AI 3D model generator's free tool",
+        "gate": "none",
+        "inputs": [
+          "spool price and weight",
+          "print grams",
+          "print hours",
+          "printer watts",
+          "kWh price",
+          "printer cost and lifespan",
+          "failure rate %"
+        ],
+        "outputs": [
+          "cost per print",
+          "material, electricity, wear and failure lines"
+        ],
+        "left_to_them": "Adding labor and profit and turning a material and power cost into a price; the tool never gives a price.",
+        "how_checked": "read the HTML and script",
+        "note": "Meets the input, default and breakdown tests but computes cost only, with no labor or profit, so it does not answer what to charge."
+      },
+      {
+        "pos": 6,
+        "title": "Profitable 3D Printing: How to Price for Success",
+        "url": "3dmakerengineering.com/blogs/3d-printing/how-to-price-3d-prints",
+        "step": 5,
+        "code": "considered",
+        "side": "asker",
+        "maker": "3D printing parts shop's blog with its own embedded calculator",
+        "gate": "none",
+        "inputs": [
+          "job name and quantity",
+          "labor $/hr, printer $/hr, electricity $/kWh",
+          "design, slicing, print and post-processing hours",
+          "filament type, additive, $ per kg",
+          "filament used in meters or grams",
+          "misc per piece",
+          "markup slider"
+        ],
+        "outputs": [
+          "setup, post-processing, materials, electricity, printing lines",
+          "total job price",
+          "per-piece price",
+          "printable PDF"
+        ],
+        "left_to_them": "Whether the per-piece price is right for their buyers; no profit, hourly or volume view.",
+        "how_checked": "read the HTML and script",
+        "note": "Article plus live CalcPro calculator with defaults and a breakdown. Its print or save as PDF with job name works as a quote (one complete test)."
+      },
+      {
+        "pos": 7,
+        "title": "3D Printing Cost Calculator | 3DPCC",
+        "url": "3dprintingcostcalculator.com/",
+        "step": 5,
+        "code": "considered",
+        "side": "asker",
+        "maker": "3D print shop management software company's free tool",
+        "gate": "sign-up for saved quotes and PDFs",
+        "inputs": [
+          "FDM or resin",
+          "material and cost per kg",
+          "grams",
+          "print hours and minutes",
+          "labor minutes",
+          "hardware cost",
+          "packaging cost",
+          "VAT %",
+          "advanced: printer cost, lifespan, power, electricity"
+        ],
+        "outputs": [
+          "price at 25, 40, 60, 80% and custom margin, with VAT",
+          "material, hardware, packaging, labor and machine lines",
+          "total landed cost"
+        ],
+        "left_to_them": "Picking a margin tier and doing anything past one quote without an account.",
+        "how_checked": "read the HTML and script",
+        "note": "Weight and print time start blank; other defaults and full formulas shown; four margin tiers side by side. Saving a quote and the business tools need an account."
+      }
+    ]
+  },
+  "Q10": {
+    "query": "how much should i charge for mowing lawns",
+    "results": [
+      {
+        "pos": 1,
+        "title": "How much should I charge per hour for lawn mowing?",
+        "url": "reddit.com/r/lawncare/comments/1373237/how_much_should_i_charge_per_hour_for_lawn_mowing/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Reddit forum",
+        "gate": "none",
+        "left_to_them": "Everything past others' hourly figures.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 2,
+        "title": "Lawn Mowing Price Guide [2026 Data]",
+        "url": "angi.com/articles/how-much-charge-lawn-mowing.htm",
+        "step": null,
+        "code": "unseen",
+        "side": "asker",
+        "maker": "home services marketplace",
+        "gate": "bot block",
+        "left_to_them": "Unknown.",
+        "how_checked": "would not load",
+        "note": "HTTP 403 to curl and WebFetch; side judged from the URL wording only."
+      },
+      {
+        "pos": 3,
+        "title": "How much to charge for lawn mowing services?",
+        "url": "facebook.com/groups/lawnmowing101/posts/4373189429590165/",
+        "step": 0,
+        "code": "thread",
+        "side": "asker",
+        "maker": "Facebook group",
+        "gate": "sign-in",
+        "left_to_them": "Everything past others' anecdotes.",
+        "how_checked": "not opened, scored by kind"
+      },
+      {
+        "pos": 4,
+        "title": "How Much to Charge for Lawn Mowing: 2026 Rates and ...",
+        "url": "skillmammoth.com/blog/how-much-to-charge-for-lawn-mowing",
+        "step": 6,
+        "code": "complete",
+        "side": "asker",
+        "maker": "marketing firm's blog leading to a free website audit",
+        "gate": "none",
+        "inputs": [
+          "hours on site",
+          "loaded crew cost per hour",
+          "equipment and fuel per cut",
+          "overhead %",
+          "profit %",
+          "presets for three yard sizes",
+          "break-even: fixed costs a month, owner pay, average cut, gross margin %, work days"
+        ],
+        "outputs": [
+          "price to quote",
+          "direct cost",
+          "net profit",
+          "quote under markup and what it keeps",
+          "lawns a week and a day to break even"
+        ],
+        "left_to_them": "Timing their own lawns and entering real costs; nothing to send a customer, and the two calculators are not linked.",
+        "how_checked": "read the HTML and script",
+        "note": "Considered job pricer (defaults sourced and explained, direct cost, quote and net profit, wrong-markup comparison) plus a break-even calculator for lawns a week that cover costs and owner pay (consequences), named next steps (time ten stops, set a minimum, raise prices in February) and links to a website audit tool. No quote or price list to take away."
+      },
+      {
+        "pos": 5,
+        "title": "Cost to Mow Lawn - 2026 Cost Calculator (Customizable)",
+        "url": "homewyse.com/services/cost_to_mow_lawn.html",
+        "step": 4,
+        "code": "form",
+        "side": "customer",
+        "maker": "homeowner cost estimate site paid by ads",
+        "gate": "consent banner, ads",
+        "inputs": [
+          "zip code",
+          "square feet"
+        ],
+        "outputs": [
+          "low and high labor cost",
+          "unused minimum labor",
+          "total and cost per square foot"
+        ],
+        "left_to_them": "Turning a homeowner cost range into their own price; it knows nothing of their speed, crew or costs.",
+        "how_checked": "read the HTML and script",
+        "note": "Generic unit-cost template shared across services; shows low and high line items after pressing Update. Written for the customer, so not scored as considered."
+      },
+      {
+        "pos": 6,
+        "title": "Lawn Mowing Prices (2026) & How Much to Charge to Mow",
+        "url": "serviceproshub.com/lawn-care-prices/",
+        "step": 2,
+        "code": "numbers",
+        "side": "both",
+        "maker": "service business resource site",
+        "gate": "none",
+        "left_to_them": "Running the written cost-per-hour and margin formula by hand.",
+        "how_checked": "read the page",
+        "note": "Price table by lot size plus a worked quarter-acre example at $47."
+      },
+      {
+        "pos": 7,
+        "title": "How Much Does Lawn Mowing Cost in 2026?",
+        "url": "lawnstarter.com/blog/cost/lawn-mowing-price/",
+        "step": 2,
+        "code": "numbers",
+        "side": "customer",
+        "maker": "lawn care booking marketplace",
+        "gate": "email signup box",
+        "left_to_them": "Translating homeowner prices into their own costs and price.",
+        "how_checked": "read the page"
+      },
+      {
+        "pos": 8,
+        "title": "How Much To Charge for Mowing? | Pricing Cheat Sheet",
+        "url": "youtube.com/watch",
+        "step": 2,
+        "code": "numbers",
+        "side": "asker",
+        "maker": "YouTube video",
+        "gate": "none",
+        "left_to_them": "Finding their place in the figures and doing the arithmetic.",
+        "how_checked": "not opened, scored by kind",
+        "note": "Listed only as youtube.com/watch; scored from title, which promises a cheat sheet."
+      },
+      {
+        "pos": 9,
+        "title": "Lawn Mowing Price Calculator",
+        "url": "lawnly.com/tools/mowing-price-calculator",
+        "step": 6,
+        "code": "complete",
+        "side": "asker",
+        "maker": "lawn care business software company's free tool",
+        "gate": "none",
+        "inputs": [
+          "lawn size sq ft",
+          "crew speed sq ft per minute",
+          "trim, edge and blow minutes",
+          "drive minutes",
+          "target per crew hour",
+          "overhead %",
+          "frequency"
+        ],
+        "outputs": [
+          "price per visit",
+          "average per month",
+          "time per visit",
+          "earned per crew hour"
+        ],
+        "left_to_them": "Checking the price against local customers and timing their own crew; quotes from it need the paid app.",
+        "how_checked": "read the HTML and script",
+        "note": "Live, prefilled, in sq ft and sq ft per minute, with the method written out. Shows per-month total and what each crew hour brings in (consequences) and links to its bid estimator and crew capacity calculator (path to next tool). Names timing a known lawn as the first step."
+      }
+    ]
+  }
+}

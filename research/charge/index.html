@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asking Google what to charge</title>
+<meta name="claude:search" content="A study of what a person gets when they ask Google how much they should charge for their work. It places every first-page result for 25 real searches on a seven-step pole, from strangers' replies up to a complete calculator, and shows who is asking, the best tools that already exist and what none of them do. A competitive review, a search results audit, a pricing calculator landscape.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: one tall pole first, each step a row with a bar of real results; then the 25
+     searches as strips of squares; then the askers, the best existing tools, the breadth. */
+  --paper: #F2F4F6;
+  --card: #FFFFFF;
+  --ink: #15202A;
+  --ink-2: #465662;
+  --ink-3: #6F7E8B;
+  --line: #D7DEE4;
+  --accent: #2545D3;
+  --accent-soft: #E3E8FC;
+  --s0: #B4BEC6;
+  --s1: #8D9AA6;
+  --s2: #667682;
+  --s3: #9A6FD0;
+  --s4: #CC8A1C;
+  --s5: #1E9A80;
+  --s6: #2545D3;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10161B; --card: #182028; --ink: #E7ECF0; --ink-2: #A8B5C0; --ink-3: #8593A0; --line: #2B3741;
+    --accent: #8CA3FF; --accent-soft: #1D2850;
+    --s0: #4A5661; --s1: #66737F; --s2: #8795A1; --s3: #B893EA; --s4: #E2A24D; --s5: #4FC4A8; --s6: #8CA3FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10161B; --card: #182028; --ink: #E7ECF0; --ink-2: #A8B5C0; --ink-3: #8593A0; --line: #2B3741;
+  --accent: #8CA3FF; --accent-soft: #1D2850;
+  --s0: #4A5661; --s1: #66737F; --s2: #8795A1; --s3: #B893EA; --s4: #E2A24D; --s5: #4FC4A8; --s6: #8CA3FF;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 72px; display: flex; flex-direction: column; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-weight: 700; font-size: clamp(32px, 5vw, 52px); line-height: 1.04; letter-spacing: -0.02em; }
+h2 { font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+h3 { font-weight: 500; font-size: 18px; line-height: 1.25; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.sub { color: var(--ink-2); max-width: 68ch; }
+.top { display: flex; flex-direction: column; gap: 14px; }
+.dateline { color: var(--ink-3); font-size: 14px; }
+.lead { max-width: 64ch; font-size: 19px; color: var(--ink-2); }
+.lead strong { color: var(--ink); font-weight: 600; }
+
+.pole { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.step { display: grid; grid-template-columns: 250px minmax(0, 1fr) 250px; gap: 8px 20px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; }
+.step .who { color: var(--ink-3); font-size: 13px; }
+.step .name { display: flex; gap: 10px; align-items: baseline; }
+.step .n { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--ink-3); width: 18px; }
+.step .left { color: var(--ink-2); font-size: 14px; }
+.meter { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.meter .bar { display: flex; height: 22px; border-radius: 4px; overflow: hidden; min-width: 2px; }
+.meter .count { font-family: var(--display); font-weight: 700; font-size: 18px; }
+.meter .of { color: var(--ink-3); font-size: 13px; }
+.hatch { background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--card) 3px 5px); }
+.rule { display: flex; gap: 12px; align-items: center; padding: 8px 18px; border-top: 1px solid var(--line); background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 500; }
+.google { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 8px 20px; padding: 10px 18px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--ink-2); }
+.google strong { color: var(--ink); font-weight: 600; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ink-3); font-size: 13px; }
+.key span { display: inline-flex; gap: 6px; align-items: center; }
+.sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; background: var(--s2); }
+
+.grid2 { display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 8px; }
+.grid2 .ax { color: var(--ink-3); font-size: 13px; font-weight: 600; padding: 6px 4px; align-self: end; }
+.grid2 .ay { color: var(--ink-3); font-size: 13px; font-weight: 600; padding: 12px 4px; }
+.cell { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; min-height: 96px; }
+.cell b { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink); line-height: 1.15; }
+.cell.none { background: transparent; border-style: dashed; color: var(--ink-3); }
+.cell.empty { background: var(--accent-soft); border: 2px dashed var(--accent); color: var(--accent); }
+.cell.empty b { color: var(--accent); }
+@media (max-width: 860px) {
+  .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .grid2 .ax { display: none; }
+}
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fact b { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.1; }
+.fact span { color: var(--ink-2); font-size: 14px; }
+
+.rows { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.row > button { display: grid; grid-template-columns: 240px minmax(0, 1fr) 200px; gap: 6px 16px; align-items: center; width: 100%; text-align: left; padding: 11px 16px; background: transparent; border: 0; border-top: 1px solid var(--line); }
+.row:first-child > button { border-top: 0; }
+.row > button:hover .what { text-decoration: underline; text-underline-offset: 3px; }
+.row .what { font-family: var(--display); font-weight: 500; font-size: 17px; }
+.row .best { font-size: 13px; color: var(--ink-2); text-align: right; }
+.strip { display: flex; gap: 4px; flex-wrap: wrap; }
+.sq { width: 18px; height: 18px; border-radius: 3px; display: inline-block; }
+.sq.unseen { background: transparent; border: 1px dashed var(--ink-3); }
+.detail { padding: 6px 16px 16px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); }
+.ai { color: var(--ink-2); font-size: 14px; }
+.res { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 10px; font-size: 14px; }
+.res .sq { margin-top: 3px; }
+.res .t a { color: var(--ink); font-weight: 500; }
+.res .m { color: var(--ink-3); font-size: 13px; grid-column: 2; }
+.res .l { color: var(--ink-2); grid-column: 2; }
+
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.chart { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.chart h3 { font-size: 16px; }
+.hb { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 2px 10px; font-size: 14px; align-items: center; }
+.hb .t { grid-column: 1 / -1; display: flex; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.hb .t span { display: block; background: var(--s6); }
+.hb .p { text-align: right; color: var(--ink-2); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.card .k { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.card p { color: var(--ink-2); font-size: 15px; }
+.card ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.tool { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 10px; }
+.tool .sq { margin-top: 5px; }
+.tool .m { color: var(--ink-3); font-size: 13px; grid-column: 2; }
+.tool .l { color: var(--ink-2); font-size: 14px; grid-column: 2; }
+.kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.kinds span { font-size: 13px; padding: 2px 9px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+.more { align-self: flex-start; padding: 8px 14px; background: var(--card); border: 1px solid var(--ink-3); border-radius: 8px; font-weight: 500; }
+.method { border-top: 1px solid var(--line); padding-top: 24px; color: var(--ink-2); font-size: 15px; }
+.method p { max-width: 72ch; }
+
+@media (max-width: 860px) {
+  .step { grid-template-columns: minmax(0, 1fr); }
+  .google { grid-template-columns: minmax(0, 1fr); }
+  .row > button { grid-template-columns: minmax(0, 1fr); }
+  .row .best { text-align: left; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <p class="dateline" id="dateline"></p>
+    <h1>Asking Google what to charge</h1>
+    <p class="lead" id="lead"></p>
+  </header>
+
+  <section aria-labelledby="pole-h">
+    <h2 id="pole-h">The pole</h2>
+    <p class="sub">Each step up means another kind of maker gave the question their attention, and the person is left with less to work out alone. Every first-page result was opened and placed on one step.</p>
+    <div class="pole" id="pole"></div>
+    <div class="key" id="key"></div>
+  </section>
+
+  <section aria-labelledby="know-h">
+    <h2 id="know-h">The pole has a second direction</h2>
+    <p class="sub">Up the pole is how much was built. Across is how much the thing knows about the person asking. What exists is strong in one direction or the other, and the corner where both meet is empty.</p>
+    <div class="grid2" id="grid2"></div>
+  </section>
+
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">What the first page does</h2>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section aria-labelledby="rows-h">
+    <h2 id="rows-h">Search by search</h2>
+    <p class="sub">One square per result, in page order. The worst served are first. Open a row to see each result, who made it, what stands in the way and what it leaves the person to work out.</p>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section aria-labelledby="askers-h" id="askers-sec">
+    <h2 id="askers-h">Who is asking</h2>
+    <p class="sub" id="askers-sub"></p>
+    <div class="charts" id="charts"></div>
+    <div class="cards" id="groups"></div>
+  </section>
+
+  <section aria-labelledby="take-h" id="take-sec">
+    <h2 id="take-h">What the top of the pole would take here</h2>
+    <p class="sub">Read off the askers and off what the best tools still leave undone.</p>
+    <div class="cards" id="take"></div>
+  </section>
+
+  <section aria-labelledby="best-h">
+    <h2 id="best-h">The best that already exists</h2>
+    <p class="sub" id="best-sub"></p>
+    <div class="cards" id="best"></div>
+    <h3>What none of them do</h3>
+    <div class="cards" id="missing"></div>
+  </section>
+
+  <section aria-labelledby="kinds-h">
+    <h2 id="kinds-h">How wide the question is</h2>
+    <p class="sub" id="kinds-sub"></p>
+    <div class="kinds" id="kinds"></div>
+    <button class="more" id="kinds-more" type="button">Show all of them</button>
+  </section>
+
+  <footer class="method">
+    <section>
+      <h3>Where this comes from</h3>
+      <p id="m1"></p>
+      <p>Results were opened and scored by Claude readers using the written scale in pole.md. They read each page and, for a tool, its form fields and script. They did not operate the tools, so a step of 5 or 6 means the page's own code shows those features. Six of the highest were then opened by hand and were consistent with their scores. Threads and videos behind a sign-in were scored by kind without being opened.</p>
+      <p>The askers are people who posted on Reddit in the last eighteen months with "charge" in the title, in communities for each kind of work, fetched from a public archive. They are people willing to ask strangers, which is not everyone who searches. Google's suggestions carry no counts, so nothing here says how often each search is made.</p>
+    </section>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.CHARGE;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = n => n.toLocaleString("en-US");
+const pct = (n, t) => t ? Math.round(100 * n / t) + "%" : "0%";
+const href = u => /^https?:/.test(u) ? u : "https://" + u;
+
+const STEPS = [
+  { n: 6, name: "A calculator that thinks ahead", who: "A team that stayed with the problem", left: "Acts." },
+  { n: 5, name: "A considered calculator", who: "A designer and an engineer who understand the work", left: "Decides, with the tradeoffs in front of them." },
+  { n: 4, name: "A form and a number", who: "An engineer, briefly", left: "Trusts a number they cannot inspect, then works out what to do with it." },
+  { n: 3, name: "A picture", who: "A designer", left: "Reads themselves into someone else's picture." },
+  { n: 2, name: "Advice with real numbers", who: "A writer who gathered numbers", left: "Finds their place in a range and does the arithmetic." },
+  { n: 1, name: "Advice", who: "A writer", left: "Turns general advice into their own numbers." },
+  { n: 0, name: "Strangers' replies", who: "Nobody", left: "Reads many opinions, decides whom to believe, does all the thinking." }
+];
+const STEP = Object.fromEntries(STEPS.map(s => [s.n, s]));
+const all = D.searches.flatMap(s => s.results);
+const scored = all.filter(r => r.step !== null && r.step !== undefined);
+const what = q => q.replace("how much should i charge for ", "");
+const bestFor = s => Math.max(-1, ...s.results.filter(r => r.step != null && r.side !== "customer").map(r => r.step));
+
+function sq(r) {
+  if (r.step == null) return `<span class="sq unseen" title="Would not load"></span>`;
+  return `<span class="sq ${r.side === "customer" ? "hatch" : ""}" style="background-color:var(--s${r.step})" title="${esc(STEP[r.step].name)}${r.side === "customer" ? ", written for the customer" : ""}"></span>`;
+}
+
+function renderTop() {
+  const words = scored.filter(r => r.step <= 2).length;
+  const good = D.searches.filter(s => bestFor(s) >= 5).length;
+  $("dateline").textContent = `${D.searches.length} real searches, the first page of Google, ${D.meta.place}, ${D.meta.date}`;
+  $("lead").innerHTML = `Google's own written answer tops <strong>all ${D.searches.length} pages</strong>. Of the ${num(scored.length)} results under it, <strong>${pct(words, scored.length)}</strong> are threads, advice or price tables. ` +
+    `In <strong>${good} of ${D.searches.length}</strong> searches the person finds something well considered that is meant for them.`;
+}
+
+function renderPole() {
+  const max = Math.max(...STEPS.map(s => scored.filter(r => r.step === s.n).length));
+  let html = "";
+  for (const s of STEPS) {
+    const here = scored.filter(r => r.step === s.n);
+    const cust = here.filter(r => r.side === "customer").length;
+    const mine = here.length - cust;
+    html += `<div class="step">
+      <div><div class="name"><span class="n num">${s.n}</span><h3>${esc(s.name)}</h3></div><div class="who">${esc(s.who)}</div></div>
+      <div class="meter"><div class="bar" style="width:${Math.max(1, 78 * here.length / max)}%">
+        <span style="flex:${mine};background:var(--s${s.n})"></span>${cust ? `<span class="hatch" style="flex:${cust};background-color:var(--s${s.n})"></span>` : ""}</div>
+        <span class="count num">${here.length}</span><span class="of num">${pct(here.length, scored.length)}</span></div>
+      <div class="left">${esc(s.left)}</div></div>`;
+    if (s.n === 3) html += `<div class="rule">Above this line a designer or an engineer got involved. Below it, the answer is words.</div>`;
+    if (s.n === 2) html += `<div class="google"><div><strong>Google's own answer sits here</strong></div><div>On all ${D.searches.length} pages: a written price range first. It named ${esc(D.meta.place.split(",")[0])} on ${D.searches.filter(x => x.ai.lincoln).length}, asked the person to describe their situation on ${D.searches.filter(x => x.ai.asks).length}, pointed to someone else's calculator on at least ${D.searches.filter(x => x.ai.calc).length}, and offered nothing to move or fill in on any.</div></div>`;
+  }
+  $("pole").innerHTML = html;
+  $("key").innerHTML = `<span><i class="sw"></i>Written for the person doing the work</span><span><i class="sw hatch"></i>Written for the customer who pays</span><span>${all.length - scored.length} results would not load and are left out</span>`;
+}
+
+function renderGrid() {
+  const n = D.searches.length;
+  const words = scored.filter(r => r.step <= 3).length;
+  const forms = scored.filter(r => r.step === 4).length;
+  const built = scored.filter(r => r.step >= 5).length;
+  const cell = (cls, big, text) => `<div class="cell ${cls}">${big ? `<b class="num">${esc(big)}</b>` : ""}<span>${text}</span></div>`;
+  $("grid2").innerHTML =
+    `<div></div><div class="ax">Knows nothing about them</div><div class="ax">Knows the numbers they type in</div><div class="ax">Knows their situation in their own words</div>` +
+    `<div class="ay">A considered or complete calculator</div>` +
+    cell("none", "", "Nothing here. A calculator has to be given something.") +
+    cell("", `${built} results`, `The best of them: an egg seller's calculator that shows nearby sellers' prices, an illustrator's that separates the making fee from the licence. Each starts from costs and hours the person types in.`) +
+    cell("empty", "Nobody", "Built like the best calculators, and starting from the job the way the asker describes it.") +
+    `<div class="ay">A form and a number</div>` +
+    cell("none", "", "Nothing here.") +
+    cell("", `${forms} results`, "Most ask for costs, overhead and a margin. The top result for babysitting asks what a parent should pay.") +
+    cell("none", "", "Nothing here.") +
+    `<div class="ay">Words or a picture</div>` +
+    cell("", `${words} results`, `Threads, advice and price tables, the same for everyone. Google's own answer on all ${n} pages is also here, with one difference: it knew the town on ${D.searches.filter(x => x.ai.lincoln).length} of them.`) +
+    cell("none", "", "Nothing here.") +
+    cell("", "Google's AI, when asked", "Given a beginner's situation in a sentence, it named one price, three tiers, a neighbor discount and offered to write the text to send. All in words, with nothing to move and no source for the figures.");
+}
+
+function renderTake() {
+  const a = D.askers;
+  if (!a.on_topic) { $("take-sec").hidden = true; return; }
+  const t = Object.fromEntries(Object.entries(a.tally).map(([k, v]) => [k, Object.fromEntries(v)]));
+  const p = n => pct(n || 0, a.on_topic);
+  const near = (t.who_asked.friend_or_family || 0) + (t.who_asked.neighbor_or_acquaintance || 0);
+  const items = [
+    ["Start from the job, not the business", `${p((t.knows_costs.no || 0))} of askers state none of their own costs or hours. They can describe the job on the spot: what it is, how big, who it is for, where. Nearly every calculator found asks for costs, overhead and a margin first.`],
+    ["Bring what they cannot know", "How long this kind of job takes, what it goes for where they live, and which extras are customary. The posts name these as the unknowns in every kind of work."],
+    ["One number, in parts they can say", `${p(t.asks_for.a_number)} ask for a number and ${p(t.asks_for.check_my_number)} want a number they already have checked. ${p(a.proposed)} name a price in the post. Several had a range from a chatbot or a search and could not defend it to the client.`],
+    ["Know who is paying", `${p(near)} are pricing for a friend, a relative or a neighbor, and ${p(t.asks_for.whether_to_charge)} ask whether to charge at all. A softer price for people they know, shown beside the real one, is asked for in every group.`],
+    ["Handle the job that changes shape", "Overnights and extra children for sitters, usage rights and raw files for photographers, a site worse than the photos for trades, and a price set after the work is done, which is about one in six trade posts."],
+    ["End with words to send", "The reply is usually due today, to a person who just asked. A text, a quote or a price list is the thing they walk away needing."],
+    ["Lead to what comes next", `After the price they mention ${["travel", "materials", "usage_rights", "contract"].filter(k => t.next[k]).map(k => WORDS.next[1][k].toLowerCase()).join(", ")}. For work made of files the next job is delivery.`],
+    ["Put nothing in the way", "Among the tools on these first pages, sign-ups, email walls, paid saves and heavy ads are common. The asker is often a teenager or a first-timer with a reply to send."]
+  ];
+  $("take").innerHTML = items.map(([h, body]) => `<div class="card"><h3>${esc(h)}</h3><p>${esc(body)}</p></div>`).join("");
+}
+
+function renderFacts() {
+  const n = D.searches.length;
+  const noInput = D.searches.filter(s => bestFor(s) <= 3).length;
+  const anyCalc = D.searches.filter(s => s.results.some(r => r.step >= 4)).length;
+  const cust = scored.filter(r => r.side === "customer").length;
+  const gated = scored.filter(r => r.step >= 4 && r.gate && !/^none\b/i.test(r.gate.trim())).length;
+  const tools = scored.filter(r => r.step >= 4).length;
+  const items = [
+    [`${noInput} of ${n}`, "searches where nothing meant for the asker takes anything from them"],
+    [`${anyCalc} of ${n}`, "first pages with at least one page that takes input"],
+    [pct(cust, scored.length), "of results answer the customer who pays, not the person naming the price"],
+    [`${gated} of ${tools}`, "of the tools put a sign-up, an email, a paid save or heavy ads in the way"]
+  ];
+  $("facts").innerHTML = items.map(([b, t]) => `<div class="fact"><b class="num">${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
+}
+
+const open = new Set();
+function renderRows() {
+  const rows = [...D.searches].sort((a, b) => bestFor(a) - bestFor(b) || a.id.localeCompare(b.id));
+  $("rows").innerHTML = rows.map(s => {
+    const b = bestFor(s);
+    const isOpen = open.has(s.id);
+    const ai = [s.ai.lincoln ? "named Lincoln" : "", s.ai.asks ? "asked for their details" : "", s.ai.calc ? "pointed to a calculator" : ""].filter(Boolean).join(", ");
+    const detail = isOpen ? `<div class="detail">
+      <p class="ai">Google's own answer: a written price range${ai ? ", " + esc(ai) : ""}.</p>
+      ${s.results.map(r => `<div class="res">${sq(r)}<div class="t"><a href="${esc(href(r.url))}" rel="noopener">${esc(r.title)}</a></div>
+        <div class="m">${r.step == null ? "Would not load" : esc(STEP[r.step].name)}${r.side === "customer" ? " · for the customer" : r.side === "both" ? " · for both sides" : ""}${r.maker ? " · " + esc(r.maker) : ""}${r.gate && !/^none$/i.test(r.gate.trim()) ? " · in the way: " + esc(r.gate) : ""}</div>
+        ${r.left ? `<div class="l">${esc(r.left)}</div>` : ""}</div>`).join("")}</div>` : "";
+    return `<div class="row"><button type="button" data-row="${s.id}" aria-expanded="${isOpen}">
+      <span class="what">${esc(what(s.q))}</span><span class="strip">${s.results.map(sq).join("")}</span>
+      <span class="best">Best for the asker: ${b < 0 ? "nothing" : esc(STEP[b].name.toLowerCase())}</span></button>${detail}</div>`;
+  }).join("");
+}
+$("rows").addEventListener("click", e => {
+  const b = e.target.closest("[data-row]");
+  if (!b) return;
+  const id = b.dataset.row;
+  open.has(id) ? open.delete(id) : open.add(id);
+  renderRows();
+  document.querySelector(`[data-row="${id}"]`)?.focus({ preventScroll: true });
+});
+
+const WORDS = {
+  who_asked: ["Who the price is for", { friend_or_family: "A friend or family", neighbor_or_acquaintance: "A neighbor or acquaintance", stranger_or_customer: "A stranger or customer", business_or_organization: "A business or organization", platform_or_marketplace: "A platform or marketplace", nobody_yet: "Nobody yet, setting prices ahead", unclear: "Not said" }],
+  stage: ["Where they are", { first_paid_job: "Their first paid job", early: "A few jobs or months in", established: "Established", one_off: "A single favor or sale", unclear: "Not said" }],
+  asks_for: ["What they ask for", { a_number: "A number", check_my_number: "A check on a number they already have", a_method: "A way to work it out", whether_to_charge: "Whether to charge at all", how_to_say_it: "How to say it", structure: "How to structure it", other: "Something else" }],
+  fear: ["What they fear", { too_high: "Charging too much", too_low: "Charging too little", awkward: "Hurting the relationship", both: "Both too much and too little", none_stated: "Not said" }],
+  knows_costs: ["Do they state their costs or hours", { yes: "Yes", partly: "Partly", no: "No" }],
+  next: ["What else they mention needing", { contract: "A contract", deposit: "A deposit", invoice: "An invoice", taxes: "Taxes", license_or_permit: "A license or permit", insurance: "Insurance", file_delivery: "Delivering files", materials: "Materials", scheduling: "Scheduling", portfolio: "A portfolio", usage_rights: "Usage rights", travel: "Travel", raising_prices: "Raising prices", saying_no: "Saying no" }]
+};
+function renderAskers() {
+  const a = D.askers;
+  if (!a.on_topic) { $("askers-sec").hidden = true; return; }
+  $("askers-sub").textContent = `${num(a.posts)} Reddit posts read in full from communities for each kind of work. ${num(a.on_topic)} were written by the person naming the price, and ${num(a.customer)} by the customer. Shares below are of those ${num(a.on_topic)}.`;
+  $("charts").innerHTML = Object.entries(WORDS).map(([key, [title, labels]]) => {
+    const rows = (a.tally[key] || []).filter(([k]) => labels[k]).slice(0, 7);
+    return `<div class="chart"><h3>${esc(title)}</h3>${rows.map(([k, n]) =>
+      `<div class="hb"><span>${esc(labels[k])}</span><span class="p num">${pct(n, a.on_topic)}</span><span class="t"><span style="width:${100 * n / a.on_topic}%"></span></span></div>`).join("")}</div>`;
+  }).join("");
+  $("groups").innerHTML = Object.entries(a.groups).map(([g, v]) => `<div class="card">
+    <h3>${esc(D.groups[g])}</h3><span class="k num">${v.on_topic} askers read</span>
+    <div><span class="k">Five minutes before</span><p>${esc(v.five_minutes_before)}</p></div>
+    <div><span class="k">What they have</span><p>${esc(v.what_they_have)}</p></div>
+    <div><span class="k">What they want to leave with</span><p>${esc(v.what_they_want_to_leave_with)}</p></div></div>`).join("");
+}
+
+function renderBest() {
+  const top = D.rivals.filter(r => r.step >= 5 && !/^comparison/.test(r.for)).sort((a, b) => b.step - a.step);
+  const counts = {};
+  for (const r of D.rivals) counts[r.step] = (counts[r.step] || 0) + 1;
+  $("best-sub").textContent = `A separate hunt for the strongest tools anywhere, whether or not they reach the first page: ${D.rivals.length} pages reviewed. ${top.length} reach a considered calculator or better. Most of the rest are forms on the marketing pages of software sold to that trade.`;
+  $("best").innerHTML = top.map(r => `<div class="card"><div class="tool"><span class="sq" style="background:var(--s${r.step})"></span>
+    <h3><a href="${esc(r.url)}" rel="noopener">${esc(r.name)}</a></h3>
+    <div class="m">${esc(STEP[r.step].name)} · ${esc(D.groups[r.group])}</div>
+    <div class="l">For ${esc(r.for)}.</div><div class="m">Made by ${esc(r.maker)}.${r.gate && !/^none$/i.test(r.gate.trim()) ? " In the way: " + esc(r.gate) + "." : ""}</div>
+    <div class="l">Still left to the person: ${esc(r.left)}</div></div></div>`).join("");
+  $("missing").innerHTML = Object.entries(D.missing).map(([g, list]) => `<div class="card"><h3>${esc(D.groups[g])}</h3><ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+}
+
+let allKinds = false;
+function renderKinds() {
+  $("kinds-sub").textContent = `Typed two letters deep, Google finishes "how much should i charge for" with at least ${num(D.meta.kinds)} different kinds of work. Across ${D.meta.phrasings} ways of asking the same thing it offered ${num(D.meta.suggestions)} different searches.`;
+  const list = allKinds ? D.kinds : D.kinds.filter((_, i) => i % Math.ceil(D.kinds.length / 140) === 0);
+  $("kinds").innerHTML = list.map(k => `<span>${esc(k)}</span>`).join("");
+  $("kinds-more").hidden = allKinds;
+}
+$("kinds-more").addEventListener("click", () => { allKinds = true; renderKinds(); });
+
+$("m1").textContent = `The searches were made on ${D.meta.date} in a signed-in Chrome in ${D.meta.place}, so Google's answer was tuned to that place and other people will see different pages.`;
+renderTop(); renderPole(); renderGrid(); renderFacts(); renderRows(); renderAskers(); renderTake(); renderBest(); renderKinds();
+</script>
+</body>
+</html>
