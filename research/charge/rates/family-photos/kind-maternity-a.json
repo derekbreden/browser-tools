@@ -1,0 +1,557 @@
+{
+ "group": "kind-maternity-a",
+ "states": {
+  "AL": {
+   "searches": 5,
+   "no_price_shown": 2,
+   "stopped": "2 records"
+  },
+  "AK": {
+   "searches": 3,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "AZ": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "AR": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "CA": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "CO": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "CT": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "DE": {
+   "searches": 3,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "DC": {
+   "searches": 3,
+   "no_price_shown": 2,
+   "stopped": "2 records"
+  },
+  "FL": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "GA": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "HI": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "ID": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "IL": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "IN": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "IA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "KS": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "KY": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "LA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "ME": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "MD": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "MA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "MI": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "MN": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "MS": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  },
+  "MO": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit used up"
+  }
+ },
+ "records": [
+  {
+   "state": "AL",
+   "city": "Trussville",
+   "metro": true,
+   "url": "https://www.jamitatum.com/maternity-2",
+   "read": "2026-12-17",
+   "price": 500,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 90,
+   "images": 10,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Studio session; on-location session $550 with same inclusions"
+  },
+  {
+   "state": "AL",
+   "city": "Fairhope",
+   "metro": false,
+   "url": "https://www.ashleymercerphotography.com/prices",
+   "read": "2026-12-17",
+   "price": 400,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 15,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 250,
+    "minutes": null,
+    "images": 4
+   },
+   "note": "Plus sales tax; extra images $20 each; up to three gowns"
+  },
+  {
+   "state": "AK",
+   "city": "Anchorage",
+   "metro": true,
+   "url": "https://ukulele-bronze-4wbc.squarespace.com/nursing-and-maternity",
+   "read": "2026-12-17",
+   "price": 950,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 15,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Boudoir studio; 45-75 minutes; larger packages $1875 and $2350"
+  },
+  {
+   "state": "AK",
+   "city": "Fairbanks",
+   "metro": false,
+   "url": "https://sweetrosebabies.com/prices",
+   "read": "2026-12-17",
+   "price": 400,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "downloadable gallery with printing release",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Prints and wall art sold separately"
+  },
+  {
+   "state": "AZ",
+   "city": "Phoenix",
+   "metro": true,
+   "url": "https://www.summerelizabethphotography.com/maternity-sessions",
+   "read": "2026-12-17",
+   "price": 550,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "number set by chosen collection",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Simple, Classic and Belly to Baby collections; extra images sold separately"
+  },
+  {
+   "state": "AZ",
+   "city": "Sedona",
+   "metro": false,
+   "url": "https://tinytotsphoto.com/pricing/",
+   "read": "2026-12-17",
+   "price": 250,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "approximately 50-100 edited images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Studio session; outdoor session starts at $400; detailed retouching $30 per image"
+  },
+  {
+   "state": "AR",
+   "city": "Little Rock",
+   "metro": true,
+   "url": "https://www.saraeldredphotography.com/portraits",
+   "read": "2026-12-17",
+   "price": 750,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Maternity collections, announcement to birth photos; no inclusions listed"
+  },
+  {
+   "state": "AR",
+   "city": "Jonesboro",
+   "metro": false,
+   "url": "https://blairdavisphotography.com/family",
+   "read": "2026-12-17",
+   "price": 250,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 30,
+   "images": null,
+   "images_note": "fully edited images, unlimited downloads",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Half session for small families, milestones, maternity; full printing rights"
+  },
+  {
+   "state": "CA",
+   "city": "Los Angeles",
+   "metro": true,
+   "url": "https://anastasiaportraits.com/pricing",
+   "read": "2026-12-17",
+   "price": 1100,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 10,
+   "images_note": "10 retouched plus downloadable gallery of color-corrected images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Silver package; Bronze $700 30 min, Gold $1500, Diamond $2000"
+  },
+  {
+   "state": "CA",
+   "city": "Chico",
+   "metro": false,
+   "url": "https://tamiobergphotography.com/pricing-3/",
+   "read": "2026-12-17",
+   "price": 275,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 45,
+   "images": 12,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Outdoor session shared with family and senior; 30-45 minutes; extra images $15"
+  },
+  {
+   "state": "CO",
+   "city": "Denver",
+   "metro": true,
+   "url": "https://coloradomaternity.com/pricing",
+   "read": "2026-12-17",
+   "price": 750,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 45,
+   "images": 15,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Glow session, two outfits; Signature $1300 60 min; Goddess $2200 with hair and makeup"
+  },
+  {
+   "state": "CO",
+   "city": "Grand Junction",
+   "metro": false,
+   "url": "https://fotobeanphotography.com/maternity-photography/",
+   "read": "2026-12-17",
+   "price": 449,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 45,
+   "images": 35,
+   "images_note": "35+ edited digital images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Signature tier; Essential $299 20 min 13+ images; Legendary $649 60 min 60+ images"
+  },
+  {
+   "state": "CT",
+   "city": "Coventry",
+   "metro": true,
+   "url": "https://www.cateaugellophoto.com/investment/",
+   "read": "2026-12-17",
+   "price": 599,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 30,
+   "images": 10,
+   "images_note": "10 maternity downloads plus 20 from newborn session",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Only maternity offer is a maternity and newborn bundle"
+  },
+  {
+   "state": "CT",
+   "city": "Hamden",
+   "metro": false,
+   "url": "https://www.fionajohnsonphotography.com/ct-maternity-photographer/",
+   "read": "2026-12-17",
+   "price": 275,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "at least 25 edited proofs; digitals sold separately",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": {
+    "price": 150,
+    "minutes": 20,
+    "images": null
+   },
+   "note": "$350 minimum order; petite session in Hamden park; all-inclusive petite $695"
+  },
+  {
+   "state": "DE",
+   "city": "Wilmington",
+   "metro": true,
+   "url": "https://www.elykstudios.com/rates-photographer-Delaware",
+   "read": "2026-12-17",
+   "price": 150,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "low-res web-quality CD of best pictures",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Sitting fee includes low-res CD only; hi-res CD $250 with print order, else $500"
+  },
+  {
+   "state": "DE",
+   "city": "Fenwick Island",
+   "metro": false,
+   "url": "https://gregorypoulosphotography.com/pricing/",
+   "read": "2026-12-17",
+   "price": 550,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Coastal Delaware studio; no inclusions listed"
+  },
+  {
+   "state": "DC",
+   "city": "Washington",
+   "metro": true,
+   "url": "https://www.capturetheemoments.com/dc-maternity-photography",
+   "read": "2026-12-17",
+   "price": 500,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 45,
+   "images": 12,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "One outfit, on location; $750 90 min with makeup; $1000 deluxe"
+  },
+  {
+   "state": "DC",
+   "city": "Washington",
+   "metro": true,
+   "url": "https://www.huenphotography.com/washington-dc-couples-photographer",
+   "read": "2026-12-17",
+   "price": 350,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Solo maternity, up to one hour; couples maternity from $500"
+  },
+  {
+   "state": "FL",
+   "city": "Miami Beach",
+   "metro": true,
+   "url": "https://cristianvallesfilms.com/maternity-photoshoot-miami/",
+   "read": "2026-12-17",
+   "price": 399,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 35,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": {
+    "price": 199,
+    "minutes": 20,
+    "images": 10
+   },
+   "note": "Premium pack at one beach resort location; Gold $299 35 min 20 photos"
+  },
+  {
+   "state": "FL",
+   "city": "Ocala",
+   "metro": false,
+   "url": "https://nautilusstudio.com/maternity-photography/",
+   "read": "2026-12-17",
+   "price": 400,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Outdoor or chosen location within an hour of Ocala"
+  },
+  {
+   "state": "GA",
+   "city": "Woodstock",
+   "metro": true,
+   "url": "https://jnphotography.net/atlanta-maternity-photographer",
+   "read": "2026-12-17",
+   "price": 999,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": 60,
+   "images": 10,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Studio session with digital and printing rights; five collections; weekend premium"
+  },
+  {
+   "state": "GA",
+   "city": "Hazlehurst",
+   "metro": false,
+   "url": "https://kaylonjones.com/valdosta-ga-photographer",
+   "read": "2026-12-17",
+   "price": 490,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "fully edited digital images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "General collections for maternity, children and family; $190 retainer applied"
+  },
+  {
+   "state": "HI",
+   "city": "Honolulu",
+   "metro": true,
+   "url": "https://michaelafrielphotography.com/maternity",
+   "read": "2026-12-17",
+   "price": 525,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Serves Oahu; details only on investment sheet by request"
+  },
+  {
+   "state": "HI",
+   "city": "Hilo",
+   "metro": false,
+   "url": "https://www.oceanspiredarts.com/pricing",
+   "read": "2026-12-17",
+   "price": 500,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 45,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "30 min $375 with 20 photos; two hours $685 with 75 photos"
+  }
+ ]
+}

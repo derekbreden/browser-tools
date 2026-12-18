@@ -1,0 +1,557 @@
+{
+ "group": "kind-senior-a",
+ "states": {
+  "AL": {
+   "searches": 4,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "AK": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "AZ": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "AR": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "CA": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "CO": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "CT": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "DE": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "DC": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "FL": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "GA": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "HI": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "ID": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "IL": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "IN": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "IA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "KS": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "KY": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "LA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "ME": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "MD": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "MA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "MI": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "MN": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "MS": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  },
+  "MO": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched: shared web search limit reached"
+  }
+ },
+ "records": [
+  {
+   "state": "AL",
+   "city": "Birmingham",
+   "metro": true,
+   "url": "https://deannaharringtonphotography.com/investment",
+   "read": "2026-12-17",
+   "price": 500,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 180,
+   "images": null,
+   "images_note": "all edited, full-resolution digital files",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Up to 3 hours shooting; print release included"
+  },
+  {
+   "state": "AL",
+   "city": "Florence",
+   "metro": false,
+   "url": "https://www.firegracephotography.com/SeniorInvestment/",
+   "read": "2026-12-17",
+   "price": 395,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": 60,
+   "images": 20,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Also 30-minute Keepsake with 8 images, price not shown; booked by application"
+  },
+  {
+   "state": "AK",
+   "city": "Anchorage",
+   "metro": true,
+   "url": "http://www.davidjensenphotography.com/2023-senior-gallery",
+   "read": "2026-12-17",
+   "price": 450,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 20,
+   "images_note": "minimum of 20 high resolution images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Studio indoor and outdoor; $150 nonrefundable deposit credited"
+  },
+  {
+   "state": "AK",
+   "city": "Fairbanks",
+   "metro": false,
+   "url": "https://kpalaska.com/",
+   "read": "2026-12-17",
+   "price": 250,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "1-2 hour sitting fee; digitals $40 each (1-9) or $20 each (10+)"
+  },
+  {
+   "state": "AZ",
+   "city": "Phoenix",
+   "metro": true,
+   "url": "https://www.kandidclicks.com/graduation-senior-photography-prices-packages/",
+   "read": "2026-12-17",
+   "price": 325,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 10,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Senior Portrait Plus $375 with 15 images; print release"
+  },
+  {
+   "state": "AZ",
+   "city": "Flagstaff",
+   "metro": false,
+   "url": "https://juliaromanophotography.com/portrait-pricing",
+   "read": "2026-12-17",
+   "price": 450,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 80,
+   "images_note": "80+ hand edited images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Sedona $550; premium package $650 Flagstaff; group senior from $475"
+  },
+  {
+   "state": "AR",
+   "city": "Little Rock",
+   "metro": true,
+   "url": "https://www.msewellphotography.com/senior-portrait/",
+   "read": "2026-12-17",
+   "price": 350,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": 10,
+   "images_note": "10 professionally retouched",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": {
+    "price": 250,
+    "minutes": 60,
+    "images": 3
+   },
+   "note": "Standard 1-2 hours studio; inclusive with hair and makeup from $550; extra retouch $25"
+  },
+  {
+   "state": "AR",
+   "city": "Jonesboro",
+   "metro": false,
+   "url": "https://melanierunsickphotography.com/pricing",
+   "read": "2026-12-17",
+   "price": 495,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Senior session fees begin at $495; general portraits from $195 with digitals"
+  },
+  {
+   "state": "CA",
+   "city": "Los Angeles",
+   "metro": true,
+   "url": "https://www.uniphotography.com/book/senior-portraits",
+   "read": "2026-12-17",
+   "price": 495,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 8,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Signature $795 two hours 15 images; Full Experience $1,200 with hair and makeup"
+  },
+  {
+   "state": "CA",
+   "city": "Chico",
+   "metro": false,
+   "url": "https://northrimphotography.com/senior-photography/",
+   "read": "2026-12-17",
+   "price": 550,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 50,
+   "images_note": "50+ edited images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 350,
+    "minutes": 30,
+    "images": 25
+   },
+   "note": "Extended 90 minutes $750 with 75+ images"
+  },
+  {
+   "state": "CO",
+   "city": "Denver",
+   "metro": true,
+   "url": "https://fromthehipphoto.com/denver-senior-portrait-photographer/",
+   "read": "2026-12-17",
+   "price": 625,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "Full gallery retouched",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 295,
+    "minutes": 15,
+    "images": 2
+   },
+   "note": "Extended 90 minutes $895; taxes included; mini is studio session"
+  },
+  {
+   "state": "CO",
+   "city": "Grand Junction",
+   "metro": false,
+   "url": "https://fotobeanphotography.com/senior-portraits/",
+   "read": "2026-12-17",
+   "price": 299,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 20,
+   "images": 13,
+   "images_note": "13+ edited images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Epic $649 90 minutes 35+ images; Legendary $799 two hours 60+"
+  },
+  {
+   "state": "CT",
+   "city": "West Hartford",
+   "metro": true,
+   "url": "https://photoiris.com/senior-menu/",
+   "read": "2026-12-17",
+   "price": 295,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Outside Greater Hartford $395; digital collections from $950; single retouched file $250"
+  },
+  {
+   "state": "CT",
+   "city": "Cheshire",
+   "metro": false,
+   "url": "https://www.lericksonphotography.com/seniors",
+   "read": "2026-12-17",
+   "price": 250,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 45,
+   "images": null,
+   "images_note": "25 images to choose from",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Luxe session fee $350, 2.5 hours with makeup; products and digitals sold separately"
+  },
+  {
+   "state": "DE",
+   "city": "Wilmington",
+   "metro": true,
+   "url": "https://www.jbms1photography.com/mobile-senior-portraits",
+   "read": "2026-12-17",
+   "price": 395,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 5,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "FAQ on same page says $325; Cap & Gown $225; Legacy $495; mobile"
+  },
+  {
+   "state": "DE",
+   "city": "Dover",
+   "metro": false,
+   "url": "https://seraiahroslinphotography.com/package/830bac6b-8036-4dad-881a-ac5f0a5ecd9c",
+   "read": "2026-12-17",
+   "price": 400,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "~20-40 enhanced and edited digital images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Delivery within 30 days"
+  },
+  {
+   "state": "DC",
+   "city": "Washington",
+   "metro": true,
+   "url": "https://www.stacybeckphotography.com/pricing/",
+   "read": "2026-12-17",
+   "price": 600,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 20,
+   "images_note": "20+ digital images; full gallery",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Outdoor session; prints and wall art sold separately"
+  },
+  {
+   "state": "DC",
+   "city": "Washington",
+   "metro": true,
+   "url": "http://www.jessicatorchphotography.com/big-ones/",
+   "read": "2026-12-17",
+   "price": 600,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "all edited high-res images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "All-inclusive; 50% deposit to reserve"
+  },
+  {
+   "state": "FL",
+   "city": "Miami",
+   "metro": true,
+   "url": "https://www.wowphotostudios.com/senior-portraits-miami/",
+   "read": "2026-12-17",
+   "price": 199,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Session fee includes no images; image price sheet on request; $50 off with friend"
+  },
+  {
+   "state": "FL",
+   "city": "Gainesville",
+   "metro": false,
+   "url": "https://www.thehalcyondaysphotography.com/highschoolsenior",
+   "read": "2026-12-17",
+   "price": 450,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 10,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Ultimate $625 two hours 20 images; two-season $900; extra edits $25"
+  },
+  {
+   "state": "GA",
+   "city": "Atlanta",
+   "metro": true,
+   "url": "https://mikeglatzerphotos.com/atlanta-senior-portrait-photographer/",
+   "read": "2026-12-17",
+   "price": 750,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Includes hair and makeup, up to four-hour experience; collections $1,000-$3,000"
+  },
+  {
+   "state": "GA",
+   "city": "Valdosta",
+   "metro": false,
+   "url": "https://www.lindsi.com/Seniors",
+   "read": "2026-12-17",
+   "price": 450,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "basic editing of all proofed images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Extended $750; Elite $1,400+ with canvas and album; personal use rights"
+  },
+  {
+   "state": "HI",
+   "city": "North Shore, Oahu",
+   "metro": true,
+   "url": "http://www.adamapalmer.com/pricing/hawaii-senior-portrait-photographer/",
+   "read": "2026-12-17",
+   "price": 480,
+   "price_is": "range",
+   "price_high": 650,
+   "minutes": 45,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Price by shoot length; 60 or 90 minutes for more outfits; beach session"
+  },
+  {
+   "state": "HI",
+   "city": "Hilo",
+   "metro": false,
+   "url": "https://portraitsbyadriana.com/seniors",
+   "read": "2026-12-17",
+   "price": 600,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": 60,
+   "images": 30,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Seasonal on Big Island (winter); also based in Washington State"
+  }
+ ]
+}

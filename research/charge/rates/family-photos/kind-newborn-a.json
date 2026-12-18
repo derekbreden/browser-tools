@@ -1,0 +1,408 @@
+{
+ "group": "kind-newborn-a",
+ "states": {
+  "AL": {
+   "searches": 3,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "AK": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "AZ": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "AR": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "CA": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "CO": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "CT": {
+   "searches": 3,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "DE": {
+   "searches": 3,
+   "no_price_shown": 1,
+   "stopped": "1 record; shared web search budget ran out before a small-town record"
+  },
+  "DC": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "FL": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "GA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "HI": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "ID": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "IL": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "IN": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "IA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "KS": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "KY": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "LA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "ME": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "MD": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "MA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "MI": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "MN": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "MS": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  },
+  "MO": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not started; shared web search budget (200 per turn) ran out"
+  }
+ },
+ "records": [
+  {
+   "state": "AL",
+   "city": "Birmingham",
+   "metro": true,
+   "url": "https://larklivingston.com/newborn",
+   "read": "2026-12-17",
+   "price": 325,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 30,
+   "images_note": "at least 30 retouched digital images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Investment block says $325; FAQ still says $250. In-home session."
+  },
+  {
+   "state": "AL",
+   "city": "Dothan",
+   "metro": false,
+   "url": "https://kathrynarmstrongphotography.com/newborn",
+   "read": "2026-12-17",
+   "price": 225,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Packages start at $225; $75 deposit; downtown studio or in-home; props included."
+  },
+  {
+   "state": "AK",
+   "city": "Anchorage",
+   "metro": true,
+   "url": "https://mindyarnholt.com/investment/",
+   "read": "2026-12-17",
+   "price": 900,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 120,
+   "images": 12,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 650,
+    "minutes": null,
+    "images": 5
+   },
+   "note": "Studio session 2-3 hours. Also Enchanted $1200 full gallery 25+ images; extra images $25."
+  },
+  {
+   "state": "AK",
+   "city": "Fairbanks",
+   "metro": false,
+   "url": "https://sweetrosebabies.com/prices",
+   "read": "2026-12-17",
+   "price": 400,
+   "price_is": "range",
+   "price_high": 500,
+   "minutes": null,
+   "images": null,
+   "images_note": "downloadable gallery with printing release",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Payment plans available; serves Fairbanks and nearby bases."
+  },
+  {
+   "state": "AZ",
+   "city": "Phoenix",
+   "metro": true,
+   "url": "https://alicianicolephotos.com/",
+   "read": "2026-12-17",
+   "price": 475,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Creative fee; digitals and artwork extra; clients typically invest $1700-$4000. Three-session membership $1275."
+  },
+  {
+   "state": "AZ",
+   "city": "Prescott Valley",
+   "metro": false,
+   "url": "https://www.michelleleephotographyaz.com/pricing",
+   "read": "2026-12-17",
+   "price": 275,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 120,
+   "images": null,
+   "images_note": "",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": {
+    "price": 200,
+    "minutes": 60,
+    "images": null
+   },
+   "note": "Session 2-3 hours with parents and siblings; prints and digital files sold separately. Simple baby-only session $200."
+  },
+  {
+   "state": "AR",
+   "city": "Little Rock",
+   "metro": true,
+   "url": "https://www.kandacerichardson.com/investment/",
+   "read": "2026-12-17",
+   "price": 250,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "In-home lifestyle, studio styled or newborn-only sessions; turnaround about one week."
+  },
+  {
+   "state": "AR",
+   "city": "Jonesboro",
+   "metro": false,
+   "url": "https://melanierunsickphotography.com/pricing",
+   "read": "2026-12-17",
+   "price": 375,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "all edited digitals",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Newborn session fees begin at $375 with all edited digitals in a mobile app."
+  },
+  {
+   "state": "CA",
+   "city": "Los Angeles",
+   "metro": true,
+   "url": "https://arielcannonphoto.com/los-angeles-newborn-photographer/",
+   "read": "2026-12-17",
+   "price": 1550,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "a collection of retouched digital images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "No time limit; parent and sibling portraits; wall art and album credit included."
+  },
+  {
+   "state": "CA",
+   "city": "Chico",
+   "metro": false,
+   "url": "http://www.parkavenuephotos.com/pricing-info",
+   "read": "2026-12-17",
+   "price": 350,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 120,
+   "images": 10,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 250,
+    "minutes": 60,
+    "images": 7
+   },
+   "note": "Studio session with wrapped, sibling and family poses; extra images $35 each."
+  },
+  {
+   "state": "CO",
+   "city": "Denver",
+   "metro": true,
+   "url": "https://fromthehipphoto.com/denver-newborn-photographer/",
+   "read": "2026-12-17",
+   "price": 625,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "all images retouched, full printing rights, online gallery",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Home or studio; parents and siblings included. Signature 90-minute session $895."
+  },
+  {
+   "state": "CO",
+   "city": "Grand Junction",
+   "metro": false,
+   "url": "https://ablazephotographycolorado.com/newborn-session-booking/",
+   "read": "2026-12-17",
+   "price": 850,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 15,
+   "images_note": "",
+   "digital_included": true,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "$150-$200 reservation fee applied to collection chosen after proofs. Petite $450 (5 images), Complete $1350 full gallery."
+  },
+  {
+   "state": "CT",
+   "city": "West Hartford",
+   "metro": true,
+   "url": "http://www.kathryndeane.com/rates",
+   "read": "2026-12-17",
+   "price": 275,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 120,
+   "images": null,
+   "images_note": "proof gallery of 25-40 edited images to order from",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Studio $275, home $350; page also shows $175. Products extra, $350 minimum purchase."
+  },
+  {
+   "state": "CT",
+   "city": "Mystic",
+   "metro": false,
+   "url": "https://jessicavearaphotography.com/connecticut-newborn-photography-info/",
+   "read": "2026-12-17",
+   "price": 1500,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": 120,
+   "images": 20,
+   "images_note": "20+ hand edited digital images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 700,
+    "minutes": 60,
+    "images": 10
+   },
+   "note": "Plus tax; 2-4 hour studio session; page also lists $1550 full and $625 petite. $375 retainer."
+  },
+  {
+   "state": "DE",
+   "city": "Wilmington",
+   "metro": true,
+   "url": "https://www.elykstudios.com/rates-photographer-Delaware",
+   "read": "2026-12-17",
+   "price": 150,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "low-res web-quality CD of the best pictures",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Sitting fee, in-home or on location; digital files are low-resolution with limited license. Four-session package $450."
+  }
+ ]
+}

@@ -1,0 +1,589 @@
+{
+ "group": "kind-newborn-b",
+ "states": {
+  "MT": {
+   "searches": 8,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "NE": {
+   "searches": 8,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "NV": {
+   "searches": 2,
+   "no_price_shown": 1,
+   "stopped": "2 records"
+  },
+  "NH": {
+   "searches": 2,
+   "no_price_shown": 1,
+   "stopped": "2 records"
+  },
+  "NJ": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "NM": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "NY": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "NC": {
+   "searches": 2,
+   "no_price_shown": 2,
+   "stopped": "2 records"
+  },
+  "ND": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "OH": {
+   "searches": 3,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "OK": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "OR": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "2 records"
+  },
+  "PA": {
+   "searches": 2,
+   "no_price_shown": 0,
+   "stopped": "1 record; search budget ran out"
+  },
+  "RI": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "SC": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "SD": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "TN": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "TX": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "UT": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "VT": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "VA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "WA": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "WV": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "WI": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  },
+  "WY": {
+   "searches": 0,
+   "no_price_shown": 0,
+   "stopped": "not searched; shared web search budget ran out"
+  }
+ },
+ "records": [
+  {
+   "state": "MT",
+   "city": "Billings",
+   "metro": true,
+   "url": "https://emariephoto.com/services/newborn-photography",
+   "read": "2026-12-17",
+   "price": 900,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "Full gallery",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 600,
+    "minutes": 60,
+    "images": 15
+   },
+   "note": "Studio session 2-3 hours; in-home $1,500; lifestyle in-home plus video $3,000"
+  },
+  {
+   "state": "MT",
+   "city": "Kalispell",
+   "metro": false,
+   "url": "https://valerieclementphotography.com/services",
+   "read": "2026-12-17",
+   "price": 850,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "artistically edited high resolution images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 525,
+    "minutes": null,
+    "images": null
+   },
+   "note": "Baby-only full studio session; baby plus family $1,100; $200 retainer"
+  },
+  {
+   "state": "NE",
+   "city": "Omaha",
+   "metro": true,
+   "url": "https://www.photosbyliz.net/pricing",
+   "read": "2026-12-17",
+   "price": 350,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "High-resolution digital images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Studio, 2-3 hours; $375 with siblings; print release included"
+  },
+  {
+   "state": "NE",
+   "city": "Kearney",
+   "metro": false,
+   "url": "https://www.sugardivasphotography.com/newborn-portraits",
+   "read": "2026-12-17",
+   "price": 475,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 15,
+   "images_note": "15 edited digital proofs; print and digital collections sold separately",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Baby-only package; $550 with parents, $675 deluxe family; collections from $40"
+  },
+  {
+   "state": "NV",
+   "city": "Las Vegas",
+   "metro": true,
+   "url": "https://jessicabowles.com/las-vegas-newborn-photographer",
+   "read": "2026-12-17",
+   "price": 650,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": 120,
+   "images": null,
+   "images_note": "full curated digital gallery of final images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 375,
+    "minutes": 30,
+    "images": 5
+   },
+   "note": "In-home lifestyle session up to 2 hours; mini is 15-30 minutes"
+  },
+  {
+   "state": "NV",
+   "city": "Elko",
+   "metro": false,
+   "url": "https://www.crippsphotopro.com/portrait-investment1",
+   "read": "2026-12-17",
+   "price": 249,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Listed as newborn session fee; most base packages include retouched digitals; $100 retainer"
+  },
+  {
+   "state": "NH",
+   "city": "Manchester",
+   "metro": true,
+   "url": "https://www.millyardstudios.com/newborn-photography/",
+   "read": "2026-12-17",
+   "price": 300,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Studio session fee; collections $500 to $2,500+; digital file with each print ordered"
+  },
+  {
+   "state": "NH",
+   "city": "Tilton",
+   "metro": false,
+   "url": "https://www.stephanieannphotography18.com/investment/",
+   "read": "2026-12-17",
+   "price": 299,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Studio session; average client investment $800 to $5,000 with products"
+  },
+  {
+   "state": "NJ",
+   "city": "Colts Neck",
+   "metro": true,
+   "url": "https://www.daniellerileyphotography.com/newborn",
+   "read": "2026-12-17",
+   "price": 895,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 25,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 495,
+    "minutes": 60,
+    "images": 10
+   },
+   "note": "Studio session plus tax; siblings add $150; $200 to reserve"
+  },
+  {
+   "state": "NJ",
+   "city": "Ocean City",
+   "metro": false,
+   "url": "https://www.juledphotography.com/pricing",
+   "read": "2026-12-17",
+   "price": 595,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 15,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 425,
+    "minutes": 60,
+    "images": 8
+   },
+   "note": "Full studio session 2-2.5 hours; in-home lifestyle $675 for 20 images; extra images $25"
+  },
+  {
+   "state": "NM",
+   "city": "Albuquerque",
+   "metro": true,
+   "url": "https://www.rosalindaphotography.com/pricing-portfolio",
+   "read": "2026-12-17",
+   "price": 650,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 20,
+   "images_note": "20+ digital images with print release",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 575,
+    "minutes": null,
+    "images": 10
+   },
+   "note": "In-home baby-only deluxe session; family package $775; lifestyle $400; plus sales tax"
+  },
+  {
+   "state": "NM",
+   "city": "Las Cruces",
+   "metro": false,
+   "url": "https://www.taylordphoto.com/maternity-and-newborn-photography",
+   "read": "2026-12-17",
+   "price": 200,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "In-home, up to one hour; includes maternity session; prints and digitals not included"
+  },
+  {
+   "state": "NY",
+   "city": "New York",
+   "metro": true,
+   "url": "https://brendabushphotography.com/pricing",
+   "read": "2026-12-17",
+   "price": 600,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 10,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Midtown Manhattan studio, 1-2 hours, weekdays; $1,500 keepsake with prints; Fresh 48 $300"
+  },
+  {
+   "state": "NY",
+   "city": "Saratoga Springs",
+   "metro": false,
+   "url": "https://nicolestarrphotography.com/investment",
+   "read": "2026-12-17",
+   "price": 300,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Single session fee, weekdays; $375 weekends; collections from $990; typical spend $2,000-$4,000"
+  },
+  {
+   "state": "NC",
+   "city": "Charlotte",
+   "metro": true,
+   "url": "https://priscillagreenphotography.com/newborn-experience",
+   "read": "2026-12-17",
+   "price": 650,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "all final retouched digital files",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 500,
+    "minutes": null,
+    "images": 15
+   },
+   "note": "Studio full session; in-home full session $750 with 20-60 files"
+  },
+  {
+   "state": "NC",
+   "city": "Asheville",
+   "metro": false,
+   "url": "https://jessicamerithewphotography.com/asheville-in-home-newborn-and-maternity-photography",
+   "read": "2026-12-17",
+   "price": 650,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": 15,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "In-home classic, up to one hour; grand $950 for 90 minutes, 25 images; studio adds $165"
+  },
+  {
+   "state": "ND",
+   "city": "Fargo",
+   "metro": true,
+   "url": "https://abbyanderson.com/maternity-newborn",
+   "read": "2026-12-17",
+   "price": 895,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 50,
+   "images_note": "",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Session 1.5-2 hours, studio or home; maternity bundle $1,300"
+  },
+  {
+   "state": "ND",
+   "city": "Bismarck",
+   "metro": false,
+   "url": "https://jessicahellerphotography.com/",
+   "read": "2026-12-17",
+   "price": 500,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": null,
+   "model": "unknown",
+   "mini": null,
+   "note": "Newborn only; family plus newborn $650; in-home $500; travel 50 cents per mile"
+  },
+  {
+   "state": "OH",
+   "city": "Cincinnati",
+   "metro": true,
+   "url": "https://www.sonjabphotography.com/investment",
+   "read": "2026-12-17",
+   "price": 425,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 40,
+   "images_note": "40+ images with printing rights",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Lifestyle session in home or studio; maternity bundle $700; $50 deposit"
+  },
+  {
+   "state": "OH",
+   "city": "Findlay",
+   "metro": false,
+   "url": "https://www.helenbrincefield.com/photography.html",
+   "read": "2026-12-17",
+   "price": 300,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "downloadable photos in online gallery",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "In-home or hospital, within about 30 miles of Findlay; prints not included"
+  },
+  {
+   "state": "OK",
+   "city": "Oklahoma City",
+   "metro": true,
+   "url": "https://amyrauphotography.com/oklahoma-city-newborn-photographer/",
+   "read": "2026-12-17",
+   "price": 900,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 40,
+   "images_note": "40+ high-resolution images",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Mostly at-home sessions; includes $100 print credit; $200 at booking"
+  },
+  {
+   "state": "OK",
+   "city": "Stillwater",
+   "metro": false,
+   "url": "https://www.maceyhesserphoto.com/newborn",
+   "read": "2026-12-17",
+   "price": 600,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 30,
+   "images_note": "at least 30 images, all good images delivered",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": {
+    "price": 300,
+    "minutes": 30,
+    "images": 20
+   },
+   "note": "Signature 60-90 minutes; based in Cushing, studios in Stillwater; studio rental extra"
+  },
+  {
+   "state": "OR",
+   "city": "Portland",
+   "metro": true,
+   "url": "https://www.wildwoodbirthpdx.com/portland-newborn-photographer",
+   "read": "2026-12-17",
+   "price": 600,
+   "price_is": "starting_at",
+   "price_high": null,
+   "minutes": 60,
+   "images": null,
+   "images_note": "High-resolution digital images in online gallery",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "One-hour in-home session; albums and prints optional extra"
+  },
+  {
+   "state": "OR",
+   "city": "Bend",
+   "metro": false,
+   "url": "https://www.middlemomentsphotography.com/newborns/",
+   "read": "2026-12-17",
+   "price": 750,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": 30,
+   "images_note": "30+ hand-edited images, complete gallery",
+   "digital_included": true,
+   "model": "all_in",
+   "mini": null,
+   "note": "Baby-only studio session; with family $950; in-home hybrid $1,200"
+  },
+  {
+   "state": "PA",
+   "city": "Wayne",
+   "metro": true,
+   "url": "https://ivorytreeportraits.com/philadelphia-newborn-photography/",
+   "read": "2026-12-17",
+   "price": 175,
+   "price_is": "fixed",
+   "price_high": null,
+   "minutes": null,
+   "images": null,
+   "images_note": "",
+   "digital_included": false,
+   "model": "session_fee_plus_products",
+   "mini": null,
+   "note": "Session fee plus product; 5 digitals $525 up to all $1,500; typical spend $525-$2,500"
+  }
+ ]
+}

@@ -25,7 +25,7 @@ function run(over, label) {
   for (const x of p.list) plain(x.text, label);
   const o = C.outcome(w.total, w, D, job);
   near(o.perHour * w.cover.h.total + w.cover.c.total, w.total, 0.01, `${label}: per hour explains the price`);
-  if (!w.grew && job.price == null && job.stand === 'ask') assert(o.perHour >= w.basis.hour - 0.005, `${label}: the price shown never pays less than the hour it rests on`);
+  if (!w.grew && job.price == null && job.stand === 'ask' && job.payer !== 'employer') assert(o.perHour >= w.basis.hour - 0.005, `${label}: the price shown never pays less than the hour it rests on`);
   const msg = C.message(job, door, D, w, {name: 'Sam'});
   plain(msg, label + ' message');
   const t = C.trims(job, door, D, R, w, w.price);
@@ -175,7 +175,8 @@ for (const f of ['site/charge/family-photos/index.html', 'site/charge/family-pho
   assert.equal(v.lines.reduce((t, x) => t + x.amount, 0), v.total, 'the invoice lines add up');
   const text = C.invoiceText(v);
   for (const want of ['INVOICE 20261217-1', 'Date: 2026-12-17', 'From: Ana Ruiz', 'To: Lincoln Middle School', 'March 3 and March 17', 'Total due:', 'Payment is due within 30 days', 'Pay to: A check']) assert(text.includes(want), want);
-  assert(v.note.includes('volunteer'));
+  assert(v.note.includes('first offered free') && v.lines[0].text.startsWith('Shoot 1'), 'one line per shoot, clear it is due');
+  assert(r.msg.includes('covers all 2 shoots'), r.msg);
   assert(r.msg.includes('invoice') && r.msg.includes('attached'));
   const gift = C.work({...r.job, price: 0}, door, D, R, {});
   const gv = C.invoice({...r.job, price: 0}, door, D, gift, {date: '2026-12-17'});
@@ -194,7 +195,7 @@ for (const f of ['site/charge/family-photos/index.html', 'site/charge/family-pho
   assert(r.msg.includes(`newborn photos later`) && r.msg.includes(C.money(sc.both)), r.msg);
   assert(!r.msg.includes('place you have in mind'), 'never asks for a place when it is their home');
   assert.equal(r.w.basis.from, 'minimum');
-  assert.equal(r.m.collected, 'none');
+  assert.equal(r.m.collected, R.kinds && R.kinds.maternity ? 'all' : 'none', 'maternity prices are shown only when they were collected');
 }
 
 // Case: a wedding four and a half hours away (1v4p1qa). The drive is a part the couple can see.
@@ -225,7 +226,9 @@ for (const f of ['site/charge/family-photos/index.html', 'site/charge/family-pho
 
 // A job that grew: the change is its own part, at the agreed rate.
 {
-  const r = run({state: 'CO', shoots: 60, stand: 'grew', amount: 400, addPhotos: 20, photos: 45}, 'grew');
+  const r = run({state: 'CO', shoots: 60, stand: 'grew', amount: 400, addPhotos: 20, photos: 25}, 'grew');
+  assert.equal(r.w.job.photos, 45, 'the job as agreed, with what changed added on top');
+  assert(r.p.list.find(x => x.key === 'edit').text.includes('45 photos'), 'the parts show the job as it is now');
   const g = r.w.grew;
   assert(g.covers);
   near(g.change, 20 * 5 / 60 * g.rate, 5, 'twenty more photos at the agreed rate');
@@ -237,6 +240,56 @@ for (const f of ['site/charge/family-photos/index.html', 'site/charge/family-pho
   const a = run({state: 'OH', payer: 'relative'}, 'relative'), b = run({state: 'OH', payer: 'client'}, 'client');
   assert.notEqual(a.msg.replace('Hi Sam, ', ''), b.msg.replace('Hi Sam, ', ''));
   assert.notEqual(run({state: 'OH', shoots: 0}, 'teen').w.price, run({state: 'OH', shoots: 60}, 'veteran').w.price);
+}
+
+// Who the person is: a staff photographer with no private clients is priced at the trade's wage, not the minimum.
+{
+  const r = run({state: 'PA', shoots: 0, skill: 'staff', kind: 'senior', minutes: 150, photos: 30, away: 25, places: 2, between: 20}, 'staff, two places');
+  assert.equal(r.w.basis.from, 'wage');
+  near(r.w.cover.h.drive, 50 / 60 + 20 / 60, 1e-9, 'the drive between two places counts');
+  assert(r.p.list.find(x => x.key === 'travel').text.includes('between the 2 places'));
+  assert(r.msg.includes('two places') && r.msg.includes('change of clothes'), r.msg);
+  near(r.o.perHour, r.w.hour, 1e-9, 'one hourly figure for one price');
+}
+
+// Their own employer, on work time, with lights the company should buy.
+{
+  const r = run({state: 'IL', shoots: 0, payer: 'employer', use: 'business', kind: 'portrait', families: 1, people: 12, minutes: 90, photos: 12, away: 0, extra: 300, extraFor: 'lights', extraKind: 'gear', onClock: true}, 'employer');
+  assert.equal(r.w.price, 0, 'nothing to charge for hours the employer already pays');
+  assert.equal(r.w.cover.c.extra, 0, 'gear the employer buys is not passed through');
+  assert(r.msg.includes('Could the company buy them') && r.msg.includes('after hours'), r.msg);
+  assert(r.w.employer.afterHours > 0);
+}
+
+// Monthly bills shared across jobs, two friends at once.
+{
+  const r = run({state: 'AZ', shoots: 5, payer: 'friend', kind: 'maternity', people: 1, photos: 20, away: 40, extra: 22, extraFor: 'editing software and storage', extraKind: 'monthly', extraSpread: 2, stand: 'mine', amount: 100}, 'monthly');
+  assert.equal(r.w.cover.c.extra, 11, 'a monthly bill is shared by the jobs that month');
+  assert(r.msg.includes('my share of editing software and storage, which I pay every month') && !r.msg.includes('pay to book'), r.msg);
+  assert(r.msg.includes('for 1 hour of maternity photos'), 'a friend is told how long the shoot is');
+}
+
+// A kind with no collected prices draws none of another kind's.
+{
+  const m = C.market({...R, kinds: {}}, {...door.job, kind: 'pets', state: 'OR'}, D);
+  assert.equal(m.own, false);
+  assert.equal(m.six.length, 0);
+  if (R.kinds && R.kinds.senior) assert(C.market(R, {...door.job, kind: 'senior', state: 'PA'}, D).own, 'senior prices are used once they arrive');
+}
+
+// A later session has its own place and its own cost.
+{
+  const r = run({state: 'MI', shoots: 0, kind: 'maternity', people: 2, photos: 20, away: 30, where: 'home', second: 'newborn', secondMinutes: 120, secondPhotos: 20, secondWhere: 'booked', secondExtra: 60}, 'studio later');
+  assert.equal(r.w.cover.c.extra, 0, 'the studio is not on the maternity price');
+  assert(r.w.second.extra === 60 && r.msg.includes('$60 of it the studio'), r.msg);
+  assert(r.msg.includes('pay each session on its own day') && r.msg.includes('once the baby is here'));
+}
+
+// A returning client, priced again.
+{
+  const r = run({state: 'OH', shoots: 40, kind: 'family', stand: 'again', amount: 250, usual: 300}, 'again');
+  assert.equal(r.w.again.last, 250);
+  assert(r.msg.includes('up from $250'), r.msg);
 }
 
 console.log('charge tests passed');

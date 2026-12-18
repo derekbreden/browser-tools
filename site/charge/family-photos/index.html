@@ -24,11 +24,13 @@
   <div class="title">
     <h1 id="title">What to charge for family photos</h1>
     <p id="example"></p>
+    <p class="loading" id="loading" role="alert">Still loading. If this stays, the page did not finish loading on this connection: reload it to try again.</p>
+    <p class="jobs" id="jobs" hidden><label for="job-pick">Your jobs</label> <select id="job-pick"></select></p>
   </div>
 
   <section class="panel story" id="job" aria-labelledby="job-title">
     <h2 id="job-title" class="sr">Your job</h2>
-    <p>I live in <select id="state" data-k="state" aria-label="Where you live"></select> and have done <input type="number" id="shoots" data-k="shoots" min="0" max="9999" step="1" inputmode="numeric" aria-label="Paid shoots you have done"> paid shoots.</p>
+    <p>I live in <select id="state" data-k="state" aria-label="Where you live"></select> and have done <input type="number" id="shoots" data-k="shoots" min="0" max="9999" step="1" inputmode="numeric" aria-label="Paid shoots you have done"> paid shoots; <select id="skill" data-k="skill" aria-label="How you shoot when nobody pays"></select>.</p>
     <p><select id="payer" data-k="payer" aria-label="Who is asking"></select> wants <select id="kind" data-k="kind" aria-label="Kind of photos"></select> photos:
       <input type="number" id="families" data-k="families" min="1" max="30" step="1" inputmode="numeric" aria-label="How many sessions"> <span id="families-word">session</span><span class="each"> <select id="trips" data-k="trips" aria-label="One trip or separate days"><option value="one">on one trip</option><option value="separate">on separate days</option></select>, each</span> of
       <input type="number" id="people" data-k="people" min="1" max="200" step="1" inputmode="numeric" aria-label="People in each session"> people,
@@ -38,11 +40,13 @@
     <p>At <select id="where" data-k="where" aria-label="Where the photos are taken"></select>, <input type="number" id="away" data-k="away" min="0" max="600" step="1" inputmode="numeric" aria-label="How far away, one way">
       <select id="awayUnit" data-k="awayUnit" aria-label="Minutes, hours or miles"><option value="min">minutes</option><option value="hr">hours</option><option value="mi">miles</option></select> away, and
       <select id="drives" data-k="drives" aria-label="Who drives"><option value="1">I drive myself</option><option value="0">someone else drives me</option></select>.</p>
+    <p id="places-wrap">Places: <select id="places" data-k="places" aria-label="How many places"><option value="1">one place</option><option value="2">two places</option><option value="3">three places</option></select><span id="between-wrap">, about <input type="number" id="between" data-k="between" min="0" max="240" step="5" inputmode="numeric" aria-label="Minutes between places"> minutes apart</span>.</p>
     <p>For this job I also pay <span class="money">$<input type="number" id="extra" data-k="extra" min="0" max="5000" step="1" inputmode="numeric" aria-label="A cost you pay for this job" placeholder="0"></span> for
-      <input type="text" id="extraFor" data-k="extraFor" autocomplete="off" aria-label="What that cost is for">.</p>
+      <input type="text" id="extraFor" data-k="extraFor" autocomplete="off" aria-label="What that cost is for">, <select id="extraKind" data-k="extraKind" aria-label="What kind of cost"></select><span id="spread-wrap"> shared by <input type="number" id="extraSpread" data-k="extraSpread" min="1" max="500" step="1" inputmode="numeric" aria-label="Jobs that share it"> jobs</span>.</p>
+    <p id="clock-wrap"><label><input type="checkbox" id="onClock" data-k="onClock"> It would be during my paid work hours.</label></p>
     <p>They will use the photos <select id="use" data-k="use" aria-label="How the photos will be used"><option value="own">for themselves</option><option value="business">to promote a school, club or business</option></select>.</p>
     <p>Where it stands: <select id="stand" data-k="stand" aria-label="Where the job stands"></select><span id="amount-wrap"> <span class="money">$<input type="number" id="amount" data-k="amount" min="0" max="50000" step="5" inputmode="numeric" aria-label="The amount"></span><span class="each"> <select id="amountIs" data-k="amountIs" aria-label="Per session or in all"><option value="each">each</option><option value="all">in all</option></select></span></span>.</p>
-    <p id="grew-wrap">What changed: <input type="number" id="addFamilies" data-k="addFamilies" min="0" max="30" step="1" inputmode="numeric" aria-label="Sessions added"> more sessions,
+    <p id="grew-wrap"><span class="hint">Leave the job above as it was agreed; put only what changed here.</span> What changed: <input type="number" id="addFamilies" data-k="addFamilies" min="0" max="30" step="1" inputmode="numeric" aria-label="Sessions added"> more sessions,
       <input type="number" id="addPeople" data-k="addPeople" min="0" max="60" step="1" inputmode="numeric" aria-label="People added"> people,
       <input type="number" id="addMinutes" data-k="addMinutes" min="0" max="480" step="5" inputmode="numeric" aria-label="Minutes added"> minutes,
       <input type="number" id="addPhotos" data-k="addPhotos" min="0" max="500" step="1" inputmode="numeric" aria-label="Photos added"> photos, and the photos are wanted in
@@ -52,7 +56,7 @@
     <p id="insists-wrap"><label><input type="checkbox" id="insists" data-k="insists"> They have said they want to pay.</label></p>
     <p>They also want <select id="second" data-k="second" aria-label="A second session later"></select><span id="second-detail">:
       <input type="number" id="secondMinutes" data-k="secondMinutes" min="5" max="600" step="5" inputmode="numeric" aria-label="Minutes of the later session"> minutes, about
-      <input type="number" id="secondPhotos" data-k="secondPhotos" min="1" max="1000" step="1" inputmode="numeric" aria-label="Photos from the later session"> photos</span>.</p>
+      <input type="number" id="secondPhotos" data-k="secondPhotos" min="1" max="1000" step="1" inputmode="numeric" aria-label="Photos from the later session"> photos, at <select id="secondWhere" data-k="secondWhere" aria-label="Where the later session is"></select>, and I pay <span class="money">$<input type="number" id="secondExtra" data-k="secondExtra" min="0" max="5000" step="1" inputmode="numeric" aria-label="A cost you pay for the later session" placeholder="0"></span> for it</span>.</p>
     <p class="usual">My usual price for a client, if I have one: <span class="money">$<input type="number" id="usual" data-k="usual" min="0" max="20000" step="5" inputmode="numeric" aria-label="Your usual price" placeholder="none"></span><span id="usual-detail"> for
       <input type="number" id="usualMinutes" data-k="usualMinutes" min="5" max="600" step="5" inputmode="numeric" aria-label="Minutes your usual price covers"> minutes and
       <input type="number" id="usualPhotos" data-k="usualPhotos" min="1" max="1000" step="1" inputmode="numeric" aria-label="Photos your usual price covers"> photos</span>.</p>
@@ -69,6 +73,7 @@
       <span class="money big">$<input type="number" id="price" min="0" max="20000" step="5" inputmode="numeric" aria-describedby="why"></span>
       <span id="price-unit"></span>
     </div>
+    <p id="change-says" hidden></p>
     <p id="why" aria-live="polite"></p>
     <p id="second-says" hidden></p>
     <button type="button" class="quiet" id="reset" hidden></button>
@@ -93,7 +98,7 @@
       <span class="feedback" id="link-status" role="status"></span>
       <small id="link-note">Nothing you type is sent anywhere. This job is kept in this browser, so it is here when you come back. The link takes it to another phone or computer.</small>
       <p class="restored" id="restored" hidden>Your last job is back, as you left it.</p>
-      <button type="button" class="quiet" id="new-job">Start a new job</button>
+      <span class="jobs-actions"><button type="button" class="quiet" id="new-job">Start a new job</button><button type="button" class="quiet" id="copy-job">Copy this job for someone else</button><button type="button" class="quiet" id="drop-job">Remove this job</button></span>
     </div>
   </section>
 
@@ -110,6 +115,7 @@
     <h2 id="parts-title">What the price pays for</h2>
     <p class="sub" id="parts-sub"></p>
     <ul class="parts" id="parts"></ul>
+    <div class="evidence" id="evidence"></div>
     <p class="pace"><label for="pace">Minutes you take to edit one photo</label> <input type="number" id="pace" data-set="edit" min="0" max="120" step="1" inputmode="numeric"> <small>Time your next one; every number follows.</small></p>
     <details id="time-details">
       <summary>Change the time guesses</summary>
@@ -131,6 +137,7 @@
         <div class="promise" id="promise">
           <p class="hint">What this promises, each yours to choose:</p>
           <p>Photos as <select id="deliver" data-k="deliver" aria-label="How the photos are delivered"></select> within <input type="number" id="weeks" data-k="weeks" min="1" max="12" step="1" inputmode="numeric" aria-label="Weeks until delivery"> weeks; they pay <select id="pay" data-k="pay" aria-label="When they pay"></select>.</p>
+          <p><label><input type="checkbox" id="rain" data-k="rain"> Say rain moves the date at no charge</label></p>
           <p><label><input type="checkbox" id="offerMore" data-k="offerMore"> Offer more edited photos at <span id="more-price"></span> each</label> <small id="more-why"></small></p>
         </div>
         <p class="message" id="message"></p>
@@ -147,7 +154,7 @@
         </div>
         <div class="doc" id="invoice-doc"></div>
         <div class="actions"><button type="button" class="primary" id="print-invoice">Print or save as PDF</button><button type="button" id="copy-invoice">Copy invoice text</button><span class="feedback" id="invoice-status" role="status"></span></div>
-        <p class="hint">A school may also ask for a W-9, the IRS form that gives your name, address and Social Security number so they can pay you. If you are under 18, fill it in with a parent or guardian.</p>
+        <p class="hint" id="inv-hint"></p>
       </div>
       <div class="panel" id="pushback-panel">
         <h3>If they say it is too much</h3>

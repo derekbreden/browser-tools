@@ -231,3 +231,16 @@ body{padding-bottom:70px}
  body.printing #invoice-doc{position:absolute;left:0;top:0;width:100%;border:0;margin:0}
  .dock{display:none}
 }
+.loading{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--warm);color:var(--ink);font-size:14px}
+.jobs{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:15px}
+.jobs label{font-weight:600}
+.jobs select{max-width:100%;height:36px}
+.jobs-actions{display:flex;flex-wrap:wrap;gap:0 4px;margin-left:-10px}
+#change-says{margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--warm);font-size:15px}
+#grew-wrap .hint{display:block;font-size:13px;line-height:1.4;color:var(--mid)}
+.evidence{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px}
+.evidence h3{font-size:16px;margin-bottom:6px}
+.evidence .ev{padding-left:18px;margin:0}
+.evidence .ev li{margin:6px 0}
+.evidence details{margin-top:8px}
+.evidence .posts a{overflow-wrap:anywhere}
