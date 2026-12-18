@@ -96,6 +96,19 @@ def add_collections(words, sets):
         market="Google Ads · US · All languages", period="Dec 2025 – Nov 2026",
         desc="Pricing questions and comparison terms. Unreported means Google returned a dash. "
              "A missing separate row is recorded separately.")
+    for path in sorted((HOME / "searches/suggestions").glob("*.json")):
+        source = read(path)
+        key = "suggestions-" + path.stem
+        sets[key] = capture(source["label"], source["collected"], source["description"])
+        groups = defaultdict(list)
+        for stem, items in source["openings"].items():
+            for q in items:
+                phrase = " ".join(q.lower().split())
+                if phrase and stem not in groups[phrase]:
+                    groups[phrase].append(stem)
+        if not groups:
+            raise ValueError(f"Empty suggestion sample {path.name}")
+        words.extend([q, " • ".join(stems), "", key] for q, stems in groups.items())
     return dict(openings=openings, families=families, repeats=repeats,
                 pricingNames=snapshot["families"], pricingLabels=labels)
 

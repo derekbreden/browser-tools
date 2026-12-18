@@ -10,8 +10,8 @@
 </head>
 <body>
 <header><div class="wrap bar"><a href="#jobs" class="brand"><i></i> Browser jobs</a>
-<nav><a href="#jobs" data-page="jobs">Situations <small id="jobsN"></small></a><a href="#searches" data-page="searches">Searches <small id="termsN"></small></a><a href="#method" data-page="method">How we find them</a></nav>
-<span class="date">17–18 DEC 2026 &nbsp; / &nbsp; RESEARCH</span></div></header>
+<nav><a href="#jobs" data-page="jobs">Situations <small id="jobsN"></small></a><a href="#searches" data-page="searches">Searches <small id="termsN"></small></a><a href="#discoveries" data-page="discoveries">Discovery</a><a href="#method" data-page="method">Method</a></nav>
+<span class="date">FIELD NOTES</span></div></header>
 <main class="wrap">
 <section id="jobs">
 <div class="intro"><div><h1>Where people get stuck</h1><p>Pick a job. See the evidence, try the files and give another agent a test.</p></div><button id="next" class="plain">Next situation →</button></div>
@@ -40,6 +40,19 @@
 <div id="search-note"></div>
 <div id="termList"></div><div class="row pages"><button id="prev">← Previous</button><span id="pagen"></span><button id="more">Next →</button></div>
 </div>
+</section>
+<section id="discoveries" hidden>
+<div class="intro">
+<div><h1>Discovery rounds</h1></div>
+<div class="row"><a id="latest" href="#discoveries">Latest</a><label for="whichRound">Chicago time</label><select id="whichRound"></select></div>
+</div>
+<div class="leadRound">
+<span class="caption">What we learned</span>
+<h2 id="roundTitle"></h2>
+<p id="roundLesson"></p>
+</div>
+<div class="methodGrid" id="findings"></div>
+<div id="passes"></div>
 </section>
 <section id="method" hidden>
 <div class="intro"><div><h1>How we find the next job</h1><p>Start with a real obstacle. Get all the way to a file someone can actually use.</p></div><button class="primary" id="scout">Save six briefs ↓</button></div>

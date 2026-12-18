@@ -1,7 +1,8 @@
-"""Build a self-contained, research notebook from sourced records, suggestions and Planner samples."""
+"""Build a self-contained research notebook from sourced records, suggestions and Planner samples."""
 from pathlib import Path
 from urllib.parse import urlsplit
 from collections import Counter
+from itertools import chain
 import base64
 import csv
 import datetime
@@ -37,25 +38,62 @@ def require(test, msg):
         raise ValueError(msg)
 
 
+def check_job(entry, path):
+    for k in REQUIRED:
+        require(isinstance(entry.get(k), str) and entry[k].strip(), f"{path.name} missing {k}")
+    key = entry["id"]
+    require(re.fullmatch("[a-z0-9-]+", key), f"Invalid id {key}")
+    require(entry["state"] in STATES and entry["lane"] in LANES, f"Bad category for {key}")
+    require(entry.get("sources"), f"Missing evidence for {key}")
+    for name, link in entry["sources"]:
+        url = urlsplit(link)
+        require(name and url.scheme == "https" and url.hostname and not url.username, f"Bad source for {key}")
+    if "check" in entry:
+        require(all(entry["check"].get(k) for k in ("kind","trial","next")), f"Incomplete trial for {key}")
+
+
 def read_jobs():
     jobs = {}
     for path in sorted((HOME / "evidence").glob("*.json")):
         for entry in json.loads(path.read_text(encoding="utf-8")):
-            for k in REQUIRED:
-                require(isinstance(entry.get(k), str) and entry[k].strip(), f"{path.name} missing {k}")
-            key = entry["id"]
-            require(re.fullmatch("[a-z0-9-]+", key) and key not in jobs, f"Bad or duplicate id {key}")
-            require(entry["state"] in STATES and entry["lane"] in LANES, f"Bad category for {key}")
-            require(entry.get("sources"), f"Missing evidence for {key}")
-            for name, link in entry["sources"]:
-                url = urlsplit(link)
-                require(name and url.scheme == "https" and url.hostname and not url.username, f"Bad source for {key}")
-            jobs[key] = entry
+            check_job(entry, path)
+            require(entry["id"] not in jobs, f"Duplicate id {entry['id']}")
+            jobs[entry["id"]] = entry
     for key, details in json.loads((HOME / "observations.json").read_text()).items():
         require(set(details) <= {"phrases", "interpretation", "check"}, "Unknown observation fields")
         jobs[key].update(details)
+
+    rounds = []
+    for path in sorted((HOME / "rounds").glob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        at = datetime.datetime.fromisoformat(record["at"])
+        require(at.tzinfo and path.stem == at.strftime("%Y-%m-%d-%H%M"), f"Check date in {path.name}")
+        findings = []
+        new = ((False, j) for j in record.get("jobs", []))
+        revisits = ((True, j) for j in record.get("revisits", []))
+        for revisit, entry in chain(new, revisits):
+            key = entry["id"]
+            require(entry.get("finding") and not any(f["id"] == key for f in findings),
+                    f"Missing or repeated finding for {key}")
+            if revisit:
+                require(key in jobs and entry.get("sources"), f"Missing prior case or new source for {key}")
+                old = jobs[key]
+                entry = {**old, **entry, "sources": old["sources"] + [s for s in entry["sources"] if s not in old["sources"]],
+                         "phrases": list(dict.fromkeys(old.get("phrases", []) + entry.get("phrases", [])))}
+            else:
+                require(key not in jobs, f"Duplicate case {key}")
+            check_job(entry, path)
+            entry["round"] = path.stem
+            jobs[key] = entry
+            findings.append({k: entry[k] for k in ("id", "finding", "state")})
+        require(findings or record.get("passes"), f"Empty round {path.stem}")
+        for skipped in record.get("passes", []):
+            require(skipped.get("phrase") and skipped.get("reason"), f"Incomplete pass in {path.stem}")
+        rounds.append(dict(id=path.stem, at=record["at"], title=record["title"], lesson=record["lesson"],
+                           findings=findings, passes=record.get("passes", [])))
+
     return sorted(jobs.values(), key=lambda j: (FOCUS.index(j["id"]) if j["id"] in FOCUS else 99,
-                  list(STATES).index(j["state"]), j["title"]))
+                  list(STATES).index(j["state"]), j["title"])), rounds[::-1]
 
 
 def keyword_table():
@@ -75,7 +113,7 @@ def keyword_table():
     return rows, meta
 
 
-def fixture_data():
+def fixture_data(jobs):
     packs = examples()
     packs["check-certificates"] = certificates()
     packs["shirt-tally"] += [
@@ -87,6 +125,13 @@ def fixture_data():
         ["cities.csv","id,city,region,country,public_label,private_memo\n01,Springfield,IL,US,Art,do not publish\n02,Springfield,MA,US,History,do not publish\n03,Springfield,IL,US,Music,do not publish\n04,Springfield,,US,Science,do not publish\n"],
         ["expected-cities.txt","Two known cities. Group Art and Music in IL. Keep History in MA. Hold the ambiguous fourth row. Never include private_memo.\n"],
     ]
+    for job in jobs:
+        files = job.pop("files", [])
+        if files:
+            names = [name for name, text in files]
+            require(len(set(names)) == len(names) and all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", n)
+                    for n in names), f"Check filenames for {job['id']}")
+            packs[job["id"]] = files
     payload = {}
     for key, files in packs.items():
         buf = io.BytesIO()
@@ -98,13 +143,17 @@ def fixture_data():
 
 
 def assemble():
-    jobs = read_jobs()
+    jobs, rounds = read_jobs()
     words, meta = keyword_table()
+    questions = add_collections(words, meta)
     bank = {q for q, *_ in words}
+    for report in rounds:
+        for skipped in report["passes"]:
+            require(skipped["phrase"] in bank, f"Unknown phrase in {report['id']}")
     for j in jobs:
         for q in j.get("phrases", []):
             require(q in bank, f"Unmatched search {q}")
-    kits = fixture_data()
+    kits = fixture_data(jobs)
     require(set(kits) <= {item["id"] for item in jobs}, "Orphan examples")
     inquiries = json.loads((HOME / "inquiries.json").read_text())
     require(set(inquiries) == set(LANES), "Expected one list per research approach")
@@ -112,8 +161,7 @@ def assemble():
         require(group, f"No inquiry for {key}")
         for title, phrase, question in group:
             require(title and question and (not phrase or phrase in bank), f"Review inquiry {title}")
-    questions = add_collections(words, meta)
-    return dict(jobs=jobs, words=words, sets=meta, lanes=LANES, states=STATES, kits=kits,
+    return dict(jobs=jobs, discoveries=rounds, words=words, sets=meta, lanes=LANES, states=STATES, kits=kits,
                 bands=BANDS, inquiries=inquiries, **questions)
 
 

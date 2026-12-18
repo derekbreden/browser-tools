@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id)
-const {jobs,words,states,lanes,bands,sets,kits,inquiries,openings,families,repeats,pricingNames,pricingLabels}=JSON.parse($('data').textContent)
+const {jobs,discoveries,words,states,lanes,bands,sets,kits,inquiries,openings,families,repeats,pricingNames,pricingLabels}=JSON.parse($('data').textContent)
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const link=(url,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">'+safe(title)+' ↗</a>'
 const options=(obj,first)=>'<option value="">'+first+'</option>'+Object.entries(obj).map(([k,s])=>'<option value="'+safe(k)+'">'+safe(s)+'</option>').join('')
@@ -46,6 +46,9 @@ const sourceLinks=j=>j.sources.map(([n,url])=>link(url,n)).join('')
 function checkGraphic(j){
  const pane=(cap,val,sub)=>'<div><small>'+cap+'</small><strong>'+val+'</strong><small>'+sub+'</small></div>'
  const compare={
+ 'blanket-rounds':pane('Same length · 34 g left','33.00 g','Three rounds fit with 10% extra')+pane('Growing rounds · 34 g left','35.64 g','Short by <b class="wrong">1.64 g</b> with 10% extra'),
+ 'calendar-last-day':pane('Last open date','March 8','Seven days starting March 2')+pane('End date in the ICS','March 9','First day outside the fair'),
+ 'holiday-draw-slips':pane('5 names · 3 housemates','0 draws','Three people, only two eligible recipients')+pane('6 names · 3 housemates','12 draws','With two-person swaps turned off'),
  'check-certificates':pane('Synthetic page 1','Mira Quill','Roster row 1 · <b class="wrong">Oren Vale</b>')+pane('Synthetic page 2','Oren Vale','Roster row 2 · <b class="wrong">Mira Quill</b>'),
  'shirt-tally':pane('3 lines with quantities','5 adult + 1 youth','6 shirts confirmed')+pane('Add one missing quantity','6 + <b class="wrong">?</b>','1 open question for the organizer'),
  'six-up-event-badges':pane('Starting slot','3 of 6','2 used labels')+pane('Guest list','500 / 500','84 pages · no missing numbers'),
@@ -76,9 +79,10 @@ function show(j){
  const d=$('detail')
  if(!j){d.innerHTML='<h2>No matches in this group</h2><p class="story">Try fewer words or reset the filters.</p>';return}
  const check=j.check?'<div class="trial">'+note(j.check.kind,j.check.trial)+checkGraphic(j)+'<p><b>Next check</b> &nbsp;'+safe(j.check.next)+'</p></div>':''
- const attached=(j.phrases||[]).map(q=>'<div class="row"><button class="linked" data-term="'+safe(q)+'">'+safe(q)+' ↗</button>'+badge(bandText(q))+'</div>').join('')
+ const attached=(j.phrases||[]).map(q=>'<div class="row"><button class="linked" data-term="'+safe(q)+'">'+safe(q)+' ↗</button>'+badge(bandText(q)||'Suggestion')+'</div>').join('')
  const pack=kits[j.id]
  d.innerHTML='<div class="row"><div class="tags">'+pill(j)+'<span class="mini">'+lanes[j.lane]+'</span></div><span class="mini">'+(j.check?'Direct check':j.state==='built'?'Prior study':'Source leads')+'</span></div>'+
+ (j.round?'<a class="origin" href="#discoveries/'+j.round+'">Discovery · '+j.round.slice(0,10)+'</a>':'')+
  '<h2>'+safe(j.title)+'</h2><p class="story">'+safe(j.who)+'</p>'+
  '<div class="actions"><button id="brief" class="primary">Save agent brief ↓</button>'+(pack?'<button id="kit">Test kit · '+pack.files.length+' files ↓</button>':'')+'<button class="plain" id="copy">Copy brief</button></div>'+
  '<div class="flow">'+note('In hand',j.input)+note('Useful result',j.output)+'</div>'+
@@ -88,13 +92,13 @@ function show(j){
  '<div class="pair">'+note('Possible next visit',j.again)+note('Workload to test',j.cost)+'</div>'+
  (pack?'<p class="hint">The synthetic kit includes '+safe(pack.files.join(', '))+'.</p>':'')+
  '<div class="rule"><div class="caption">Possible search wording</div>'+link('https://www.google.com/search?q='+encodeURIComponent(j.query),j.query)+
- (attached?'<div class="caption" style="margin:16px 0 4px">Related searches · US monthly bands</div>'+attached+'<p class="hint">'+safe(j.interpretation||'These are clues to wording. Verify the particular task separately.')+'</p>':'<p class="hint">Suggested wording only. No measured phrase linked yet.</p>')+'</div>'
+ (attached?'<div class="caption" style="margin:16px 0 4px">Related searches</div>'+attached+'<p class="hint">'+safe(j.interpretation||'These are clues to wording. Verify the particular task separately.')+'</p>':'<p class="hint">Suggested wording only. No measured phrase linked yet.</p>')+'</div>'
  $('brief').onclick=()=>save(j.id+'.md',brief(j))
  $('copy').onclick=async e=>{
   try{await navigator.clipboard.writeText(brief(j));e.target.textContent='Copied'}
   catch{save(j.id+'.md',brief(j));e.target.textContent='Saved instead'}
  }
- if(pack)$('kit').onclick=()=>save(j.id+'.zip',Uint8Array.from(atob(pack.bytes),c=>c.charCodeAt(0)),'application/zip')
+ if(pack)$('kit').onclick=()=>saveKit(j.id)
  for(const b of d.querySelectorAll('[data-term]'))b.onclick=()=>findPhrase(b.dataset.term)
 }
 let list=[],current='',justKits=false
@@ -252,7 +256,8 @@ function showFamilies(o){
    (f.sit?'<p>'+safe(f.sit)+'</p>':'')+(f.cb?'<p><b>Possible tool</b> &nbsp;'+safe(f.cb)+'</p>':'')+
    (f.nx?'<p><b>Next question</b> &nbsp;'+safe(f.nx)+'</p>':'')+
    '<div class="row"><span class="caption">'+n+' suggestions</span><button class="sm" data-family="'+f.index+'">Save family CSV ↓</button></div>'+
-   f.rows.map(([q])=>'<div class="exampleQuery">'+google(q)+(q.startsWith(o.text+' ')?'':'<small>Different wording</small>')+'</div>').join('')+
+   f.rows.map(([q])=>'<div class="exampleQuery">'+google(q)+(q.startsWith(o.text+' ')?'':'<small>Different wording</small>')+
+    (byTerm.get(q)||[]).map(j=>'<a class="relatedCase" href="#job/'+j.id+'">'+safe(j.title)+' →</a>').join('')+'</div>').join('')+
    '</div></details>'
  }).join('')
  expandLabel(false)
@@ -335,11 +340,11 @@ function drawRound(){
  $('roundLabel').textContent='Round '+(round+1)+' of '+rounds+' · These are open questions. The linked examples show the kind of evidence to find.'
  $('routes').innerHTML=Object.entries(routes).map(([k,[method,tip,id]])=>{
   const [title,q,prompt]=inquiries[k][round%inquiries[k].length]
-  const lead=q?'Phrase to explore — '+q+' · '+bandText(q)+' US monthly, including possible close variants.':'Start from a person’s account of a specific lost action. No measured search term attached.'
+  const lead=q?'Phrase to explore — '+q+' · '+(bandText(q)?bandText(q)+' US monthly, including possible close variants.':'Google suggestion. Frequency unknown.'):'Start from a person’s account of a specific lost action. No measured search term attached.'
   const plan=[title,lead,prompt,method+'. '+tip,'Save direct source links and dates, a concrete first-use test and the best reason not to build. Report to the person who gave you this brief.'].join('\n')
   files.push([k,plan])
   return '<div><span class="caption">'+lanes[k]+'</span><h3>'+safe(title)+'</h3><p>'+safe(prompt)+'</p>'+
-   (q?'<div class="row"><button class="linked" data-term="'+safe(q)+'">'+safe(q)+' ↗</button>'+badge(bandText(q))+'</div>':'<small>Find an account of a lost action first.</small>')+
+   (q?'<div class="row"><button class="linked" data-term="'+safe(q)+'">'+safe(q)+' ↗</button>'+badge(bandText(q)||'Suggestion')+'</div>':'<small>Find an account of a lost action first.</small>')+
    '<div class="links"><button class="sm" data-save="'+k+'">Save brief ↓</button><a href="#job/'+id+'">Example ↗</a></div></div>'
  }).join('')
  $('routes').onclick=e=>{
@@ -353,10 +358,38 @@ function drawRound(){
 $('rotate').onclick=()=>{round=(round+1)%rounds;drawRound()}
 drawRound()
 $('sets').innerHTML=Object.entries(sets).map(([k,s])=>'<div class="researchSet"><h3>'+safe(s.label)+' · '+fmt(words.filter(r=>r[3]===k).length)+'</h3><p>'+safe(s.desc)+'</p><p class="hint">'+safe([s.market,s.period,'Collected '+s.collected].join(' · '))+'</p></div>').join('')
+function showRound(id){
+ const selected=discoveries.find(r=>r.id===id)||discoveries[0]
+ if(!selected)return
+ $('whichRound').value=selected.id
+ $('latest').hidden=selected===discoveries[0]
+ $('roundTitle').textContent=selected.title
+ $('roundLesson').textContent=selected.lesson
+ const cards=selected.findings.map(row=>{
+  const j=mapById.get(row.id)
+  const result='<span class="pill '+row.state+'">'+safe(states[row.state])+'</span>'
+  const phrase=j.phrases?.[0]
+  const source=phrase?'<a class="origin" href="#searches?'+new URLSearchParams({q:phrase})+'">'+safe(phrase)+' ↗</a>':''
+  return '<article class="finding"><div class="row">'+result+'<span class="mini">'+safe(lanes[j.lane])+'</span></div>'+
+   '<h3><a href="#job/'+j.id+'">'+safe(j.title)+' →</a></h3><p>'+safe(row.finding)+'</p>'+source+
+   '<div class="links"><a href="#job/'+j.id+'">See evidence</a>'+(kits[j.id]?'<button class="sm" data-download="'+j.id+'">Test kit ↓</button>':'')+'</div></article>'
+ })
+ $('findings').innerHTML=cards.join('')
+ $('passes').innerHTML=selected.passes.length?'<h3>Set aside</h3>'+selected.passes.map(x=>'<p><b>'+safe(x.phrase)+'</b> · '+safe(x.reason)+'</p>').join(''):''
+}
+$('whichRound').innerHTML=discoveries.map(r=>'<option value="'+safe(r.id)+'">'+safe(r.at.slice(0,10)+' · '+r.at.slice(11,16))+'</option>').join('')
+$('whichRound').onchange=()=>location.hash='discoveries/'+$('whichRound').value
+$('findings').onclick=e=>{
+ const btn=e.target.closest('[data-download]')
+ if(btn)saveKit(btn.dataset.download)
+}
+function saveKit(id){
+ save(id+'.zip',Uint8Array.from(atob(kits[id].bytes),c=>c.charCodeAt(0)),'application/zip')
+}
 function route(){
  const [key,id]=location.hash.slice(1).split('?')[0].split('/')
- const tab=['method','searches'].includes(key)?key:'jobs'
- for(const s of ['jobs','searches','method'])$(s).hidden=tab!==s
+ const tab=['method','searches','discoveries'].includes(key)?key:'jobs'
+ for(const s of ['jobs','searches','method','discoveries'])$(s).hidden=tab!==s
  for(const b of document.querySelectorAll('[data-page]'))b.classList.toggle('active',b.dataset.page===tab)
  if(tab==='jobs'){
   if(id)resetJobs()
@@ -364,6 +397,7 @@ function route(){
   if(id&&mapById.has(id))selectCard(id)
  }
  if(tab==='searches')readSearch()
+ if(tab==='discoveries')showRound(id)
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route)

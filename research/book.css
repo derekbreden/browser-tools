@@ -174,3 +174,21 @@ summary{cursor:pointer}
  .familyBar{gap:5px}
  .familyBar button{font-size:12px}
 }
+
+#whichRound{font-variant-numeric:tabular-nums}
+label[for=whichRound],#latest{font-size:13px}
+.leadRound{border-top:1.5px solid var(--ink);padding:23px 0}
+.leadRound h2{margin:8px 0}
+.leadRound p{max-width:79ch;font-size:16px;color:var(--sub)}
+.finding{display:flex;flex-direction:column;align-items:flex-start;padding:20px}
+.finding .row{width:100%;margin-bottom:13px}
+.finding h3{font-size:20px}
+.finding h3 a{text-decoration:none;color:var(--ink)}
+.finding h3 a:hover{text-decoration:underline}
+.finding .origin{font-size:13px;margin-bottom:8px}
+.finding .links{border-top:1px solid var(--line);width:100%;justify-content:space-between}
+#passes h3{margin-top:20px}
+#passes p{margin-top:6px;font-size:14px}
+#familyList .relatedCase{display:block;margin-top:6px;font-weight:600}
+@media(max-width:570px){nav small{display:none}.finding{padding:16px}.finding h3{font-size:18px}.leadRound{padding:15px 0}.leadRound p{font-size:15px}}
+@media(max-width:360px){nav a{font-size:12px}.bar{gap:2px}}

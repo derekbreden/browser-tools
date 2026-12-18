@@ -1,0 +1,179 @@
+{
+  "at": "2026-12-18T14:00:00-06:00",
+  "title": "Will the yarn last one more stripe?",
+  "lesson": "Change one assumption and check the result again. A growing round reverses the answer for a blanket. Checking the actual calendar file and trying a second gift draw also changed which tools we would recommend.",
+  "jobs": [
+    {
+      "id": "blanket-rounds",
+      "lane": "calculate",
+      "state": "try",
+      "title": "Will this color finish the next stripe?",
+      "finding": "With 34 g left, three equal rounds fit. Three growing rounds miss the chosen allowance by 1.64 g. A free calculator gets there if the maker first works out the average.",
+      "who": "A crocheter working outward from the center of a square blanket is deciding whether to change colors before starting the next stripe.",
+      "input": "Grams used and stitches in a recent round, stitches in the next rounds, remaining yarn and chosen allowance",
+      "output": "How many complete rounds fit with the allowance, how close the last one is and where to change color",
+      "signal": "A maker working square moss stitch asked how to know whether a color would last another round. A reply suggested weighing the last round and adjusting for more stitches. The maker had no scale.",
+      "sources": [
+        [
+          "Maker’s question and weighing method",
+          "https://www.reddit.com/r/crochet/comments/11qj90f/is_there_a_way_to_determine_if_ill_have_enough/"
+        ],
+        [
+          "AeternaCraft",
+          "https://aeternacraft.com/tools/yarn-chicken-calculator/"
+        ],
+        [
+          "Yarn Chicken Solver",
+          "https://yarn-chicken.com/yarn-chicken-solver/"
+        ]
+      ],
+      "rival": "AeternaCraft accepts a representative round weight and a chosen allowance. Yarn Chicken Solver gives an estimate of remaining yardage.",
+      "bet": "People who can weigh a round and know how their pattern grows could skip calculating an average. A person without a scale or stitch counts may need a completely different method.",
+      "test": "A 200-stitch round used 10 g. Plan the next three at 208, 216 and 224 stitches with a 10% allowance. Count two full rounds within the allowance. All three may fit with less margin.",
+      "again": "Another color change or a different partial ball.",
+      "query": "enough yarn for another round calculator",
+      "cost": "Multiply up to 100 round counts by grams per stitch and compare cumulative weights with 20 colors locally.",
+      "phrases": [
+        "how much yarn for a blanket",
+        "how much yarn for a baby blanket"
+      ],
+      "interpretation": "Both suggestions could refer to buying yarn. The mid-project decision comes from the maker’s question.",
+      "check": {
+        "kind": "Chrome · two free calculators",
+        "trial": "Yarn Chicken Solver returned 68 yards for 34 g of a 100 g, 200-yard skein. AeternaCraft showed 33.0 g required at 10 g per round plus 10%, then 35.6 g after entering the growing rounds’ 10.8 g average. Independently calculating each round gave 35.64 g. No blanket was crocheted.",
+        "next": "Compare the prediction with an actual growing round. Can the maker supply the needed inputs without stopping to count every stitch? A method for someone without a scale would be a different experiment."
+      },
+      "files": [
+        [
+          "stripe.txt",
+          "I have 34 g left of a 100 g, 200-yard skein. My last round used 10 g for 200 stitches. Assume the same yarn use per stitch and add 10% to each estimate. How many complete rounds can I plan in this color? What would I need for all three?\nA. 200, 200, 200 stitches\nB. 208, 216, 224 stitches\n"
+        ],
+        [
+          "expected.txt",
+          "Remaining yarn estimate = 68 yards. Base rate = 0.05 g per stitch.\nA. Three rounds. 30 g before the allowance, 33 g with it. 1 g spare.\nB. Two rounds within the allowance. Cumulative estimates including the allowance are 11.44, 23.32 and 35.64 g. The third leaves a 1.64 g shortfall against the target. The unbuffered estimate is 32.4 g, so running out is not certain.\n"
+        ]
+      ]
+    },
+    {
+      "id": "calendar-last-day",
+      "lane": "destination",
+      "state": "served",
+      "title": "Keep the last day of the book fair",
+      "finding": "One converter’s preview would shorten the fair. A free alternative’s downloaded calendar preserved all seven days, a one-day setup and leap day.",
+      "who": "An organizer has a spreadsheet of all-day events. Each end date means the last day people can attend.",
+      "input": "Pasted CSV with title, start date, last open date and all-day flag",
+      "output": "An ICS file and a preview showing the dates each event occupies",
+      "signal": "A Google Calendar user reported March 2–8 appearing as March 2–7 after import. The Google CSV instructions use the last day of the event. An all-day iCalendar end date is the first excluded day. The historical account does not establish how direct Google imports behave today.",
+      "sources": [
+        [
+          "Organizer’s March 2–8 example",
+          "https://support.google.com/calendar/thread/24494765/imported-date-ranges-are-one-day-short?hl=en"
+        ],
+        [
+          "Google Calendar import",
+          "https://support.google.com/calendar/answer/37118?hl=en&co=GENIE.Platform%3DDesktop"
+        ],
+        [
+          "iCalendar event definition",
+          "https://www.rfc-editor.org/rfc/rfc5545.html#section-3.6.1"
+        ],
+        [
+          "Image to Calendar",
+          "https://imagetocalendar.app/tools/csv-to-ics"
+        ],
+        [
+          "JSON CSV Tools",
+          "https://jsoncsvtools.com/csv-to-ics/"
+        ]
+      ],
+      "rival": "Image to Calendar’s free local mode explicitly includes the final date. JSON CSV Tools shows the raw ICS text, which exposes a date problem if you know the format.",
+      "bet": "Recommend the existing local converter when the end column means last open day. Reconsider if an organizer routinely gets mixed end-date conventions.",
+      "test": "Compare occupied dates in the three-row example. A total of three events can look correct even when two events have lost a day.",
+      "again": "Another term’s list of fairs, breaks and closures arrives.",
+      "query": "csv to ics all day event last day missing",
+      "cost": "Read up to 500 rows locally, compute date boundaries and write a calendar file.",
+      "phrases": [
+        "csv to ics",
+        "ics file generator"
+      ],
+      "interpretation": "These phrases concern calendar creation broadly. Neither establishes the frequency of a lost day.",
+      "check": {
+        "kind": "Chrome · two previews and a reopened ICS export",
+        "trial": "JSON CSV Tools’ preview ended the fair on March 8, excluded leap day and gave setup identical dates. Image to Calendar’s local preview showed the expected spans. Its downloaded ICS contained end dates of March 9, March 2 and March 1 respectively. Subtracting each start date confirmed 7, 1 and 2 occupied days. No calendar account was changed.",
+        "next": "Reopen this question if a destination displays the same ICS differently, or if source spreadsheets use the two end-date conventions in the same column."
+      },
+      "files": [
+        [
+          "events.csv",
+          "Subject,Start Date,Start Time,End Date,End Time,All Day Event\nBook fair,2027-03-02,,2027-03-08,,True\nSetup,2027-03-01,,2027-03-01,,True\nLeap weekend,2028-02-28,,2028-02-29,,True\n"
+        ],
+        [
+          "expected.txt",
+          "Book fair covers March 2 through 8, 2027. Seven days, DTEND 20270309.\nSetup covers March 1 only. One day, DTEND 20270302 or omit DTEND and DURATION for the one-day default.\nLeap weekend covers February 28 and 29, 2028. Two days, DTEND 20280301.\nAn equivalent duration is also valid. Verify occupied days independently.\n"
+        ]
+      ]
+    },
+    {
+      "id": "holiday-draw-slips",
+      "lane": "tutorial",
+      "state": "served",
+      "title": "Draw names on paper without matching housemates",
+      "finding": "One PDF download asked for $1.99. Another tool could do the household draw for free and offered fold-over slips. A paywall alone would have sent us in the wrong direction.",
+      "who": "A family wants to hand out assignments in person. Couples should never buy for each other and nobody should need to share an email address.",
+      "input": "A list of names and groups that should never draw one another",
+      "output": "One fold-over slip per giver, or an explanation if the rules make a draw impossible",
+      "signal": "A family described cutting, shuffling and recombining paper cards to keep partners apart. The synthetic test adds a larger household.",
+      "sources": [
+        [
+          "Family’s paper workaround",
+          "https://www.reddit.com/r/numberphile/comments/9q771q/analog_secret_santa_but_this_time_with_couple/"
+        ],
+        [
+          "Blank printable slips",
+          "https://secret.gift/printables/secret-santa-name-slips"
+        ],
+        [
+          "Grasshopper Signup",
+          "https://grasshoppersignup.com/tools/gift-exchange-generator"
+        ],
+        [
+          "PACK AI Studio",
+          "https://packaistudio.com/tools/secret-santa-generator"
+        ],
+        [
+          "Portrait Gift",
+          "https://portraitgift.com/tools/secret-santa-generator"
+        ]
+      ],
+      "rival": "Grasshopper gives out links. PACK AI Studio offers folded PDFs and asked for payment when I tried downloading the family preset. Portrait Gift accepted a whole household on one line and offered fold-over printing.",
+      "bet": "Keep Portrait Gift as a benchmark. Check the printed result before putting effort into a competing paper-only tool.",
+      "test": "Try a household of three among five people. Everyone has at least one permitted recipient, yet only two outsiders can receive three gifts. Add one outsider and check for a complete draw.",
+      "again": "A change of attendees before the exchange or a new holiday gathering.",
+      "query": "secret santa printable draw names no email exclusions slips pdf",
+      "cost": "Match up to 60 people with a small assignment algorithm on one device, then lay out folded slips. The fixture’s exhaustive count is for six names only.",
+      "phrases": [
+        "how to plan secret santa"
+      ],
+      "interpretation": "This suggestion covers the whole event. The specific paper constraint comes from the family’s account.",
+      "check": {
+        "kind": "Chrome · three live tools and an independent count",
+        "trial": "Grasshopper and Portrait Gift rejected five names and drew six after adding Snow. Grasshopper’s six assignments respected the household. Portrait Gift reported 12 possible draws with mutual swaps disabled, matching independent enumeration. It offered a print button. I did not print. PACK AI Studio’s sample reached a $1.99 three-minute download offer.",
+        "next": "Check whether folded output keeps the recipient hidden during cutting and whether the organizer can participate. No export was purchased."
+      },
+      "files": [
+        [
+          "names.txt",
+          "Elm\nOak\nPine\nIce\nRain\n"
+        ],
+        [
+          "households.txt",
+          "Elm, Oak, Pine\n"
+        ],
+        [
+          "expected.txt",
+          "No self matches. Each person gives once and receives once. No one in the listed household may give to anyone in that household. Five names have no solution. Add Snow and there are 36 assignments, or 12 if two-person swaps are excluded. Example cycle Elm > Snow > Pine > Ice > Oak > Rain > Elm. Check folded paper for accidental disclosure.\n"
+        ]
+      ]
+    }
+  ]
+}
