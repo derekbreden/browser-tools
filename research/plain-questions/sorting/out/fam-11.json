@@ -1,0 +1,1042 @@
+{
+ "o11": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Cooking time for a dish",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has eggs, potatoes, chicken, corn or a roast in front of them and wants to know how many minutes to boil, bake, grill, microwave or thaw it so it comes out right.",
+    "could_be": "They pick the food, the method and its size or weight, and get a time and temperature with a timer that counts down, plus a check for doneness. It could plan a whole meal so every dish finishes at the same moment.",
+    "next": "How do I know when it is done?"
+   },
+   {
+    "id": "F2",
+    "name": "Whether food in the fridge is still safe",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is looking at leftovers, raw meat, eggs, rice or pizza in the fridge, freezer or on the counter and wondering if it is still safe to eat or should go in the bin.",
+    "could_be": "They list what is in the fridge and the day each item was cooked or opened, and get a use-by date for each with the ones to eat first at the top. It could print a fridge sheet or send a reminder before something turns.",
+    "next": "Can I freeze it to make it last longer?"
+   },
+   {
+    "id": "F3",
+    "name": "How long an illness lasts and stays contagious",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone or their child has the flu, a cold, covid, food poisoning, pink eye or a migraine and wants to know when it will end and when they can go back to work or school.",
+    "could_be": "They pick the illness and the day symptoms started, and see the usual end date and the day most people stop being contagious, with the signs that mean they should call a doctor instead.",
+    "next": "When can my kid go back to school?"
+   },
+   {
+    "id": "F4",
+    "name": "Medicine timing and how long it stays in the body",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has taken or is about to take Tylenol, ibuprofen, Zofran, Xanax, Zyrtec or another drug and wants to know when it will work, when they can take the next dose, or how long it stays in their system.",
+    "could_be": "They enter each medicine and the time they took it, and get a timeline showing when it should start working and the earliest time for the next dose, as printed on the label. It could track doses for a sick child across a night.",
+    "next": "Can I take these two together?"
+   },
+   {
+    "id": "F5",
+    "name": "How long a medical test or procedure takes",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a colonoscopy, MRI, root canal, X ray or eye exam coming up, or is waiting on lab results, and wants to know how long it will take.",
+    "could_be": "",
+    "next": "Can I drive myself home afterwards?"
+   },
+   {
+    "id": "F6",
+    "name": "How long a treatment or cosmetic work lasts",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has had or is weighing Botox, fillers, veneers, a knee replacement, a piercing or a sew-in and wants to know how long the result lasts or how long healing takes.",
+    "could_be": "",
+    "next": "When do I need to book the next one?"
+   },
+   {
+    "id": "F7",
+    "name": "Animal pregnancy and lifespans",
+    "area": "Pets and animals",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone thinks their dog or cat may be pregnant, has a new pet, or is curious how long an animal lives or how long a pet illness lasts.",
+    "could_be": "",
+    "next": "How do I get ready for the puppies?"
+   },
+   {
+    "id": "F8",
+    "name": "Counting down to a date or time",
+    "area": "Celebrations and holidays",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is waiting for Christmas, Halloween, Thanksgiving or a time later today and wants to know how much time is left.",
+    "could_be": "They enter the day or the clock time and see days, hours and minutes left, with a countdown they can keep open. It could hold several dates at once, like each family birthday.",
+    "next": "What day of the week does it fall on?"
+   },
+   {
+    "id": "F9",
+    "name": "Movie runtimes, games and sites being down",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is checking how long a new movie or show runs, how long it stays in theaters, how long a game takes to finish, or why a site is down.",
+    "could_be": "",
+    "next": "Where can I watch it?"
+   },
+   {
+    "id": "F10",
+    "name": "How long a sports game lasts",
+    "area": "Sports and fitness",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone is planning around an NFL, NBA or hockey game and wants to know how long it runs including halftime.",
+    "could_be": "",
+    "next": "What time will it end?"
+   },
+   {
+    "id": "F11",
+    "name": "Athletes' careers and injuries",
+    "area": "Sports and fitness",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wants to know how long a player has been in the league or how long an injured player will be out.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F12",
+    "name": "How long people held office, served time or history ran",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is curious how long a leader has been in power, a celebrity spent in jail, a war lasted or humans have existed.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F13",
+    "name": "Lengths of races, steps and beds",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to know how long a 5k or marathon is, how far 10,000 steps goes, how long a decade is or a queen bed measures.",
+    "could_be": "",
+    "next": "How long will it take me to walk it?"
+   },
+   {
+    "id": "F14",
+    "name": "Songs, podcasts and fragments",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "These are song titles, lyrics, a podcast and unfinished phrases rather than a question about time.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "How long to keep tax records",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone is clearing out a drawer of old tax returns and receipts and wants to know which years they can shred.",
+    "could_be": "",
+    "next": "Which papers do I need to keep forever?"
+   },
+   {
+    "id": "F16",
+    "name": "Waiting on a passport, jury duty or a transfer",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a trip coming, a jury summons or money in transit and wants to know how long the wait is and whether it will be done in time.",
+    "could_be": "They enter their travel date and when they applied, and see whether routine or expedited passport service is likely to arrive in time, with the steps to speed it up.",
+    "next": "Do I need to pay to expedite it?"
+   },
+   {
+    "id": "F17",
+    "name": "Timing naps, brushing, pumping and rest",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants the right length for a nap, brushing their teeth, a pumping session or rest between workout sets.",
+    "could_be": "They say what they are timing and their goal, like a short rest or a full sleep cycle, and get a length with a timer. For naps it could suggest a wake-up time that avoids grogginess.",
+    "next": "How often should I do it?"
+   },
+   {
+    "id": "F18",
+    "name": "How long car parts, paint and polish take or last",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is painting a room, doing nails, getting an oil change or wondering whether their tires or car battery are near the end.",
+    "could_be": "They enter when the tires or battery went in and their miles per year, or the paint and room conditions, and get a date for replacement or the next coat.",
+    "next": "Which brand lasts longest for the price?"
+   },
+   {
+    "id": "F19",
+    "name": "Right length for a resume, letter, tie or video",
+    "area": "Work and side business",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is writing a resume or cover letter, tying a tie or sending a video and wants to know how long it should be.",
+    "could_be": "",
+    "next": "What should I cut to make it fit?"
+   }
+  ]
+ },
+ "o27": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Distance and drive time between places",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is planning a trip between two cities, or wonders how far a state, a gas station or home is from where they are now.",
+    "could_be": "They enter where they are and where they are going, and see miles, drive time, stops for gas or rest and a comparison with flying or the train. It could plan a road trip day by day.",
+    "next": "Is it faster to drive or fly?"
+   },
+   {
+    "id": "F2",
+    "name": "Distances in space and the sky",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is curious how far the moon, sun, Mars or Voyager 1 are, or how high planes, clouds and the space station sit.",
+    "could_be": "",
+    "next": "How long would it take to get there?"
+   },
+   {
+    "id": "F3",
+    "name": "How far I walked or ran",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone just finished a walk or run and wants to know how far they went, often by tracing the route on a map.",
+    "could_be": "They draw or trace their route on a map and get the distance, pace and calories, with a log of past routes. It could suggest a loop of a chosen length from their door.",
+    "next": "How many calories did I burn?"
+   },
+   {
+    "id": "F4",
+    "name": "Race and step distances in miles",
+    "area": "Sports and fitness",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone signed up for a 5k or half marathon, or counts 10,000 steps, and wants it in miles.",
+    "could_be": "",
+    "next": "How long will it take me to train for it?"
+   },
+   {
+    "id": "F5",
+    "name": "How far along a pregnancy is",
+    "area": "Pregnancy and babies",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is pregnant and wants to know how many weeks along they are, or how late in pregnancy they can still fly.",
+    "could_be": "They enter the first day of their last period or a scan date, and see weeks and days along, the due date and key dates ahead, including airline cut-offs for flying.",
+    "next": "What is the baby's size this week?"
+   },
+   {
+    "id": "F6",
+    "name": "Spacing at home: studs, curtains, TV, generator, fire pit",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is hanging something on a wall, placing a couch, running a generator or building a fire pit and needs the right distance.",
+    "could_be": "They enter their TV size, wall or curtain measurements or generator type, and get the distance to use with a simple drawing to mark it out.",
+    "next": "How do I find a stud without a stud finder?"
+   },
+   {
+    "id": "F7",
+    "name": "Setting up cornhole and darts",
+    "area": "Games and entertainment",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is setting up cornhole boards or a dart board and wants the regulation distance.",
+    "could_be": "",
+    "next": "How high should the dart board hang?"
+   },
+   {
+    "id": "F8",
+    "name": "How a tie should hang",
+    "area": "Shopping and clothes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is dressing for an event and wants to know where the tip of the tie should land.",
+    "could_be": "",
+    "next": "How do I tie a Windsor knot?"
+   },
+   {
+    "id": "F9",
+    "name": "Driving, parking and towing distance rules",
+    "area": "Cars and driving",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is parking near a hydrant or stop sign, driving on a spare, calling for a tow or hunting near a road and wants the rule.",
+    "could_be": "",
+    "next": "What is the fine if I get it wrong?"
+   },
+   {
+    "id": "F10",
+    "name": "How far back records and resumes go",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone is worried about an audit, clearing old tax papers or writing a resume and wants to know how many years back matter.",
+    "could_be": "",
+    "next": "Which years can I shred now?"
+   },
+   {
+    "id": "F11",
+    "name": "Booking flights and sending invitations ahead",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a trip or wedding coming and wants to know how far ahead to book flights or mail save the dates.",
+    "could_be": "They enter the date of the trip or wedding, and get the best window to book or the day to mail each item, laid out on a calendar.",
+    "next": "When are flights cheapest?"
+   },
+   {
+    "id": "F12",
+    "name": "Eating food past the date on the carton",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has eggs or yogurt past the printed date and wants to know if they can still eat them.",
+    "could_be": "",
+    "next": "How can I tell if it has gone bad?"
+   },
+   {
+    "id": "F13",
+    "name": "How far animals jump, smell and roam",
+    "area": "Pets and animals",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is curious how far a goat can jump, a skunk can spray or a dog can smell, or how far north alligators and hummingbirds go.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F14",
+    "name": "Where deliveries, chains and train lines reach",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to know if Walmart, Sam's Club or DoorDash will deliver to them, if Uber will go that far, or how far a chain or train line reaches.",
+    "could_be": "They enter their address and see which grocery, food delivery and ride services reach them, with the nearest store or station and its distance.",
+    "next": "How much is delivery to my address?"
+   },
+   {
+    "id": "F15",
+    "name": "Distances in history, the body and the world",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is curious how far Jesus carried the cross, how deep the Titanic lies, how far the eye can see or where international waters start.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F16",
+    "name": "How far a golf club should hit",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A golfer wants to know how far their 7 iron or 7 wood should carry.",
+    "could_be": "They enter their swing speed or a few real shots per club, and get a yardage chart for their bag they can print and keep.",
+    "next": "Which club should I use from 150 yards?"
+   },
+   {
+    "id": "F17",
+    "name": "Stock and crypto drops",
+    "area": "Money and taxes",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is watching Nvidia or Bitcoin fall and wants to know how low it will go.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Politics and where people stand",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wants to know how far left or right a politician, news channel or they themselves lean.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Celebrities and TV shows",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is following a celebrity's pregnancy, a dance show contestant or a delayed TV schedule.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Songs, phrases and fragments",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "These are song lyrics, movie references, grammar questions and unfinished phrases rather than a real distance.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o43": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Whether eggs are still good",
+    "area": "Food and cooking",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone has eggs of uncertain age, often from their own hens or past the carton date, and wants to know if they are safe to eat.",
+    "could_be": "They enter when the eggs were laid or bought and how they were kept, and see days left with the float test and crack test shown step by step.",
+    "next": "Can I still bake with them?"
+   },
+   {
+    "id": "F2",
+    "name": "Whether meat or fish has spoiled",
+    "area": "Food and cooking",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone has chicken, ground beef, bacon, salmon or venison that smells, looks or feels off and needs to decide whether to cook it.",
+    "could_be": "They pick the meat, the day it was bought or thawed and how it was stored, and get a keep or toss answer with the signs to check, color, smell and texture, shown in photos.",
+    "next": "How long does it keep in the freezer?"
+   },
+   {
+    "id": "F3",
+    "name": "Whether dairy, drinks or pantry food has gone bad",
+    "area": "Food and cooking",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone found milk, cream, kimchi, rice, oil, flour, tofu or wine in the kitchen and is not sure if it is still good.",
+    "could_be": "They pick the item, when it was opened and where it was kept, and get a likely keep or toss answer with the signs to look for.",
+    "next": "What can I use instead if it is bad?"
+   },
+   {
+    "id": "F4",
+    "name": "Whether vegetables or fruit have gone bad",
+    "area": "Food and cooking",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone has lettuce, zucchini, mushrooms, onions or lemons that look soft, slimy or spotted and wonders if they can still use them.",
+    "could_be": "They pick the produce and describe or photograph it, and see side by side photos of fine, use soon and toss, plus how to store it longer.",
+    "next": "How do I keep it fresh longer?"
+   },
+   {
+    "id": "F5",
+    "name": "Whether fruit is ripe",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is at the store or the counter with a pineapple, avocado, mango or melon and wants to know if it is ready to eat.",
+    "could_be": "They pick the fruit and answer a few questions about color, smell and firmness, and get ripe now or how many days to wait, with ways to speed it up.",
+    "next": "How do I ripen it faster?"
+   },
+   {
+    "id": "F6",
+    "name": "Whether cooking is done",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has brownies, cookies, chicken, quinoa or frying oil going and needs to know when it is done or hot enough.",
+    "could_be": "They pick the dish and its size, and get the target internal temperature, the visual signs and a timer for the expected time.",
+    "next": "How long should it rest before cutting?"
+   },
+   {
+    "id": "F7",
+    "name": "Whether jewelry or money is real",
+    "area": "Shopping and clothes",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a diamond, gold ring, pearls, a watch or a bill and wants to check at home if it is genuine before buying, selling or wearing it.",
+    "could_be": "They pick the item and follow a set of home tests with pictures, marking each result, and leave with a likely real or fake and whether to take it to a jeweler.",
+    "next": "How much is it worth?"
+   },
+   {
+    "id": "F8",
+    "name": "Whether branded goods or collectibles are fake",
+    "area": "Shopping and clothes",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone bought or is about to buy Jordans, Uggs, a Louis Vuitton bag, Pokemon cards or a NeeDoh and suspects it is a fake.",
+    "could_be": "They pick the brand and item and compare their own photos against marked pictures of genuine tags, stitching and printing, step by step.",
+    "next": "How do I get my money back?"
+   },
+   {
+    "id": "F9",
+    "name": "Signs of illness in myself",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone feels unwell with a sore throat, fever, earache, swollen glands or a possible concussion and wonders what it is and whether to see a doctor.",
+    "could_be": "",
+    "next": "Do I need to go to urgent care?"
+   },
+   {
+    "id": "F10",
+    "name": "Whether a bone is broken or a tendon torn",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone hurt a finger, toe, foot, nose or shoulder and wants to know if it is broken or torn.",
+    "could_be": "",
+    "next": "Do I need an X ray?"
+   },
+   {
+    "id": "F11",
+    "name": "Signs a baby is sick or uncomfortable",
+    "area": "Pregnancy and babies",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "A parent of a newborn or infant is worried the baby is too hot, too cold, teething or has a fever or ear infection.",
+    "could_be": "",
+    "next": "When should I call the pediatrician?"
+   },
+   {
+    "id": "F12",
+    "name": "Whether a pet is pregnant or sick",
+    "area": "Pets and animals",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone thinks their cat or dog may be pregnant, in pain, feverish or have fleas, worms or an infection.",
+    "could_be": "",
+    "next": "Do I need to take them to the vet?"
+   },
+   {
+    "id": "F13",
+    "name": "Whether a kitten is male or female",
+    "area": "Pets and animals",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a new kitten or cat and wants to know if it is a boy or a girl.",
+    "could_be": "",
+    "next": "What should I name it?"
+   },
+   {
+    "id": "F14",
+    "name": "Bugs, mold and gas leaks at home",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone sees bites, itching, a musty smell or smells gas and wants to know if they have bed bugs, lice, mold or a leak.",
+    "could_be": "They answer what they see and smell and where, and get the likely cause, how to confirm it and what to do first, with the cases that mean calling the gas company or leaving the house.",
+    "next": "How do I get rid of them for good?"
+   },
+   {
+    "id": "F15",
+    "name": "Whether a car part is failing",
+    "area": "Cars and driving",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's car is making noise, slipping, overheating or won't start and they want to know if the fuel pump, rotors, head gasket or a fuse is to blame.",
+    "could_be": "They pick the symptoms they notice and get the likely parts in order, the checks they can do in the driveway and a rough repair cost to compare quotes.",
+    "next": "How much will the repair cost?"
+   },
+   {
+    "id": "F16",
+    "name": "Checking home parts and materials",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone working on the house needs to know if a fuse is blown, a thermostat is bad, a wall is load bearing, wood is treated or a propane tank is empty.",
+    "could_be": "They pick what they are checking and follow a short test with pictures, ending with what to do next or who to call.",
+    "next": "Can I replace it myself?"
+   },
+   {
+    "id": "F17",
+    "name": "Whether someone blocked me",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's messages or calls are not going through and they suspect a person has blocked them on iPhone, Instagram or Snapchat.",
+    "could_be": "",
+    "next": "Should I reach out another way?"
+   },
+   {
+    "id": "F18",
+    "name": "Whether a device or account is working",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone is checking whether their phone is unlocked, an Xbox controller is charging, a VPN is on or a voicemail is full.",
+    "could_be": "They pick the device or app and follow a short check with screenshots for their model, ending with what the result means and how to fix it.",
+    "next": "How do I fix it if it isn't?"
+   },
+   {
+    "id": "F19",
+    "name": "Vector and proportion homework",
+    "area": "Kids and school",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "A student has a homework problem asking whether vectors are parallel or independent, or whether x and y are proportional.",
+    "could_be": "They type in their vectors or table of values and see the answer with each step of the working shown, so they can follow it for the next problem.",
+    "next": "How do I show my work on the test?"
+   },
+   {
+    "id": "F20",
+    "name": "Whether I am registered to vote",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone with an election coming wants to confirm they are registered at their current address.",
+    "could_be": "",
+    "next": "Where is my polling place?"
+   },
+   {
+    "id": "F21",
+    "name": "Whether someone is lying",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone suspects a person they know is not telling the truth.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "Whether seeds or eggs will grow",
+    "area": "Yard and garden",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has old zinnia seeds or quail eggs and wants to know if they will sprout or hatch before planting or incubating.",
+    "could_be": "They pick what they have and follow a test such as the paper towel germination check or candling, and get a count of what is viable and how many to plant or set.",
+    "next": "When should I plant them?"
+   }
+  ]
+ },
+ "o59": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Gift bows and wrapping bags",
+    "area": "Celebrations and holidays",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is wrapping presents and wants a ribbon bow or a bag made from wrapping paper.",
+    "could_be": "They pick the ribbon width and bow style and follow numbered photos with lengths to cut, and can print the steps to keep by the wrapping table.",
+    "next": "How do I wrap an odd-shaped gift?"
+   },
+   {
+    "id": "F2",
+    "name": "Paper folding and kids' crafts",
+    "area": "Hobbies and making",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone, often with a child, wants to fold a paper airplane, snowflake, boat, fortune teller or origami, or make a kite or unicorn horn.",
+    "could_be": "They pick the project and follow folds shown one at a time, with a printable template where cutting is needed.",
+    "next": "What other crafts can we make with paper?"
+   },
+   {
+    "id": "F3",
+    "name": "Sewing, yarn and hand crafts",
+    "area": "Hobbies and making",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to make a quilt, tutu, tie blanket, keychain, dreamcatcher or pom pom, or learn a crochet or knot technique.",
+    "could_be": "They pick the project and its size, and get a materials list with amounts and steps with pictures. For quilts it could work out fabric yardage from the finished size.",
+    "next": "How much fabric do I need?"
+   },
+   {
+    "id": "F4",
+    "name": "Holiday and party decorations to make",
+    "area": "Celebrations and holidays",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is getting ready for Christmas or a baby shower and wants to make a wreath, gingerbread house, ugly sweater or diaper cake.",
+    "could_be": "They pick the project and how big, and get a shopping list with counts and steps, such as how many diapers a three-tier cake takes.",
+    "next": "What else can I make for the party?"
+   },
+   {
+    "id": "F5",
+    "name": "Building things in Minecraft",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "A Minecraft player wants the recipe or build for a portal, farm, golem or block.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F6",
+    "name": "Mixing a cocktail or fancy soda",
+    "area": "Food and cooking",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is hosting or relaxing and wants to mix a margarita, martini, old fashioned, mimosa or a dirty soda.",
+    "could_be": "They pick the drink and how many people, and get the recipe scaled to that number with a shopping list. It could plan a full bar for a party from a guest count.",
+    "next": "How many bottles do I need for a party?"
+   },
+   {
+    "id": "F7",
+    "name": "Coffee drinks, shakes and smoothies at home",
+    "area": "Food and cooking",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants a café latte, cappuccino or London fog at home, or a milkshake or smoothie.",
+    "could_be": "They pick the drink and the equipment they own, with or without an espresso machine, and get amounts and steps for one cup.",
+    "next": "What machine do I need?"
+   },
+   {
+    "id": "F8",
+    "name": "Cooking eggs",
+    "area": "Food and cooking",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants a fried, poached, soft, jammy or hard boiled egg, or an omelette, frittata or quiche.",
+    "could_be": "They pick the egg style and how many, and get a timed walkthrough with a countdown for each step.",
+    "next": "What goes well with it?"
+   },
+   {
+    "id": "F9",
+    "name": "Holiday roasts, pies and baking",
+    "area": "Food and cooking",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is cooking a turkey, ham, pumpkin pie, yule log or sourdough starter for a holiday or a project.",
+    "could_be": "They enter the weight of the bird or how many people, and get a cooking schedule working back from the time they want to eat, with a shopping list.",
+    "next": "How do I keep it warm until dinner?"
+   },
+   {
+    "id": "F10",
+    "name": "Everyday meals and snacks",
+    "area": "Food and cooking",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants to make a baked potato, meatloaf, grilled cheese, quesadilla, roux or a charcuterie board.",
+    "could_be": "They pick the dish and how many people, and get a scaled recipe with a timer for each step and a shopping list.",
+    "next": "What side goes with it?"
+   },
+   {
+    "id": "F11",
+    "name": "Making an online account",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone needs a new email, Apple ID, Google, TikTok, Xbox or Zelle account, or to make one private.",
+    "could_be": "They pick the service and follow steps with screenshots for their device, and leave with a printable sheet to record the account name and recovery details safely.",
+    "next": "How do I recover it if I forget the password?"
+   },
+   {
+    "id": "F12",
+    "name": "Working in Word, Excel, Docs and Forms",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is making a document or spreadsheet and needs a hanging indent, drop-down list, graph, table, table of contents or a fillable PDF.",
+    "could_be": "They pick the program and the feature, and follow steps with screenshots for their version, or upload their file and get it back with the change made.",
+    "next": "How do I share it so others can fill it in?"
+   },
+   {
+    "id": "F13",
+    "name": "Invoices, shipping labels and a will",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone selling, shipping or planning ahead needs to make an invoice, a USPS label or a will.",
+    "could_be": "For invoices and labels they enter their details, the buyer, items and prices or package weight, and leave with a printable PDF. For a will it lists what to gather before seeing a lawyer.",
+    "next": "How do I keep track of who has paid?"
+   },
+   {
+    "id": "F14",
+    "name": "Shrinking and converting files",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone has a PDF, photo or video too big to email or upload, or needs a JPG turned into a PDF or files zipped.",
+    "could_be": "They drop in the file, pick the size or format they need, and download the smaller or converted file, all in the browser.",
+    "next": "How do I send a file that is still too big?"
+   },
+   {
+    "id": "F15",
+    "name": "Phone photo, video and sound tricks",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to turn a photo into a sticker, make a collage, a live photo, slow motion, a ringtone or a voicemail greeting on their phone.",
+    "could_be": "They pick the effect and their phone model and follow steps with screenshots, or upload the photo or clip and download the finished sticker, collage or ringtone.",
+    "next": "How do I share it with friends?"
+   },
+   {
+    "id": "F16",
+    "name": "Making a website, app, game or video",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to build a website, app, Roblox game, Discord bot, GIF, Jeopardy game or YouTube video.",
+    "could_be": "They describe what they want it to do and get a plan of steps, tools and costs, or for simple ones like a Jeopardy board, fill in questions and get a working game.",
+    "next": "How do I get people to see it?"
+   },
+   {
+    "id": "F17",
+    "name": "Sharing a link, QR code, playlist or meeting",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone needs a QR code for a link or form, a Zoom meeting link, a shareable post or a YouTube playlist.",
+    "could_be": "They paste their link or list and get a QR code to download and print, or a ready meeting or playlist link to send.",
+    "next": "How do I see who used it?"
+   },
+   {
+    "id": "F18",
+    "name": "Making a wish list or registry",
+    "area": "Shopping and clothes",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants an Amazon wish list or registry so family knows what to buy for a birthday, holiday or baby.",
+    "could_be": "They add items from any store with links and prices and get one shareable list that marks what has been bought.",
+    "next": "How do I share it without spoiling the surprise?"
+   },
+   {
+    "id": "F19",
+    "name": "Easing a headache, UTI or sore spot at home",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a headache, a UTI or needs a warm compress and wants relief at home.",
+    "could_be": "",
+    "next": "When should I see a doctor?"
+   },
+   {
+    "id": "F20",
+    "name": "Trapping fruit flies",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone has fruit flies in the kitchen and wants a trap from what they have at home.",
+    "could_be": "They pick what they have on hand, vinegar, wine or fruit, and get a trap recipe with steps and where to place it.",
+    "next": "Where are they coming from?"
+   },
+   {
+    "id": "F21",
+    "name": "The movie How to Make a Killing",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is looking up a movie called How to Make a Killing: its cast, reviews, ending or where to watch.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "Making a resume",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is applying for a job and needs a resume.",
+    "could_be": "They enter their jobs, dates, schooling and skills and pick a layout, and download a finished resume as a PDF and Word file sized to one page.",
+    "next": "How do I write a cover letter?"
+   }
+  ]
+ },
+ "o75": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Leaky faucets and shower heads",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a dripping kitchen, bathtub, shower or outside faucet and wants to stop it without calling a plumber.",
+    "could_be": "They pick their faucet type from photos and get the part to buy, the tools and steps with pictures for that faucet.",
+    "next": "What part do I need to buy?"
+   },
+   {
+    "id": "F2",
+    "name": "Toilets, drains and disposals",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a toilet that runs, clogs, wobbles or overflows, or a sink or garbage disposal that is stuck.",
+    "could_be": "They pick what the toilet or drain is doing and get the likely cause, the part to buy and step by step pictures, with when to call a plumber.",
+    "next": "Do I need a plumber?"
+   },
+   {
+    "id": "F3",
+    "name": "Walls, doors and windows",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a hole in drywall, a door that sticks or won't latch, a squeaky hinge, a window that won't stay up or a roof leak.",
+    "could_be": "They pick the problem and its size, and get a materials list and steps with pictures, such as which patch to buy for a hole of that size.",
+    "next": "How do I match the paint?"
+   },
+   {
+    "id": "F4",
+    "name": "Appliances and home systems",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's fridge isn't cooling, garage door is off track, breaker tripped, water heater or ceiling fan acts up, or they smell gas.",
+    "could_be": "They pick the appliance and what it is doing, and get checks to run in order and the likely part, with the cases where they should call a pro or the gas company.",
+    "next": "Is it worth repairing or should I replace it?"
+   },
+   {
+    "id": "F5",
+    "name": "Zippers and clothing",
+    "area": "Shopping and clothes",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a jacket, backpack or jeans zipper that is stuck, split or came off, or a wig that needs repair.",
+    "could_be": "They pick what the zipper is doing and follow steps with pictures, and learn when a new slider will fix it.",
+    "next": "Where can I get a new zipper pull?"
+   },
+   {
+    "id": "F6",
+    "name": "Car engine and leaks",
+    "area": "Cars and driving",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's car is misfiring, overheating, leaking oil or coolant, has a bad alternator or an evap code.",
+    "could_be": "They enter the symptoms or the warning code, and get likely causes in order, driveway checks and a rough repair cost to compare quotes.",
+    "next": "Is it safe to keep driving?"
+   },
+   {
+    "id": "F7",
+    "name": "Car body, glass and tires",
+    "area": "Cars and driving",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a flat tire, a nail in a tire, a cracked windshield, a scratch or key mark, or a visor that will not stay up.",
+    "could_be": "They pick the damage and its size, and see whether a home kit will do or it needs a shop, with steps for the home repair.",
+    "next": "Will insurance cover it?"
+   },
+   {
+    "id": "F8",
+    "name": "Phones, tablets, TVs and computers",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's iPhone screen is frozen, AirPod is quiet, TV won't work, USB port fails, printer jams or email is stuck.",
+    "could_be": "They pick the device and what it is doing, and follow fixes in order with screenshots for their model, ending with when to get a repair.",
+    "next": "Is it worth fixing or should I buy a new one?"
+   },
+   {
+    "id": "F9",
+    "name": "Game consoles and controllers",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's Xbox, PS5, Switch or VR controller has stick drift, won't connect, overheats or won't read a disc.",
+    "could_be": "They pick the console and the problem, and follow fixes in order with pictures, ending with repair costs to compare with a new controller.",
+    "next": "Should I buy a new controller?"
+   },
+   {
+    "id": "F10",
+    "name": "Squishies, toys and vapes",
+    "area": "Hobbies and making",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone, often a kid, has a popped squishy or NeeDoh, over-activated slime, a tangled yoyo, a vape that won't hit or a Yondr pouch.",
+    "could_be": "They pick the toy and what went wrong, and get a fix using things at home with pictures.",
+    "next": ""
+   },
+   {
+    "id": "F11",
+    "name": "Household gear, clocks and keepsakes",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a leaking air mattress, a rusty cast iron pan, a tunneling candle, a warped record, a clock that stopped or a tool battery that died.",
+    "could_be": "They pick the item and the problem and follow steps with pictures, with a list of what to buy.",
+    "next": "Where can I get it repaired?"
+   },
+   {
+    "id": "F12",
+    "name": "Knitting mistakes and guitar strings",
+    "area": "Hobbies and making",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone dropped a stitch or a yarn over in knitting, or broke a guitar string.",
+    "could_be": "They pick the mistake and their project and follow close-up steps to fix it without starting over.",
+    "next": ""
+   },
+   {
+    "id": "F13",
+    "name": "Rescuing a sauce",
+    "area": "Food and cooking",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's sauce broke or cheese sauce went grainy while cooking.",
+    "could_be": "They pick the sauce and what it looks like, and get the rescue steps in order.",
+    "next": "How do I stop it happening next time?"
+   },
+   {
+    "id": "F14",
+    "name": "Back, neck and joint pain",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a pinched nerve, stiff neck, pulled muscle, torn meniscus, frozen shoulder or jammed finger and wants relief.",
+    "could_be": "",
+    "next": "Do I need to see someone for this?"
+   },
+   {
+    "id": "F15",
+    "name": "Sore throat, UTI, headache and other illness",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a sore throat, headache, UTI, yeast infection, ear infection, fever or hangover and wants it gone fast.",
+    "could_be": "",
+    "next": "When should I see a doctor?"
+   },
+   {
+    "id": "F16",
+    "name": "Long-term conditions and body problems",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a hernia, bunion, deviated septum, fatty liver, prolapse or another lasting condition and wonders if it can be fixed without surgery.",
+    "could_be": "",
+    "next": "What will a specialist do?"
+   },
+   {
+    "id": "F17",
+    "name": "Teeth, nails, skin and appearance",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a chipped tooth, ingrown nail, dry scalp, receding hairline, overbite or wants to change how their face looks.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Fixing a relationship",
+    "area": "Relationships and feelings",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's relationship is in trouble and they want to make it better.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Fixing a drug scandal",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "A stray suggestion about fixing a drug scandal, likely from a show or news story.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ }
+}

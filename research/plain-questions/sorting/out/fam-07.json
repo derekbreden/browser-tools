@@ -1,0 +1,1072 @@
+{
+ "o07": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Fees for passports, licenses and other papers",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone needs a passport, a renewed or upgraded license, a name change, citizenship, a birth certificate or a car registration and wants to know what the office will charge before going.",
+    "could_be": "They pick the document, their state and whether they need it fast, and get the fee list, the forms and what to bring, printable as one checklist.",
+    "next": "How long does it take to get it back?"
+   },
+   {
+    "id": "F2",
+    "name": "Costs of a trip: rental cars, bags, parking and fares",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is planning a trip and adding up the pieces: a rental car for a week, checked bags on a given airline, airport parking, flying with a dog, a ride, or the fare to a city or country.",
+    "could_be": "They enter their dates, airline, number of bags, car class and how they get to the airport, and see the whole trip cost broken into lines they can change and compare.",
+    "next": "Is it cheaper to park at the airport or take a ride there?"
+   },
+   {
+    "id": "F3",
+    "name": "Vet and pet care costs",
+    "area": "Pets and animals",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is adopting a dog or cat, or has one that needs neutering, shots, a microchip, an x-ray, boarding, or is facing euthanasia or cremation, and wants to know the bill. A few ask what a horse costs to buy and keep.",
+    "could_be": "They enter the animal, its age and their area, and get a first-year cost sheet listing each procedure and typical price range, with a yearly running total for keeping it.",
+    "next": "Are there low-cost clinics near me for spaying?"
+   },
+   {
+    "id": "F4",
+    "name": "Car repair, tires and appearance costs",
+    "area": "Cars and driving",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a car that needs tires mounted, balanced or patched, a transmission or coolant fix, a windshield, a tow or a lockout, or they want it wrapped, tinted, painted, detailed or lifted.",
+    "could_be": "They enter the car model and the job, and see a fair price range for parts and labor so they can judge a shop's quote, with wrap and tint priced by vehicle size.",
+    "next": "Is this quote too high for my car?"
+   },
+   {
+    "id": "F5",
+    "name": "Monthly cost of leasing or charging a car",
+    "area": "Cars and driving",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is thinking about leasing a car or a Tesla, or already drives an electric car and wants to know what a charge or a home charger costs.",
+    "could_be": "They enter the car, their electric rate and miles driven, or the lease terms, and see a monthly cost with charging at home versus public chargers, and the payment on a lease quote.",
+    "next": "Is it cheaper to lease or buy this car?"
+   },
+   {
+    "id": "F6",
+    "name": "Costs of building, remodeling and installing at home",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is building a house or barndominium, or wants central air, solar, a water heater, a toilet, carpet, a septic tank, an epoxy floor or a wall knocked down, and needs a rough price first.",
+    "could_be": "They enter the project, the size of the room or house and their area, and get a cost range split into materials and labor, plus questions to ask contractors when quotes come in.",
+    "next": "Should I do this myself or hire it out?"
+   },
+   {
+    "id": "F7",
+    "name": "Costs of having or adopting a child",
+    "area": "Pregnancy and babies",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is planning a family, by giving birth in a hospital with or without insurance, through a surrogate, egg freezing, reversing a tubal ligation or by adoption, and wants to know what it will cost.",
+    "could_be": "They enter their insurance deductible and out-of-pocket maximum, or the route they are considering, and see the likely total they would pay and what is covered.",
+    "next": "What will my insurance actually cover for the birth?"
+   },
+   {
+    "id": "F8",
+    "name": "What donating plasma, eggs or sperm pays",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to earn money by donating plasma, eggs or sperm and wants to know what it pays.",
+    "could_be": "",
+    "next": "How often can I donate plasma?"
+   },
+   {
+    "id": "F9",
+    "name": "Cremation and funeral costs",
+    "area": "Other",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has lost a family member, or is planning ahead, and wants to know what cremation costs.",
+    "could_be": "They enter their area and choices such as direct cremation, an urn or a service, and see an itemized estimate to compare against what a funeral home quotes.",
+    "next": "What do I need to do first when someone dies?"
+   },
+   {
+    "id": "F10",
+    "name": "Membership fees for stores, gyms and clubs",
+    "area": "Shopping and clothes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone is deciding whether to join Costco, Sam's Club, Planet Fitness, the YMCA, AAA, AARP, Prime, a sorority or Girl Scouts and wants the yearly fee.",
+    "could_be": "They enter how often they shop or go and what they spend, and see whether the fee pays for itself in a year.",
+    "next": "Is Costco or Sam's Club better for my family?"
+   },
+   {
+    "id": "F11",
+    "name": "Phone, internet and streaming bills",
+    "area": "Tech and devices",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is adding a phone line, upgrading or carrier-freeing a phone, fixing a cracked screen, or adding a streaming or internet plan like YouTube TV, Xfinity, Game Pass or ChatGPT.",
+    "could_be": "They list the plans and lines they pay for now, and see their monthly total, what an added line or upgrade changes, and overlapping services they could drop.",
+    "next": "Which streaming services can I cancel?"
+   },
+   {
+    "id": "F12",
+    "name": "Postage and shipping costs",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has a letter or package to mail, overnight or send certified, or wants a PO box, and wants the price.",
+    "could_be": "They enter weight, size, origin and destination ZIP and how fast it must arrive, and see prices across carriers side by side.",
+    "next": "Which carrier gets it there by Friday?"
+   },
+   {
+    "id": "F13",
+    "name": "Prices of everyday errands and services",
+    "area": "Shopping and clothes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone needs a key copied, a document notarized or laminated, photos or pages printed, a suit dry cleaned, pants hemmed, film developed, laundry done or a propane tank filled.",
+    "could_be": "",
+    "next": "Where is the closest place that does it?"
+   },
+   {
+    "id": "F14",
+    "name": "Costs of outings, restaurants and activities",
+    "area": "Games and entertainment",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is planning a night out or a trip: bowling, ziplining, skydiving, a buffet, the fair, a zoo, a national park, a movie, or renting a theater, and wants the ticket or meal price.",
+    "could_be": "They enter the activity, how many people and their ages, and see the total for the group with any add-ons.",
+    "next": "Are there discounts for kids or groups?"
+   },
+   {
+    "id": "F15",
+    "name": "Costs of business, banking and legal steps",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is opening a bank account or an LLC, trademarking a name, opening a franchise, breaking a lease or filing bankruptcy, and wants to know the cost.",
+    "could_be": "They pick the step and their state, and see filing fees, typical extra costs and the order of steps, printable as a checklist.",
+    "next": "What does it cost to keep an LLC each year?"
+   },
+   {
+    "id": "F16",
+    "name": "Income limits for Medicaid and food stamps",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to know how little they must earn to qualify for Medicaid or food stamps.",
+    "could_be": "They enter household size, monthly income and state, and see whether they are under the limit and by how much, with what to gather to apply.",
+    "next": "How do I apply?"
+   },
+   {
+    "id": "F17",
+    "name": "Costs of getting married at the courthouse or eloping",
+    "area": "Celebrations and holidays",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A couple wants a small wedding at the courthouse or to elope and wants to know the license and ceremony fees.",
+    "could_be": "They enter their county and plans, and see the license fee, ceremony fee and a short list of what to bring.",
+    "next": "Do we need witnesses?"
+   },
+   {
+    "id": "F18",
+    "name": "Cost of living somewhere new",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wonders what it costs to live in Hawaii, Japan or on a cruise ship.",
+    "could_be": "They enter their income and the kind of home and life they want, and see a monthly budget for that place next to their current one.",
+    "next": "What jobs could I do there?"
+   },
+   {
+    "id": "F19",
+    "name": "Converting currency and units",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to convert dollars, yen or pesos, or quarts to cups.",
+    "could_be": "",
+    "next": "What is the exchange rate today?"
+   },
+   {
+    "id": "F20",
+    "name": "Fees for the SAT, LSAT, MCAT and other exams",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A student is registering for the SAT, LSAT or MCAT and wants the fee.",
+    "could_be": "",
+    "next": "Can I get a fee waiver?"
+   },
+   {
+    "id": "F21",
+    "name": "Odd purchases and wandering searches",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches about unusual buys or curiosities: naming a star, adopting a hyena, hiring a bodyguard or investigator, playing Powerball, voting, being on a TV show, preordering a game.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "Dental, medical and cosmetic procedure costs",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone needs a tooth pulled, a cavity filled or wisdom teeth out, or wants teeth whitened or ears pierced, and wants the price first.",
+    "could_be": "They enter the procedure and their insurance coverage, and see what they would likely pay out of pocket.",
+    "next": "Does my insurance cover this?"
+   },
+   {
+    "id": "F23",
+    "name": "Costs of moving",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is moving and pricing a U-Haul, an extra day on it, movers, shipping a car to another state or moving a mobile home.",
+    "could_be": "They enter the distance, home size and dates, and see the cost of doing it themselves against hiring movers, with every line item.",
+    "next": "Should I rent a truck or hire movers?"
+   },
+   {
+    "id": "F24",
+    "name": "Costs of hobby services like card grading and taxidermy",
+    "area": "Hobbies and making",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone with a hobby wants a price for grading Pokemon cards, sending cards to PSA, mounting a deer head, an elk tag or tuning a piano.",
+    "could_be": "They enter how many cards and their value, or the animal and mount type, and see the total fee and turnaround.",
+    "next": "Is this card worth grading?"
+   }
+  ]
+ },
+ "o23": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Whether new wheels and tires fit my car",
+    "area": "Cars and driving",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is looking at new rims or a different tire size and wants to know if they will fit their car without rubbing.",
+    "could_be": "They enter their current and new wheel and tire sizes and their car, and see the differences in diameter, width, offset and speedometer reading drawn side by side.",
+    "next": "Will I need spacers or a lift?"
+   },
+   {
+    "id": "F2",
+    "name": "Whether something fits in my car or trunk",
+    "area": "Cars and driving",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is buying furniture, often from IKEA, and wants to know if the box will fit in their car or trunk.",
+    "could_be": "They enter the box dimensions and their car model, and see whether it fits with the seats up or down, drawn in the cargo space.",
+    "next": "Can I fold the seats flat?"
+   },
+   {
+    "id": "F3",
+    "name": "Whether my bag fits airline carry-on rules",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is packing for a flight and wants to know if their bag or backpack meets the airline's carry-on or under-seat size.",
+    "could_be": "They enter their bag dimensions and airline, and see which limits it meets and by how much, across airlines.",
+    "next": "Will I get charged at the gate?"
+   },
+   {
+    "id": "F4",
+    "name": "Whether furniture fits through a door or in a room",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is buying furniture and wants to know if it will go through their door, up the elevator or fit the room, or if a slipcover fits their sofa.",
+    "could_be": "They enter the piece's dimensions and their door, hallway or room sizes, and see whether it can be turned to fit, with a floor plan view.",
+    "next": "Will there be room to walk around it?"
+   },
+   {
+    "id": "F5",
+    "name": "Whether bedding fits a different mattress size",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a sheet set, comforter or frame in one size and wants to know if it works on a full, queen, twin XL or king.",
+    "could_be": "They pick the bedding size and the mattress size, and see the overhang or gap on each side.",
+    "next": "What size comforter do I need for a queen?"
+   },
+   {
+    "id": "F6",
+    "name": "Whether PC parts fit my case",
+    "area": "Tech and devices",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is building or upgrading a computer and wants to know if a graphics card, cooler or board fits their case.",
+    "could_be": "They enter their case and the parts, and see clearances for card length, cooler height and board size.",
+    "next": "Will my power supply be enough?"
+   },
+   {
+    "id": "F7",
+    "name": "Whether an AI model fits on my computer",
+    "area": "Tech and devices",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to run an AI language model locally and wants to know if it will fit in their graphics memory.",
+    "could_be": "They enter their GPU memory and the model size and precision, and see whether it fits and which settings would make it fit.",
+    "next": "How fast will it run?"
+   },
+   {
+    "id": "F8",
+    "name": "Whether luggage and people fit in an UberX",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is booking a ride to the airport with several suitcases or golf clubs and wants to know if an UberX is big enough.",
+    "could_be": "They enter the number of people and bags, and see which ride type fits them.",
+    "next": "Should I book an XL instead?"
+   },
+   {
+    "id": "F9",
+    "name": "Whether a light bulb base fits a socket",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a bulb with an E26, E27, E12 or similar base and wants to know if it fits their socket.",
+    "could_be": "",
+    "next": "Is the bulb safe for this fixture's wattage?"
+   },
+   {
+    "id": "F10",
+    "name": "Whether an accessory fits a mount or holster",
+    "area": "Hobbies and making",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to know if a pistol fits a holster, a red dot fits a slide footprint, or a phone case fits a mount.",
+    "could_be": "",
+    "next": "Will it need an adapter plate?"
+   },
+   {
+    "id": "F11",
+    "name": "Will It Fit games, shows and memes",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches for a game, show scene, meme or video called Will It Fit, and space games where ships carry vehicles.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F12",
+    "name": "Translating will it fit into another language",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to say will it fit or does it fit you in Spanish or Japanese.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F13",
+    "name": "Phrases and word choices with fit",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is unsure about a phrase: fit or fitted, fit the bill or foot the bill, fit note or sick note, fit for purpose.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F14",
+    "name": "Will Fitness gyms in Indonesia and other gyms",
+    "area": "Sports and fitness",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches for the Will Fitness gym chain's branches and prices in Indonesia and other gym names.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "Whether clothes or shoes will fit me",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is buying clothes or shoes online and wants to know if they will fit, such as Vans on wide feet.",
+    "could_be": "They enter their measurements and the brand's size chart, and see which size fits best and where it will be tight or loose.",
+    "next": "Can I return it if it doesn't fit?"
+   },
+   {
+    "id": "F16",
+    "name": "Unclear or wandering fit searches",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Fragments and unrelated searches that only share the word fit.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Reading FIT withheld on a pay stub",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone sees FIT withheld on their pay stub and wonders what it means.",
+    "could_be": "",
+    "next": "Am I having enough tax withheld?"
+   }
+  ]
+ },
+ "o39": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Whether lettuce is safe after a recall",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone heard about a lettuce recall or outbreak and wants to know if it is safe to buy and eat salad again.",
+    "could_be": "",
+    "next": "Which brands were recalled?"
+   },
+   {
+    "id": "F2",
+    "name": "Storing, reheating and refreezing food safely",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone has leftovers, thawed meat, rice or butter and wants to know if it can be refrozen, reheated, left out or put in the fridge hot.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F3",
+    "name": "Whether a particular food is safe to eat",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has sprouted potatoes, raw eggs, kiwi skin, pomegranate seeds or swallowed gum and wonders if it is safe.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F4",
+    "name": "Cookware, microwaves and cooking methods",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is about to air fry with foil, microwave plastic or styrofoam, cook chicken from frozen or leave a crockpot on overnight.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F5",
+    "name": "What is safe during pregnancy",
+    "area": "Pregnancy and babies",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone who is pregnant wants to know if flying, sex, exercise, painting, tattoos, Tylenol, x-rays or inducing at 37 weeks is safe.",
+    "could_be": "",
+    "next": "Should I ask my doctor first?"
+   },
+   {
+    "id": "F6",
+    "name": "Newborn and child safety",
+    "area": "Pregnancy and babies",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A parent wonders about kissing a newborn, swaddling, washing bottles in the dishwasher, x-rays or skipping vaccines.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F7",
+    "name": "Sex during periods and infections",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to know if sex is safe during a period or with a UTI or yeast infection, or about tampons overnight.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F8",
+    "name": "Swallowing or putting home remedies in your body",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is thinking of drinking baking soda, distilled or rain water, gargling peroxide, or using castor oil or essential oils.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F9",
+    "name": "Quitting a substance cold turkey",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to stop alcohol, nicotine, weed, caffeine or a medicine like gabapentin and wonders if stopping all at once is safe.",
+    "could_be": "",
+    "next": "What withdrawal symptoms should I expect?"
+   },
+   {
+    "id": "F10",
+    "name": "Taking medicines together or nightly",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to take ibuprofen and Tylenol together or melatonin every night.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F11",
+    "name": "Personal care and body habits",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wonders about cracking their neck, cutting off skin tags, sleeping in compression socks or earplugs, napping in contacts or wearing copper jewelry.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F12",
+    "name": "Losing weight and fasting safely",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to lose 10 pounds in a month or 2 pounds a week, fast for a day or jog daily, and wonders if that pace is safe.",
+    "could_be": "They enter their weight, height, age and goal, and see a weekly plan with the calorie gap and the date they would reach it at a safe pace.",
+    "next": "How many calories should I eat a day?"
+   },
+   {
+    "id": "F13",
+    "name": "Whether it is safe to travel somewhere right now",
+    "area": "Travel",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a trip planned to Paris, Mexico, Egypt, Israel or Dubai, or wants to fly at all, and wants to know if it is safe right now.",
+    "could_be": "",
+    "next": "Should I buy travel insurance?"
+   },
+   {
+    "id": "F14",
+    "name": "Whether an online store is legit",
+    "area": "Shopping and clothes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone is about to buy from Temu, Shein, AliExpress, TikTok Shop or StubHub, or sell on Vinted, and worries about scams and their card details.",
+    "could_be": "",
+    "next": "How do I get my money back if it never arrives?"
+   },
+   {
+    "id": "F15",
+    "name": "Paying and getting paid safely",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone is selling on Marketplace or paying a stranger and wonders about Zelle, Venmo, linking a bank account, mailing checks or keeping money in the bank.",
+    "could_be": "",
+    "next": "What do I do if I get scammed?"
+   },
+   {
+    "id": "F16",
+    "name": "Whether to invest in bitcoin now",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is considering putting money into bitcoin today for the long term.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Privacy and safety of apps, updates and devices",
+    "area": "Tech and devices",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is about to accept cookies, connect ChatGPT to Gmail, install an app, update iOS or drivers, or jailbreak a console.",
+    "could_be": "",
+    "next": "How do I undo it if something breaks?"
+   },
+   {
+    "id": "F18",
+    "name": "Home hazards like heaters, propane and batteries",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to know about a space heater overnight, propane in the garage, mixing bleach and vinegar, lithium batteries or a wasp nest.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Car safety like jump starts and sleeping in the car",
+    "area": "Cars and driving",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone needs to jump start a car in the rain, wants to nap or sleep in their car, or keep a lighter in it.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Pet medicine and procedures",
+    "area": "Pets and animals",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A pet owner wonders about giving a dog Benadryl, neutering an older dog or x-raying a pregnant dog.",
+    "could_be": "",
+    "next": "How much Benadryl for my dog's weight?"
+   },
+   {
+    "id": "F21",
+    "name": "Whether today's weather is safe for an activity",
+    "area": "Other",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to burn, drive, walk, fly, weld, shower or zipline and is checking whether today's weather or conditions make it safe.",
+    "could_be": "They enter their town and the activity, and see today's burn ban, storm, air quality and road warnings that matter for it, hour by hour.",
+    "next": "When will it be clear?"
+   },
+   {
+    "id": "F22",
+    "name": "X-rays and radiation",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wonders whether repeat x-rays, dental x-rays or x-rayed food are safe.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F23",
+    "name": "Unclear safety searches",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Fragments with no clear subject.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o55": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Scheduling a text or chat message to send later",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants a text, iMessage, WhatsApp, Discord or Teams message to go out at a later time, such as a birthday wish or a reminder.",
+    "could_be": "",
+    "next": "Can I edit or cancel a scheduled message?"
+   },
+   {
+    "id": "F2",
+    "name": "Scheduling an email to send later",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants an email in Outlook or Gmail to send at a set time instead of now.",
+    "could_be": "",
+    "next": "How do I see my scheduled emails?"
+   },
+   {
+    "id": "F3",
+    "name": "Scheduling social media posts and videos",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone runs an account on Instagram, TikTok, Facebook, X or YouTube and wants posts, reels or live streams to go out on a schedule.",
+    "could_be": "They bring their photos, captions and the days they want to post, and leave with a posting calendar they can follow or export.",
+    "next": "What time of day gets the most views?"
+   },
+   {
+    "id": "F4",
+    "name": "Setting up meetings and out of office",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone at work needs to set up a Teams, Zoom or Google Meet meeting, a recurring meeting, focus time or out-of-office.",
+    "could_be": "",
+    "next": "How do I send the link to people outside my company?"
+   },
+   {
+    "id": "F5",
+    "name": "Booking a driving or permit test",
+    "area": "Cars and driving",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone or their teen is ready for a permit, knowledge, road or CDL test and needs to book it with the DMV.",
+    "could_be": "They pick their state, and get the steps, documents to bring and practice checklist in order, printable.",
+    "next": "What do I need to bring to the test?"
+   },
+   {
+    "id": "F6",
+    "name": "Booking a licensing or school exam",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone needs to book the NCLEX, CPA, LSAT, GRE, GED, real estate, NMLS or another licensing exam.",
+    "could_be": "They pick the exam and state, and see the approval and booking steps in order with deadlines, and a study plan counting back from the test date.",
+    "next": "How long should I study before the exam?"
+   },
+   {
+    "id": "F7",
+    "name": "Booking medical, dental and lab appointments",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone needs blood work, a colonoscopy, mammogram, eye or hearing test, flu shot, x-ray or dental visit and wants to book it.",
+    "could_be": "They list the appointments and tests their family needs this year, and see a calendar of when each is due with where to book.",
+    "next": "Do I need a referral?"
+   },
+   {
+    "id": "F8",
+    "name": "Booking car maintenance",
+    "area": "Cars and driving",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants an oil change, tire rotation or headlight restoration at Costco, Walmart, Jiffy Lube or a dealer.",
+    "could_be": "They enter their car and mileage, and see when each service is due next, with a reminder schedule they can save.",
+    "next": "How often should I rotate my tires?"
+   },
+   {
+    "id": "F9",
+    "name": "Scheduling pickups and redelivery",
+    "area": "Shopping and clothes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has a package or bulk trash to be picked up by UPS, FedEx, USPS or the city.",
+    "could_be": "",
+    "next": "When will they come?"
+   },
+   {
+    "id": "F10",
+    "name": "Booking rides and food delivery ahead",
+    "area": "Travel",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to book an Uber, Lyft or Waymo ahead or for someone else, or order Uber Eats for later.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F11",
+    "name": "Setting schedules on smart home devices",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants their thermostat, lights, smart plug, camera, do not disturb or computer shutdown to run on a schedule.",
+    "could_be": "They enter their days, wake and sleep times and when the house is empty, and get a schedule to set on the device, with heating and cooling setpoints.",
+    "next": "How much will this save on my bill?"
+   },
+   {
+    "id": "F12",
+    "name": "Booking passport, visa and other government visits",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone needs a passport, visa or Global Entry appointment, a courthouse wedding, a notary or a visit with an inmate.",
+    "could_be": "They pick the appointment, and see the steps, documents and fees in order on one printable checklist.",
+    "next": "What should I bring?"
+   },
+   {
+    "id": "F13",
+    "name": "Booking technicians and store appointments",
+    "area": "Shopping and clothes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone needs an Xfinity or Verizon technician, Genius Bar, Geek Squad, home inspection, utility locate or photo shoot.",
+    "could_be": "",
+    "next": "How long will the visit take?"
+   },
+   {
+    "id": "F14",
+    "name": "Scheduling payments in Venmo or Zelle",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants to send a payment on a set day or repeat it through Venmo or Zelle.",
+    "could_be": "",
+    "next": "Can I make it repeat monthly?"
+   },
+   {
+    "id": "F15",
+    "name": "Scheduling job interviews and orientation",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is job hunting while working, or starting at Walmart, and needs to fit interviews or orientation in.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F16",
+    "name": "Scheduling jobs in data tools",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone at work needs a job in Snowflake, Databricks or SAP to run on a schedule.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Planning a day, classes or college visits",
+    "area": "Kids and school",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to plan their day, pick class times or fit in college visits.",
+    "could_be": "They enter what they must do, how long each takes and fixed times, and get a laid-out day or term schedule they can print.",
+    "next": "How do I fit in breaks?"
+   },
+   {
+    "id": "F18",
+    "name": "Unclear scheduling searches",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "A fragment with no clear subject.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o71": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Where to watch or stream a movie, show or game",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wants to watch a film, a series, a holiday movie or tonight's football game and wants to know which service has it.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F2",
+    "name": "Where and when to vote or register",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to vote early, find their polling place, drop off a ballot or register to vote.",
+    "could_be": "They enter their address, and see their polling place, early voting sites and hours, ballot drop boxes and registration deadline on one page.",
+    "next": "What is on my ballot?"
+   },
+   {
+    "id": "F3",
+    "name": "Adding money to a payment card or app",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone wants to load cash onto a Cash App, Chime, Venmo or PayPal card, or send money by Zelle.",
+    "could_be": "",
+    "next": "Is there a fee to load it?"
+   },
+   {
+    "id": "F4",
+    "name": "Cashing checks and changing money",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a check, money order, jar of coins or foreign cash and wants to turn it into dollars, maybe without a bank account.",
+    "could_be": "They enter what they have and the amount, and see the places near them that do it and what each charges, so they keep the most.",
+    "next": "How much will it cost to cash?"
+   },
+   {
+    "id": "F5",
+    "name": "Getting a passport or traveling without one",
+    "area": "Travel",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone needs to apply for or renew a passport, take a passport photo, or wants trips that need none.",
+    "could_be": "They enter their travel date and situation, and get the forms, photo rules, fees and nearest offices, with the latest day to apply.",
+    "next": "How long does it take?"
+   },
+   {
+    "id": "F6",
+    "name": "Printing, copying and faxing",
+    "area": "Shopping and clothes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone needs to print documents, photos or a shipping label, make copies, fax, laminate or make business cards.",
+    "could_be": "",
+    "next": "How much does it cost per page?"
+   },
+   {
+    "id": "F7",
+    "name": "Getting something notarized",
+    "area": "Government and legal",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a document that needs a notary and wants one nearby or for free.",
+    "could_be": "",
+    "next": "What ID do I need to bring?"
+   },
+   {
+    "id": "F8",
+    "name": "Mailing, dropping off and returning packages",
+    "area": "Shopping and clothes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone needs stamps, to mail a letter, drop a UPS, FedEx or USPS package or return an Amazon order.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F9",
+    "name": "Getting rid of, donating or recycling things",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has trash, a mattress, clothes, books, batteries or a junk car to get rid of, or wants to donate food or plasma.",
+    "could_be": "",
+    "next": "Will they pick it up?"
+   },
+   {
+    "id": "F10",
+    "name": "Pet adoption, neutering and rehoming",
+    "area": "Pets and animals",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to adopt a cat or dog, get a pet neutered cheaply, find care for a pet for a while, or take in a stray.",
+    "could_be": "",
+    "next": "How much does it cost?"
+   },
+   {
+    "id": "F11",
+    "name": "Where to buy a particular item",
+    "area": "Shopping and clothes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants stamps, gift cards, dry ice, Pokemon cards, a PS5, GTA 6, NeeDohs or contacts and wants a store that has them.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F12",
+    "name": "Finding where to buy something in a photo",
+    "area": "Shopping and clothes",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone has a picture of an item and asks where to get it.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F13",
+    "name": "Where a gift card or payment method works",
+    "area": "Shopping and clothes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a Vanilla, Apple or Nift gift card, Afterpay, CareCredit or EBT and wants to know where it is accepted.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F14",
+    "name": "Credit, loans and opening accounts",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone wants their credit score, a loan with bad credit, to invest, or to open a Roth IRA, HSA or Trump account.",
+    "could_be": "They enter their income, credit range and goal, and see the account or loan types that fit with costs side by side.",
+    "next": "Which one has the lowest fees?"
+   },
+   {
+    "id": "F15",
+    "name": "Places to go and things to do nearby",
+    "area": "Sports and fitness",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wants to kayak, hunt, fish, zipline, skydive, hold a sloth, eat out or try on smart glasses near them.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F16",
+    "name": "Where to inject weight loss and other shots",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone has Ozempic, Mounjaro, Zepbound, insulin or peptides and wants to know where on the body to inject.",
+    "could_be": "",
+    "next": "Should I rotate injection sites?"
+   },
+   {
+    "id": "F17",
+    "name": "Ordering holiday meals and party supplies",
+    "area": "Celebrations and holidays",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants a cooked Thanksgiving turkey or meal, balloons or helium.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Finding things in games",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches about where to find vehicles or items in GTA 6 or queues in WoW.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Taking a blood type or IQ test",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to learn their blood type or take an IQ test.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Getting a key made or renting a carpet cleaner",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone needs a key copied or a carpet cleaner rented.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F21",
+    "name": "Fragments and wandering searches",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Fragments and unrelated searches.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "Apps for notes, songs and AI video",
+    "area": "Tech and devices",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wants to identify a song by humming, keep notes, or make AI videos.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F23",
+    "name": "Car tasks: jacking, vacuuming and carrying a gun",
+    "area": "Cars and driving",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants where to jack up or vacuum their car, or where a gun may be kept in it.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ }
+}

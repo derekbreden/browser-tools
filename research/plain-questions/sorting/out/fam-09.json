@@ -1,0 +1,1082 @@
+{
+ "o09": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Cash limits at ATMs and on bank cards",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone needs cash or has cash to put in and wants to know the daily cap at their bank's ATM or on a prepaid card like Chime or Cash App before they make the trip.",
+    "could_be": "They pick their bank or card and see the usual daily withdrawal, deposit and load limits side by side, with a note on how to ask the bank to raise them for one day.",
+    "next": "Can I get more than the limit if I go inside the branch?"
+   },
+   {
+    "id": "F2",
+    "name": "Send limits on Zelle, Venmo and Cash App",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone is about to pay rent, a deposit or a friend through Zelle, Venmo, Cash App or PayPal and wants to know whether the amount will go through in one send or one day.",
+    "could_be": "They enter the amount, who it goes to and which app and bank they use, and see whether it fits under the per-send, daily and weekly caps and how to split it over days if it does not.",
+    "next": "Will the person I send it to be taxed on it?"
+   },
+   {
+    "id": "F3",
+    "name": "How much I can hold in an account",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone keeps savings in a bank, an ISA or a mobile wallet such as Venmo, Wise or MoMo and wonders whether there is a ceiling on the balance or a point where it stops being protected.",
+    "could_be": "They pick the account type and country and see any balance cap, the insured amount, and how much of their balance sits above the protected line.",
+    "next": "Is my money safe if the bank or app goes under?"
+   },
+   {
+    "id": "F4",
+    "name": "How far my bank lets me overdraw",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is short before payday and wants to know how far below zero their Chase, Wells Fargo, Capital One or other account or Cash App card will let them go and what it will cost.",
+    "could_be": "They pick their bank and the amount they are short, and see whether the charge is likely to be covered, the fee per item and the total if several charges land before payday.",
+    "next": "How fast do I have to pay it back to avoid the fee?"
+   },
+   {
+    "id": "F5",
+    "name": "Yearly limits for 401k, IRA and HSA",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone is setting up or raising their retirement or health savings contributions and needs this year's cap for a 401k, Roth IRA, IRA, HSA or FSA rollover.",
+    "could_be": "They enter their age, income, filing status and what they have put in so far this year, and see how much room is left in each account and what to set per paycheck to max it out.",
+    "next": "Should I put the money in the Roth or the traditional account?"
+   },
+   {
+    "id": "F6",
+    "name": "Borrowing from or cashing out my 401k",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone needs a large sum, often for a house down payment, and is looking at the balance in their 401k as a source.",
+    "could_be": "They enter their vested balance, the amount they need, their age and tax bracket, and see the most they can borrow, the payroll repayment, and what a withdrawal would cost in tax and penalty next to a loan.",
+    "next": "What happens to my 401k loan if I leave my job?"
+   },
+   {
+    "id": "F7",
+    "name": "How much house or rent I can afford",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is getting ready to buy a home or sign a lease and wants a price they can carry, often with a credit score in mind, before they talk to a lender or landlord.",
+    "could_be": "They enter income, debts, savings, credit score and the town they are looking in, and see a home price and monthly payment range and a rent ceiling, with the numbers a lender would use.",
+    "next": "How much should I put down?"
+   },
+   {
+    "id": "F8",
+    "name": "How much car I can finance",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is shopping for a car and wants to know what loan amount they will get approved for and what payment that means.",
+    "could_be": "They enter income, other debts, credit score, down payment and trade-in, and see a top car price and monthly payment for 48, 60 and 72 month terms.",
+    "next": "Is it better to finance through the dealer or my bank?"
+   },
+   {
+    "id": "F9",
+    "name": "Earning while on Social Security or disability",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone who collects Social Security, SSDI or disability wants to work or already does and worries that earning too much will cut their check.",
+    "could_be": "They enter their benefit, age, birth year and expected earnings for this year, and see how much of the check would be held back and the monthly earnings line not to cross.",
+    "next": "Do I have to report my earnings, and how?"
+   },
+   {
+    "id": "F10",
+    "name": "What benefits I would get and asset limits",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is applying for or living on unemployment, food stamps, SSI, Medicaid or a jobseeker allowance and wants to know the amount they would get or how much they can keep in the bank.",
+    "could_be": "They enter their state or country, household size, income and savings, and see the likely benefit amount and whether their savings sit under the asset limit for each program.",
+    "next": "What counts as an asset, does my car count?"
+   },
+   {
+    "id": "F11",
+    "name": "Tax-free gifts, inheritances and donations",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone wants to give money to a child, has inherited money, or plans charitable giving and wants to know the amount before tax or paperwork kicks in.",
+    "could_be": "They enter the amounts given or received this year and to whom, and see what stays under the annual exclusion, what needs a gift tax form, and how much of a donation they can deduct.",
+    "next": "Do I need to file a gift tax return?"
+   },
+   {
+    "id": "F12",
+    "name": "What my car is worth to sell or junk",
+    "area": "Cars and driving",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is getting rid of a car, by selling it, trading it in or junking it, and wants to know what to expect before they take an offer.",
+    "could_be": "They enter year, make, model, miles, condition and zip code, and see a trade-in, private sale and scrap value range, with what usually lowers or raises each.",
+    "next": "Should I sell it myself or trade it in?"
+   },
+   {
+    "id": "F13",
+    "name": "What my games, consoles and jewelry would fetch",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a PS5, Xbox, Switch, old jewelry or another item and wants to know what a store, pawn shop or buyer would pay.",
+    "could_be": "They enter the item, its condition and what comes with it, or a photo, and see pawn, trade-in and private sale ranges with recent sold prices.",
+    "next": "Where will I get the most for it?"
+   },
+   {
+    "id": "F14",
+    "name": "What my house would rent or sell for",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A homeowner is thinking about renting out their house or selling it and wants a realistic monthly rent or sale price.",
+    "could_be": "They enter the address or zip, beds, baths, square feet and condition, and see a rent range and sale range from nearby listings, plus what they would clear each month after mortgage and costs if they rent.",
+    "next": "Is it better to rent it out or sell it?"
+   },
+   {
+    "id": "F15",
+    "name": "How much a landlord may raise the rent",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A landlord, often in California, wants to raise rent at renewal and needs to know the legal cap and notice rules.",
+    "could_be": "They enter state, city, current rent, building age and the CPI figure, and see the largest increase allowed and the notice date they must give it by, with a printable notice.",
+    "next": "How much notice do I have to give the tenant?"
+   },
+   {
+    "id": "F16",
+    "name": "How much to haggle on a car, house or salary",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is about to buy a new or used car, make an offer on a house, or accept a job offer and wants to know how far below asking or above the offer they can push.",
+    "could_be": "They enter the asking price or offer, the model or job and place, and see a fair target, a walk-away number and the market figures to quote when they negotiate.",
+    "next": "What do I say when they say no?"
+   },
+   {
+    "id": "F17",
+    "name": "Earning from plasma, eggs and gig apps",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone needs extra money and is weighing plasma or egg donation, or driving for DoorDash, Instacart or Amazon Flex, and wants to know what it pays.",
+    "could_be": "They enter the gigs they can do, the hours they have and their area, and see expected pay per week after gas, fees and taxes for each option.",
+    "next": "How much will I owe in taxes on gig income?"
+   },
+   {
+    "id": "F18",
+    "name": "What fits in a trailer, storage unit or washer",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is moving or doing laundry and wants to know whether their stuff will fit in a 5x8 or 6x12 U-Haul trailer, a storage unit, or one washer or dryer load.",
+    "could_be": "They list their rooms and furniture or laundry, and see which trailer or unit size holds it and how many loads it takes.",
+    "next": "What size truck do I need instead?"
+   },
+   {
+    "id": "F19",
+    "name": "Towing and hauling limits",
+    "area": "Cars and driving",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to pull a camper or trailer with a Jeep or haul heavy loads and needs to know the vehicle's tow rating or the weight before a CDL is required.",
+    "could_be": "They enter their vehicle and the trailer and load weight, and see whether it is under the tow rating and the CDL line.",
+    "next": "Do I need a brake controller?"
+   },
+   {
+    "id": "F20",
+    "name": "Drinking and lifting while pregnant or nursing",
+    "area": "Pregnancy and babies",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone who is pregnant or breastfeeding wants to know how much they can lift at work or the gym, or how much they can drink with a nursing baby.",
+    "could_be": "",
+    "next": "How long after a drink can I breastfeed?"
+   },
+   {
+    "id": "F21",
+    "name": "How much of a medicine I can take",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is using Flonase, an inhaler or Xanax and wants to know the limit or how much it will change their blood pressure or heart rate.",
+    "could_be": "",
+    "next": "Is it safe to take with my other medicine?"
+   },
+   {
+    "id": "F22",
+    "name": "How much weight I can lose or lift",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is starting a diet, a weight loss drug like Wegovy or Zepbound, or a training plan and wants to know what results are realistic for them.",
+    "could_be": "They enter their weight, height, age and plan, and see a realistic month by month range and track their actual numbers against it.",
+    "next": "How long will it take me to reach my goal?"
+   },
+   {
+    "id": "F23",
+    "name": "Usage limits on apps, stores and travel",
+    "area": "Tech and devices",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to know the cap on a service they use: free messages on Claude or ChatGPT, Netflix downloads, returns without a receipt, or cash they can fly with.",
+    "could_be": "",
+    "next": "What do I get if I pay for the plan?"
+   },
+   {
+    "id": "F24",
+    "name": "Crypto prices, celebrity lifts and fragments",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches that wandered off the opening: XRP and SpaceX stock prices, an athlete's squat, gold, and phrases like how much can I give you.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o25": {
+  "families": [
+   {
+    "id": "G1",
+    "name": "Celebrity and athlete heights",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "People curious how tall an actor, singer, athlete or public figure is, often after seeing them next to someone.",
+    "could_be": "",
+    "next": "How tall is the person they are dating?"
+   },
+   {
+    "id": "G2",
+    "name": "Heights of historical, biblical and fictional figures",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "People wondering how tall Napoleon, Lincoln, Goliath, Jesus, Godzilla or an anime character was.",
+    "could_be": "",
+    "next": "Were people shorter back then?"
+   },
+   {
+    "id": "G3",
+    "name": "How tall animals get",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "People curious about the height of giraffes, moose, polar bears, kangaroos or a Great Dane.",
+    "could_be": "",
+    "next": "How much do they weigh?"
+   },
+   {
+    "id": "G4",
+    "name": "Heights of landmarks and natural wonders",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "People wanting the height of the Burj Khalifa, Eiffel Tower, Empire State Building, Everest or a tsunami.",
+    "could_be": "",
+    "next": "How long does it take to climb it?"
+   },
+   {
+    "id": "G5",
+    "name": "How tall plants grow",
+    "area": "Yard and garden",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone planting sunflowers, bamboo or a snake plant wants to know how tall it will get before choosing where to put it.",
+    "could_be": "They enter the plant and their spot, and see the expected height and spread so they can place it.",
+    "next": "How far apart should I plant them?"
+   },
+   {
+    "id": "G6",
+    "name": "How tall I or my child will be",
+    "area": "Kids and school",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A parent checking whether a 2 or 13 year old is a normal height, or a teen wondering how tall they will end up or how to measure their own height.",
+    "could_be": "They enter the child's age, height, sex and the parents' heights, and see a growth chart percentile and a predicted adult height range, saved over visits.",
+    "next": "When do kids stop growing?"
+   },
+   {
+    "id": "G7",
+    "name": "Height rules for booster and front seats",
+    "area": "Kids and school",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A parent wants to know whether their child is tall enough to leave the booster seat or ride in the front seat.",
+    "could_be": "They enter the child's age, height, weight and their state, and see which seat the law and safety guidance call for now and when they will move up.",
+    "next": "What is the law in my state?"
+   },
+   {
+    "id": "G8",
+    "name": "Height to ride theme park rides",
+    "area": "Travel",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A family planning a Disney trip wants to know the height needed for Space Mountain, Tron and other rides.",
+    "could_be": "They enter each child's height and the park, and see which rides each child can go on, as a list to plan the day.",
+    "next": "Can we use rider switch?"
+   },
+   {
+    "id": "G9",
+    "name": "Height rules for jobs and categories",
+    "area": "Work and side business",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wondering if they are tall enough to be a model, a Rockette, a flight attendant or join the army, or where the line for dwarfism falls.",
+    "could_be": "",
+    "next": "What are the other requirements?"
+   },
+   {
+    "id": "G10",
+    "name": "How tall home items should be",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone furnishing a room or buying a Christmas tree or ladder wants the right height for their ceiling, bed or roof.",
+    "could_be": "They enter their ceiling, bed or sofa height or the roofline, and see the tree, ladder, table, nightstand or lamp height to buy.",
+    "next": "How wide should it be?"
+   },
+   {
+    "id": "G11",
+    "name": "Sizing gear to a person's height",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone buying a bike, snowboard, hockey stick or cane wants the right size for their height, or needs the net height to set up volleyball.",
+    "could_be": "They enter height and sometimes weight or inseam, and see the size to buy for each item.",
+    "next": "What size if I am between two sizes?"
+   },
+   {
+    "id": "G12",
+    "name": "Fence height to keep animals out",
+    "area": "Yard and garden",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A gardener or pet owner wants to know how tall a fence must be to stop deer or coyotes.",
+    "could_be": "",
+    "next": "What kind of fence works best?"
+   },
+   {
+    "id": "G13",
+    "name": "Building a Minecraft mob farm",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "A Minecraft player planning a mob farm.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "G14",
+    "name": "Fragments and off-topic searches",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Half-typed or unrelated searches, such as a car model or a Spanish phrase.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o41": {
+  "families": [
+   {
+    "id": "H1",
+    "name": "Qualifying for Medicaid, Medicare or COBRA",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone lost a job, turned 65 or has low income and wants to know if they qualify for Medicaid, Medicare, both, or COBRA, or if they still do.",
+    "could_be": "They enter state, age, household size, income and disability status, and see which programs they likely qualify for and the documents and steps to apply.",
+    "next": "How do I apply?"
+   },
+   {
+    "id": "H2",
+    "name": "Qualifying for SNAP, EBT or WIC",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone short on food money wants to know whether their household can get food stamps or WIC.",
+    "could_be": "They enter state, household members, income and expenses, and see whether they pass the income tests, an estimated monthly amount, and the list of papers to bring.",
+    "next": "How long does approval take?"
+   },
+   {
+    "id": "H3",
+    "name": "Qualifying for unemployment or jobseeker pay",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone lost a job or was made redundant and wants to know if they can claim unemployment, EI or Jobseeker's Allowance.",
+    "could_be": "They enter their country or state, how the job ended, how long they worked and what they earned, and see likely eligibility, the weekly amount and the steps to claim.",
+    "next": "How much will I get each week?"
+   },
+   {
+    "id": "H4",
+    "name": "Which government benefits I can claim",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone in the UK, Australia, Canada or elsewhere is struggling or has a change, such as disability, a new baby, retirement or widowhood, and wants to know every benefit they can claim.",
+    "could_be": "They answer questions about country, age, household, income, savings, health and housing, and see a list of benefits they likely qualify for, rough amounts and where to apply for each.",
+    "next": "How do I apply and what evidence do they need?"
+   },
+   {
+    "id": "H5",
+    "name": "Free NHS eye tests and dental care",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone in the UK needs an eye test, dentist or x-ray copies and wants to know if they get it free or reduced.",
+    "could_be": "They enter age, benefits received and health conditions, and see whether they qualify for free or reduced eye tests and dental care and which form to use.",
+    "next": "How do I find an NHS dentist taking patients?"
+   },
+   {
+    "id": "H6",
+    "name": "Checking Ayushman Bharat and Indian schemes",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone in India wants to know if their family is on the PMJAY or Ayushman Bharat list or qualifies for ESIC or EPS.",
+    "could_be": "They enter state and family details, and see the official check steps, the documents needed and where to get the card made.",
+    "next": "How do I download the Ayushman card?"
+   },
+   {
+    "id": "H7",
+    "name": "Qualifying for tax credits and deductions",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone filing taxes or saving wants to know if they qualify for the EITC, child tax credit, QBI deduction, a tax rebate, an HSA, a Roth IRA or KiwiSaver.",
+    "could_be": "They enter filing status, income, children, business income and coverage, and see which credits and accounts they qualify for and roughly how much each is worth.",
+    "next": "How much will my refund be?"
+   },
+   {
+    "id": "H8",
+    "name": "Eligibility to vote, serve on a jury or be drafted",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to know if they can vote in an upcoming election, primary or early voting, has a jury summons, or is unsure if they could be drafted.",
+    "could_be": "They enter state, age, citizenship and registration details, and see whether they can vote, deadlines and polling steps, or the jury and draft rules for their age.",
+    "next": "Where do I vote?"
+   },
+   {
+    "id": "H9",
+    "name": "My rights at work to pay and leave",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "An employee wants to know whether they are owed holiday, overtime, bereavement or redundancy pay, breaks, unpaid leave, or information about pay and complaints.",
+    "could_be": "They enter country or state, contract type, hours, years served and what happened, and see what the law usually gives them, with a sum for redundancy or unused holiday pay.",
+    "next": "What do I do if my employer refuses?"
+   },
+   {
+    "id": "H10",
+    "name": "Right to work, citizenship and passports",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to know if they can work in the US, Canada or UK, get an Irish or British passport through family, renew a passport online, or move to another country.",
+    "could_be": "They enter citizenship, age, parents' and grandparents' birthplaces and residence history, and see which routes they may qualify for and the documents for each.",
+    "next": "What documents do I need?"
+   },
+   {
+    "id": "H11",
+    "name": "Qualifying for student aid and programs",
+    "area": "Kids and school",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A student or parent wants to know if they qualify for a Pell Grant, FAFSA, OSAP, student finance, loan forgiveness or a scholarship, or meet the rules for NCAA, CPA or QTS.",
+    "could_be": "They enter school, year, household income and credits, and see which aid and programs they likely qualify for and the deadlines.",
+    "next": "How much aid will I get?"
+   },
+   {
+    "id": "H12",
+    "name": "Veterans and military eligibility",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A veteran or would-be recruit wants to know if they qualify for VA benefits or a military service.",
+    "could_be": "They enter service dates, discharge type and disability rating, and see which VA benefits apply and how to file.",
+    "next": "How do I file a VA claim?"
+   },
+   {
+    "id": "H13",
+    "name": "Joining USAA",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone with military family wants to know if they can get USAA insurance or banking.",
+    "could_be": "",
+    "next": "What will my insurance cost there?"
+   },
+   {
+    "id": "H14",
+    "name": "Approval odds for cards and pay-later loans",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to apply for a credit card such as Venture X or a Klarna, Zip or Zilch plan and wants to know if they will be approved.",
+    "could_be": "They enter credit score, income and existing debt, and see likely approval and which products fit before a hard pull.",
+    "next": "Will applying hurt my credit score?"
+   },
+   {
+    "id": "H15",
+    "name": "Phone upgrades and internet plan eligibility",
+    "area": "Tech and devices",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to know if they can upgrade their phone on Verizon, AT&T or Xfinity or qualify for an Xfinity or Assurance plan.",
+    "could_be": "They enter carrier, months on the plan and what is left on the device, and see when they can upgrade and what it would cost now.",
+    "next": "Is it cheaper to buy the phone outright?"
+   },
+   {
+    "id": "H16",
+    "name": "Qualifying for weight loss drugs and vaccines",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to know if they qualify for Ozempic, Mounjaro or Zepbound or its savings card, a COVID booster, or top surgery, or whether they can drink water before a blood test.",
+    "could_be": "",
+    "next": "Will my insurance cover it?"
+   },
+   {
+    "id": "H17",
+    "name": "Eligibility to donate blood or plasma",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to give blood or plasma and wonders whether their weight, travel, tattoos or medicine rule them out.",
+    "could_be": "",
+    "next": "How often can I donate?"
+   },
+   {
+    "id": "H18",
+    "name": "Foods allowed during pregnancy",
+    "area": "Pregnancy and babies",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A pregnant person wondering whether brie, halloumi, runny eggs, quiche, kimchi, Red Bull or Rennies are safe.",
+    "could_be": "",
+    "next": "What other foods should I avoid?"
+   },
+   {
+    "id": "H19",
+    "name": "What I am owed in divorce or custody",
+    "area": "Relationships and feelings",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone separating wants to know if they get half the house, half a pension, joint custody, or to know where their child lives.",
+    "could_be": "",
+    "next": "Do I need a lawyer?"
+   },
+   {
+    "id": "H20",
+    "name": "Whether I owe or can receive zakat",
+    "area": "Other",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A Muslim wants to know if their wealth means they must pay zakat or qurbani, or if they can receive it.",
+    "could_be": "They enter cash, gold, savings, debts and the nisab value, and see whether they are over the line and the zakat amount due.",
+    "next": "Who can I give zakat to?"
+   },
+   {
+    "id": "H21",
+    "name": "What I can bring or do while traveling",
+    "area": "Travel",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A traveler wants to know if deodorant or knitting needles are allowed on a plane, if they can use a Qantas lounge, or if a learner can drive on a motorway.",
+    "could_be": "",
+    "next": "What else is banned from carry-on?"
+   },
+   {
+    "id": "H22",
+    "name": "Word meanings and fragments",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches for the meaning of eligible in Hindi or Urdu, logins, YouTube Recap, Agartha, and half-typed phrases.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o57": {
+  "families": [
+   {
+    "id": "M1",
+    "name": "Finding my bra size",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is buying a bra and wants to measure their band, bust and cup at home.",
+    "could_be": "They enter underbust and bust measurements, and see their size in US, UK and EU sizing with sister sizes, plus a picture of where the tape goes.",
+    "next": "Why does my bra still not fit?"
+   },
+   {
+    "id": "M2",
+    "name": "Ring, bracelet and necklace sizing",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone buying a ring, bangle, watch or necklace wants to measure a finger or wrist at home without a jeweler.",
+    "could_be": "They wrap a strip of paper or use a ring they own, enter the length or diameter, and see their ring size across countries and a printable ring sizer.",
+    "next": "Should I size up for a wide band?"
+   },
+   {
+    "id": "M3",
+    "name": "Measuring waist, hips and inseam for pants",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone ordering jeans, pants, shorts or underwear online wants to measure waist, hips, inseam, rise or leg length to pick the right size.",
+    "could_be": "They enter their body or a pair of pants that fits, and see the size to order in each brand's chart.",
+    "next": "What size am I in women's vs men's?"
+   },
+   {
+    "id": "M4",
+    "name": "Measuring chest, sleeves and neck for tops",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone buying a dress shirt, suit or jacket wants to measure chest, neck, sleeve, shoulders or torso.",
+    "could_be": "They enter their measurements or those of a shirt that fits, and see the shirt, suit and jacket sizes to order.",
+    "next": "How should a suit fit?"
+   },
+   {
+    "id": "M5",
+    "name": "Measuring hands, head and feet",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone buying shoes, gloves, a hat or press-on nails, often for a growing child, needs the size from a home measurement.",
+    "could_be": "They trace a foot or hand or measure a head, enter the numbers, and see sizes for adult and kids shoes, gloves, hats and nails.",
+    "next": "Should I buy shoes a size up for growth?"
+   },
+   {
+    "id": "M6",
+    "name": "Measuring pupillary distance and frames",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone ordering glasses online needs their PD and frame size and does not have them from the eye doctor.",
+    "could_be": "They use the webcam with a card for scale or enter their old frame numbers, and get a PD and the frame width range to filter by.",
+    "next": "Can I use my old prescription?"
+   },
+   {
+    "id": "M7",
+    "name": "Home checks of blood pressure, heart rate and fitness",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone tracking their health wants to measure blood pressure, heart rate, body fat, BMI, ketones, VO2 max or grip strength at home.",
+    "could_be": "They enter readings and their age, height and weight, and see each against reference ranges in a log over time, with steps to take each measurement properly.",
+    "next": "What is a normal reading for my age?"
+   },
+   {
+    "id": "M8",
+    "name": "Clinical measurements for nursing and ECG",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "A nursing or medical student is learning to measure QT, QRS and PR intervals, JVP, NG tube length, urine output or syringe units.",
+    "could_be": "",
+    "next": "How do I calculate QTc?"
+   },
+   {
+    "id": "M9",
+    "name": "Measuring nipples for breast pump flanges",
+    "area": "Pregnancy and babies",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A nursing parent needs to know which pump flange size fits so pumping does not hurt.",
+    "could_be": "They enter the nipple diameter measured with a ruler or printable guide, and see the flange size to use for their pump brand.",
+    "next": "Why does pumping still hurt?"
+   },
+   {
+    "id": "M10",
+    "name": "Screen sizes of TVs, laptops and monitors",
+    "area": "Tech and devices",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone buying a TV, monitor or laptop case or a wall mount wants to know how screen size is measured.",
+    "could_be": "They enter the diagonal and aspect ratio, and see width and height in inches and whether it fits their wall or bag.",
+    "next": "What size TV for my room?"
+   },
+   {
+    "id": "M11",
+    "name": "Measuring windows and doors for replacements",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "A homeowner is ordering blinds, curtains, replacement windows or a storm door and needs measurements the store will accept.",
+    "could_be": "They enter width and height at the three points the guide shows, and get the order size with deductions and a printable sheet per window.",
+    "next": "Inside mount or outside mount?"
+   },
+   {
+    "id": "M12",
+    "name": "Measuring fixtures and parts to replace",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone replacing a toilet, toilet seat, sink, drain, ceiling fan, gutter, garage door spring or chainsaw bar, or figuring roof pitch, needs the right measurement before buying.",
+    "could_be": "They enter the measurements the guide shows, and see the matching part size to buy.",
+    "next": "Can I do this myself?"
+   },
+   {
+    "id": "M13",
+    "name": "Square footage, volume and box sizes",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone needs area or volume for flooring, paint or storage, or dimensions for a shipping box, luggage or Christmas tree.",
+    "could_be": "They enter lengths, widths and heights for each room or item, and see square feet, cubic feet, linear feet and how it compares to shipping or airline size rules.",
+    "next": "How much flooring should I buy?"
+   },
+   {
+    "id": "M14",
+    "name": "Measuring car exhaust, wheels and tires",
+    "area": "Cars and driving",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone fixing or upgrading a car needs exhaust pipe size, lug pattern, wheel offset, rim size, U bolts or tread depth.",
+    "could_be": "They enter what they measured, and see the bolt pattern, offset or size name to shop by and whether tread is below the safe line.",
+    "next": "Will these wheels fit my car?"
+   },
+   {
+    "id": "M15",
+    "name": "Fitting sports and hunting gear",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "An archer, golfer, cyclist or hunter needs draw length, club length, bike size or antler score.",
+    "could_be": "They enter arm span, height, inseam or antler measurements, and see draw length, club length, bike frame size or a score sheet.",
+    "next": "What draw weight should I use?"
+   },
+   {
+    "id": "M16",
+    "name": "Measuring dogs and horses for gear",
+    "area": "Pets and animals",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A pet owner is buying a harness or blanket and needs the dog's chest or horse's body length, or checking a bully's height.",
+    "could_be": "They enter the measurements, and see the size to buy in common brands.",
+    "next": "Should I size up for winter fur?"
+   },
+   {
+    "id": "M17",
+    "name": "Measuring cooking amounts without tools",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A cook has no scale or measuring cup and needs grams, ounces, quarts or 3/4 cup.",
+    "could_be": "They enter the ingredient and amount, and see it in cups, spoons and grams for that ingredient.",
+    "next": "How many grams is a cup of flour?"
+   },
+   {
+    "id": "M18",
+    "name": "Measuring with a phone or map",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to measure a distance on Google Maps or Earth or an object with an iPhone camera.",
+    "could_be": "",
+    "next": "How accurate is it?"
+   },
+   {
+    "id": "M19",
+    "name": "Testing circuits with a multimeter",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone fixing wiring or a car wants to measure voltage, current, resistance or voltage drop with a multimeter.",
+    "could_be": "They pick what they are testing, and see the dial setting, where to put the leads and what reading is normal.",
+    "next": "Why is my multimeter reading zero?"
+   },
+   {
+    "id": "M20",
+    "name": "School science and math measurements",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A student needs to measure circumference, diameter, density, mass, volume, velocity, viscosity, a z score or a zone of inhibition.",
+    "could_be": "",
+    "next": "What is the formula?"
+   },
+   {
+    "id": "M21",
+    "name": "Measuring zippers and elastic for sewing",
+    "area": "Hobbies and making",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone sewing or repairing clothes needs zipper length and size or elastic length for a waistband.",
+    "could_be": "They enter waist or opening size, and see elastic length and zipper size to buy.",
+    "next": "How do I replace a zipper?"
+   },
+   {
+    "id": "M22",
+    "name": "Fragments and jokes",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches that are jokes or unclear, like measuring like a Canadian.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o73": {
+  "families": [
+   {
+    "id": "S1",
+    "name": "Setting up a business and its legal form",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to start a business, sometimes with no money, and needs to form an LLC or holding company and get licensed in their state.",
+    "could_be": "They enter state, type of business and partners, and leave with a checklist of filings, fees, tax IDs and licenses in order, with dates.",
+    "next": "Do I need an LLC or can I stay a sole proprietor?"
+   },
+   {
+    "id": "S2",
+    "name": "Starting a local service or vending business",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to start cleaning, dog walking, lawn care, junk removal, trucking, a food truck, Airbnb, vending machines or a laundromat.",
+    "could_be": "They enter the business and their town, and see startup costs, licenses, insurance, pricing and a first month plan.",
+    "next": "How much should I charge?"
+   },
+   {
+    "id": "S3",
+    "name": "Starting a daycare or care home",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to open an in home daycare, home health agency or independent living home.",
+    "could_be": "They enter their state and the kind of care, and see the licensing steps, inspections, staff ratios and startup costs as a checklist.",
+    "next": "How many kids can I watch without a license?"
+   },
+   {
+    "id": "S4",
+    "name": "Starting an online store or brand",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to sell online through Amazon, Etsy, TikTok Shop, dropshipping, a boutique or their own clothing or jewelry brand.",
+    "could_be": "They enter what they will sell and their budget, and see a plan comparing platforms by fees and a profit per item calculation.",
+    "next": "Which platform should I sell on?"
+   },
+   {
+    "id": "S5",
+    "name": "Starting a channel, podcast, blog or website",
+    "area": "Hobbies and making",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to start a YouTube channel, podcast, blog, Substack, vlog or website, sometimes to make money.",
+    "could_be": "They enter topic, budget and gear they have, and leave with a setup checklist and a posting calendar.",
+    "next": "How do I make money from it?"
+   },
+   {
+    "id": "S6",
+    "name": "Starting a garden, farm or growing a plant",
+    "area": "Yard and garden",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants to start a vegetable garden, grow an avocado seed or Christmas cactus, or start a farm.",
+    "could_be": "They enter zip code and space, and see what to plant, when, and how far apart, as a season plan.",
+    "next": "When should I plant?"
+   },
+   {
+    "id": "S7",
+    "name": "Making a sourdough starter",
+    "area": "Food and cooking",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "A home baker wants to make a sourdough starter from scratch.",
+    "could_be": "They enter the flour they have and the start date, and see a day by day feeding schedule with reminders.",
+    "next": "Is my starter ready?"
+   },
+   {
+    "id": "S8",
+    "name": "Starting a diet",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to start a diet, often keto.",
+    "could_be": "They enter height, weight, goal and foods they like, and see daily targets and a first week of meals.",
+    "next": "What can I eat on keto?"
+   },
+   {
+    "id": "S9",
+    "name": "Lighting fires, stoves and grills",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone needs to light a fireplace, fire pit, wood or pellet stove, charcoal or Traeger grill, kerosene heater, or a fire in the wild.",
+    "could_be": "",
+    "next": "Why does my fire keep going out?"
+   },
+   {
+    "id": "S10",
+    "name": "Starting engines on vehicles and yard equipment",
+    "area": "Cars and driving",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone has a chainsaw, leaf blower, mower, generator, tractor, motorcycle, quad, manual car or Tesla and cannot get it started.",
+    "could_be": "",
+    "next": "Why won't it start?"
+   },
+   {
+    "id": "S11",
+    "name": "Running kitchen and laundry appliances",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has a new dishwasher, washer, oven, Keurig or Instant Pot and wants to run it.",
+    "could_be": "",
+    "next": "Why is it not working?"
+   },
+   {
+    "id": "S12",
+    "name": "Opening essays, stories and school papers",
+    "area": "Kids and school",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "A student is staring at a blank page for an essay, research paper, thesis, paragraph, story, poem, quote or memoir.",
+    "could_be": "They enter the assignment and their topic, and see example opening sentences of each type and a paragraph outline.",
+    "next": "How do I write a conclusion?"
+   },
+   {
+    "id": "S13",
+    "name": "Opening letters, emails, speeches and prayers",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has to write a cover letter, email to a professor, resignation letter, recommendation, eulogy, victim statement or prayer and is stuck on the first line.",
+    "could_be": "They pick the kind of letter and who it is to, and see openings and a template.",
+    "next": "How do I end the letter?"
+   },
+   {
+    "id": "S14",
+    "name": "Starting a conversation",
+    "area": "Relationships and feelings",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to talk to a girl or anyone in person or by text and does not know how to begin.",
+    "could_be": "",
+    "next": "How do I keep it going?"
+   },
+   {
+    "id": "S15",
+    "name": "Starting knitting, crochet and crafts",
+    "area": "Hobbies and making",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "A beginner wants to cast on, start a crochet chain or granny square, a quilt, a journal, or fix a zipper.",
+    "could_be": "",
+    "next": "How do I read a pattern?"
+   },
+   {
+    "id": "S16",
+    "name": "Starting app features and calls",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to start a Spotify Jam, a Teams or Zoom meeting, a group chat, a streak, an Xbox party or a workout on a watch.",
+    "could_be": "",
+    "next": "How do I invite people?"
+   },
+   {
+    "id": "S17",
+    "name": "Starting games and Ouija",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Players starting a D&D campaign, a new GTA or Animal Crossing game, a Minecraft raid or a Ouija board session.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "S18",
+    "name": "Opening a savings or payment account",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to open a Roth IRA, high yield savings account, Trump account, Venmo or Zelle.",
+    "could_be": "They enter age, income and goal, and see which account fits and the steps to open it.",
+    "next": "How much should I put in?"
+   },
+   {
+    "id": "S19",
+    "name": "Setting up a trust or will",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to set up a will, living trust, irrevocable trust or trust fund for family.",
+    "could_be": "",
+    "next": "Do I need a lawyer?"
+   },
+   {
+    "id": "S20",
+    "name": "Starting a divorce",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has decided to divorce and wants to know the first steps.",
+    "could_be": "",
+    "next": "How much will it cost?"
+   },
+   {
+    "id": "S21",
+    "name": "Starting a nonprofit or fundraiser",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to start a nonprofit, foundation, animal rescue or GoFundMe.",
+    "could_be": "They enter state and cause, and see filings for a nonprofit or the steps and fees for a fundraiser.",
+    "next": "How do I get 501(c)(3) status?"
+   },
+   {
+    "id": "S22",
+    "name": "Starting a union or petition",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Workers want to start a union at their job or someone wants to start a petition.",
+    "could_be": "",
+    "next": "Can I be fired for organizing?"
+   },
+   {
+    "id": "S23",
+    "name": "Starting a club or group",
+    "area": "Hobbies and making",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to start a book club, meal train, mail club or youth football team.",
+    "could_be": "They enter members and dates, and get a sign-up sheet and schedule.",
+    "next": "How often should we meet?"
+   },
+   {
+    "id": "S24",
+    "name": "Filing a VA disability claim",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "A veteran wants to start a VA disability claim.",
+    "could_be": "",
+    "next": "How long does a VA claim take?"
+   }
+  ]
+ }
+}

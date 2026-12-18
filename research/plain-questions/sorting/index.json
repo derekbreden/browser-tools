@@ -1,0 +1,402 @@
+{
+ "o00": {
+  "opening": "how much",
+  "batch": 0,
+  "n": 259
+ },
+ "o16": {
+  "opening": "when is the best time to",
+  "batch": 0,
+  "n": 251
+ },
+ "o32": {
+  "opening": "is it cheaper to",
+  "batch": 0,
+  "n": 247
+ },
+ "o48": {
+  "opening": "how to calculate",
+  "batch": 0,
+  "n": 259
+ },
+ "o64": {
+  "opening": "what to do before",
+  "batch": 0,
+  "n": 260
+ },
+ "o01": {
+  "opening": "how many",
+  "batch": 1,
+  "n": 260
+ },
+ "o17": {
+  "opening": "when to",
+  "batch": 1,
+  "n": 256
+ },
+ "o33": {
+  "opening": "can i afford",
+  "batch": 1,
+  "n": 260
+ },
+ "o49": {
+  "opening": "how to split",
+  "batch": 1,
+  "n": 259
+ },
+ "o65": {
+  "opening": "what do i need to",
+  "batch": 1,
+  "n": 258
+ },
+ "o02": {
+  "opening": "how much do i need",
+  "batch": 2,
+  "n": 227
+ },
+ "o18": {
+  "opening": "what day",
+  "batch": 2,
+  "n": 229
+ },
+ "o34": {
+  "opening": "do i need",
+  "batch": 2,
+  "n": 260
+ },
+ "o50": {
+  "opening": "how to plan",
+  "batch": 2,
+  "n": 260
+ },
+ "o66": {
+  "opening": "what do i need for",
+  "batch": 2,
+  "n": 261
+ },
+ "o03": {
+  "opening": "how much should i",
+  "batch": 3,
+  "n": 260
+ },
+ "o19": {
+  "opening": "how often should i",
+  "batch": 3,
+  "n": 251
+ },
+ "o35": {
+  "opening": "what is the best way to",
+  "batch": 3,
+  "n": 253
+ },
+ "o51": {
+  "opening": "how to choose",
+  "batch": 3,
+  "n": 260
+ },
+ "o67": {
+  "opening": "what to bring to",
+  "batch": 3,
+  "n": 260
+ },
+ "o04": {
+  "opening": "how many should i",
+  "batch": 4,
+  "n": 244
+ },
+ "o20": {
+  "opening": "how soon",
+  "batch": 4,
+  "n": 246
+ },
+ "o36": {
+  "opening": "can i",
+  "batch": 4,
+  "n": 260
+ },
+ "o52": {
+  "opening": "how to compare",
+  "batch": 4,
+  "n": 257
+ },
+ "o68": {
+  "opening": "what to ask",
+  "batch": 4,
+  "n": 253
+ },
+ "o05": {
+  "opening": "how much should i charge for",
+  "batch": 5,
+  "n": 260
+ },
+ "o21": {
+  "opening": "what size",
+  "batch": 5,
+  "n": 261
+ },
+ "o37": {
+  "opening": "am i allowed to",
+  "batch": 5,
+  "n": 257
+ },
+ "o53": {
+  "opening": "how to keep track of",
+  "batch": 5,
+  "n": 245
+ },
+ "o69": {
+  "opening": "what should i",
+  "batch": 5,
+  "n": 234
+ },
+ "o06": {
+  "opening": "how much does it cost to",
+  "batch": 6,
+  "n": 249
+ },
+ "o22": {
+  "opening": "what size do i need",
+  "batch": 6,
+  "n": 245
+ },
+ "o38": {
+  "opening": "is it legal to",
+  "batch": 6,
+  "n": 260
+ },
+ "o54": {
+  "opening": "how to organize",
+  "batch": 6,
+  "n": 260
+ },
+ "o70": {
+  "opening": "what can i",
+  "batch": 6,
+  "n": 243
+ },
+ "o07": {
+  "opening": "how much is it to",
+  "batch": 7,
+  "n": 260
+ },
+ "o23": {
+  "opening": "will it fit",
+  "batch": 7,
+  "n": 201
+ },
+ "o39": {
+  "opening": "is it safe to",
+  "batch": 7,
+  "n": 251
+ },
+ "o55": {
+  "opening": "how to schedule",
+  "batch": 7,
+  "n": 260
+ },
+ "o71": {
+  "opening": "where can i",
+  "batch": 7,
+  "n": 242
+ },
+ "o08": {
+  "opening": "how much to tip",
+  "batch": 8,
+  "n": 257
+ },
+ "o24": {
+  "opening": "how big",
+  "batch": 8,
+  "n": 250
+ },
+ "o40": {
+  "opening": "do i have to",
+  "batch": 8,
+  "n": 252
+ },
+ "o56": {
+  "opening": "how to convert",
+  "batch": 8,
+  "n": 260
+ },
+ "o72": {
+  "opening": "who do i call",
+  "batch": 8,
+  "n": 227
+ },
+ "o09": {
+  "opening": "how much can i",
+  "batch": 9,
+  "n": 260
+ },
+ "o25": {
+  "opening": "how tall",
+  "batch": 9,
+  "n": 247
+ },
+ "o41": {
+  "opening": "am i eligible",
+  "batch": 9,
+  "n": 239
+ },
+ "o57": {
+  "opening": "how to measure",
+  "batch": 9,
+  "n": 252
+ },
+ "o73": {
+  "opening": "how to start a",
+  "batch": 9,
+  "n": 259
+ },
+ "o10": {
+  "opening": "how much will i",
+  "batch": 10,
+  "n": 259
+ },
+ "o26": {
+  "opening": "how wide",
+  "batch": 10,
+  "n": 240
+ },
+ "o42": {
+  "opening": "how do i know if",
+  "batch": 10,
+  "n": 260
+ },
+ "o58": {
+  "opening": "how to estimate",
+  "batch": 10,
+  "n": 260
+ },
+ "o74": {
+  "opening": "how to get rid of",
+  "batch": 10,
+  "n": 257
+ },
+ "o11": {
+  "opening": "how long",
+  "batch": 11,
+  "n": 259
+ },
+ "o27": {
+  "opening": "how far",
+  "batch": 11,
+  "n": 241
+ },
+ "o43": {
+  "opening": "how to tell if",
+  "batch": 11,
+  "n": 260
+ },
+ "o59": {
+  "opening": "how to make a",
+  "batch": 11,
+  "n": 260
+ },
+ "o75": {
+  "opening": "how to fix a",
+  "batch": 11,
+  "n": 260
+ },
+ "o12": {
+  "opening": "how long does it take to",
+  "batch": 12,
+  "n": 245
+ },
+ "o28": {
+  "opening": "is it worth",
+  "batch": 12,
+  "n": 251
+ },
+ "o44": {
+  "opening": "why is my",
+  "batch": 12,
+  "n": 260
+ },
+ "o60": {
+  "opening": "how to write a",
+  "batch": 12,
+  "n": 254
+ },
+ "o76": {
+  "opening": "how to save",
+  "batch": 12,
+  "n": 259
+ },
+ "o13": {
+  "opening": "how long should i",
+  "batch": 13,
+  "n": 249
+ },
+ "o29": {
+  "opening": "should i",
+  "batch": 13,
+  "n": 251
+ },
+ "o45": {
+  "opening": "why does my",
+  "batch": 13,
+  "n": 252
+ },
+ "o61": {
+  "opening": "how to fill out",
+  "batch": 13,
+  "n": 245
+ },
+ "o77": {
+  "opening": "how to pay",
+  "batch": 13,
+  "n": 260
+ },
+ "o14": {
+  "opening": "how long until",
+  "batch": 14,
+  "n": 266
+ },
+ "o30": {
+  "opening": "is it better to",
+  "batch": 14,
+  "n": 249
+ },
+ "o46": {
+  "opening": "what does it mean when",
+  "batch": 14,
+  "n": 260
+ },
+ "o62": {
+  "opening": "what to do when",
+  "batch": 14,
+  "n": 261
+ },
+ "o78": {
+  "opening": "how to teach",
+  "batch": 14,
+  "n": 261
+ },
+ "o15": {
+  "opening": "when should i",
+  "batch": 15,
+  "n": 242
+ },
+ "o31": {
+  "opening": "which is better",
+  "batch": 15,
+  "n": 260
+ },
+ "o47": {
+  "opening": "how to figure out",
+  "batch": 15,
+  "n": 260
+ },
+ "o63": {
+  "opening": "what to do after",
+  "batch": 15,
+  "n": 260
+ },
+ "o79": {
+  "opening": "how to help",
+  "batch": 15,
+  "n": 260
+ }
+}

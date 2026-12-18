@@ -1,0 +1,1092 @@
+{
+ "o10": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Social Security check at retirement age",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone nearing retirement wants to know what their monthly Social Security check will be if they start at 62, 65 or 67, and how much of it will be taxed.",
+    "could_be": "They enter their birth year, rough earnings history or the figure from their statement, and a claiming age, and see the monthly check at 62, full age and 70 side by side, with the tax on it at their other income.",
+    "next": "Should I start taking it at 62 or wait until 67?"
+   },
+   {
+    "id": "F2",
+    "name": "Take-home pay from a paycheck or salary",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has a job offer, a raise, a bonus or a new state and wants to know what actually lands in their bank account after federal, state and payroll taxes.",
+    "could_be": "They enter salary or hourly rate, pay frequency, state or city, filing status and retirement contributions, and see the net amount per paycheck, per month and per year with each deduction listed. It could also handle a one-off bonus.",
+    "next": "How much should I put in my 401k and still cover rent?"
+   },
+   {
+    "id": "F3",
+    "name": "Tax bill or refund at filing time",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is about to file, or has 1099 income or a stock sale, and wants to know whether they will owe the IRS or get money back, and roughly how much.",
+    "could_be": "They enter wages, withholding from their pay stub, side income, capital gains and filing status, and see an estimated refund or amount owed for the year, with the lines that moved it most.",
+    "next": "Should I change my W-4 so I do not owe next year?"
+   },
+   {
+    "id": "F4",
+    "name": "Money needed for retirement",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone with a 401k or Roth IRA is wondering whether they are on track, how much they will have at retirement and how much they need, often for a target year like 2050.",
+    "could_be": "They enter current savings, monthly contributions, expected return, retirement year and expected spending, and see a projected balance, the yearly income it supports and the gap if any, plus the penalty for an early withdrawal.",
+    "next": "How much more do I need to save each month to close the gap?"
+   },
+   {
+    "id": "F5",
+    "name": "Unemployment, disability and food aid amounts",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has lost a job, become disabled or is short on money and wants to know what weekly unemployment, SSDI or food stamp amount they can expect.",
+    "could_be": "They enter their state, recent wages, household size and income, and see an estimated weekly unemployment check, SNAP amount or SSDI range, with the documents each application asks for.",
+    "next": "How long will the payments last and how do I apply?"
+   },
+   {
+    "id": "F6",
+    "name": "Proceeds from selling a house",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is thinking about selling their home and wants to know what they will walk away with after the mortgage payoff, agent fees and closing costs.",
+    "could_be": "They enter expected sale price, mortgage balance, commission rate and their state, and see net proceeds with each cost listed, and any capital gains tax on the profit.",
+    "next": "Can I afford the next house with what is left?"
+   },
+   {
+    "id": "F7",
+    "name": "Mortgage approval and loan interest",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to buy a house or a car and wants to know how big a loan they can get and how much interest they will pay over its life.",
+    "could_be": "They enter income, debts, down payment, rate and term, and see the loan amount a lender would likely approve, the monthly payment and the total interest paid, with a payoff schedule they can print.",
+    "next": "How much would I save by paying extra each month?"
+   },
+   {
+    "id": "F8",
+    "name": "Medicare premiums at 65",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone turning 65 or already on Medicare wants to know what Part B and other premiums will cost them this year, which depends on their income.",
+    "could_be": "They enter their income from two years back and filing status, and see the Part B and Part D premium they will pay each month, with the income brackets that raise it.",
+    "next": "Do I need a supplement plan on top of this?"
+   },
+   {
+    "id": "F9",
+    "name": "Child support amounts",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A parent going through a separation wants a sense of how much child support they will pay or receive.",
+    "could_be": "They enter both incomes, number of children, parenting time and their state, and see an estimate from that state's guideline formula, with a note that the court sets the final figure.",
+    "next": "Can child support be changed if my income drops?"
+   },
+   {
+    "id": "F10",
+    "name": "Weight loss on GLP-1 drugs or surgery",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has started or is considering Zepbound, Wegovy, Ozempic or gastric bypass and wants to know how much weight to expect to lose and how fast.",
+    "could_be": "They enter starting weight, the drug and dose schedule, and see the typical range of loss by month drawn from trial results, and can log their own weigh-ins against it.",
+    "next": "What happens to my weight if I stop the shot?"
+   },
+   {
+    "id": "F11",
+    "name": "Predicting future body weight",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone, often a teen, wonders what they will weigh in the future or once they finish growing.",
+    "could_be": "",
+    "next": "Is my weight healthy for my height?"
+   },
+   {
+    "id": "F12",
+    "name": "Interest earned on savings",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has money in a CD, savings account or premium bonds and wants to know what it will earn.",
+    "could_be": "They enter the deposit, rate, term and compounding, and see interest earned and the balance at maturity, and can compare two accounts side by side.",
+    "next": "Is a CD or a high yield savings account better for me?"
+   },
+   {
+    "id": "F13",
+    "name": "Fuel and toll costs for a trip",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is planning a road trip or a new commute and wants to know what they will spend on gas and tolls, or what a hybrid would save.",
+    "could_be": "They enter start and end points, their car's mileage and the local gas price, and see fuel and toll cost each way and round trip. It could compare their car against a hybrid over a year of driving.",
+    "next": "Is it cheaper to drive or fly?"
+   },
+   {
+    "id": "F14",
+    "name": "Florida property tax savings",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A Florida homeowner is reading about Amendment 3 or the homestead exemption and wants to know what it would save them on their property tax bill.",
+    "could_be": "They enter their county, assessed value and whether it is their primary home, and see the bill with and without each exemption.",
+    "next": "How do I apply for the homestead exemption?"
+   },
+   {
+    "id": "F15",
+    "name": "Pay for donating plasma",
+    "area": "Work and side business",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone short on cash is considering donating plasma and wants to know what centers pay.",
+    "could_be": "",
+    "next": "Where is the nearest plasma center and what are the new donor bonuses?"
+   },
+   {
+    "id": "F16",
+    "name": "Lottery and betting winnings",
+    "area": "Games and entertainment",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a lottery ticket or a bet in mind and wants to know what they would actually take home.",
+    "could_be": "They enter the jackpot or odds and stake, their state, and lump sum or annuity, and see the payout after federal and state taxes.",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Size of an inheritance",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone expects to inherit from a parent or relative and wants to know what their share will be after the estate is settled.",
+    "could_be": "They enter the estate's assets, debts, the number of heirs and their state, and see each heir's share and any estate or inheritance tax that applies.",
+    "next": "Do I pay taxes on what I inherit?"
+   },
+   {
+    "id": "F18",
+    "name": "Ticket prices for events, parks and trips",
+    "area": "Games and entertainment",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is planning an outing to a theme park, concert, game or cruise and wants to know the price before buying.",
+    "could_be": "",
+    "next": "When is the cheapest day to go?"
+   },
+   {
+    "id": "F19",
+    "name": "Price of phones, consoles and plans",
+    "area": "Tech and devices",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is shopping for a new iPhone, Xbox or phone plan, or upgrading, and wants to know the price.",
+    "could_be": "",
+    "next": "Is it worth upgrading from my current phone?"
+   },
+   {
+    "id": "F20",
+    "name": "Price of cars and car supplies",
+    "area": "Cars and driving",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is shopping for a car or for car gear like tires, jack stands or an oil change and wants a price.",
+    "could_be": "",
+    "next": "What would my monthly payment be?"
+   },
+   {
+    "id": "F21",
+    "name": "Price of food and restaurant items",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to know what a treat or meal costs at a chain like Five Guys, Crumbl or Krispy Kreme.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "Price of clothes, pets and everyday buys",
+    "area": "Shopping and clothes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is about to buy shoes, a dress, a puppy, nicotine pouches or similar and wants to know the going price.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F23",
+    "name": "Price of kitchen and window upgrades",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone planning a home update wants to know what cabinets, quartz countertops or blinds cost.",
+    "could_be": "",
+    "next": "How much would it cost for my kitchen's size?"
+   },
+   {
+    "id": "F24",
+    "name": "Off-opening noise and wordplay",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "These suggestions drifted away from the opening into celebrities, quizzes, games, crypto and song lines.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o26": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Bed and mattress widths",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is buying a bed, frame or headboard and wants to know how wide a queen, king, full or twin is.",
+    "could_be": "",
+    "next": "Will a king bed fit in my bedroom with room to walk around?"
+   },
+   {
+    "id": "F2",
+    "name": "TV, phone and device widths",
+    "area": "Tech and devices",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to know how wide a 55, 65 or 75 inch TV, a phone or a console actually is so it fits a wall or stand.",
+    "could_be": "",
+    "next": "Will this TV fit my wall or stand?"
+   },
+   {
+    "id": "F3",
+    "name": "Sports field and court dimensions",
+    "area": "Sports and fitness",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants the width of a football field, pickleball court, volleyball net or goal post.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F4",
+    "name": "Grip and stance width for lifts",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone lifting weights wants to know how wide to grip the bar on bench, pull-ups, rows or lat pulldowns, or how wide to stand for squats.",
+    "could_be": "They enter their shoulder width or arm span and the lift, and see a starting grip width in inches with a picture of hand placement on the bar.",
+    "next": "Why do my shoulders hurt on bench press?"
+   },
+   {
+    "id": "F5",
+    "name": "Wheelchair and code widths for halls, doors and stairs",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is building, renovating or caring for someone in a wheelchair and needs the minimum width for a ramp, hallway, doorway or staircase.",
+    "could_be": "They enter the openings and ramp they plan, and see which ones meet ADA or residential code minimums and what to change.",
+    "next": "How long does a ramp need to be for three steps?"
+   },
+   {
+    "id": "F6",
+    "name": "Room clearance for furniture and fixtures",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is laying out a kitchen, closet, laundry spot or game room and wants to know how much width a piece needs and how much space to leave around it.",
+    "could_be": "They enter room dimensions and pick pieces like an island, pool table, vanity or washer, and see a scaled floor plan with walkway clearances marked, and whether it fits.",
+    "next": "Will a pool table fit if I move the couch?"
+   },
+   {
+    "id": "F7",
+    "name": "Doors, garages, driveways and parking",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is building a garage or driveway or replacing a door and wants standard widths for cars, trucks and doorways.",
+    "could_be": "They enter how many vehicles and what kind, and see recommended garage door, garage and driveway widths with room to open doors.",
+    "next": "How deep does a two car garage need to be?"
+   },
+   {
+    "id": "F8",
+    "name": "Vehicle, trailer and tire widths",
+    "area": "Cars and driving",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone hauling a trailer, boat or wide load, or fitting tires to a rim, wants to know the legal or physical width limits.",
+    "could_be": "They enter their load width and route states, or their rim width, and see whether permits, flags or a pilot car are needed, or which tire widths fit.",
+    "next": "Do I need a permit to tow this in my state?"
+   },
+   {
+    "id": "F9",
+    "name": "Curtain width for a window",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is hanging curtains or a valance and wants to know how wide the panels and rod should be for their window.",
+    "could_be": "They enter window width and height and how full they want the curtains, and see rod length, panel width and number of panels to buy.",
+    "next": "How high above the window should I hang the rod?"
+   },
+   {
+    "id": "F10",
+    "name": "Strip and project widths for sewing and crafts",
+    "area": "Hobbies and making",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is quilting, crocheting a scarf, wrapping a tree in ribbon or making a paper chain and wants to know how wide to cut or make it.",
+    "could_be": "They enter the quilt size or project and seam allowance, and see strip width, number of strips and yardage to cut.",
+    "next": "How much fabric do I need for binding?"
+   },
+   {
+    "id": "F11",
+    "name": "Lumber, studs and building materials",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone doing a project wants to know stud spacing, real width of a 2x4, post hole width, scaffold width or how wide a gap caulk can fill.",
+    "could_be": "",
+    "next": "How deep should the post hole be?"
+   },
+   {
+    "id": "F12",
+    "name": "Spread of trees, shrubs and mowers",
+    "area": "Yard and garden",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone planting arborvitae for a privacy screen or buying a mower wants to know how wide it gets.",
+    "could_be": "They enter the length of the fence line and the plant, and see how many plants to buy and how far apart to set them.",
+    "next": "How far apart should I plant them?"
+   },
+   {
+    "id": "F13",
+    "name": "Width of rivers, lakes, countries and wonders",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is curious how wide a river, lake, country, canal or waterfall is, or how big a place is compared with another.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F14",
+    "name": "Width of famous ships, buildings and storms",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone heard about the Titanic, Noah's ark, the twin towers or a large tornado and wants to know how wide it was.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "Body measurements",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wonders how wide a part of the body is or can stretch, like the throat, mouth opening or a heart rhythm reading.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F16",
+    "name": "Clothing and shoe width fit",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone shopping for wide leg jeans or wide-width shoes wants to know how the width should fit.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Size of everyday objects and animals",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants the width of a carry-on, yoga mat, chair or record, or how big an animal gets.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Hymn and song lyrics",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is looking up the words to a hymn or verse about how wide and deep God's love is.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Off-opening noise",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "These suggestions are fragments, sports positions or unrelated phrases.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o42": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Whether food in the fridge has gone bad",
+    "area": "Food and cooking",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone is holding chicken, eggs, ground beef, milk or produce past its date and wants to know if it is still safe to eat.",
+    "could_be": "They pick the food and enter how it was stored and when it was bought or opened, and see how long it keeps, the signs of spoilage to check, and a verdict to keep or toss. It could keep a list of what is in their fridge with use-by dates.",
+    "next": "Can I freeze it to make it last longer?"
+   },
+   {
+    "id": "F2",
+    "name": "Whether fruit is ripe",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone has an avocado, pineapple, pomegranate or kiwi and wants to know if it is ready to eat.",
+    "could_be": "",
+    "next": "How do I ripen it faster?"
+   },
+   {
+    "id": "F3",
+    "name": "Whether food is cooked or done",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone is cooking eggs, chicken, quinoa, brownies or cheesecake, or proofing yeast, and wants to know when it is done.",
+    "could_be": "",
+    "next": "What internal temperature should it reach?"
+   },
+   {
+    "id": "F4",
+    "name": "Whether I have an illness",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has symptoms and is wondering if it is a UTI, strep, sinus infection, concussion, diabetes or ADHD.",
+    "could_be": "",
+    "next": "Do I need to see a doctor for this?"
+   },
+   {
+    "id": "F5",
+    "name": "Whether a medication or supplement is working",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has started Zoloft, Lexapro, Vyvanse, Zepbound, creatine or another medicine and wonders if it is doing anything or is right for them.",
+    "could_be": "They log the medicine, start date and daily notes on the symptoms it targets, and see a timeline of how they have changed next to when the medicine typically takes effect, to bring to their doctor.",
+    "next": "How long should I wait before asking to change the dose?"
+   },
+   {
+    "id": "F6",
+    "name": "Pregnancy, birth control and newborn signs",
+    "area": "Pregnancy and babies",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone is pregnant, trying to conceive, caring for a newborn or worried a pill worked, and wants to know what a sign means.",
+    "could_be": "",
+    "next": "When should I call the doctor or midwife?"
+   },
+   {
+    "id": "F7",
+    "name": "Signs a pet is sick or pregnant",
+    "area": "Pets and animals",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's dog, cat or kitten might have fleas, worms, a fever or be pregnant, and they want to know how to tell.",
+    "could_be": "",
+    "next": "Do I need to take them to the vet?"
+   },
+   {
+    "id": "F8",
+    "name": "Hidden hazards in the house",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone suspects mold, a gas leak, carbon monoxide, bed bugs or fleas in their home, or needs to know if a wall is load bearing or wood is treated.",
+    "could_be": "They answer questions about what they see and smell and upload photos, and get a checklist of signs to confirm, what to test with and who to call, ordered by how urgent it is.",
+    "next": "How do I get rid of it and who do I call?"
+   },
+   {
+    "id": "F9",
+    "name": "Car trouble and trackers",
+    "area": "Cars and driving",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's car is acting up and they wonder if the alternator or fuel pump is failing, the key fob battery is low or a tracker is hidden on it.",
+    "could_be": "They describe the symptoms, like dim lights or trouble starting, and get the likely failing part, a few checks they can do with a multimeter, and a typical repair cost.",
+    "next": "How much does it cost to replace an alternator?"
+   },
+   {
+    "id": "F10",
+    "name": "Whether a device setting or app is on",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone wants to know if their phone is hacked or unlocked, if a VPN, backup or JavaScript is on, or if exam software is recording them.",
+    "could_be": "",
+    "next": "How do I turn it off?"
+   },
+   {
+    "id": "F11",
+    "name": "Whether someone blocked me",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone has stopped hearing from a person and wonders if they have been blocked on their phone or a social app.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F12",
+    "name": "Whether something is real or genuine",
+    "area": "Shopping and clothes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has gold, diamonds, pearls, Jordans or Uggs and wants to know if they are real, or wants to identify a yarn weight or iron-on vinyl.",
+    "could_be": "",
+    "next": "Where can I get it appraised?"
+   },
+   {
+    "id": "F13",
+    "name": "Internet service at my address",
+    "area": "Tech and devices",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is moving or switching providers and wants to know if fiber, Verizon, Xfinity or natural gas is available at their address, or if service is down.",
+    "could_be": "They enter their address and see which internet providers and utilities serve it, with speeds and prices side by side.",
+    "next": "Which plan is the best value for what I use?"
+   },
+   {
+    "id": "F14",
+    "name": "Status with government records",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to confirm they are registered to vote, their license is not suspended, there is no warrant, unemployment was approved or unclaimed property is theirs.",
+    "could_be": "They enter their state and pick the record, and get the official lookup page, the information it asks for and what to do next if something is wrong.",
+    "next": "What do I do if my registration was dropped?"
+   },
+   {
+    "id": "F15",
+    "name": "Insurance and lab order checks",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone needs bloodwork or care and wants to know if Quest has their order or if urgent care or a drug is covered by their insurance.",
+    "could_be": "They enter their insurance plan and the service or drug, and get the phone numbers and questions to ask, and a checklist to confirm coverage before the visit.",
+    "next": "How much will I pay out of pocket?"
+   },
+   {
+    "id": "F16",
+    "name": "Package and order status",
+    "area": "Shopping and clothes",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone is waiting on a package and worries UPS or USPS lost it, or wonders if a shopping offer went through.",
+    "could_be": "",
+    "next": "How do I file a claim for a lost package?"
+   },
+   {
+    "id": "F17",
+    "name": "Whether someone loves me",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is unsure about a crush or partner and wants to know if he or she likes them or is the one.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Hearing from God",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone of faith wonders whether God or Jesus is speaking to them or knows them.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Whether a career or look is right for me",
+    "area": "Work and side business",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is weighing nursing, law school or a new haircut and wonders if it suits them.",
+    "could_be": "They answer questions about what they enjoy, their schedule and money, and see what a typical week, cost and path look like for that choice.",
+    "next": "What would I need to do first to get started?"
+   },
+   {
+    "id": "F20",
+    "name": "School research and math checks",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A student needs to know if an article is peer reviewed or if a relation is a function.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F21",
+    "name": "Off-opening noise",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Song titles, game tickets and cut-off fragments that are not a need.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o58": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Estimating income tax owed or refund",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to know before filing what their AGI, tax bill or refund will be, or what quarterly payments to make on 1099 income.",
+    "could_be": "They enter wages, withholding, side income, deductions and filing status, and see their AGI, estimated tax, refund or balance due, and a quarterly payment schedule if they are self-employed.",
+    "next": "How do I lower what I owe next year?"
+   },
+   {
+    "id": "F2",
+    "name": "Estimating income and take-home pay",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone filling out a form for healthcare.gov or an apartment, or starting a job, needs their gross annual, monthly or net income from pay stubs.",
+    "could_be": "They enter pay rate, hours or pay stub amounts and pay frequency, and see gross and net income per month and year, ready to copy into a form.",
+    "next": "Do I count overtime or tips?"
+   },
+   {
+    "id": "F3",
+    "name": "Estimating Social Security and retirement income",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone planning retirement wants to estimate their Social Security check, required minimum distribution and yearly expenses.",
+    "could_be": "They enter earnings, account balances, age and expected spending, and see monthly Social Security, RMD amounts and whether income covers costs each year.",
+    "next": "When should I start drawing?"
+   },
+   {
+    "id": "F4",
+    "name": "Estimating home buying costs",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone buying a house wants to know closing costs, property taxes, escrow, PMI and homeowners insurance before signing.",
+    "could_be": "They enter price, down payment, loan type and county, and see closing costs and the full monthly payment with taxes, insurance and PMI listed.",
+    "next": "How much cash do I need at closing?"
+   },
+   {
+    "id": "F5",
+    "name": "Estimating what a home or land is worth",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to know what their house, land or rental is worth or what rent to charge, or how much equity they have.",
+    "could_be": "They enter the address, size, features and loan balance, and see a value range from recent nearby sales, their equity, and a rent range for the area.",
+    "next": "Should I sell or rent it out?"
+   },
+   {
+    "id": "F6",
+    "name": "Estimating car payments, value and costs",
+    "area": "Cars and driving",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone buying or selling a car wants to estimate the payment, its value, insurance or registration.",
+    "could_be": "They enter the car, price, down payment, rate and state, and see the monthly payment, a trade-in value range, and registration and insurance estimates.",
+    "next": "Should I buy new or used?"
+   },
+   {
+    "id": "F7",
+    "name": "Estimating shipping costs",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone selling online or sending a package wants to know what UPS, USPS, FedEx or freight will cost, import fees and when it arrives.",
+    "could_be": "They enter package weight, dimensions, from and to zip codes, and see prices and delivery dates from each carrier side by side, and what to charge the buyer.",
+    "next": "Which carrier is cheapest for this box?"
+   },
+   {
+    "id": "F8",
+    "name": "Estimating trip and ride costs",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone planning a drive or an Uber ride wants to know the cost before going.",
+    "could_be": "They enter start and end and their car's mileage or the ride type, and see gas cost or fare range.",
+    "next": ""
+   },
+   {
+    "id": "F9",
+    "name": "Estimating utility bills",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone moving into a new house or apartment wants to budget for electric and other utilities.",
+    "could_be": "They enter home size, heating type, appliances and their town, and see a monthly estimate for electric, gas and water, by season.",
+    "next": "How can I lower my electric bill?"
+   },
+   {
+    "id": "F10",
+    "name": "Materials needed for a project",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone painting, wallpapering, re-roofing, siding, moving or knitting wants to know how much material to buy.",
+    "could_be": "They enter room or roof measurements, or the project size, and see the quantity to buy, such as gallons, rolls, squares, boxes or yards of yarn, with a printable shopping list.",
+    "next": "What will the materials cost in total?"
+   },
+   {
+    "id": "F11",
+    "name": "Pricing jobs for a trade business",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone running a construction, electrical, painting or junk removal business needs to estimate a job's materials, labor and overhead to quote it.",
+    "could_be": "They enter the job's measurements, materials, crew hours and their overhead, and see a quote with markup, a profit figure and a printable estimate for the customer.",
+    "next": "What hourly rate should I charge?"
+   },
+   {
+    "id": "F12",
+    "name": "Estimating body fat and fitness levels",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone getting fit wants to estimate body fat, BMI, BMR, VO2 max, one-rep max, max heart rate or FTP without lab gear.",
+    "could_be": "They enter height, weight, waist and neck measurements or a recent workout, and see body fat, BMR and training zones, and can track them over time.",
+    "next": "How many calories should I eat to lose fat?"
+   },
+   {
+    "id": "F13",
+    "name": "Predicting a child's adult height",
+    "area": "Kids and school",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A parent wonders how tall their child will be, often from the parents' heights.",
+    "could_be": "They enter the child's age, height, sex and both parents' heights, and see a predicted adult height range and a growth chart.",
+    "next": "Is my child growing normally?"
+   },
+   {
+    "id": "F14",
+    "name": "Pregnancy due date",
+    "area": "Pregnancy and babies",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is pregnant and wants their due date, how far along they are or a baby's birth weight.",
+    "could_be": "They enter the first day of their last period or an ultrasound date, and see due date, current week and a calendar of milestones.",
+    "next": "What should I be doing this trimester?"
+   },
+   {
+    "id": "F15",
+    "name": "Pet and animal age or weight",
+    "area": "Pets and animals",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone adopted a cat, kitten or dog of unknown age or needs a horse's weight.",
+    "could_be": "",
+    "next": "How much should I feed them at that age?"
+   },
+   {
+    "id": "F16",
+    "name": "Clinical estimates like GFR and blood loss",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A nursing or medical student or a patient wants to know how GFR, JVP, blood loss or life expectancy is estimated.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Estimating in grade school math",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A child or parent is working through estimation homework: quotients, fractions, decimals, square roots and rounding.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Estimation in calculus, statistics and science",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A student needs to estimate a derivative, standard deviation, p value, pKa or uncertainty for a course.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Estimating size or distance by eye",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to judge a tree's height, a distance, lightning's distance, wind speed or a weight without measuring tools.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Ring, wrist and waist size",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone buying a ring, Oura ring or clothes needs a size without a fitting.",
+    "could_be": "They measure with a string or an existing ring and enter the length, and see their size in US and other systems.",
+    "next": ""
+   },
+   {
+    "id": "F21",
+    "name": "Net worth and value of things",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to know their net worth, a business's value, jewelry value or donated items' value for taxes.",
+    "could_be": "They list assets and debts or items and condition, and see totals with values from used sale prices, ready for a tax form.",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "College aid and GPA",
+    "area": "Kids and school",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A student wants to estimate financial aid or a GPA.",
+    "could_be": "They enter family income and school costs, or grades and credits, and see expected aid or GPA.",
+    "next": ""
+   },
+   {
+    "id": "F23",
+    "name": "Calories and portion sizes",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone counting calories wants to estimate calories or ounces of meat in a portion without a scale.",
+    "could_be": "They enter or photograph the food and compare to hand-size references, and see a portion and calorie estimate to log.",
+    "next": ""
+   },
+   {
+    "id": "F24",
+    "name": "Off-opening math terms and lookups",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Drifted suggestions about finding x, zip codes, zodiac signs, zakat and Excel formulas.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o74": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Bugs in the house",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone has fruit flies, gnats, ants, roaches, bed bugs, fleas or another insect in their home and wants them gone.",
+    "could_be": "They pick the bug from photos and say where it shows up, and get a treatment plan by day with what to buy, where to apply it and when to check again.",
+    "next": "How do I keep them from coming back?"
+   },
+   {
+    "id": "F2",
+    "name": "Rodents and animals in the house or yard",
+    "area": "Yard and garden",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone has mice, rats, moles, voles, raccoons, groundhogs or woodpeckers causing damage.",
+    "could_be": "They pick the animal and where it shows signs, and get a plan to trap, exclude and seal entry points with a checklist.",
+    "next": ""
+   },
+   {
+    "id": "F3",
+    "name": "Weeds and garden pests",
+    "area": "Yard and garden",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone has Japanese beetles, invasive grass or zebra mussels spreading.",
+    "could_be": "They name the pest or weed and their region, and get a seasonal plan with timing for treatments.",
+    "next": ""
+   },
+   {
+    "id": "F4",
+    "name": "Parasites on pets",
+    "area": "Pets and animals",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "A pet has fleas, ear mites or yeast and the owner wants to treat it.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F5",
+    "name": "Mold, odors and stains",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has mold, urine smell or oil stains and wants them out.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F6",
+    "name": "Disposing of old items",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has an old mattress, TV, paint, gasoline or oil to dispose of.",
+    "could_be": "They pick the item and enter their town, and see local drop-off sites, pickup days and rules.",
+    "next": ""
+   },
+   {
+    "id": "F7",
+    "name": "Colds, coughs and congestion",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone is sick with a sore throat, cough, stuffy nose or flu and wants relief.",
+    "could_be": "",
+    "next": "When should I see a doctor?"
+   },
+   {
+    "id": "F8",
+    "name": "Stomach and digestion trouble",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has bloating, gas, heartburn, constipation, diarrhea or nausea.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F9",
+    "name": "Skin blemishes, scars and spots",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has acne, blackheads, razor bumps, skin tags, stretch marks or dark spots.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F10",
+    "name": "Infections, sores and fungus",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a stye, cold sore, UTI, yeast infection, warts or nail fungus.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F11",
+    "name": "Pain, cramps and headaches",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a headache, back pain, kidney stones, cramps or vertigo.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F12",
+    "name": "Belly fat and face appearance",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to lose belly fat, love handles or a double chin, or reduce eye bags and wrinkles.",
+    "could_be": "They enter weight, measurements and routine, and get a plan with targets and progress tracking.",
+    "next": ""
+   },
+   {
+    "id": "F13",
+    "name": "Hiccups",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone or their baby has hiccups.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F14",
+    "name": "Hickeys",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a hickey to hide fast.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "Scalp, dandruff and lice",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has dandruff, cradle cap or lice.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F16",
+    "name": "Chronic body-wide conditions",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has inflammation, insulin resistance, varicose veins or parasites.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Unwanted app features and accounts",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is annoyed by an app feature like AI overview or Xbox Game Bar, or wants to delete an account.",
+    "could_be": "They pick the device and app, and see step-by-step settings to turn it off.",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Video game items and quirks",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Players want to remove a quest or quirk in a game.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Hangovers, jet lag and odd discomforts",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has a hangover, jet lag, onion breath or burning hands.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ }
+}

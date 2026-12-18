@@ -1,0 +1,992 @@
+{
+ "o08": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Tipping for food and grocery delivery",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "They are about to order through DoorDash, Instacart, Uber Eats, Shipt or a store's own delivery and the app is asking them to pick a tip before checkout.",
+    "could_be": "They enter the order total, the distance or number of items, the weather and whether the order is heavy, and see a tip amount with the reasoning behind it. It could keep a short history so they tip the same way each time.",
+    "next": "Does the driver get the whole tip, and should I tip in cash instead?"
+   },
+   {
+    "id": "F2",
+    "name": "Tipping rideshare and taxi drivers",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "They are in or just out of an Uber, Lyft, taxi, limo or shuttle, often to the airport, and want to know a fair tip for the length and cost of that ride.",
+    "could_be": "They enter the fare, ride length, city and things like bags carried or a long wait, and get a tip in dollars and as a percent of the fare.",
+    "next": "Do I tip on the fare before or after the airport fees?"
+   },
+   {
+    "id": "F3",
+    "name": "Tipping hair, nail, spa and tattoo work",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "They have a haircut, nails, facial, wax, lash fill, massage, piercing or tattoo booked or finished and want to know what tip is expected on that price.",
+    "could_be": "They pick the service, enter the price and whether more than one person worked on them, and see a tip for each person, such as the stylist and the shampoo assistant.",
+    "next": "Do I tip the salon owner, and how much more at the holidays?"
+   },
+   {
+    "id": "F4",
+    "name": "Tipping movers, cleaners and trades at home",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Movers, house cleaners, junk haulers, a plumber, painters, a landscaper or a delivery crew bringing a fridge or furniture are at the house, and they have to hand over cash at the end.",
+    "could_be": "They enter the job, number of workers, hours and how hard it was (stairs, heavy items, long distance), and get a total tip split per worker with how much cash to have ready.",
+    "next": "Should I also give the movers food and drinks, and is cash or Venmo better?"
+   },
+   {
+    "id": "F5",
+    "name": "Holiday tips for people who help all year",
+    "area": "Celebrations and holidays",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "December is coming and they want to thank the hairdresser, cleaner, garbage crew, newspaper carrier, gardener or building doorman with a year-end tip.",
+    "could_be": "They list the people who help them through the year and how often each one comes, and get a suggested holiday amount for each with a total and a printable list for cards.",
+    "next": "Is a gift instead of cash okay for some of them?"
+   },
+   {
+    "id": "F6",
+    "name": "Tipping wedding and event vendors",
+    "area": "Celebrations and holidays",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "They are planning a wedding or party and are working out who should get a tip at the end: DJ, photographer, caterer, servers, bartender, planner, florist, musicians, hair and makeup.",
+    "could_be": "They enter each vendor, the contract price and how many staff will be there, and get a tip per vendor and per person, a total for the budget and a list of envelopes to prepare for the day.",
+    "next": "Who hands out the envelopes, and when during the day?"
+   },
+   {
+    "id": "F7",
+    "name": "Tipping at restaurants and bars",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "They are sitting with a bill at a restaurant, buffet or bar, or picking up takeout, and want to know what tip is right for that kind of meal.",
+    "could_be": "They enter the bill, type of service and party size, and see the tip at common percents plus each person's share when splitting the check.",
+    "next": "Should I tip on the total before or after tax?"
+   },
+   {
+    "id": "F8",
+    "name": "Tipping hotel, valet and cruise staff",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "They are on a trip and keep meeting staff who might expect cash: valet, bellhop, housekeeping, room service, an Amtrak red cap, cruise room stewards or an all-inclusive resort.",
+    "could_be": "They enter the trip length, the hotel or cruise type and which services they will use, and get a per-day and per-service tip plan with how much cash in small bills to bring.",
+    "next": "Does the cruise automatic gratuity cover the room steward or should I tip extra?"
+   },
+   {
+    "id": "F9",
+    "name": "Tipping customs in another country",
+    "area": "Travel",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They are traveling to Mexico, Canada, Italy, Thailand, Costa Rica, Quebec, Qatar, Zurich or elsewhere and do not know whether locals tip or how much.",
+    "could_be": "",
+    "next": "Should I tip in local currency or US dollars?"
+   },
+   {
+    "id": "F10",
+    "name": "Tipping tour guides and activity staff",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "They booked a tour, zipline, kayak trip, safari, hunting guide or a park like Xcaret or the Xochimilco boats and want to know the tip for the guide at the end.",
+    "could_be": "They enter the tour price, length, group size and number of guides, and get a tip for each guide in the local currency.",
+    "next": "Do I tip the driver separately from the guide?"
+   },
+   {
+    "id": "F11",
+    "name": "Tipping pet groomers and sitters",
+    "area": "Pets and animals",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Their dog is at the groomer or a sitter or Rover walker is caring for the pet while they are away, and they want to tip the right amount.",
+    "could_be": "They enter the grooming price or the number of days and visits, and get a tip for that visit and an amount for the holidays.",
+    "next": "Should I tip the groomer every visit or only at the end of the year?"
+   },
+   {
+    "id": "F12",
+    "name": "Off-topic tipping searches",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Suggestions that drifted from real tipping, such as a game term or tipping drag performers at a show.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F13",
+    "name": "Tipping car wash, detailing and tow drivers",
+    "area": "Cars and driving",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone washed, detailed or towed their car and they are standing there deciding what to hand the worker.",
+    "could_be": "They enter the service, the price and how dirty or difficult the job was, and see a tip amount for each worker.",
+    "next": ""
+   }
+  ]
+ },
+ "o24": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Buying enough meat for a number of guests",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "They are hosting a holiday dinner or party and need to know how big a turkey, ham or prime rib, how many pizzas or what size table to get for the number of people coming.",
+    "could_be": "They enter the guest count, how many are children and whether they want leftovers, and get the size in pounds of turkey, ham or prime rib, the thaw and cook time and the table size that seats them.",
+    "next": "How long does a turkey that size take to thaw and cook?"
+   },
+   {
+    "id": "F2",
+    "name": "Bed and mattress dimensions",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They are buying a bed, mattress or quilt and want the measurements of queen, king and full size.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F3",
+    "name": "Picking a rug or TV size for a room",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "They are furnishing a living room or bedroom and need a rug that fits under the bed or sofa, a TV that suits the seating distance, or a tree skirt for the tree.",
+    "could_be": "They enter the room size, furniture sizes and where they sit, and see a drawn floor plan with the rug or TV at the suggested size and the measurement to shop for.",
+    "next": "Should the front legs of the sofa sit on the rug?"
+   },
+   {
+    "id": "F4",
+    "name": "Sizing equipment for a house or job",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "They need a generator to run the house, a bathroom exhaust fan, a freezer for a quarter or half cow, or a U-Haul truck for a move, and do not know what size to buy or rent.",
+    "could_be": "They enter what the equipment must handle: appliances to run, room size, pounds of meat or rooms of furniture, and get the size to buy or rent with the numbers behind it.",
+    "next": "How much does that size cost to run or rent?"
+   },
+   {
+    "id": "F5",
+    "name": "How big a pet breed will grow",
+    "area": "Pets and animals",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They have or are thinking of getting a ball python, bearded dragon, goldfish, axolotl, Maine Coon, Yorkie, cavapoo or other breed and want to know its adult size.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F6",
+    "name": "Sizing a pet's cage, tank or crate",
+    "area": "Pets and animals",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "They are setting up a home for a ball python, bearded dragon, hamster, betta, dog or cat and need to know how big the enclosure, tank, crate or litter box should be.",
+    "could_be": "They pick the animal and enter its current length or weight, and get the minimum and better sizes for the enclosure now and when full grown.",
+    "next": "What heat lamp and bedding does that enclosure need?"
+   },
+   {
+    "id": "F7",
+    "name": "How big wild animals and creatures are",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Curiosity about the size of moose, wolves, giant squid, polar bears, megalodons, dinosaurs, spiders and bed bugs.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F8",
+    "name": "How big places and landmarks are",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They want to picture the size of a country, state, city, park, lake or airport, often compared to the US or a place they know.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F9",
+    "name": "Size of planets, space and the universe",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Curiosity about the size of Earth, Jupiter, the moon, the universe, Voyager 1 or the asteroid that killed the dinosaurs.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F10",
+    "name": "Picturing an acre and other area measures",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They have a number like an acre, a hectare, a yard or a quart and want to picture how big it is, often against a football field or volleyball court.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F11",
+    "name": "Travel bag and carry-on size limits",
+    "area": "Travel",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They are packing for a flight and need the allowed size of a carry-on, personal item, liquids bag or power bank.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F12",
+    "name": "When a child can drop the booster or ride in front",
+    "area": "Kids and school",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Their child is growing and they want to know if they are big enough to leave the booster seat or sit in the front seat.",
+    "could_be": "They enter the child's age, height and weight and their state, and see whether the child can leave the booster or ride in front, and what to watch for at the next growth check.",
+    "next": "Which booster seat fits a child that size?"
+   },
+   {
+    "id": "F13",
+    "name": "Baby size by week of pregnancy",
+    "area": "Pregnancy and babies",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "They are pregnant and want to know how big the baby and the uterus are at their current week.",
+    "could_be": "They enter their due date or last period, and see the week they are in with the baby's length and weight compared to a fruit or everyday object, updated each week.",
+    "next": "What should I be feeling at this week?"
+   },
+   {
+    "id": "F14",
+    "name": "Game download and map sizes",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Gamers want to know how many gigabytes GTA 6 will take, how big its map is or how big a Minecraft nether portal or Valheim map is.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "Phone, file and screen dimensions",
+    "area": "Tech and devices",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They want the size of an iPhone model, the USB drive needed to install Windows 11, or a YouTube thumbnail.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F16",
+    "name": "How big famous people and things were",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Curiosity about athletes, historical figures, Noah's ark, the Titanic, the Mona Lisa or how big a company is.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "How strong a recent earthquake was",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They felt or heard about an earthquake today and want to know its size.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Songs, lyrics and unrelated phrases",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches for an album or song title, lyrics, rapper deaths, anime terms or fragments with no clear need.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "How big an emergency fund should be",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "They are setting up savings and want to know how many months of costs to put aside.",
+    "could_be": "They enter monthly costs, income stability and dependents, and get a target fund amount with how long it takes to reach at their saving rate.",
+    "next": "Where should I keep the emergency fund?"
+   },
+   {
+    "id": "F20",
+    "name": "Body size questions",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They want to know what size kidney stone can pass or how big pupils should be.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F21",
+    "name": "Sizing things to make or match",
+    "area": "Hobbies and making",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They are crocheting or sewing a baby blanket or tree skirt, or cutting a paint chip to color match, and need the standard size.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "How big houseplants grow",
+    "area": "Yard and garden",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They have a money tree, ZZ plant or Venus fly trap and want to know its mature size.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o40": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Voting rules and where to vote",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "An election is coming and they are unsure whether they must register again, vote in their own county or precinct, or fill in every race on the ballot.",
+    "could_be": "They enter their address and state, and see whether they are registered, their polling place, early voting dates and the sample ballot, with a reminder before the next election.",
+    "next": "Where is my polling place and what do I bring?"
+   },
+   {
+    "id": "F2",
+    "name": "Jury duty and court appearances",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They got a jury summons or a speeding ticket and want to know if they must go, what to wear and whether work must give them time off.",
+    "could_be": "They enter the summons or ticket details and their county, and get the dates, what to bring and wear, and a checklist of calls to make to postpone or pay.",
+    "next": "Will my employer pay me for jury duty?"
+   },
+   {
+    "id": "F3",
+    "name": "Signing up for Medicare at 65",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They or a parent are turning 65 and want to know whether they must enroll, whether every year, and whether Part B is required while still working.",
+    "could_be": "They enter their birth date and current insurance through work, and get their enrollment window, which parts to sign up for, the penalty if late and the steps in order.",
+    "next": "Should I keep my employer plan or switch to Medicare?"
+   },
+   {
+    "id": "F4",
+    "name": "Whether insurance is required",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "They are weighing whether the law or a lender requires health, homeowners or car insurance in their situation.",
+    "could_be": "They answer whether they own the home outright, own the car and where they live, and see which insurance is required and what not having it would cost them.",
+    "next": "How much should I pay for that coverage?"
+   },
+   {
+    "id": "F5",
+    "name": "Filing the FAFSA each year",
+    "area": "Kids and school",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "A student is in college or about to start and wants to know whether the FAFSA must be filed every year or every semester and whether it is paid back.",
+    "could_be": "They enter the school year, and get the date the form opens, their state and school deadlines, the documents to gather and a yearly reminder.",
+    "next": "Which tax year does the FAFSA ask for?"
+   },
+   {
+    "id": "F6",
+    "name": "Taxes, debts and retirement money rules",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "They wonder whether they must file taxes, pay tax on Social Security or an inheritance, pay a debt collector or medical bill, invest money sitting in a retirement account, or pay zakat.",
+    "could_be": "They enter their income, Social Security amount and filing status, and see whether they must file and how much of their benefit is taxed.",
+    "next": "How much will I owe?"
+   },
+   {
+    "id": "F7",
+    "name": "Driving rules and car charging",
+    "area": "Cars and driving",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They are unsure about yielding when merging or turning right on green, or whether a hybrid needs to be plugged in.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F8",
+    "name": "Banking, checks and card chores",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They have a check to deposit, a gift or EBT card to activate, a trip abroad to tell the bank about, or want to know if their bank offers Zelle.",
+    "could_be": "They pick the bank and the task, and get the exact steps: how to endorse the check, where to activate the card, how to set a travel notice.",
+    "next": "How long until the deposit clears?"
+   },
+   {
+    "id": "F9",
+    "name": "Taking medicine and handling illness",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They have a prescription or over-the-counter pill, covid or shingles, and want to know about food with the dose, isolating, or staying on a drug.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F10",
+    "name": "Preparing for a blood test or procedure",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A blood test, colonoscopy, pap smear or surgery is scheduled and they want to know whether to fast or what else is required.",
+    "could_be": "",
+    "next": "What time should I stop eating?"
+   },
+   {
+    "id": "F11",
+    "name": "Etiquette and store rules",
+    "area": "Other",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They are unsure whether they must tip a delivery, show a receipt at the door, have a Costco membership, wear black to a funeral or message first on a dating app.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F12",
+    "name": "Cooking steps you can skip",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They are mid-recipe and wonder whether peeling, brining, deveining, rinsing, proofing, cooking canned food or refrigerating is really needed.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F13",
+    "name": "Baby and pregnancy care rules",
+    "area": "Pregnancy and babies",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They have a newborn or are trying to conceive and want to know about boiling water for formula, swaddling, or ovulation.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F14",
+    "name": "Pet care requirements",
+    "area": "Pets and animals",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They have a cat, dog or rabbit and wonder if they must brush teeth, trim nails, neuter, license or quarantine it.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "Rights with police, CPS and an HOA",
+    "area": "Government and legal",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Police, ICE, CPS or an HOA is involved and they want to know what they are required to do.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F16",
+    "name": "IDs, appointments and travel documents",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They need a Real ID, passport or license renewal, have to visit the DMV or Social Security office, or are about to fly or cruise and want to know what is required.",
+    "could_be": "They pick the errand and their state, and get whether an appointment is needed, the documents to bring as a checklist and the link to book.",
+    "next": "What documents prove my address?"
+   },
+   {
+    "id": "F17",
+    "name": "Fitness and supplement rules",
+    "area": "Sports and fitness",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They are trying to lose weight or train and wonder about cardio, lifting, eating after a workout, creatine loading or marathon qualifying.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Job, employer and career obligations",
+    "area": "Work and side business",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "They are leaving a job, joining a union or the military, hiring staff, or choosing a career path and want to know what is required of them.",
+    "could_be": "They enter their job situation, such as notice period in their contract or number of employees, and see what they must do and the dates involved.",
+    "next": "Can my employer refuse my notice?"
+   },
+   {
+    "id": "F19",
+    "name": "Apps, accounts and device updates",
+    "area": "Tech and devices",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They want to know if they must install, log in, update or buy something to use an app or device, or which processor type their PC has.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Game choices and watch order",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Players and viewers asking whether they must kill a character in GTA 6 or buy a game, or watch earlier films before the next Marvel movie.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F21",
+    "name": "School and writing rules",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Students wonder whether they must indent, italicize titles, cite a paraphrase or go to school tomorrow.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "Unclear or off-topic",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Fragments and drifting suggestions with no clear need.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F23",
+    "name": "Household and personal care habits",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They wonder whether dryer sheets, conditioner, distilled water in a humidifier, a retainer or minoxidil are needed or must be used forever.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o56": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Temperature conversions",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They have a temperature in Celsius, Fahrenheit or Kelvin and need it in another scale, for a recipe, weather or homework.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F2",
+    "name": "Fractions, decimals and percents",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A student or parent is doing math homework that turns decimals into fractions or percents and wants to know the method.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F3",
+    "name": "Number bases like binary and hex",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A student or programmer is converting between decimal, binary, hex and octal.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F4",
+    "name": "Angles and math forms",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A student needs to convert degrees and radians, quadratic forms, logs, polar coordinates or z scores.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F5",
+    "name": "Length and area units",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They have a measurement in centimeters, inches, feet, miles or square feet and need it in another unit.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F6",
+    "name": "Weight and mass units",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They have a weight in kilograms, pounds, grams or ounces and need it in another unit.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F7",
+    "name": "Kitchen and liquid measures",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "They are cooking or dosing and need to turn grams into cups or milliliters, liters into gallons, or oven instructions into air fryer settings.",
+    "could_be": "They enter the ingredient, amount and the unit they have, and get it in the unit their recipe or appliance uses, including air fryer time and temperature for an oven recipe.",
+    "next": "Can I scale the whole recipe at once?"
+   },
+   {
+    "id": "F8",
+    "name": "Science and engineering units",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A student is converting moles, joules, pressure, force or watts to amps for a chemistry or physics problem.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F9",
+    "name": "Turning files and photos into a PDF",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "They have a photo, Word document, email, spreadsheet or screenshot that must be sent or uploaded as a PDF, often from a phone.",
+    "could_be": "They drop in the files, reorder pages and get one PDF to download, made in the browser without uploading anywhere.",
+    "next": "How do I make the PDF smaller to email it?"
+   },
+   {
+    "id": "F10",
+    "name": "Editing a PDF as Word, Excel or images",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "They have a PDF and need to edit its text, pull its tables into a spreadsheet, or put it in Google Docs or PowerPoint.",
+    "could_be": "They drop in the PDF and get a Word, Excel or PowerPoint file to download, with tables kept as tables.",
+    "next": "How do I fix the formatting that broke?"
+   },
+   {
+    "id": "F11",
+    "name": "Changing photo formats like HEIC to JPG",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Their iPhone photos are HEIC or a downloaded picture is WebP or JFIF, and a website or person needs JPG or PNG.",
+    "could_be": "They drop in the photos and download them as JPG or PNG in a zip, with size and quality settings.",
+    "next": "How do I make my iPhone save as JPG?"
+   },
+   {
+    "id": "F12",
+    "name": "Office file formats and spreadsheet data",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They need to move a file between Excel, CSV, Google Sheets, Word and XML, or fix text stored as numbers or rows that should be columns.",
+    "could_be": "They drop in the file and pick the target format, or paste data and choose the fix, and get the converted file to download.",
+    "next": ""
+   },
+   {
+    "id": "F13",
+    "name": "Audio and video formats",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They have a video, voice memo, YouTube clip, Zoom recording or old VHS tape and need it as MP4, MP3, GIF or text.",
+    "could_be": "They drop in the recording and pick a format, and download the converted file, or get a transcript for a meeting recording.",
+    "next": "How do I make the video file smaller?"
+   },
+   {
+    "id": "F14",
+    "name": "Currency exchange",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They have an amount in dollars, euros, yen or Canadian dollars and want it in another currency.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "Cashing out crypto and game currency",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They hold Bitcoin, USDC, USDT or Robux and want to turn it into cash on Cash App, Coinbase or elsewhere.",
+    "could_be": "",
+    "next": "Will I owe tax on it?"
+   },
+   {
+    "id": "F16",
+    "name": "Moving accounts and software to a new version",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They are switching QuickBooks Desktop to Online, a SIM to eSIM, Spotify to Apple Music, a disc game to digital or need code to convert types.",
+    "could_be": "",
+    "next": "Will I lose any data when I switch?"
+   },
+   {
+    "id": "F17",
+    "name": "Converting a traditional IRA to Roth",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "They have money in a traditional IRA and are weighing a Roth conversion.",
+    "could_be": "They enter the amount, their income and age, and see the tax due now and the comparison of both accounts at retirement.",
+    "next": "When is the best year to convert?"
+   },
+   {
+    "id": "F18",
+    "name": "Converting to a religion",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "They are drawn to Judaism, Catholicism or Islam and want to know how conversion works.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Time zones and time units",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They need UTC or Zulu time in local time, seconds in minutes, or quarter hours in semester hours.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Unit conversion in general",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They want the general method for converting units of measurement.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F21",
+    "name": "Minecraft and game conversions",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Players want to cure a zombie villager in Minecraft.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o72": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Reporting a gas leak or power outage",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They smell gas inside or outside the house, or the power is out, and need the right number right away.",
+    "could_be": "They enter their address and get their gas and electric company's emergency numbers, the outage map link and what to do while waiting.",
+    "next": "When will the power come back?"
+   },
+   {
+    "id": "F2",
+    "name": "Calling police for non-emergencies",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "A neighbor is too loud, someone needs a wellness check, or they need to file a police report or check for a warrant.",
+    "could_be": "They enter their address and get the non-emergency police number for that city or county, and what to say when calling.",
+    "next": ""
+   },
+   {
+    "id": "F3",
+    "name": "Stray, lost, hurt or dead animals",
+    "area": "Pets and animals",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They found a stray or lost dog, saw animal abuse, have a dead animal to remove, or their own dog died at home.",
+    "could_be": "They enter their town and the situation, and get the animal control, shelter or vet number, plus steps like checking for a microchip and posting found-dog notices.",
+    "next": "How do I find the dog's owner?"
+   },
+   {
+    "id": "F4",
+    "name": "Car trouble on the road",
+    "area": "Cars and driving",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Their car was towed, has a flat or dead battery, is locked with the keys inside, or they hit a deer.",
+    "could_be": "They enter where they are and what happened, and get the numbers to call in order: towing lot, roadside help, police or insurance, with what to photograph.",
+    "next": "Will insurance cover this?"
+   },
+   {
+    "id": "F5",
+    "name": "Food, health and income benefits",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They have a question about SNAP, Medicaid, Medicare, Social Security, EI or child support and need the office that handles their case.",
+    "could_be": "They enter their state and benefit, and get the agency phone number, hours and the case details to have on hand.",
+    "next": "How long until my application is approved?"
+   },
+   {
+    "id": "F6",
+    "name": "Taxes, courts and government records",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They have a question about property taxes, a tax refund, jury duty, a court date, voter registration, a passport, a suspended license or their credit score.",
+    "could_be": "They enter their county and topic, and get the office and number for that question with the documents to have ready.",
+    "next": ""
+   },
+   {
+    "id": "F7",
+    "name": "Reaching a company's customer support",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They have a problem with Amazon, Uber, DoorDash, Google, Venmo, Zelle, Xfinity, Verizon or another company and cannot find a phone number.",
+    "could_be": "",
+    "next": "How do I get a real person on the line?"
+   },
+   {
+    "id": "F8",
+    "name": "Calling before digging in the yard",
+    "area": "Yard and garden",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They are about to dig a fence post, garden or tree hole and want the buried lines marked first.",
+    "could_be": "They enter their address and dig date, and get the 811 request steps and the date it is safe to dig.",
+    "next": "What do the paint colors mean?"
+   },
+   {
+    "id": "F9",
+    "name": "When someone dies at home",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has died at home and they need to know who to call first.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F10",
+    "name": "Names for family relatives",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They want the name for a grandma's brother, a cousin's kids or an uncle's wife.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F11",
+    "name": "Names for people from a place",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "They want the word for someone from Spain, India, Ghana, Belgium or Hong Kong.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F12",
+    "name": "Songs, shows and games",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches about Better Call Saul, Call the Midwife, Call Her Daddy, a song titled Who Do I Call Now, or a GTA 6 tow.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F13",
+    "name": "Phone and calling problems",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Their calls go to voicemail or fail, or they want to know who called from a number.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F14",
+    "name": "Someone to talk to",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "They want someone to call and talk to.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "Contacting elected representatives",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They want to call their member of Congress or representative about an issue.",
+    "could_be": "They enter their address, and get their representatives' office numbers with a short script for the issue they pick.",
+    "next": ""
+   },
+   {
+    "id": "F16",
+    "name": "Unclear fragments",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Fragments and drifting suggestions with no clear need.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "First steps after a positive pregnancy test",
+    "area": "Pregnancy and babies",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "They found out they are pregnant or have pregnancy questions and want to know who to call first.",
+    "could_be": "They enter their last period date and insurance, and get their due date and a list of first calls and appointments by week.",
+    "next": "When is my first appointment?"
+   },
+   {
+    "id": "F18",
+    "name": "What people call others",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Curiosity about names, such as what Jews call God or what Americans call petrol.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ }
+}

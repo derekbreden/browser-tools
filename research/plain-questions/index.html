@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What people ask Google</title>
+<meta name="claude:search" content="An explorer of about twenty thousand real Google search suggestions that begin like ordinary questions, such as how much, what size, when should I and is it worth. The searches are sorted into families of need by the kind of help each one calls for and by area of life, with notes on what each family could become as software. Filter by kind, area, opening or any word. A needs map, a question index, a keyword study without tool words.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: a reference index of questions. One summary bar first, then a rail of
+     areas and openings beside the families of need, each family opening in place. */
+  --paper: #F2F4F6;
+  --card: #FFFFFF;
+  --ink: #15202A;
+  --ink-2: #465662;
+  --ink-3: #6F7E8B;
+  --line: #D7DEE4;
+  --accent: #2545D3;
+  --accent-soft: #E3E8FC;
+  --yours: #2545D3;
+  --decide: #B4650A;
+  --steps: #0C7A63;
+  --wrong: #BF3148;
+  --fact: #667682;
+  --other: #A7B2BB;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10161B;
+    --card: #182028;
+    --ink: #E7ECF0;
+    --ink-2: #A8B5C0;
+    --ink-3: #8593A0;
+    --line: #2B3741;
+    --accent: #8CA3FF;
+    --accent-soft: #1D2850;
+    --yours: #8CA3FF;
+    --decide: #E2A24D;
+    --steps: #4FC4A8;
+    --wrong: #F08193;
+    --fact: #93A1AD;
+    --other: #55626D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10161B;
+  --card: #182028;
+  --ink: #E7ECF0;
+  --ink-2: #A8B5C0;
+  --ink-3: #8593A0;
+  --line: #2B3741;
+  --accent: #8CA3FF;
+  --accent-soft: #1D2850;
+  --yours: #8CA3FF;
+  --decide: #E2A24D;
+  --steps: #4FC4A8;
+  --wrong: #F08193;
+  --fact: #93A1AD;
+  --other: #55626D;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-weight: 700; font-size: clamp(34px, 5.4vw, 56px); line-height: 1.02; letter-spacing: -0.02em; }
+h2 { font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.top { display: flex; flex-direction: column; gap: 14px; }
+.dateline { color: var(--ink-3); font-size: 14px; }
+.lead { max-width: 62ch; font-size: 19px; color: var(--ink-2); }
+.lead strong { color: var(--ink); font-weight: 600; }
+
+.kinds { display: flex; flex-direction: column; gap: 14px; }
+.kinds .sub { color: var(--ink-2); max-width: 65ch; }
+.bar { display: flex; height: 34px; border-radius: 6px; overflow: hidden; background: var(--line); }
+.bar span { display: block; min-width: 2px; }
+.legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kind {
+  display: grid; grid-template-columns: 22px 1fr auto; column-gap: 10px; row-gap: 2px; align-items: start;
+  text-align: left; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+}
+.kind:hover { border-color: var(--ink-3); }
+.kind[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.kind .shape { grid-row: 1 / span 2; margin-top: 3px; }
+.kind .name { font-weight: 600; }
+.kind .share { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.15; text-align: right; }
+.kind .note { grid-column: 2; color: var(--ink-2); font-size: 14px; }
+.kind .count { grid-column: 3; color: var(--ink-3); font-size: 13px; text-align: right; }
+.shape { width: 16px; height: 16px; flex: none; }
+
+.explore { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; align-items: start; }
+.rail { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; display: flex; flex-direction: column; gap: 18px; padding-right: 6px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 600; font-size: 14px; }
+.field input[type="search"] {
+  width: 100%; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+}
+.field input[type="search"]:hover { border-color: var(--ink-3); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-2); }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); }
+details.facet { border-top: 1px solid var(--line); padding-top: 12px; }
+details.facet summary { font-weight: 600; font-size: 14px; cursor: pointer; list-style-position: outside; margin-left: 16px; }
+details.facet summary span { color: var(--ink-3); font-weight: 400; }
+.rows { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+.row {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; text-align: left;
+  padding: 5px 8px; background: transparent; border: 0; border-radius: 6px; font-size: 14px;
+}
+.row:hover { background: var(--card); }
+.row[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.row .n { color: var(--ink-3); font-size: 12px; font-weight: 400; }
+.row .mini { grid-column: 1 / -1; display: flex; height: 4px; border-radius: 2px; overflow: hidden; background: var(--line); }
+.row .mini span { display: block; }
+
+.list { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; min-height: 32px; }
+.status .tally { color: var(--ink-2); }
+.status .tally strong { color: var(--ink); font-weight: 600; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; font-size: 13px;
+  background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 999px;
+}
+.chip:hover { text-decoration: line-through; }
+.fam { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.fam > button {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; width: 100%;
+  text-align: left; padding: 14px 16px; background: transparent; border: 0;
+}
+.fam > button:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.fam .shape { margin-top: 5px; grid-row: 1 / span 3; }
+.fam h3 { font-weight: 500; font-size: 19px; line-height: 1.25; }
+.fam .big { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.25; text-align: right; }
+.fam .meta { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--ink-3); font-size: 13px; }
+.fam .meta .typed { color: var(--ink-2); }
+.fam .meta .again { color: var(--steps); font-weight: 500; }
+.fam .taste { grid-column: 2 / -1; color: var(--ink-2); font-size: 15px; overflow-wrap: anywhere; }
+.fam .taste mark, .all mark { background: var(--accent-soft); color: inherit; border-radius: 2px; padding: 0 1px; }
+.body { border-top: 1px solid var(--line); padding: 16px 16px 18px 50px; display: flex; flex-direction: column; gap: 16px; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px 24px; }
+.notes div { display: flex; flex-direction: column; gap: 4px; }
+.notes .k { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.notes p { max-width: 60ch; }
+.notes .could p { color: var(--ink); }
+.all { columns: 250px; column-gap: 24px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.all li { break-inside: avoid; padding: 2px 0; overflow-wrap: anywhere; }
+.more { align-self: flex-start; padding: 9px 16px; background: var(--card); border: 1px solid var(--ink-3); border-radius: 8px; font-weight: 500; }
+.more:hover { border-color: var(--accent); color: var(--accent); }
+.empty { padding: 28px 16px; background: var(--card); border: 1px dashed var(--line); border-radius: 10px; color: var(--ink-2); }
+
+.method { border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-2); font-size: 15px; }
+.method h2 { font-size: 18px; color: var(--ink); }
+.method p { max-width: 70ch; }
+
+@media (max-width: 860px) {
+  .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .explore { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; max-height: none; overflow: visible; padding-right: 0; }
+  .body { padding-left: 16px; }
+}
+@media (max-width: 560px) {
+  .legend { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kind, .row, .more, .field input { transition: border-color .12s, background-color .12s; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <p class="dateline" id="dateline"></p>
+    <h1>What people ask Google</h1>
+    <p class="lead" id="lead"></p>
+  </header>
+
+  <section class="kinds" aria-labelledby="kinds-h">
+    <h2 id="kinds-h">The kind of help each search calls for</h2>
+    <p class="sub">Each family of searches was read and sorted by what a good answer would have to know. Choose one to see only those.</p>
+    <div class="bar" id="bar" role="img"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="explore" aria-label="Families of need">
+    <aside class="rail">
+      <div class="field">
+        <label for="q">Find a word in the searches</label>
+        <input type="search" id="q" placeholder="sourdough" autocomplete="off" spellcheck="false">
+      </div>
+      <label class="check" for="again"><input type="checkbox" id="again"> Only needs that come around again</label>
+      <details class="facet" id="areas-box" open>
+        <summary>Area of life <span id="areas-n"></span></summary>
+        <div class="rows" id="areas"></div>
+      </details>
+      <details class="facet" id="openings-box" open>
+        <summary>How the search begins <span id="openings-n"></span></summary>
+        <div class="rows" id="openings"></div>
+      </details>
+    </aside>
+    <div class="list">
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="list" id="families"></div>
+      <button class="more" id="more" type="button" hidden>Show 40 more families</button>
+    </div>
+  </section>
+
+  <footer class="method">
+    <h2>Where this comes from</h2>
+    <p id="method-1"></p>
+    <p>Suggestions are what Google offers to finish a search, drawn from what people type. They carry no counts, so nothing here says how often a search is made. The openings were chosen by hand, and other openings would show other needs.</p>
+    <p>The families, the kind of help, the area of life and the notes on each family were written by Claude after reading every search. They are a reading of the searches. Nobody was interviewed and no search result was opened.</p>
+  </footer>
+</main>
+
+<script src="needs.js"></script>
+<script>
+"use strict";
+
+const D = window.NEEDS || { meta: {}, openings: [], families: [] };
+
+const KINDS = [
+  { id: "yours",  name: "The answer is theirs alone", note: "It depends on their own numbers, sizes, dates or place." },
+  { id: "decide", name: "A choice to weigh",           note: "The better option depends on their situation." },
+  { id: "steps",  name: "A string of steps",           note: "A plan, a form or a checklist to get through." },
+  { id: "wrong",  name: "Something is wrong",          note: "They want to know what it is or how to fix it." },
+  { id: "fact",   name: "One answer for everyone",     note: "A fact. Google already answers most of these in a line." },
+  { id: "other",  name: "Not a need like these",       note: "Entertainment, famous people, finding a site, or drift." }
+];
+const KIND = Object.fromEntries(KINDS.map(k => [k.id, k]));
+const TOOL_WORDS = /\b(calculator|calculators|calc|converter|generator|template|templates|software|app|apps|tool|tools|spreadsheet|tracker|maker|estimator)\b/;
+
+const state = { q: "", kind: "", area: "", opening: "", again: false, shown: 40, open: [] };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = n => n.toLocaleString("en-US");
+const pct = (n, total) => total ? Math.round(100 * n / total) + "%" : "0%";
+
+function shape(kind) {
+  const c = `var(--${kind})`;
+  const inner = {
+    yours:  `<circle cx="8" cy="8" r="6" fill="${c}"/>`,
+    decide: `<path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="${c}"/>`,
+    steps:  `<path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`,
+    wrong:  `<path d="M8 2 14.5 13.5h-13Z" fill="${c}"/>`,
+    fact:   `<circle cx="8" cy="8" r="5" fill="none" stroke="${c}" stroke-width="2.2"/>`,
+    other:  `<circle cx="8" cy="8" r="2.6" fill="${c}"/>`
+  }[kind];
+  return `<svg class="shape" viewBox="0 0 16 16" aria-hidden="true">${inner}</svg>`;
+}
+
+const openingById = Object.fromEntries(D.openings.map(o => [o.id, o]));
+const families = D.families.map((f, i) => ({ ...f, i, count: f.s.length, lowerName: f.n.toLowerCase() }));
+const total = families.reduce((a, f) => a + f.count, 0);
+
+function tally(key) {
+  const m = new Map();
+  for (const f of families) {
+    const k = f[key];
+    if (!m.has(k)) m.set(k, { n: 0, kinds: {} });
+    const t = m.get(k);
+    t.n += f.count;
+    t.kinds[f.k] = (t.kinds[f.k] || 0) + f.count;
+  }
+  return m;
+}
+const byKind = tally("k");
+const byArea = tally("a");
+const byOpening = tally("o");
+const needShare = t => 1 - ((t.kinds.fact || 0) + (t.kinds.other || 0)) / (t.n || 1);
+
+function miniBar(t) {
+  return `<span class="mini">` + KINDS.map(k => {
+    const n = t.kinds[k.id] || 0;
+    return n ? `<span style="flex:${n};background:var(--${k.id})"></span>` : "";
+  }).join("") + `</span>`;
+}
+
+function renderTop() {
+  const m = D.meta;
+  const distinct = new Set();
+  let tool = 0;
+  for (const f of families) for (const s of f.s) {
+    if (distinct.has(s)) continue;
+    distinct.add(s);
+    if (TOOL_WORDS.test(s)) tool++;
+  }
+  const needing = total - (byKind.get("fact")?.n || 0) - (byKind.get("other")?.n || 0);
+  $("dateline").textContent = `Google's own suggestions, United States, English, collected ${m.collected || ""}`;
+  $("lead").innerHTML = `<strong>${num(distinct.size)} real searches</strong> that begin like ordinary questions, in <strong>${num(families.length)} families of need</strong>. ` +
+    `${num(tool)} of them name a tool of any kind. <strong>${pct(needing, total)}</strong> call for more than a fact.`;
+  $("method-1").textContent = `On ${m.collected || "the day of collection"}, ${num(D.openings.length)} openings such as "how much should i charge for" were each sent to Google's suggestion service ` +
+    `alone and followed by every letter of the alphabet: ${num(m.lookups || 0)} lookups, which returned ${num(distinct.size)} different searches.`;
+
+  $("bar").setAttribute("aria-label", KINDS.map(k => `${k.name}: ${pct(byKind.get(k.id)?.n || 0, total)}`).join(", "));
+  $("bar").innerHTML = KINDS.map(k => {
+    const n = byKind.get(k.id)?.n || 0;
+    return n ? `<span style="flex:${n};background:var(--${k.id})" title="${esc(k.name)}: ${num(n)}"></span>` : "";
+  }).join("");
+}
+
+function renderLegend() {
+  $("legend").innerHTML = KINDS.map(k => {
+    const n = byKind.get(k.id)?.n || 0;
+    return `<button class="kind" type="button" data-kind="${k.id}" aria-pressed="${state.kind === k.id}">
+      ${shape(k.id)}<span class="name">${esc(k.name)}</span><span class="share num">${pct(n, total)}</span>
+      <span class="note">${esc(k.note)}</span><span class="count num">${num(n)}</span></button>`;
+  }).join("");
+}
+
+function renderRail() {
+  const areas = [...byArea.entries()].sort((a, b) => b[1].n - a[1].n);
+  $("areas-n").textContent = `(${areas.length})`;
+  $("areas").innerHTML = areas.map(([a, t]) =>
+    `<button class="row" type="button" data-area="${esc(a)}" aria-pressed="${state.area === a}">
+      <span>${esc(a)}</span><span class="n num">${num(t.n)}</span>${miniBar(t)}</button>`).join("");
+  const ops = D.openings.map(o => [o, byOpening.get(o.id) || { n: 0, kinds: {} }]).sort((a, b) => needShare(b[1]) - needShare(a[1]));
+  $("openings-n").textContent = `(${ops.length})`;
+  $("openings").innerHTML = ops.map(([o, t]) =>
+    `<button class="row" type="button" data-opening="${o.id}" aria-pressed="${state.opening === o.id}">
+      <span>${esc(o.text)} …</span><span class="n num">${num(t.n)}</span>${miniBar(t)}</button>`).join("");
+}
+
+function matches() {
+  const q = state.q.trim().toLowerCase();
+  const out = [];
+  for (const f of families) {
+    if (state.kind && f.k !== state.kind) continue;
+    if (state.area && f.a !== state.area) continue;
+    if (state.opening && f.o !== state.opening) continue;
+    if (state.again && !f.r) continue;
+    let hits = f.s;
+    if (q) {
+      hits = f.s.filter(s => s.includes(q));
+      if (!hits.length && !f.lowerName.includes(q)) continue;
+      if (!hits.length) hits = f.s;
+    }
+    out.push({ f, hits });
+  }
+  const last = k => (k === "fact" || k === "other") ? 1 : 0;
+  out.sort((a, b) => last(a.f.k) - last(b.f.k) || b.hits.length - a.hits.length || b.f.count - a.f.count);
+  return out;
+}
+
+function mark(s, q) {
+  if (!q) return esc(s);
+  const i = s.indexOf(q);
+  if (i < 0) return esc(s);
+  return esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + q.length)) + "</mark>" + esc(s.slice(i + q.length));
+}
+
+let current = [];
+
+function renderList() {
+  const q = state.q.trim().toLowerCase();
+  current = matches();
+  const searches = current.reduce((a, m) => a + m.hits.length, 0);
+  const chips = [];
+  if (state.kind) chips.push(`<button class="chip" type="button" data-clear="kind">${esc(KIND[state.kind].name)} ×</button>`);
+  if (state.area) chips.push(`<button class="chip" type="button" data-clear="area">${esc(state.area)} ×</button>`);
+  if (state.opening) chips.push(`<button class="chip" type="button" data-clear="opening">${esc(openingById[state.opening]?.text || "")} … ×</button>`);
+  if (state.again) chips.push(`<button class="chip" type="button" data-clear="again">Comes around again ×</button>`);
+  if (q) chips.push(`<button class="chip" type="button" data-clear="q">"${esc(q)}" ×</button>`);
+  $("status").innerHTML = `<span class="tally"><strong class="num">${num(current.length)}</strong> ${current.length === 1 ? "family" : "families"}, ` +
+    `<strong class="num">${num(searches)}</strong> ${searches === 1 ? "search" : "searches"}</span>` + chips.join("");
+
+  if (!current.length) {
+    $("families").innerHTML = families.length
+      ? `<p class="empty">No searches match. Remove a filter or try another word.</p>`
+      : `<p class="empty">The searches did not load. This page reads needs.js from the folder it sits in.</p>`;
+    $("more").hidden = true;
+    return;
+  }
+  $("families").innerHTML = current.slice(0, state.shown).map(({ f, hits }) => {
+    const open = state.open.includes(f.i);
+    const o = openingById[f.o];
+    const taste = hits.slice(0, 5).map(s => mark(s, q)).join(" · ");
+    const body = open ? `<div class="body" id="body-${f.i}">
+        <div class="notes">
+          ${f.sit ? `<div><span class="k">What is going on</span><p>${esc(f.sit)}</p></div>` : ""}
+          ${f.cb ? `<div class="could"><span class="k">What it could be</span><p>${esc(f.cb)}</p></div>` : ""}
+          ${f.nx ? `<div><span class="k">What they ask next</span><p>${esc(f.nx)}</p></div>` : ""}
+        </div>
+        <ul class="all">${hits.map(s => `<li>${mark(s, q)}</li>`).join("")}</ul>
+      </div>` : "";
+    return `<article class="fam">
+      <button type="button" data-fam="${f.i}" aria-expanded="${open}" ${open ? `aria-controls="body-${f.i}"` : ""}>
+        ${shape(f.k)}<h3>${esc(f.n)}</h3><span class="big num">${num(hits.length)}</span>
+        <span class="meta"><span class="typed">${esc(o ? o.text : "")} …</span><span>${esc(f.a)}</span><span>${esc(KIND[f.k].name)}</span>${f.r ? `<span class="again">Comes around again</span>` : ""}</span>
+        <span class="taste">${taste}</span>
+      </button>${body}</article>`;
+  }).join("");
+  const left = current.length - state.shown;
+  $("more").hidden = left <= 0;
+  if (left > 0) $("more").textContent = `Show ${Math.min(40, left)} more of ${num(left)} families`;
+}
+
+function sync() {
+  $("q").value = state.q;
+  $("again").checked = state.again;
+  renderLegend();
+  renderRail();
+  renderList();
+}
+
+function set(patch) {
+  Object.assign(state, patch, { shown: 40 });
+  sync();
+}
+
+$("legend").addEventListener("click", e => {
+  const b = e.target.closest("[data-kind]");
+  if (b) set({ kind: state.kind === b.dataset.kind ? "" : b.dataset.kind });
+});
+$("areas").addEventListener("click", e => {
+  const b = e.target.closest("[data-area]");
+  if (b) set({ area: state.area === b.dataset.area ? "" : b.dataset.area });
+});
+$("openings").addEventListener("click", e => {
+  const b = e.target.closest("[data-opening]");
+  if (b) set({ opening: state.opening === b.dataset.opening ? "" : b.dataset.opening });
+});
+$("status").addEventListener("click", e => {
+  const b = e.target.closest("[data-clear]");
+  if (!b) return;
+  const k = b.dataset.clear;
+  set({ [k]: k === "again" ? false : "" });
+});
+$("families").addEventListener("click", e => {
+  const b = e.target.closest("[data-fam]");
+  if (!b) return;
+  const i = Number(b.dataset.fam);
+  state.open = state.open.includes(i) ? state.open.filter(x => x !== i) : [...state.open, i];
+  renderList();
+  const again = document.querySelector(`[data-fam="${i}"]`);
+  if (again) again.focus({ preventScroll: true });
+});
+$("more").addEventListener("click", () => { state.shown += 40; renderList(); });
+let timer = 0;
+$("q").addEventListener("input", e => {
+  clearTimeout(timer);
+  const v = e.target.value;
+  timer = setTimeout(() => { state.q = v; state.shown = 40; renderLegend(); renderRail(); renderList(); }, 120);
+});
+$("again").addEventListener("change", e => set({ again: e.target.checked }));
+
+addEventListener("claude:export", e => e.detail.setRows("#families", current.map(({ f, hits }) => ({
+  "Family": f.n,
+  "Kind of help": KIND[f.k].name,
+  "Area of life": f.a,
+  "Begins": (openingById[f.o]?.text || "") + " …",
+  "Comes around again": f.r ? "yes" : "no",
+  "What is going on": f.sit || "",
+  "What it could be": f.cb || "",
+  "What they ask next": f.nx || "",
+  "Searches": hits.join("; ")
+}))));
+
+function start(saved) {
+  if (saved && typeof saved === "object") {
+    for (const k of ["q", "kind", "area", "opening"]) if (typeof saved[k] === "string") state[k] = saved[k];
+    if (typeof saved.again === "boolean") state.again = saved.again;
+    if (Array.isArray(saved.open)) state.open = saved.open.filter(n => Number.isInteger(n) && n >= 0 && n < families.length);
+    if (state.kind && !KIND[state.kind]) state.kind = "";
+    if (state.opening && !openingById[state.opening]) state.opening = "";
+    if (state.area && !byArea.has(state.area)) state.area = "";
+  }
+  if (matchMedia("(max-width: 860px)").matches) {
+    $("areas-box").open = false;
+    $("openings-box").open = false;
+  }
+  renderTop();
+  sync();
+}
+window.claude?.hot?.snapshot?.(() => ({ q: state.q, kind: state.kind, area: state.area, opening: state.opening, again: state.again, open: state.open }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

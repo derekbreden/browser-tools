@@ -1,0 +1,1132 @@
+{
+ "o00": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Prices of games, devices and subscriptions",
+    "area": "Shopping and clothes",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is about to buy a console, a new game, earbuds or a streaming or warehouse membership and wants to know the going price, or how two bed sizes compare before buying.",
+    "could_be": "",
+    "next": "Is it cheaper anywhere else, or will it go on sale soon?"
+   },
+   {
+    "id": "F2",
+    "name": "Fees for stamps, passports and permits",
+    "area": "Government and legal",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone needs to mail something, get or renew a passport, or sit a permit test and wants the current fee or format before they go.",
+    "could_be": "They pick what they are sending or applying for, and see the current fee, what to bring and the forms in order, ready to print.",
+    "next": "How long will it take to arrive?"
+   },
+   {
+    "id": "F3",
+    "name": "What a procedure or running cost will be for me",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is weighing braces, veneers, Invisalign or a car wrap, or wondering what charging a Tesla or running a TV adds to the power bill.",
+    "could_be": "They enter their electricity rate and hours of use, or the treatment and their insurance, and see a monthly cost with the range quotes usually fall in, to take to the provider.",
+    "next": "Will my insurance cover any of it?"
+   },
+   {
+    "id": "F4",
+    "name": "How much caffeine, alcohol or nicotine is in it",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is holding a coffee, energy drink, beer, vape or cigarette and wants to know how much of the active substance they are taking in.",
+    "could_be": "They log what they drank or smoked today, item by item, and see a running total of caffeine or nicotine against common daily limits.",
+    "next": "How much is too much in a day?"
+   },
+   {
+    "id": "F5",
+    "name": "Nutrients in a particular food",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is planning meals and wants the protein, fibre, potassium or vitamin C in an egg, a chicken breast, a banana or a sweet potato.",
+    "could_be": "They type the foods on their plate and the amounts, and see the protein, fibre and vitamins added up for the meal and the day.",
+    "next": "Am I getting enough protein in a day?"
+   },
+   {
+    "id": "F6",
+    "name": "Daily amounts of nutrients, supplements and water for me",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to know how much protein, fibre, water, magnesium, zinc, vitamin D or another supplement they personally should have each day, often given their sex, weight or a goal like sleep.",
+    "could_be": "They enter their age, sex, weight and goal and the supplements they already take, and leave with a printable daily list of targets with the amounts they are already getting.",
+    "next": "What foods would get me there without pills?"
+   },
+   {
+    "id": "F7",
+    "name": "Safe doses of medicines and supplements",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a bottle of Tylenol, NyQuil, Benadryl, melatonin or zinc in hand and wants to know how much they can take, or whether they already took too much.",
+    "could_be": "",
+    "next": "How long do I wait before the next dose?"
+   },
+   {
+    "id": "F8",
+    "name": "Dosing and poisoning risks for dogs",
+    "area": "Pets and animals",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A dog owner wants to give Benadryl, or their dog ate onion or something with xylitol, and they want to know if the amount matters for a dog of their size.",
+    "could_be": "",
+    "next": "Do I need to take my dog to the vet now?"
+   },
+   {
+    "id": "F9",
+    "name": "How much food to buy for a number of people",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is hosting a meal and needs to buy enough brisket, prime rib, turkey, rice or quinoa for the number of guests coming.",
+    "could_be": "They enter the guests, adults and children, and the dishes they plan, and get a shopping list with weights to buy and cooking times worked back from when they want to eat.",
+    "next": "How long does it take to cook that much?"
+   },
+   {
+    "id": "F10",
+    "name": "Kitchen and household measures",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is mid-recipe or mid-chore and needs an equivalent: juice in a lemon, jarred garlic for a clove, yeast in a packet, xanthan gum for a sauce, Epsom salt for a bath or detergent for a load.",
+    "could_be": "They pick the ingredient and the amount in the recipe, and see the equivalent in what they actually have, scaled to their batch.",
+    "next": "Can I swap this for something else I have?"
+   },
+   {
+    "id": "F11",
+    "name": "How much home or rent I can afford",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is starting to look at houses or apartments and wants to know what price or rent their income supports before they fall for a place.",
+    "could_be": "They enter take-home pay, debts, savings for a down payment and local tax rate, and see the top price and monthly payment, with what changes if rates move.",
+    "next": "How much do I need for a down payment?"
+   },
+   {
+    "id": "F12",
+    "name": "Emergency fund and insurance amounts",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is building a financial safety net and wants to know how much cash to keep on hand and how much life or umbrella insurance to carry.",
+    "could_be": "They enter monthly expenses, income, dependants, debts and assets, and see a cash target and coverage amounts with how each figure was reached.",
+    "next": "Where should I keep the emergency money?"
+   },
+   {
+    "id": "F13",
+    "name": "Benefits I will get from the government",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is facing retirement or a job loss and wants to know what their Social Security or unemployment check will be.",
+    "could_be": "They enter their earnings history or last wages and their state, and see an estimated weekly or monthly benefit and the dates it would start.",
+    "next": "How do I apply?"
+   },
+   {
+    "id": "F14",
+    "name": "How much to tip",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is paying movers, a hairdresser or an Uber driver and wants to tip the right amount.",
+    "could_be": "They choose the service and the bill, and see a usual tip range with the amount in dollars.",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "Rain and snow amounts where I live",
+    "area": "Other",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to know how much rain fell or how much snow is coming to their town today.",
+    "could_be": "",
+    "next": "Will schools be closed tomorrow?"
+   },
+   {
+    "id": "F16",
+    "name": "Countdown to Christmas or a time",
+    "area": "Celebrations and holidays",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone wants to know how many days are left until Christmas or how long until a set hour today.",
+    "could_be": "",
+    "next": "Do I have enough time to get gifts shipped?"
+   },
+   {
+    "id": "F17",
+    "name": "Celebrity wealth, film takings and sports records",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is curious about how rich a famous person is, how much a film or game made or cost, or a player's goal count.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Body, earth and science facts",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is curious about a fact: blood in the body, how much a gallon of water weighs, ocean explored, gold in Fort Knox, how much a bladder holds.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Storage and specs of games and consoles",
+    "area": "Tech and devices",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to know how much space a new game needs or the memory in a console before downloading or buying.",
+    "could_be": "",
+    "next": "Do I need to buy a bigger drive?"
+   },
+   {
+    "id": "F20",
+    "name": "Unit, coin and currency conversions",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone needs a conversion: quarts in a gallon, quarters in a dollar, Robux for a dollar amount, yen per dollar, gold per ounce.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F21",
+    "name": "Unfinished or unclear searches",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Fragments where the person had not finished typing or the subject is unclear.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "Yarn for a knitting project",
+    "area": "Hobbies and making",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is starting a blanket, baby blanket or scarf and needs to buy enough yarn before they begin.",
+    "could_be": "They enter the finished size, stitch and the yarn weight on the label, and see how many skeins to buy with a little spare.",
+    "next": "Which needle size should I use?"
+   },
+   {
+    "id": "F23",
+    "name": "What jobs and side gigs pay",
+    "area": "Work and side business",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is curious about or considering a job, NFL ref, flight attendant, Uber driver, X-ray tech, or paid plasma donation, and wants to know what it pays.",
+    "could_be": "",
+    "next": "What training do I need to start?"
+   }
+  ]
+ },
+ "o16": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Timing medicines, shots and supplements in the day",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has started creatine, magnesium, vitamin D, a GLP-1 injection, Zoloft or an allergy pill and wants to know what time of day to take it.",
+    "could_be": "They list every pill, supplement and shot they take, with meals and bedtime, and get a printable daily and weekly schedule that keeps things apart that should not be taken together.",
+    "next": "Can I take these together?"
+   },
+   {
+    "id": "F2",
+    "name": "Timing meals and foods",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone wants to know when in the day to eat breakfast, dinner, a banana or yogurt, or when to fast, for digestion or weight.",
+    "could_be": "",
+    "next": "What should I eat at that time?"
+   },
+   {
+    "id": "F3",
+    "name": "Timing health checks at home",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone is tracking blood pressure, blood sugar or weight at home, or wants a flu shot, and wants the right time of day or season to do it.",
+    "could_be": "They log each reading with the time, and see a chart by time of day they can print for their doctor.",
+    "next": "What is a normal reading?"
+   },
+   {
+    "id": "F4",
+    "name": "Fitting exercise and habits into my day",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to start working out, running, stretching, meditating, journaling, studying or napping and wants to know when it does the most good.",
+    "could_be": "They enter their work hours, sleep and goal, and get a weekly plan with set times for each habit and a printable tracker.",
+    "next": "How long should each session be?"
+   },
+   {
+    "id": "F5",
+    "name": "Timing personal care routines",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone wants to know when to floss, use mouthwash, whitening strips, eye patches, or oil their hair.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F6",
+    "name": "Timing a pregnancy, test or announcement",
+    "area": "Pregnancy and babies",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is trying for a baby, might be pregnant, or is planning to announce, hold a shower, stop birth control or stop breastfeeding, and wants the right timing for them.",
+    "could_be": "They enter their cycle dates or due date, and see the days to test, when each milestone falls and when to send shower invitations.",
+    "next": "How soon will I know?"
+   },
+   {
+    "id": "F7",
+    "name": "When to neuter or care for a pet",
+    "area": "Pets and animals",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "A new puppy or kitten owner wants to know the right age to neuter for their breed, or when to feed or X-ray a pregnant dog.",
+    "could_be": "They enter the breed, sex and birth date, and see the dates for neutering, shots and checkups on one calendar.",
+    "next": "How much does neutering cost?"
+   },
+   {
+    "id": "F8",
+    "name": "Lawn care calendar",
+    "area": "Yard and garden",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A homeowner wants to know when to aerate, overseed, fertilize, lay sod, mow, water or kill weeds, crabgrass and grubs in their lawn.",
+    "could_be": "They enter their town and grass type, and get a month-by-month lawn calendar with what to put down and how much for their yard size.",
+    "next": "How much seed or fertilizer do I need?"
+   },
+   {
+    "id": "F9",
+    "name": "When to plant, prune or move garden plants",
+    "area": "Yard and garden",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A gardener wants to know when to cut back roses and hydrangeas, plant bulbs or trees, harvest sweet potatoes or repot a cactus.",
+    "could_be": "They list their plants and their town, and get a season calendar for each plant with planting, pruning and feeding dates.",
+    "next": "How far back do I cut them?"
+   },
+   {
+    "id": "F10",
+    "name": "When to get rid of wasps",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone has found a wasp nest or poison ivy and wants to know the safest time of day to deal with it.",
+    "could_be": "",
+    "next": "What spray should I use?"
+   },
+   {
+    "id": "F11",
+    "name": "When to buy things at the lowest price",
+    "area": "Shopping and clothes",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone needs a car, TV, mattress, appliances or furniture, or wants to join a gym or Costco, and wants to buy in the month when prices are lowest.",
+    "could_be": "They list what they plan to buy this year, and see which month each usually goes on sale with a reminder list they can print.",
+    "next": "Is this price a good deal?"
+   },
+   {
+    "id": "F12",
+    "name": "Booking flights and rides at a good price",
+    "area": "Travel",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone is planning a trip and wants to know how far ahead and on what day to book flights or order a ride.",
+    "could_be": "They enter the route and travel dates, and see how many weeks ahead to book with the cheapest days of the week marked.",
+    "next": "Should I book now or wait?"
+   },
+   {
+    "id": "F13",
+    "name": "Best season to visit a place",
+    "area": "Travel",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is dreaming of Japan, Hawaii, Iceland, Alaska, Italy or Zion and wants the season with good weather, fewer crowds and lower prices.",
+    "could_be": "They pick a destination and what they care about, weather, crowds, northern lights or whales, and see each month rated with the reasons.",
+    "next": "What should I see while I am there?"
+   },
+   {
+    "id": "F14",
+    "name": "Timing a move, a lease or a house sale",
+    "area": "Home and repairs",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is about to rent, move, buy or sell a home and wants the season that gives them the best price or choice.",
+    "could_be": "They enter their town, lease end and dates they could move, and see which months favour them with what each option would cost.",
+    "next": "How much should I ask for my house?"
+   },
+   {
+    "id": "F15",
+    "name": "Timing money moves",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone wants to know when to pay their credit card, open a Roth IRA, refinance, invest, retire, quote insurance or call the IRS.",
+    "could_be": "They enter their statement and due dates, balances and rates, and see the dates that keep interest and credit use low, with the saving from refinancing now.",
+    "next": "How much would I save by refinancing?"
+   },
+   {
+    "id": "F16",
+    "name": "Timing job moves and applications",
+    "area": "Work and side business",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is job hunting, applying to college, asking for a raise, quitting, querying agents or joining the military and wants the best moment.",
+    "could_be": "They enter their situation and deadlines, and get a timeline of when to apply, ask or give notice, with a checklist for each step.",
+    "next": "How do I ask for the raise?"
+   },
+   {
+    "id": "F17",
+    "name": "When to post online",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is posting on Instagram, TikTok, Facebook, YouTube or Vinted and wants their post seen by more people.",
+    "could_be": "They upload an export of their past posts and see which hours and days got the most views, with a posting schedule for next week.",
+    "next": "How often should I post?"
+   },
+   {
+    "id": "F18",
+    "name": "When to drive for delivery apps",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A DoorDash or Instacart driver wants to know which hours pay the most in their area.",
+    "could_be": "They log their shifts and earnings, and see which hours and days paid best per hour after gas.",
+    "next": "How much do I take home after gas?"
+   },
+   {
+    "id": "F19",
+    "name": "When to quit smoking or vaping",
+    "area": "Health and body",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone wants to quit smoking, nicotine or vaping and is choosing when to start.",
+    "could_be": "",
+    "next": "What helps with cravings?"
+   },
+   {
+    "id": "F20",
+    "name": "Hunting and fishing times",
+    "area": "Hobbies and making",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "A hunter or angler wants the best time of day or season to hunt deer, coyotes or squirrels, rattle for bucks or fish.",
+    "could_be": "They pick their location and game, and see a calendar of sunrise, sunset, season dates and moon phase for the coming weeks.",
+    "next": "What should I use for bait or calls?"
+   },
+   {
+    "id": "F21",
+    "name": "Timing chores and car checks",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone wants to run the washer when power is cheapest or check the car oil at the right moment.",
+    "could_be": "They enter their power company's time-of-use rates and see the cheapest hours to run each appliance.",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "Timing meals for sourdough starter",
+    "area": "Food and cooking",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "A home baker wants to know when to feed their sourdough starter and when it is ready to use.",
+    "could_be": "They log feeding times and the jar's rise, and see when it will peak so they can plan their bake.",
+    "next": "How do I know it is ready?"
+   },
+   {
+    "id": "F23",
+    "name": "Game items and unclear searches",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches about game tokens or with the subject cut off.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o32": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Booking flights and seats for less",
+    "area": "Travel",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone is planning a flight and wonders whether buying at the airport, calling the airline, flying on a holiday or certain day, or upgrading at the gate costs less.",
+    "could_be": "They enter their route and the dates they could fly, and see the fares by day side by side, with bag and seat fees added for a true total.",
+    "next": "Should I book now or wait?"
+   },
+   {
+    "id": "F2",
+    "name": "Rides, taxis and rental cars",
+    "area": "Travel",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone needs a ride and wonders if scheduling an Uber ahead, taking a taxi, or renting a car costs less than the alternative.",
+    "could_be": "They enter the trips they will take and the days, and see the total for Uber, taxi and a rental with gas and parking added.",
+    "next": ""
+   },
+   {
+    "id": "F3",
+    "name": "Driving, flying or taking the train",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is planning a trip to Florida, California or New York and wonders whether driving, flying, the train or the bus costs less.",
+    "could_be": "They enter the start, destination, passengers and car mileage, and see the total cost and time for each way, with gas, hotels and bags included.",
+    "next": "How long would the drive take?"
+   },
+   {
+    "id": "F4",
+    "name": "Comparing destinations and exchanging money",
+    "area": "Travel",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is choosing between Japan and Korea, Italy and Greece, or Thailand and Vietnam, or needs local currency for the trip.",
+    "could_be": "They enter the trip length and travel style, and see the daily costs for each place side by side with the flight from their airport.",
+    "next": "When is the best time to go?"
+   },
+   {
+    "id": "F5",
+    "name": "Cost of living somewhere else",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is thinking of moving to another state or country and wants to know whether everyday life costs less there.",
+    "could_be": "They enter their income, rent and spending, and see what the same life would cost in the place they are considering.",
+    "next": "What would I earn there?"
+   },
+   {
+    "id": "F6",
+    "name": "Building, buying or renting a home",
+    "area": "Home and repairs",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is choosing between buying a house, building one, adding on or keeping on renting.",
+    "could_be": "They enter local prices, their savings, income and years they plan to stay, and see the total cost of each path over those years.",
+    "next": "How much house can I afford?"
+   },
+   {
+    "id": "F7",
+    "name": "Leasing, financing or buying a car",
+    "area": "Cars and driving",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone needs a car and is weighing lease, finance, cash, factory order or importing.",
+    "could_be": "They enter the price, rate, term, miles they drive and how long they keep cars, and see the total cost of each option.",
+    "next": "What happens at the end of the lease?"
+   },
+   {
+    "id": "F8",
+    "name": "Electric versus gas car running costs",
+    "area": "Cars and driving",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone owns or is considering an EV and wants to know whether charging at home, at night or at a Supercharger, or driving electric at all, costs less than gas.",
+    "could_be": "They enter their electricity rate, gas price and miles per week, and see the weekly cost of each with the best hours to charge.",
+    "next": "Is a home charger worth installing?"
+   },
+   {
+    "id": "F9",
+    "name": "Car insurance cost",
+    "area": "Cars and driving",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is adding a car or driver, or buying a Tesla, salvage or older car, and wants to know how it changes their insurance premium.",
+    "could_be": "They enter their cars and drivers, and see which changes usually raise or lower the premium with questions to ask their insurer.",
+    "next": "Should I drop full coverage?"
+   },
+   {
+    "id": "F10",
+    "name": "Going with or without health insurance",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone is wondering whether skipping health, dental or vision insurance, or getting it through work, would cost less.",
+    "could_be": "They enter the premiums offered and the visits and prescriptions they expect, and see what a typical year and a bad year would cost each way.",
+    "next": "What happens if I get sick without coverage?"
+   },
+   {
+    "id": "F11",
+    "name": "Repairing or refinishing a car myself or at a shop",
+    "area": "Cars and driving",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone needs an oil change, a transmission fix or a new look for their car and wonders if doing it themselves, rebuilding or wrapping costs less.",
+    "could_be": "They enter their car and the job, and see parts, tools and shop prices side by side with the time each takes.",
+    "next": "Is the car worth fixing?"
+   },
+   {
+    "id": "F12",
+    "name": "Heating, cooling and running the house",
+    "area": "Home and repairs",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone wants a lower power or fuel bill and wonders whether to leave the heat or AC on, heat one room, run laundry at night or switch fuels.",
+    "could_be": "They enter their rates, fuel prices and thermostat habits, and see the monthly cost of each way of running the house.",
+    "next": "Is a heat pump worth it?"
+   },
+   {
+    "id": "F13",
+    "name": "Choosing materials for a home project",
+    "area": "Home and repairs",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is redoing a driveway, floor, wall or window and is choosing between asphalt or concrete, carpet or LVP, paint or wallpaper, or new glass.",
+    "could_be": "They enter the room or area size, and see materials and labour for each choice with how long each lasts.",
+    "next": "How much material do I need?"
+   },
+   {
+    "id": "F14",
+    "name": "Making food and goods instead of buying",
+    "area": "Food and cooking",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone wonders if making their own bread, butter, yogurt, dog food, candles, clothes or ammo, or grinding their own meat or coffee, saves money.",
+    "could_be": "They enter what they pay in the store and what the ingredients cost them, and see the price per unit each way with the time it takes.",
+    "next": "Where do I get the ingredients for less?"
+   },
+   {
+    "id": "F15",
+    "name": "Cooking at home versus eating out",
+    "area": "Food and cooking",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone wants to spend less on food and wonders whether cooking, eating out, ordering delivery, or eating vegan or healthy costs less.",
+    "could_be": "They enter a week of what they eat, and see the cost cooked at home against bought out, with a shopping list for the cooked week.",
+    "next": "What cheap meals can I make?"
+   },
+   {
+    "id": "F16",
+    "name": "Where to shop and pay for less",
+    "area": "Shopping and clothes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone wonders if Costco, Aldi, a butcher, online contacts, adding a phone line, trading in a phone or paying cash saves them money.",
+    "could_be": "They enter their usual shopping list, and see the total at each store with membership fees counted.",
+    "next": "Is a membership worth it for me?"
+   },
+   {
+    "id": "F17",
+    "name": "Shipping and printing for less",
+    "area": "Shopping and clothes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone needs to ship a package or print photos and wonders whether UPS, USPS, FedEx, Staples or home costs less.",
+    "could_be": "They enter the package size, weight and destination, and see each carrier's price and delivery date side by side.",
+    "next": "How do I print a label at home?"
+   },
+   {
+    "id": "F18",
+    "name": "Costs of birth, adoption or a funeral",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is facing a big life cost: having a baby at home or in hospital, adopting versus IVF, or cremation versus burial.",
+    "could_be": "",
+    "next": "What does insurance cover?"
+   },
+   {
+    "id": "F19",
+    "name": "Pet adoption and spay costs",
+    "area": "Pets and animals",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is getting a pet and wonders whether adopting is cheaper, or whether spaying or neutering costs less.",
+    "could_be": "",
+    "next": "Where can I get a low-cost spay?"
+   },
+   {
+    "id": "F20",
+    "name": "Building a PC or buying consoles",
+    "area": "Tech and devices",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone wants a gaming setup and wonders whether building a PC beats buying one, which Xbox costs less, or whether preordering a game saves money.",
+    "could_be": "They enter the games they want to play and their budget, and see a parts list with prices next to a prebuilt that matches.",
+    "next": "What parts do I need?"
+   },
+   {
+    "id": "F21",
+    "name": "Quitting a job or being fired",
+    "area": "Work and side business",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is unhappy at work and wonders whether quitting or being fired leaves them better off.",
+    "could_be": "",
+    "next": "Can I get unemployment if I quit?"
+   },
+   {
+    "id": "F22",
+    "name": "Quitting smoking, vaping or weed",
+    "area": "Health and body",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone wants to stop smoking, vaping or weed and wonders whether to quit cold turkey, or whether vaping or Zyn costs or harms less.",
+    "could_be": "",
+    "next": "What helps with withdrawal?"
+   },
+   {
+    "id": "F23",
+    "name": "Choosing treatments and when to take them",
+    "area": "Health and body",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is choosing between braces and Invisalign, or where to buy Zepbound, or whether a medicine or soda is better taken at night or on an empty stomach.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F24",
+    "name": "Game tricks and unclear searches",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches about a Minecraft trick, prison costs, or with the subject cut off.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o48": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Measuring my body: BMI, body fat and weight",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to know their BMI, body fat, lean mass, BMR or ideal weight and how to work it out from their own measurements.",
+    "could_be": "They enter height, weight, age, sex and a few tape measurements, and see each number with the formula shown and a log to track it over months.",
+    "next": "What should my goal weight be?"
+   },
+   {
+    "id": "F2",
+    "name": "Calories and protein to eat",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to lose weight or eat better and needs their maintenance calories, a deficit, protein or net carbs.",
+    "could_be": "They enter body details, activity and goal, and get daily calorie and protein targets with a week of meals that hits them.",
+    "next": "How fast will I lose weight?"
+   },
+   {
+    "id": "F3",
+    "name": "Heart rate zones for training",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is training and wants their max heart rate, zone 2 range or VO2 max.",
+    "could_be": "They enter age and resting heart rate, and see their zones in beats per minute with a printable card for workouts.",
+    "next": "How long should I train in zone 2?"
+   },
+   {
+    "id": "F4",
+    "name": "Clinical formulas for nursing and medicine",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A nursing or medical student or clinician needs to work out MAP, anion gap, BSA, cardiac output, FENa, QTc or urine output.",
+    "could_be": "They enter the patient values, and see each step of the formula with the result, for study practice.",
+    "next": ""
+   },
+   {
+    "id": "F5",
+    "name": "Due dates, ovulation and periods",
+    "area": "Pregnancy and babies",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to know their due date, when they will ovulate or when their next period will come.",
+    "could_be": "They enter the first day of their last period and cycle length, and see a calendar of fertile days, next period and due date.",
+    "next": "How far along am I?"
+   },
+   {
+    "id": "F6",
+    "name": "Working out my GPA and grades",
+    "area": "Kids and school",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A student or parent wants to work out GPA, weighted or unweighted, for high school, college or UC applications.",
+    "could_be": "They enter their courses, credits and grades from a report card, and see their GPA each way and what grades they need next term to reach a target.",
+    "next": "What GPA do I need for the college I want?"
+   },
+   {
+    "id": "F7",
+    "name": "Percentages of numbers",
+    "area": "Other",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has two numbers in front of them and needs a percentage, percent change, percent increase or percent error.",
+    "could_be": "They type their two numbers, and see the answer with the working laid out step by step.",
+    "next": ""
+   },
+   {
+    "id": "F8",
+    "name": "Statistics homework and spreadsheets",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A student or analyst needs to work out mean, median, standard deviation, z-scores, quartiles or a p value, often in Excel or on a TI-84.",
+    "could_be": "They paste a column of numbers, and see each statistic with the steps and the Excel formula to reproduce it.",
+    "next": "How do I read what this number means?"
+   },
+   {
+    "id": "F9",
+    "name": "Chemistry homework",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A chemistry student needs to calculate molar mass, molarity, formal charge, yields, equilibrium constants or oxidation states.",
+    "could_be": "They enter the formula or values from their problem, and see each step worked with units checked.",
+    "next": ""
+   },
+   {
+    "id": "F10",
+    "name": "Physics homework",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A physics student needs to calculate force, velocity, acceleration, energy, wavelength, torque or uncertainty.",
+    "could_be": "They enter the given values, and see the formula, each step and the answer with units.",
+    "next": ""
+   },
+   {
+    "id": "F11",
+    "name": "Area, volume and other maths",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "A student needs area, circumference, volume, slope or an intercept, or a general maths quantity like a Jacobian.",
+    "could_be": "They pick the shape or problem and enter the measurements, and see the answer and the working.",
+    "next": ""
+   },
+   {
+    "id": "F12",
+    "name": "Measuring for a home project",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is buying flooring, lumber, concrete or wire for a project and needs square feet, board feet, cubic yards, linear feet, kWh or voltage drop.",
+    "could_be": "They enter the room or slab sizes, and see how much to buy with waste added and a printable shopping list.",
+    "next": "How much will the materials cost?"
+   },
+   {
+    "id": "F13",
+    "name": "Working out my pay",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to turn an hourly wage into a salary, a salary into an hourly rate, or work out overtime or annual income for a form.",
+    "could_be": "They enter their rate, hours and overtime, and see weekly, monthly and yearly pay before and after tax.",
+    "next": "How much will my paycheck be after taxes?"
+   },
+   {
+    "id": "F14",
+    "name": "Working out my taxes",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is doing their taxes or checking a paycheck and needs AGI, MAGI, effective rate, federal tax, sales tax, QBI or an RMD.",
+    "could_be": "They enter income, deductions and withholding from their pay stubs, and see each figure the tax form asks for with the line it goes on.",
+    "next": "Will I get a refund?"
+   },
+   {
+    "id": "F15",
+    "name": "Loans, interest and home equity",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a loan or mortgage and wants to work out interest, monthly rate, debt-to-income, loan-to-value or home equity.",
+    "could_be": "They enter balance, rate and term, and see monthly payments, total interest and an amortization table to download.",
+    "next": "Should I pay extra on the loan?"
+   },
+   {
+    "id": "F16",
+    "name": "Net worth and benefits",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to know their net worth, Social Security or unemployment benefit.",
+    "could_be": "They list what they own and owe, or their earnings, and see their net worth or estimated benefit with a yearly record.",
+    "next": "Am I on track for retirement?"
+   },
+   {
+    "id": "F17",
+    "name": "Business numbers and accounting",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A business owner or student needs margin, COGS, EBITDA, EPS, free cash flow, ROI, NPV or inventory turnover.",
+    "could_be": "They enter figures from their income statement, and see each measure with how it was worked out and a short table to share.",
+    "next": "Is my margin good for my industry?"
+   },
+   {
+    "id": "F18",
+    "name": "Economics homework",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "An economics student needs GDP, CPI, inflation, the unemployment rate, deadweight loss or opportunity cost.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Unit and date conversions",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone needs to convert Celsius to Fahrenheit, kg to pounds, dog years, a Julian date or check a leap year.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Shopping and tipping maths",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone at a till or table needs the tip, a percent off price or the unit price to compare.",
+    "could_be": "They enter the price and the discount or bill, and see the final amount and the per-unit cost to compare items.",
+    "next": ""
+   },
+   {
+    "id": "F21",
+    "name": "Game and sports stats",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wants a game or sports figure: golf handicap, jump distance or spell DC in D&D, QBR, xG, or jelly beans in a jar.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "Numerology",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wants their life path number or karmic tail.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o64": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Missions to finish before moving on in GTA 6",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "A GTA 6 player is about to end a chapter or start a heist and wants to know what they will miss if they move on.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F2",
+    "name": "Things to finish before a point in other games",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "A player of Elden Ring, Zelda, Witcher 3, Baldur's Gate 3 or another game is about to pass a point of no return.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F3",
+    "name": "Getting ready for a medical test or scan",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has a blood test, MRI, mammogram, colonoscopy, glucose test, ultrasound or X-ray coming up and wants to know what to do beforehand.",
+    "could_be": "They pick the test and enter the appointment time, and get a timeline of when to stop eating, what to wear and bring, printable for the fridge.",
+    "next": "Can I drink water before it?"
+   },
+   {
+    "id": "F4",
+    "name": "Getting ready for surgery, an infusion or a shot",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has surgery, a root canal, an IUD, an induction, an infusion or a shot scheduled and wants to prepare.",
+    "could_be": "They pick the procedure and date, and get a checklist by day for the week before, with what to buy and arrange for recovery at home.",
+    "next": "What will recovery be like?"
+   },
+   {
+    "id": "F5",
+    "name": "Getting ready to give blood or plasma",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is donating blood, plasma or platelets, sometimes for the first time, and wants to feel well and pass screening.",
+    "could_be": "They enter the donation time, and get what to eat and drink over the day before with a reminder of what to bring.",
+    "next": "How often can I donate?"
+   },
+   {
+    "id": "F6",
+    "name": "Getting ready for a beauty appointment",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone has a wax, spray tan, tattoo, massage, haircut, microneedling or other cosmetic treatment booked and wants to prepare their skin or hair.",
+    "could_be": "They pick the treatment and appointment date, and get a countdown list of what to stop using and when.",
+    "next": "How do I care for it afterwards?"
+   },
+   {
+    "id": "F7",
+    "name": "Preparing to trade in, sell or switch a phone or computer",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is trading in, returning, resetting or upgrading a phone or computer and does not want to lose data or get locked out.",
+    "could_be": "They pick their old and new device, and get a checklist in order: back up, sign out, unpair, remove cards, wipe, with a box to tick for each.",
+    "next": "How do I move my photos to the new phone?"
+   },
+   {
+    "id": "F8",
+    "name": "Preparing for a house purchase, move or project",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is buying a house, moving in, getting an inspection, painting, using a new oven or bringing plants in for winter.",
+    "could_be": "They pick the event and the date, and get a dated checklist with what to buy and who to call.",
+    "next": "What should I look for at the inspection?"
+   },
+   {
+    "id": "F9",
+    "name": "Preparing to buy, service or junk a car",
+    "area": "Cars and driving",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is buying a car, getting an oil change or junking an old car.",
+    "could_be": "They pick the task, and get a checklist of papers, questions and what to remove from the car.",
+    "next": "What is my car worth?"
+   },
+   {
+    "id": "F10",
+    "name": "Preparing for a trip abroad",
+    "area": "Travel",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is going to Japan and wants to know what to sort out before they leave.",
+    "could_be": "They enter their dates and cities, and get a checklist for passes, money, phone service and bookings with dates to do each.",
+    "next": "What should I pack?"
+   },
+   {
+    "id": "F11",
+    "name": "Preparing to quit a job or retire",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is planning to quit a job they dislike, retire or join the military, or has an interview coming.",
+    "could_be": "They enter their last day and benefits, and get a checklist covering savings, insurance, retirement accounts and what to take from work.",
+    "next": "How much money do I need saved first?"
+   },
+   {
+    "id": "F12",
+    "name": "Getting ready for exercise",
+    "area": "Sports and fitness",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is about to run, jog, work out or do Zumba and wants to warm up and eat right.",
+    "could_be": "",
+    "next": "What should I eat after?"
+   },
+   {
+    "id": "F13",
+    "name": "Evenings: before bed or a night of drinking",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants a better bedtime routine or to prepare before drinking.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F14",
+    "name": "Jury duty and voting",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has been called for jury duty or is about to vote.",
+    "could_be": "They enter their county, and get what to bring, where to go and the dates.",
+    "next": "Can I be excused?"
+   },
+   {
+    "id": "F15",
+    "name": "Divorce and the end of life",
+    "area": "Relationships and feelings",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is about to file for divorce, or thinking about what to do before they die.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F16",
+    "name": "Saying goodbye to a dog",
+    "area": "Pets and animals",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has decided to put their dog down and wants to make the last days good.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Preparing for a baby or embryo transfer",
+    "area": "Pregnancy and babies",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is trying to conceive, has an embryo transfer coming, or is preparing for a baby.",
+    "could_be": "They enter their cycle or transfer date, and get a day-by-day list of what to do and avoid.",
+    "next": "When can I test?"
+   },
+   {
+    "id": "F18",
+    "name": "Shows, films and games to watch first",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wants to know what to watch or know before X-Men 97, Zootopia 2 or a Vikings game, or before playing a piece of music.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Religious preparations",
+    "area": "Other",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is preparing for Friday prayer or Qurbani.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ }
+}

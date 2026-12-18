@@ -1,0 +1,1092 @@
+{
+ "o13": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Cooking times for meat and fish",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has chicken, salmon, steak, bacon or pork chops in front of them and a particular appliance (oven, air fryer, grill, fryer) and wants to know how many minutes it needs to be done and safe.",
+    "could_be": "They pick the cut, its weight or thickness and the appliance, and get a time, temperature and target inside temperature, with a timer and a reminder to rest the meat before cutting.",
+    "next": "What internal temperature means it is done?"
+   },
+   {
+    "id": "F2",
+    "name": "Cooking times for eggs, potatoes and vegetables",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is boiling eggs, roasting potatoes or cooking broccoli, corn or zucchini and wants the time that gives the texture they like.",
+    "could_be": "They choose the food, how it is cut and the method, and get a time and temperature with notes for soft or firm results, plus a combined timeline when several sides must finish together.",
+    "next": "How do I get everything to finish at the same time?"
+   },
+   {
+    "id": "F3",
+    "name": "Microwaving and reheating food",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to warm milk, water, ramen, a potato or leftover pizza and fries in a microwave, oven or air fryer without overdoing it.",
+    "could_be": "They pick the food, the amount and their microwave wattage or appliance, and get a time in steps with stir points, plus preheat times for the oven.",
+    "next": "How do I keep reheated pizza from getting soggy?"
+   },
+   {
+    "id": "F4",
+    "name": "Soaking, marinating and brining ahead",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is planning a meal and needs to know how far ahead to marinate steak or salmon, dry brine, velvet meat or soak chia seeds and beans.",
+    "could_be": "They enter what they are preparing and when they want to eat, and get the start time for marinating or soaking and the longest safe window.",
+    "next": "Can I marinate it overnight or is that too long?"
+   },
+   {
+    "id": "F5",
+    "name": "How long to hold an exercise or workout",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is building a workout and wants to know how long to plank, dead hang, rest between sets, jog, do zone 2 cardio or stay at the gym.",
+    "could_be": "They enter their goal, fitness level and available time, and get a session plan with hold times, rest periods and a weekly progression they can print or follow on the phone.",
+    "next": "How do I build up to longer holds over the next few weeks?"
+   },
+   {
+    "id": "F6",
+    "name": "Training for a race",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has signed up for, or is thinking about, a half marathon or marathon and wants to know how many weeks of training they need.",
+    "could_be": "They enter race date, current weekly distance and longest recent run, and get a week by week training plan to race day as a printable calendar.",
+    "next": "How many miles should my long run be this week?"
+   },
+   {
+    "id": "F7",
+    "name": "Fasting and cardio for weight loss",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to lose weight and is trying intermittent fasting, walking, jogging or jump rope and wants to know how long each session or fast should be.",
+    "could_be": "They enter weight, goal, current activity and eating window, and get a daily plan for fasting hours and minutes of activity with a rough week by week timeline.",
+    "next": "How much weight can I expect to lose in a month doing this?"
+   },
+   {
+    "id": "F8",
+    "name": "Naps and sleep length",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is tired in the afternoon or before studying and wants a nap length that leaves them rested instead of groggy.",
+    "could_be": "They enter when they woke, when they must be alert and when they plan to sleep tonight, and get a nap start and alarm time that avoids waking mid cycle.",
+    "next": "What time should I go to bed tonight after this nap?"
+   },
+   {
+    "id": "F9",
+    "name": "Timing meals around workouts and bed",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to know how long to wait between eating and running, working out, lying down or sleeping, or how long to walk after a meal.",
+    "could_be": "They enter their meal times, workout time and bedtime, and get a day schedule showing when to eat and when to move or lie down.",
+    "next": "What should I eat before a morning workout?"
+   },
+   {
+    "id": "F10",
+    "name": "Fasting before blood work or donating",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a blood test or plasma donation coming up and wants to know how many hours not to eat, or whether to eat first.",
+    "could_be": "",
+    "next": "Can I drink water or coffee before my blood test?"
+   },
+   {
+    "id": "F11",
+    "name": "Icing, heat and elevation for pain",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has a sprained ankle, sore knee or back, swollen legs or varicose veins and wants to know how long to ice, heat, elevate or use a TENS unit or inversion table.",
+    "could_be": "They choose the body part and treatment, and get an on and off timer with rest intervals and how many rounds a day.",
+    "next": "When should I switch from ice to heat?"
+   },
+   {
+    "id": "F12",
+    "name": "How long to take a medicine or supplement",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has been prescribed or is taking a medicine, cream or supplement (gabapentin, antibiotics, statins, Xarelto, creatine, zinc, Zepbound, tretinoin) and wants to know how long the course should last.",
+    "could_be": "",
+    "next": "What happens if I stop taking it early?"
+   },
+   {
+    "id": "F13",
+    "name": "Skin, mouth and wellness routines",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has a routine like pimple patches, red light therapy, sauna, oil pulling, gargling, brushing teeth or meditation and wants to know the right length each time.",
+    "could_be": "They pick the routine and their goal, and get a timer for each session and a simple weekly schedule.",
+    "next": "How often should I do this each week?"
+   },
+   {
+    "id": "F14",
+    "name": "Hair color, oils and braids",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is bleaching, dyeing or toning their hair, oiling it, or wearing braids and cornrows and wants to know how long to leave it in.",
+    "could_be": "They enter the product, their hair type and the result they want, and get a processing timer and a date to take braids out.",
+    "next": "How soon can I bleach or dye again?"
+   },
+   {
+    "id": "F15",
+    "name": "Tattoo aftercare timing",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a new tattoo covered with wrap or Second Skin and wants to know when to take it off.",
+    "could_be": "They enter when the tattoo was done and the covering used, and get a day by day aftercare schedule with when to remove, wash and moisturize.",
+    "next": "When can I shower or swim with my new tattoo?"
+   },
+   {
+    "id": "F16",
+    "name": "Breastfeeding, pumping and birth",
+    "area": "Pregnancy and babies",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "A new parent is nursing or pumping and wants to know how long to feed on each side or pump per session, or is planning delayed cord clamping.",
+    "could_be": "They log feeds and pump sessions with start times and sides, and see a running timer, totals per day and which side to start next.",
+    "next": "How do I know my baby is getting enough milk?"
+   },
+   {
+    "id": "F17",
+    "name": "Staying home when sick",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has COVID, flu or hand foot and mouth and wants to know how many days to stay home before going back to work or school.",
+    "could_be": "",
+    "next": "When can I go back to work?"
+   },
+   {
+    "id": "F18",
+    "name": "Bringing home new animals and plants",
+    "area": "Pets and animals",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has new fish, chickens, a kitten or houseplants and wants to know how long to keep them apart, or how much to play with or treat a cat.",
+    "could_be": "They enter what they brought home and the date, and get a quarantine end date with what to check for each day before mixing them with the others.",
+    "next": "What signs of illness should I watch for during quarantine?"
+   },
+   {
+    "id": "F19",
+    "name": "Keeping tax and bank records",
+    "area": "Money and taxes",
+    "kind": "fact",
+    "recurs": true,
+    "situation": "Someone is clearing out paperwork and wants to know how many years to keep tax returns, receipts and bank statements.",
+    "could_be": "",
+    "next": "Is it safe to shred these, and how?"
+   },
+   {
+    "id": "F20",
+    "name": "Car care timing",
+    "area": "Cars and driving",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is jump starting a car, warming it up, running an ozone machine or vacuuming the AC system and wants to know how long it should run.",
+    "could_be": "They pick the job and their conditions such as outside temperature, and get a run time with the steps in order.",
+    "next": "How do I know if the battery needs replacing?"
+   },
+   {
+    "id": "F21",
+    "name": "How many days to spend on a trip",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is planning a first trip to Japan, Australia or Ireland and wants to know how many days to give it.",
+    "could_be": "They enter the places they want to see and their pace, and get a suggested day count with a draft day by day route.",
+    "next": "How should I split my days between cities?"
+   },
+   {
+    "id": "F22",
+    "name": "Periods and pregnancy tests",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to know how long a tampon can stay in or how long to wait before taking a pregnancy test.",
+    "could_be": "",
+    "next": "When is the earliest a test will be accurate?"
+   },
+   {
+    "id": "F23",
+    "name": "Everyday odds and ends",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches that drifted to other things: drying clothes, a wet phone in rice, nicotine pouches, studying, reading, growing plants, x-rays and a game controller.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o29": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Choices in story video games",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is playing GTA 6 or another story game and wants to know which choice to make with a character, such as trusting, killing or helping them.",
+    "could_be": "",
+    "next": "What happens later if I make this choice?"
+   },
+   {
+    "id": "F2",
+    "name": "Fantasy football roster moves",
+    "area": "Games and entertainment",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone manages a fantasy football team and is deciding whether to drop, pick up or start a particular player this week.",
+    "could_be": "They enter their roster, league scoring and the players they are weighing, and see a side by side of recent points and upcoming matchups.",
+    "next": "Who should I pick up instead?"
+   },
+   {
+    "id": "F3",
+    "name": "Buying or selling a particular stock",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is thinking about buying, holding or selling Nvidia, SpaceX, Anthropic or bitcoin and wants to know if now is the time.",
+    "could_be": "",
+    "next": "How much of my savings should go into one stock?"
+   },
+   {
+    "id": "F4",
+    "name": "Retirement and savings accounts",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone is deciding which accounts to open or fund (Roth IRA, 401k, HSA, brokerage, savings) and how much to put in each.",
+    "could_be": "They enter income, what their employer matches and what they already have, and see how much each account option would grow and save in tax, side by side.",
+    "next": "How much can I put in each account this year?"
+   },
+   {
+    "id": "F5",
+    "name": "Loans, refinancing and credit",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone has a car loan, mortgage or student loans or is in debt trouble and is weighing whether to refinance, consolidate, lease, file bankruptcy or freeze their credit.",
+    "could_be": "They enter their loan balance, rate and term and the offer they have, and see monthly payment, total interest and break even month for each option.",
+    "next": "How much would I save if I refinanced now?"
+   },
+   {
+    "id": "F6",
+    "name": "Claiming exempt from tax withholding",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone filling out a W-4 wants to know whether to claim exemption from withholding.",
+    "could_be": "They enter last year's tax and refund and this year's expected pay, and see whether they qualify and what they would owe or get back either way.",
+    "next": "How do I fill in the W-4 if I am not exempt?"
+   },
+   {
+    "id": "F7",
+    "name": "Job and career moves",
+    "area": "Work and side business",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is unhappy at work, has a job offer or has had an interview, or is thinking about the military, and wants to know whether to quit, negotiate, follow up or join.",
+    "could_be": "They list what matters to them and the numbers of each option, such as pay, benefits and commute, and get a side by side comparison and a short script for the follow up or negotiation.",
+    "next": "What should I say when I ask for more money?"
+   },
+   {
+    "id": "F8",
+    "name": "Relationships and hard feelings",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is thinking about asking a crush out, breaking up, matching on a dating app, or giving up altogether.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F9",
+    "name": "Vaccines and medical choices for family",
+    "area": "Health and body",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is weighing a flu, COVID, RSV or measles shot, vaccines for their child, circumcision, neutering a pet, or quarantine.",
+    "could_be": "",
+    "next": "Where can I get this done near me?"
+   },
+   {
+    "id": "F10",
+    "name": "Food, exercise, naps and supplements",
+    "area": "Health and body",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone wants to know whether to eat before or after a workout, run every day, nap, take creatine or magnesium, zigzag calories, or eat kiwi skin.",
+    "could_be": "They enter their workout time, goal and usual meals, and get a daily plan showing when to eat, train and take supplements.",
+    "next": "What should I eat after a workout?"
+   },
+   {
+    "id": "F11",
+    "name": "Eating before blood work or plasma",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a blood test or plasma donation coming up and wants to know whether to eat first.",
+    "could_be": "",
+    "next": "How many hours should I fast?"
+   },
+   {
+    "id": "F12",
+    "name": "Quitting a habit",
+    "area": "Health and body",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is thinking about quitting vaping, weed, caffeine or coffee, or about starting to vape.",
+    "could_be": "They enter how much they use now and a quit date, and get a taper schedule day by day with the days likely to be hardest marked.",
+    "next": "How long do withdrawal symptoms last?"
+   },
+   {
+    "id": "F13",
+    "name": "Hair, skin and grooming routines",
+    "area": "Shopping and clothes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone wants to know whether to wash or condition hair daily, cut it, exfoliate before waxing, moisturize before tanning, or zero gap clippers.",
+    "could_be": "",
+    "next": "How often should I wash my hair for my hair type?"
+   },
+   {
+    "id": "F14",
+    "name": "Blisters, teeth and small body care",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a blister or burn and wonders whether to pop it, or wants to know about flossing, brushing order and compression socks at night.",
+    "could_be": "",
+    "next": "How do I keep it from getting infected?"
+   },
+   {
+    "id": "F15",
+    "name": "Lawn and garden in the fall",
+    "area": "Yard and garden",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is getting their yard ready for fall and wondering whether to aerate, fertilize, mulch or cut back hostas.",
+    "could_be": "They enter their town and grass type, and get a fall yard calendar with dates for each job.",
+    "next": "What should I put down in spring?"
+   },
+   {
+    "id": "F16",
+    "name": "Household chores, laundry and storage",
+    "area": "Home and repairs",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is doing chores and wants to know the better order or method: zipping clothes before washing, air drying jeans, vacuuming or dusting first, refrigerating fruit, changing transmission fluid.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Updating devices and settings",
+    "area": "Tech and devices",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is prompted to update to iOS 27, macOS or Windows 11, or wonders about overclocking, charging to 100, data roaming, accepting cookies, verifying LinkedIn, answering unknown numbers or zipping files.",
+    "could_be": "",
+    "next": "Is this update stable yet, and what changes?"
+   },
+   {
+    "id": "F18",
+    "name": "Voting choices",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is deciding whether to vote, vote early or by mail, and which party.",
+    "could_be": "They enter their address, and see their voting deadlines, early voting places and how to request and return a mail ballot.",
+    "next": "Where is my polling place?"
+   },
+   {
+    "id": "F19",
+    "name": "Before traveling",
+    "area": "Travel",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is getting ready for a trip and wondering whether to tell their bank about international travel or zip tie their luggage.",
+    "could_be": "They enter their destination and dates, and get a pre-trip checklist covering cards, phone plan, luggage and documents.",
+    "next": "Do I need to tell my phone carrier too?"
+   },
+   {
+    "id": "F20",
+    "name": "Dressing for today's weather",
+    "area": "Shopping and clothes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is getting dressed and wants to know if it is shorts or jacket weather today.",
+    "could_be": "They allow their location, and get today's hourly temperatures with a plain call on shorts, jacket or layers for the times they will be out.",
+    "next": "Will it rain later?"
+   },
+   {
+    "id": "F21",
+    "name": "Movies and shows to watch",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wants to know whether to watch the new Avengers film, in 3D, what to watch before it, or about a Netflix documentary.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "Dealing with dogs, kids and wild animals",
+    "area": "Relationships and feelings",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wonders whether yelling at their dog, their kids or a black bear is the right response.",
+    "could_be": "",
+    "next": "What should I do instead?"
+   },
+   {
+    "id": "F23",
+    "name": "Yes or no, lyrics and wordplay",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches with no clear need: song lyrics, tarot yes or no, fragments, and one-off phrases.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o45": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Pain in a part of the body",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has pain in their back, chest, head, knee, jaw, hip, foot or another spot and wants to know what might cause it and whether it is serious.",
+    "could_be": "",
+    "next": "Should I see a doctor for this?"
+   },
+   {
+    "id": "F2",
+    "name": "Twitching, popping and cramping",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has an eyelid or muscle that keeps twitching, a jaw or knee that pops, or a foot that cramps.",
+    "could_be": "",
+    "next": "Is this a sign of something serious?"
+   },
+   {
+    "id": "F3",
+    "name": "Stomach, bathroom and body smells",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone notices stomach pain, odd smelling pee, poop or gas, or a smelly belly button and wonders what it means.",
+    "could_be": "",
+    "next": "Is it something I ate?"
+   },
+   {
+    "id": "F4",
+    "name": "Itching, scalp and hair",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has itching in one spot or all over, scalp pain, hair falling out, or itching at an injection site or under a weave.",
+    "could_be": "",
+    "next": "What can I put on it to stop the itch?"
+   },
+   {
+    "id": "F5",
+    "name": "Ears, eyes, nose, throat and mouth",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has an ear that hurts or feels clogged, a sore throat, a runny or bleeding nose, gum or tooth pain, bad breath or a strange taste.",
+    "could_be": "",
+    "next": "Will it go away on its own?"
+   },
+   {
+    "id": "F6",
+    "name": "Reproductive and breast concerns",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has ovary, uterus, testicle or nipple pain or itching, or discharge that smells.",
+    "could_be": "",
+    "next": "Do I need to see a doctor?"
+   },
+   {
+    "id": "F7",
+    "name": "Whole body and face changes",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone notices their face flushing when they drink, feeling hot, tingly or puffy, a heavy head, aching all over, or weight swinging.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F8",
+    "name": "Cat and kitten behavior and health",
+    "area": "Pets and animals",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's cat or kitten licks, bites, stares, meows, sneezes, vomits or has diarrhea and they want to know why.",
+    "could_be": "",
+    "next": "Should I take my cat to the vet?"
+   },
+   {
+    "id": "F9",
+    "name": "Dog behavior and health",
+    "area": "Pets and animals",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's dog licks them or its paws, eats poop or grass, smells fishy, follows them everywhere or has diarrhea.",
+    "could_be": "",
+    "next": "How do I get my dog to stop?"
+   },
+   {
+    "id": "F10",
+    "name": "Phone and tablet problems",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone's iPhone or iPad gets hot, shuts off, drains fast, says SOS or slow charger, or messages show encrypted or not delivered.",
+    "could_be": "They pick the device and the symptom, and walk through a short checklist of settings to try in order, with what each result means and when to book a repair.",
+    "next": "Do I need a new battery?"
+   },
+   {
+    "id": "F11",
+    "name": "Apps and music that keep pausing",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's Spotify, Apple Music or YouTube keeps pausing, buffering or crashing, or Amazon switches language.",
+    "could_be": "They choose the app and device, and follow a step by step fix list, checking things off and seeing what to try next.",
+    "next": "Is it my internet or the app?"
+   },
+   {
+    "id": "F12",
+    "name": "Games and consoles crashing or silent",
+    "area": "Games and entertainment",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's Fortnite, Roblox or Minecraft keeps crashing, or their Xbox or PS5 has no sound, turns off, or the controller disconnects.",
+    "could_be": "They pick the console or game and symptom, and get an ordered fix list with the exact menu paths.",
+    "next": "Do I need a new controller?"
+   },
+   {
+    "id": "F13",
+    "name": "Wifi and gadgets acting up",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's wifi drops, monitor goes black, Oura ring glows or disconnects, Zoom camera moves, QR code fails, or a fly trap or toothbrush blinks.",
+    "could_be": "They pick the device and what it is doing, and get the meaning of the light or message and the steps to fix it.",
+    "next": "Should I replace it?"
+   },
+   {
+    "id": "F14",
+    "name": "Car warning signs",
+    "area": "Cars and driving",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's car smells like gas, shakes when braking, or the oil light comes on or oil smells of gas.",
+    "could_be": "They describe the symptom and when it happens, and get likely causes ranked with whether it is safe to drive and a rough repair cost range.",
+    "next": "How much will this cost to fix?"
+   },
+   {
+    "id": "F15",
+    "name": "Home smells, alarms and fixtures",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's smoke alarm beeps, toilet runs, outlet trips, room smells musty or gets dusty, washer smells, oven smells of gas, or water tastes sweet.",
+    "could_be": "They pick the fixture and symptom, and get the likely cause, a list of parts and the repair steps, with a clear note when to call a pro or the gas company.",
+    "next": "Can I fix this myself?"
+   },
+   {
+    "id": "F16",
+    "name": "Feeling hated by someone close",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone feels their girlfriend or mom hates them, or wonders why their girlfriend bites them.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Zelle payment pending or failing",
+    "area": "Money and taxes",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone sent money with Zelle and it says pending or keeps failing.",
+    "could_be": "",
+    "next": "How long until it goes through?"
+   },
+   {
+    "id": "F18",
+    "name": "Odd curiosities",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "One-off questions such as gel polish peeling or a quarter that looks gold.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o61": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Writing and depositing checks",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has a check to write or deposit and is unsure what goes on each line, how to endorse the back, or how to fill a deposit slip.",
+    "could_be": "They type the amount, payee and date, and see a filled-in check or deposit slip picture with each line labeled, including the amount in words, ready to copy.",
+    "next": "How long until the deposit clears?"
+   },
+   {
+    "id": "F2",
+    "name": "Filling out a money order",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone bought a money order at USPS, Walmart, Western Union or a store, often to pay rent, and does not know which fields to fill.",
+    "could_be": "They choose the issuer and enter who it is for and their own address, and see the money order with each field filled and where to sign, plus a reminder to keep the receipt stub.",
+    "next": "How do I track it if it gets lost?"
+   },
+   {
+    "id": "F3",
+    "name": "Addressing envelopes and postcards",
+    "area": "Other",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone needs to mail a letter or postcard and is not sure where the address, return address and stamp go.",
+    "could_be": "They type both addresses, and get a picture of the envelope or postcard laid out correctly, printable directly onto an envelope.",
+    "next": "How many stamps do I need?"
+   },
+   {
+    "id": "F4",
+    "name": "Certified mail, shipping and customs labels",
+    "area": "Other",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone at the post office has a certified mail slip, green return receipt card, shipping label or customs form in hand.",
+    "could_be": "They enter sender, recipient and contents, and get the form filled field by field, printable, with where each part gets stuck or torn off.",
+    "next": "How do I track it?"
+   },
+   {
+    "id": "F5",
+    "name": "W-4 and state withholding forms",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone started a new job and must fill out a W-4 or state withholding form and does not know what to put in each step.",
+    "could_be": "They enter filing status, jobs in the household, dependents and other income, and see each box of the form filled with a check of how their paycheck and refund would come out.",
+    "next": "Will I owe money at tax time with these settings?"
+   },
+   {
+    "id": "F6",
+    "name": "W-9 and self-employed tax forms",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone doing freelance or small business work was handed a W-9, is filing a Schedule C, or needs a resale certificate or LLC operating agreement.",
+    "could_be": "They enter their business type, name and income and expenses, and get the form filled line by line as a printable PDF.",
+    "next": "Do I need to pay quarterly taxes now?"
+   },
+   {
+    "id": "F7",
+    "name": "Job applications and hiring paperwork",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is applying for a job or starting one and has a job application, resume, I-9, direct deposit form or safety analysis to fill out.",
+    "could_be": "They enter their details once, and get each form filled with the right documents listed for the I-9 and a resume laid out from their history.",
+    "next": "Which documents do I bring on my first day?"
+   },
+   {
+    "id": "F8",
+    "name": "South African Z83 job form",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone in South Africa is applying for a government post with the Z83 form.",
+    "could_be": "They enter their details and the post reference, and get the Z83 filled section by section as a PDF ready to submit.",
+    "next": "What documents go with the Z83?"
+   },
+   {
+    "id": "F9",
+    "name": "College aid and applications",
+    "area": "Kids and school",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "A student or parent is filling out the FAFSA, CSS Profile, Common App, QuestBridge or UC application and is stuck on a section.",
+    "could_be": "They pick the form and section, enter their tax return numbers or grades, and see where each number goes with a checklist of documents to gather first.",
+    "next": "How much aid will we get?"
+   },
+   {
+    "id": "F10",
+    "name": "Car title and bill of sale when selling",
+    "area": "Cars and driving",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is selling or buying a car and must fill out the title, odometer, bill of sale or release of liability for their state.",
+    "could_be": "They pick their state and enter buyer, seller, price and mileage, and get a filled bill of sale and a picture of where to sign and write on the title.",
+    "next": "Do I need to go to the DMV together?"
+   },
+   {
+    "id": "F11",
+    "name": "Ballots and voter forms",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone has a ballot, mail ballot envelope or voter registration form and wants to fill it out so it counts.",
+    "could_be": "They enter their state and county, and see a marked-up example of the ballot envelope with where to sign and date, and the return deadline.",
+    "next": "Where do I drop off my ballot?"
+   },
+   {
+    "id": "F12",
+    "name": "Passports, visas and arrival forms",
+    "area": "Travel",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is applying for or renewing a passport, a child's passport or a K-1 visa, or filling a Japan, Korea, Guyana or Hawaii arrival form or yellow fever card.",
+    "could_be": "They pick the form and enter their trip or personal details, and get each field filled with notes on tricky ones like height, and a list of what to bring.",
+    "next": "How long will it take to arrive?"
+   },
+   {
+    "id": "F13",
+    "name": "Benefits, disability and leave forms",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is applying for unemployment, disability, Social Security, VA, energy aid, a parking placard or FMLA leave and faces a long form.",
+    "could_be": "They pick the form and answer plain questions, and get the form filled section by section with a list of attachments and the weekly claim reminder where it applies.",
+    "next": "How long until I hear back?"
+   },
+   {
+    "id": "F14",
+    "name": "Court, jury and legal papers",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has divorce papers, a garnishment, a jury questionnaire, a name change, a court form or an ATF Form 4 to fill out.",
+    "could_be": "",
+    "next": "What happens after I file this?"
+   },
+   {
+    "id": "F15",
+    "name": "Deeds, notary and power of attorney",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is transferring property by quitclaim deed, applying for a homestead exemption, completing a notary section or a power of attorney.",
+    "could_be": "They enter the people, property and county, and get the form filled with who signs where and what must be notarized or recorded.",
+    "next": "Where do I record the deed?"
+   },
+   {
+    "id": "F16",
+    "name": "Marriage license and certificate",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "A couple getting married needs to fill out the marriage license or certificate for their state.",
+    "could_be": "They pick their state and enter both names and officiant details, and see each field filled and who signs after the ceremony.",
+    "next": "How do I get certified copies?"
+   },
+   {
+    "id": "F17",
+    "name": "Filling forms on a phone or PDF",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone was sent a PDF or online form and needs to type into it and sign on an iPhone or computer, or build their own Google Form.",
+    "could_be": "They open the PDF in the browser, type into fields, sign with a finger and download the filled file.",
+    "next": "How do I send it back signed?"
+   },
+   {
+    "id": "F18",
+    "name": "Health and insurance forms",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has a HIPAA form, health insurance claim, lab requisition or life insurance beneficiary form to fill out.",
+    "could_be": "They enter policy and personal details, and get the form filled with notes on which fields matter and what to attach.",
+    "next": "How long until the claim is paid?"
+   },
+   {
+    "id": "F19",
+    "name": "Receipts and rental forms",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone renting out a room or taking cash needs to fill out a rent receipt or receipt book, a donation receipt, or a rental application.",
+    "could_be": "They enter payer, amount, date and what it was for, and get a numbered receipt they can print or send as a PDF, with a log of past ones.",
+    "next": "How do I keep track of all the receipts for taxes?"
+   },
+   {
+    "id": "F20",
+    "name": "Game score sheets and lottery slips",
+    "area": "Games and entertainment",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is playing D&D, golf, Yahtzee or the lottery and wants to know how to fill out the sheet, card or slip.",
+    "could_be": "They pick the game, and get a printable or on-screen sheet that totals the score as they enter it.",
+    "next": "How is the bonus scored?"
+   },
+   {
+    "id": "F21",
+    "name": "Pilot nav logs and log books",
+    "area": "Hobbies and making",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "A student pilot or driver needs to fill out a VFR nav log or a log book and wants an example.",
+    "could_be": "They enter checkpoints, distances, wind and planned speed, and get a filled nav log with headings, ground speed and times, printable for the kneeboard.",
+    "next": "How do I correct for wind?"
+   },
+   {
+    "id": "F22",
+    "name": "Wandered off the opening",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Searches that are not about forms: hip dips, a beard, orbital diagrams, stars, refilling a Zippo lighter.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o77": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Tickets, fines and court payments",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone got a speeding, parking or traffic ticket, court fees or a license reinstatement fee, or owes child support, and wants to pay it online.",
+    "could_be": "They enter their citation number and state or city, and get the official payment page, the deadline and what happens if it is late.",
+    "next": "Will this add points to my license?"
+   },
+   {
+    "id": "F2",
+    "name": "Tolls and transit fares",
+    "area": "Travel",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone drove through a toll or is riding the subway or bus in a new city and wants to know how to pay.",
+    "could_be": "They pick the toll road or transit system and their trip, and get the accepted ways to pay, the cheapest option and where to pay a missed toll.",
+    "next": "Can I get a toll tag for my car?"
+   },
+   {
+    "id": "F3",
+    "name": "Property, car and local taxes",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone got a property tax, personal property tax, excise tax or car registration bill and wants to pay it.",
+    "could_be": "They enter their county or state, and get the payment page, due dates for the year and a reminder calendar.",
+    "next": "Can I pay it in installments?"
+   },
+   {
+    "id": "F4",
+    "name": "Paying federal and state income tax",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone owes the IRS or their state and wants to pay online, or owes back taxes.",
+    "could_be": "They enter what they owe and for which year, and get the official payment options with fees and deadlines and a plan for a payment arrangement if they cannot pay in full.",
+    "next": "Can I set up a payment plan?"
+   },
+   {
+    "id": "F5",
+    "name": "Quarterly estimated taxes",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has 1099 or LLC income with no withholding and needs to work out and send quarterly estimated taxes.",
+    "could_be": "They enter their self-employed income so far and expected for the year, and get each quarter's amount, due dates and where to pay.",
+    "next": "How much should I set aside from each payment?"
+   },
+   {
+    "id": "F6",
+    "name": "Paying less tax",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone wants to pay less or zero tax on income, rental income or capital gains.",
+    "could_be": "They enter their income, rental figures or sale gain, and see their tax under each legal option such as holding longer or deductions.",
+    "next": "What deductions can I take?"
+   },
+   {
+    "id": "F7",
+    "name": "Paying a credit card bill",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone has a credit card, often a store card from Kohl's, Lowe's, Target or Home Depot, and needs to make a payment.",
+    "could_be": "",
+    "next": "How do I set up autopay?"
+   },
+   {
+    "id": "F8",
+    "name": "Paying utility, phone and streaming bills",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone needs to pay an electric, gas, water, phone, internet, Apple or streaming bill, sometimes without signing in.",
+    "could_be": "",
+    "next": "How do I set up autopay?"
+   },
+   {
+    "id": "F9",
+    "name": "Paying off debt faster",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a mortgage, car loan, student loans, credit card or collections debt and wants to pay it off faster.",
+    "could_be": "They enter each debt's balance, rate and minimum payment and how much extra they can pay, and get a month by month payoff plan showing the date each is gone and interest saved.",
+    "next": "Should I pay off debt or save first?"
+   },
+   {
+    "id": "F10",
+    "name": "Sending money with payment apps",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone needs to pay a person or store with Apple Pay, Zelle, Venmo, PayPal, Cash App or Google Pay.",
+    "could_be": "",
+    "next": "Is there a fee?"
+   },
+   {
+    "id": "F11",
+    "name": "Buy now, pay later",
+    "area": "Shopping and clothes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to split a purchase into payments with Klarna, Afterpay, PayPal or Shop, or pay one off.",
+    "could_be": "They enter the price and the plan offered, and see each payment date and amount and any fees on a calendar.",
+    "next": "What happens if I miss a payment?"
+   },
+   {
+    "id": "F12",
+    "name": "Paying rent",
+    "area": "Home and repairs",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "A renter wants to pay rent by credit card, Bilt, money order or a portal, or pay the HOA or a mortgage by card.",
+    "could_be": "They enter rent amount and the ways their landlord accepts, and see the fee and points for each option side by side.",
+    "next": "Is the card fee worth the points?"
+   },
+   {
+    "id": "F13",
+    "name": "Medical and lab bills",
+    "area": "Health and body",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone got a hospital, Labcorp or Quest Diagnostics bill and wants to pay it.",
+    "could_be": "They enter the bill amount and their insurance details, and get a check of what they should owe and a list of steps to pay or ask for a payment plan.",
+    "next": "Can I get this bill reduced?"
+   },
+   {
+    "id": "F14",
+    "name": "School and college costs",
+    "area": "Kids and school",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "A student or parent needs to pay for AP exams, college, or student loan items on the FAFSA.",
+    "could_be": "They enter the school cost and their aid, and see what is left to cover and the options to pay it.",
+    "next": "How much should we borrow?"
+   },
+   {
+    "id": "F15",
+    "name": "Passport and government fees",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is applying for a passport or an asylum filing and needs to pay the fee.",
+    "could_be": "",
+    "next": "What payment methods are accepted?"
+   },
+   {
+    "id": "F16",
+    "name": "Import fees and shipping charges",
+    "area": "Shopping and clothes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone ordered from abroad or shipped cargo and has DHL import fees, eBay import charges or container demurrage to pay.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F17",
+    "name": "Paying with cash on apps",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to pay for DoorDash or Uber with cash or pay later.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Paying yourself from a business",
+    "area": "Work and side business",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "An LLC or small business owner wants to know how to take money out for themselves.",
+    "could_be": "They enter business profit and structure, and see owner draw or salary options with the tax on each and a monthly pay amount.",
+    "next": "How much should I pay myself?"
+   },
+   {
+    "id": "F19",
+    "name": "Paying cash for a car",
+    "area": "Cars and driving",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is buying a car at a dealership with cash and wants to know how.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Giving zakat",
+    "area": "Other",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to work out and pay zakat on their savings and assets for the year.",
+    "could_be": "They enter cash, gold, savings and debts, and get the amount due with the threshold used.",
+    "next": "Where can I give it?"
+   },
+   {
+    "id": "F21",
+    "name": "Paying in video games",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone needs to pay a bounty, rent, bills or ransom inside a game like Red Dead, Sims 4 or Cyberpunk.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ }
+}

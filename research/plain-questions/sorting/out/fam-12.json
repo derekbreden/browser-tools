@@ -1,0 +1,1092 @@
+{
+ "o12": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Cooking and thawing times for a dish",
+    "area": "Food and cooking",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone has a turkey, chicken, potatoes, eggs or a brisket in front of them and needs to know when to start thawing, smoking, boiling or air frying so it is done on time.",
+    "could_be": "They enter what they are cooking, its weight, the method (oven, smoker, air fryer, fridge thaw) and when they want to eat, and get a backward timeline with the start time for thawing, prep, cooking and resting.",
+    "next": "What internal temperature means it is done?"
+   },
+   {
+    "id": "F2",
+    "name": "Time to walk or run a distance or train for a race",
+    "area": "Sports and fitness",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone is planning a walk, a 5k, a marathon or 10,000 steps and wants to know how long it will take at their pace, or how many weeks to train.",
+    "could_be": "They enter the distance or step goal and their usual pace or a recent time, and see a finish time; for a race date they get a week by week training plan to print.",
+    "next": "How fast should I be going for my age?"
+   },
+   {
+    "id": "F3",
+    "name": "Waiting on passports, IDs and government paperwork",
+    "area": "Government and legal",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone needs a passport, Real ID, TSA PreCheck, birth certificate, FAFSA, voter registration, Medicaid or an expungement, often with a trip or deadline coming, and wants to know if it will arrive in time.",
+    "could_be": "They enter the document, the date they apply and the date they need it, and see whether standard or expedited processing fits, with the order of steps and what to bring.",
+    "next": "Can I pay to speed it up?"
+   },
+   {
+    "id": "F4",
+    "name": "Waiting on money transfers, accounts and credit",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is sending money by Zelle or bank transfer, opening an account, unfreezing credit or building a credit score and wants to know when it will actually be done.",
+    "could_be": "They pick the kind of transfer or account action and the day and time they start, and see the likely date the money or account is ready, counting weekends and bank holidays; for credit they see a month by month plan.",
+    "next": "Why is my transfer still pending?"
+   },
+   {
+    "id": "F5",
+    "name": "Recovery time after surgery, injury or illness",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has had wisdom teeth out, a C-section, a concussion, a sprain, a broken rib, flu or a filling and wants to know when they will feel normal again.",
+    "could_be": "",
+    "next": "When can I go back to work or exercise?"
+   },
+   {
+    "id": "F6",
+    "name": "When an illness stops being contagious",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone or their child has flu, COVID, strep or a cold and needs to know when they can return to work, school or family.",
+    "could_be": "They enter the illness, the day symptoms started, any fever-free day and when treatment began, and see the date the usual public health guidance would allow return.",
+    "next": "Do I need a negative test before going back?"
+   },
+   {
+    "id": "F7",
+    "name": "How long the body takes to digest, sleep or process",
+    "area": "Health and body",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is curious or planning around how long food takes to digest, how long water takes to pass, how long to fall asleep or reach ketosis.",
+    "could_be": "",
+    "next": "How can I speed it up?"
+   },
+   {
+    "id": "F8",
+    "name": "Alcohol and drugs kicking in or leaving the body",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has been drinking or took Xanax or another pill and wants to know when it will take effect, when they will be sober, or when it will be out of their system.",
+    "could_be": "They enter what they took, how much, when, and their weight, and see a rough timeline of when alcohol would be expected to clear, with a clear note that it is an estimate and not safe for driving decisions.",
+    "next": "When is it safe to drive?"
+   },
+   {
+    "id": "F9",
+    "name": "Quitting nicotine, alcohol or caffeine",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is trying to stop vaping, Zyns, cigarettes, drinking or caffeine and wants to know how long the hard part lasts.",
+    "could_be": "They enter what they are quitting, how much they used and their quit date, and get a day by day calendar of what to expect and the money saved so far.",
+    "next": "How do I get through the cravings?"
+   },
+   {
+    "id": "F10",
+    "name": "Seeing results from weight loss or health changes",
+    "area": "Health and body",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to lose 10, 20 or 30 pounds, lower cholesterol or blood pressure, or see creatine work, and wants a realistic timeline.",
+    "could_be": "They enter their current weight, goal and a weekly pace they think they can keep, and see a target date and a chart of the expected path that they can update with weigh-ins.",
+    "next": "How many calories should I eat to get there?"
+   },
+   {
+    "id": "F11",
+    "name": "Timing pregnancy, ovulation and testing",
+    "area": "Pregnancy and babies",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is trying to conceive, may be pregnant, or is late in pregnancy, and wants to know when they ovulate, when a test will work or when they can learn the sex.",
+    "could_be": "They enter the first day of their last period and cycle length, and see likely ovulation days, the earliest test date, and the week the sex can be seen on a scan.",
+    "next": "When is my due date?"
+   },
+   {
+    "id": "F12",
+    "name": "Car battery, tire and EV charging times",
+    "area": "Cars and driving",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has a dead battery, flat tire or an electric car to charge and needs to know how long until they can drive.",
+    "could_be": "They enter their car or battery size, the charger or jump method and the current charge, and see how long until a usable charge and a full one.",
+    "next": "Is my battery bad if it keeps dying?"
+   },
+   {
+    "id": "F13",
+    "name": "Time to install or do a home project",
+    "area": "Home and repairs",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is replacing a water heater, toilet, furnace, AC unit or dishwasher or painting a room, and needs to plan the day or know how long they will be without it.",
+    "could_be": "They enter the job and details like room size or unit type, and see the hours for a pro and for a DIYer with a step list and what to have on hand.",
+    "next": "How much will it cost to have it installed?"
+   },
+   {
+    "id": "F14",
+    "name": "Phone and computer updates and transfers",
+    "area": "Tech and devices",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is updating an iPhone or Windows, moving data to a new phone, erasing a device, activating an eSIM or uploading or zipping files, and is staring at a progress bar.",
+    "could_be": "They enter the device, the update or the amount of data and their internet speed, and see an estimated time and what to do before starting.",
+    "next": "Why is it stuck on verifying update?"
+   },
+   {
+    "id": "F15",
+    "name": "Becoming a lawyer, pilot or joining the military",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is considering a career as a lawyer, pilot or pharmacist or joining the army or air force, or is waiting to hear back after applying for a job.",
+    "could_be": "They pick the path and where they are starting from, and see each stage, its length and its cost laid out on a timeline to the date they could be working.",
+    "next": "How much does it cost to get there?"
+   },
+   {
+    "id": "F16",
+    "name": "Learning a skill or finishing a craft project",
+    "area": "Hobbies and making",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone wants to learn Spanish, guitar, piano or driving, form a habit, or knit a scarf, socks, sweater or blanket, and wants to know how long it will take them.",
+    "could_be": "They enter the skill or project, how many minutes a day they can give it, and for knitting the size and yarn weight, and see a finish date and weekly milestones.",
+    "next": "What is the fastest way to learn it?"
+   },
+   {
+    "id": "F17",
+    "name": "Pet procedures and training times",
+    "area": "Pets and animals",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone has a pet going in for a neuter or X-ray, a puppy to potty train, cats to introduce or a dog that may be pregnant or near the end of life.",
+    "could_be": "",
+    "next": "How long is recovery for my pet?"
+   },
+   {
+    "id": "F18",
+    "name": "Adoption, closing on a house and eviction timelines",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is adopting a child, closing on a house or evicting a tenant and wants to know how long the process runs from start to finish.",
+    "could_be": "They pick the process and their state, and see each stage in order with typical lengths and the documents each stage needs.",
+    "next": "What can delay it?"
+   },
+   {
+    "id": "F19",
+    "name": "What happens to a body after death",
+    "area": "Other",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is curious or grieving and asking about sepsis, cremation or embalming times.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Time needed for a trip or attraction",
+    "area": "Travel",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone is planning to drive across Texas, hike the Appalachian Trail, climb Everest or visit the Statue of Liberty or an aquarium and wants to budget the time.",
+    "could_be": "They enter the trip or places to visit and their pace, and get a day plan or a multi-day itinerary with time at each stop.",
+    "next": "What is the best time of day to go?"
+   },
+   {
+    "id": "F21",
+    "name": "Space travel and civics facts",
+    "area": "Facts and trivia",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is curious how long it takes to reach the moon or Mars, orbit the sun, or override a veto.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F22",
+    "name": "How long an everyday activity lasts",
+    "area": "Other",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone is fitting an activity into their day: donating blood or plasma, a round of golf, mailing a letter, praying the rosary, reading the Bible, zeroing a rifle.",
+    "could_be": "",
+    "next": "Can I do it faster?"
+   },
+   {
+    "id": "F23",
+    "name": "Video game and show length",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wants to know how long GTA 6 takes to beat or download, how long One Piece is to watch, or slang like zeroing a cart.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F24",
+    "name": "Falling in love",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is wondering how long it takes to fall in love or know they love someone.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o28": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Lyrics, memes and vague phrases",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Song lyrics, memes and fragments like is it worth your while.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F2",
+    "name": "Video game and fantasy football moves",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Players weighing in-game choices in Pokemon Go, Stardew, Cookie Clicker or Call of Duty, or whether to keep a fantasy football player.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F3",
+    "name": "Buying, upgrading or modding a console or phone",
+    "area": "Tech and devices",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone owns an older phone or console and is deciding whether to buy a PS5, Switch 2 or new iPhone now, wait for the next one, replace a battery, or jailbreak or overclock.",
+    "could_be": "They enter the device they have, what they use it for and the price of the new one, and see the cost per year of upgrading now versus waiting or repairing, with trade-in value.",
+    "next": "How much can I get for my old one?"
+   },
+   {
+    "id": "F4",
+    "name": "Paying for subscriptions and memberships",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone is looking at ChatGPT Plus, Hinge, YouTube Premium, Game Pass, FlexJobs, AARP or LinkedIn verification and wondering if they will use it enough.",
+    "could_be": "They list the subscriptions they pay for or are considering, how often they use each and what it saves them, and see the cost per use and which to drop.",
+    "next": "How do I cancel it?"
+   },
+   {
+    "id": "F5",
+    "name": "Whether a movie or show is worth seeing",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is deciding whether to see Doomsday, Dune 3 in IMAX or start a show like Yellowstone.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F6",
+    "name": "What an item or collectible is worth",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": false,
+    "situation": "Someone has Pokemon cards, Lego boxes, pennies, a sealed box or scrap copper and gold and wants to know if it is worth keeping, grading, opening or melting.",
+    "could_be": "They enter the item, its condition and a photo, and see recent sold prices and, for grading or melting, the fees and yield against the likely gain.",
+    "next": "Where is the best place to sell it?"
+   },
+   {
+    "id": "F7",
+    "name": "Selling on eBay, Etsy or Vinted",
+    "area": "Work and side business",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone has things to sell and is deciding whether a marketplace or paid promotion is worth the fees.",
+    "could_be": "They enter an item price, shipping and the platform, and see the take-home after fees for each platform and with or without promoted listings.",
+    "next": "How should I price it?"
+   },
+   {
+    "id": "F8",
+    "name": "Leasing, financing or refinancing a car",
+    "area": "Cars and driving",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is choosing a car and deciding between leasing, buying, financing, refinancing the loan, a rebuilt title, a used Tesla, an extended warranty or ceramic coating.",
+    "could_be": "They enter the price, loan rate and term, lease offer and miles they drive, and see the total cost of each option side by side over the years they plan to keep it.",
+    "next": "What monthly payment can I afford?"
+   },
+   {
+    "id": "F9",
+    "name": "Repairing a car or doing it yourself",
+    "area": "Cars and driving",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone faces a blown head gasket, transmission or catalytic converter repair, or is wondering whether to change their own oil.",
+    "could_be": "They enter the car, its mileage and value, and the repair quote, and see repair versus replace costs over the next few years with a clear threshold.",
+    "next": "How much is my car worth as is?"
+   },
+   {
+    "id": "F10",
+    "name": "Paying for home upkeep or appliance repair",
+    "area": "Home and repairs",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is deciding on aerating the lawn, cleaning air ducts, epoxying the garage, switching to LED or propane, or fixing a washer, fridge or microwave.",
+    "could_be": "They enter the job or appliance, its age and the quote, and see the cost against replacement or the savings it brings over time.",
+    "next": "Can I do this myself?"
+   },
+   {
+    "id": "F11",
+    "name": "Gig work and plasma for money",
+    "area": "Work and side business",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone is considering DoorDash, Uber, Amazon Flex or donating plasma for cash, or a long commute, and wonders what they really earn.",
+    "could_be": "They enter hours, miles, pay per trip and their car's gas mileage, and see earnings per hour after gas and wear.",
+    "next": "What are the best hours to drive?"
+   },
+   {
+    "id": "F12",
+    "name": "Retirement accounts, HSAs and insurance",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone at open enrollment or tax time is deciding on a 401k without a match, a Roth conversion, an HSA or FSA, dental, health or pet insurance, or a financial advisor.",
+    "could_be": "They enter income, expected medical costs and contributions, and see the tax saved and out of pocket cost for each choice for the year.",
+    "next": "How much should I put in?"
+   },
+   {
+    "id": "F13",
+    "name": "Paying off debt and credit cards",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone has credit card or student loan debt and is deciding on consolidating, closing cards, bankruptcy or using Bilt for the mortgage.",
+    "could_be": "They enter each balance, rate and minimum, and see total interest and payoff date with and without consolidation.",
+    "next": "Will this hurt my credit score?"
+   },
+   {
+    "id": "F14",
+    "name": "Buying stocks, gold or crypto now",
+    "area": "Money and taxes",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone wonders whether to buy Nvidia, an Anthropic IPO, gold or XRP now.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "Buying a home or renting",
+    "area": "Money and taxes",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is deciding whether to buy a house now, keep renting or negotiate their rent.",
+    "could_be": "They enter rent, home price, down payment, rate and years they expect to stay, and see the cost of each path year by year.",
+    "next": "How much house can I afford?"
+   },
+   {
+    "id": "F16",
+    "name": "Moving to another city or country",
+    "area": "Other",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is thinking about moving to NYC, California, Canada or the UK.",
+    "could_be": "They enter their income, rent and job, and see cost of living and take-home pay compared for their current place and the new one.",
+    "next": "How do I get a visa?"
+   },
+   {
+    "id": "F17",
+    "name": "Suing, fighting tickets and pressing charges",
+    "area": "Government and legal",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone was in a car accident, got a speeding ticket or was assaulted and wonders whether to fight, sue or hire an attorney; or whether a small-party vote counts.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Shots, supplements and medicines",
+    "area": "Health and body",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is weighing a flu or COVID shot, Tamiflu, Paxlovid, creatine, collagen, a multivitamin or a nap.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Neutering a dog",
+    "area": "Pets and animals",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone has an older or male dog and wonders if neutering still makes sense.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Whether quitting is worth it",
+    "area": "Health and body",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone uses weed, Zyn, vapes, coffee or cigarettes and wonders if quitting will make a difference, even at 70.",
+    "could_be": "They enter what they use, how much and what it costs, and see money saved by month and year and a timeline of changes after quitting.",
+    "next": "How do I quit?"
+   },
+   {
+    "id": "F21",
+    "name": "Career, school and job moves",
+    "area": "Work and side business",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is deciding whether to learn to code, join the military, join a union, apply on LinkedIn, negotiate salary or severance, or apply to an honors college.",
+    "could_be": "They enter the options with pay, costs and years, and see the expected earnings and time cost of each path side by side.",
+    "next": "How do I negotiate?"
+   },
+   {
+    "id": "F22",
+    "name": "Is a place worth visiting",
+    "area": "Travel",
+    "kind": "decide",
+    "recurs": false,
+    "situation": "Someone is planning a trip and deciding whether Puerto Rico, Singapore, Hiroshima, Alcatraz or New Orleans earns a spot, or whether to use a travel agent.",
+    "could_be": "They enter their dates, budget and interests, and see a trip plan with time and cost for each candidate place to compare.",
+    "next": "How many days do I need there?"
+   },
+   {
+    "id": "F23",
+    "name": "Hunting, fishing and making your own",
+    "area": "Hobbies and making",
+    "kind": "decide",
+    "recurs": true,
+    "situation": "Someone wonders whether to hunt in the rain, fish at low tide, reload their own ammo or make butter.",
+    "could_be": "They enter their spot and the forecast or tide, or their material costs, and see whether conditions or savings favor going ahead.",
+    "next": "What time should I go out?"
+   },
+   {
+    "id": "F24",
+    "name": "Apologizing, dating and whether life is worth it",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is weighing an old apology, dating someone with bipolar, or asking if life is worth living.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o44": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Stool, urine and stomach changes",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone notices green or black stool, cloudy or neon urine, bloating or stomach noises and worries.",
+    "could_be": "",
+    "next": "Should I see a doctor?"
+   },
+   {
+    "id": "F2",
+    "name": "Twitching eye or muscle",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's eyelid, lip, thumb or quad keeps twitching.",
+    "could_be": "",
+    "next": "How do I make it stop?"
+   },
+   {
+    "id": "F3",
+    "name": "Itchy skin, swelling and red eyes",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has itchy skin or scalp, a swollen eyelid or lip, a red or oily face, or blurry vision.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F4",
+    "name": "High blood pressure, heart rate or lab numbers",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone sees a high blood pressure, heart rate or glucose reading or a low vitamin D, or notices poor memory.",
+    "could_be": "",
+    "next": "What number should worry me?"
+   },
+   {
+    "id": "F5",
+    "name": "Ear, nose, mouth and throat symptoms",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has ringing ears, nosebleeds, yellow mucus, a dry mouth, a sore throat or a white or black tongue.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F6",
+    "name": "Jaw, knee, back and neck pain",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's jaw clicks or hurts, their knee or lower back aches or neck is stiff.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F7",
+    "name": "Hair thinning and frizz",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone sees hair shedding, thinning or frizzing.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F8",
+    "name": "Unexpected bleeding, discharge or late period",
+    "area": "Health and body",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone has brown discharge, a late period, or bleeding from somewhere unusual.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F9",
+    "name": "Phone, AirPods and Apple features not working",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's iPhone shows SOS, will not charge, runs hot, has a quiet alarm, or AirDrop, Face ID, CarPlay, iMessage or AirPods stopped working.",
+    "could_be": "They pick their device and the symptom, and walk through a checklist of likely causes in order, from settings to hardware, marking what they tried, ending with a note to bring to the store.",
+    "next": "Do I need a new phone?"
+   },
+   {
+    "id": "F10",
+    "name": "Slow or dead computer and keyboard",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's laptop, MacBook, iPad or Kindle is slow or will not turn on, or a keyboard, Windows key or Zoom camera stopped working.",
+    "could_be": "They enter the device and symptom, and get an ordered checklist of checks with what each result means, and a list of what is using space or memory if they share a system report.",
+    "next": "Is it worth fixing or should I replace it?"
+   },
+   {
+    "id": "F11",
+    "name": "Slow or dropping internet and WiFi",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's WiFi, hotspot or Xfinity or Verizon internet is slow or down, or the router is blinking orange.",
+    "could_be": "They run a speed test in the page, enter their plan speed and router lights, and see whether the problem is the line, the router or the device, with the next step for each.",
+    "next": "Am I paying for more speed than I get?"
+   },
+   {
+    "id": "F12",
+    "name": "Apps and accounts acting up",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's Gmail, YouTube, Instagram, Netflix, Outlook or Amazon is broken, in the wrong language, restricted or locked.",
+    "could_be": "They pick the app and what they see, and get the setting to check and the steps to fix it for their device.",
+    "next": "How do I get my account back?"
+   },
+   {
+    "id": "F13",
+    "name": "Payments stuck or failing",
+    "area": "Money and taxes",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's Zelle, Venmo or Apple Pay payment is pending, failing, limited or the account is frozen.",
+    "could_be": "They enter the app, amount, banks and when they sent it, and see the likely reason and when it should clear or what to do next.",
+    "next": "Will I get my money back?"
+   },
+   {
+    "id": "F14",
+    "name": "Game consoles and lag",
+    "area": "Games and entertainment",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's Xbox, Quest or controller will not connect, turn on, or play sound, or Roblox or Minecraft is laggy.",
+    "could_be": "They pick the console and symptom and get a short ordered checklist, with a network test for lag.",
+    "next": "Do I need a new controller?"
+   },
+   {
+    "id": "F15",
+    "name": "Smart gadgets and TVs blinking or failing",
+    "area": "Tech and devices",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's Oura ring, Roku, Vizio TV, JBL speaker or Zevo trap is blinking, not connecting or dying fast.",
+    "could_be": "They pick the gadget and the light or symptom, and see what the light means and the steps to reset it.",
+    "next": "How do I reset it?"
+   },
+   {
+    "id": "F16",
+    "name": "Car warning lights and driving problems",
+    "area": "Cars and driving",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's check engine or tire pressure light is on, the car overheats or shakes, oil pressure is low or a key is stuck.",
+    "could_be": "They enter the car, the light or symptom and when it happens, and see likely causes ranked with whether it is safe to drive and a rough repair cost.",
+    "next": "How much will this cost to fix?"
+   },
+   {
+    "id": "F17",
+    "name": "Appliances and home systems not working",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's dryer, oven, washer, fridge, heater, toilet, garbage disposal, smoke detector or water heater misbehaves, or the house is dusty.",
+    "could_be": "They pick the appliance and symptom, and follow a step by step check with what to look at and the part likely at fault, ending with whether to call a pro.",
+    "next": "Is it worth repairing?"
+   },
+   {
+    "id": "F18",
+    "name": "Electric or water bill suddenly high",
+    "area": "Home and repairs",
+    "kind": "wrong",
+    "recurs": true,
+    "situation": "Someone opened an electric or water bill much higher than usual.",
+    "could_be": "They enter past bills or upload them and list their appliances, and see what changed, which use is largest and a check for leaks.",
+    "next": "How can I lower it?"
+   },
+   {
+    "id": "F19",
+    "name": "Sick or odd-acting cat, dog or fish tank",
+    "area": "Pets and animals",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's cat sneezes or vomits, a dog shakes, pants or eats grass, or a fish tank is cloudy.",
+    "could_be": "",
+    "next": "Do I need to go to the vet?"
+   },
+   {
+    "id": "F20",
+    "name": "Houseplant leaves dropping or yellow",
+    "area": "Yard and garden",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's jade or ZZ plant is dropping leaves or turning yellow.",
+    "could_be": "They enter the plant, a photo, light and watering habits, and see the likely cause and a care schedule.",
+    "next": "How often should I water it?"
+   },
+   {
+    "id": "F21",
+    "name": "Recipe came out wrong",
+    "area": "Food and cooking",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's queso is grainy, rice or quinoa mushy, yogurt watery or yeast not foaming.",
+    "could_be": "They pick the dish and what went wrong, and see the likely cause and a fix for next time with adjusted amounts.",
+    "next": "Can I save this batch?"
+   },
+   {
+    "id": "F22",
+    "name": "Partner being mean or yelling",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone's girlfriend or wife is yelling or mean and they want to understand why.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F23",
+    "name": "Order, flight or voter status stuck",
+    "area": "Other",
+    "kind": "wrong",
+    "recurs": false,
+    "situation": "Someone's flight is delayed, a Walmart order is late, or their voter status shows inactive.",
+    "could_be": "",
+    "next": "What can I do about it?"
+   },
+   {
+    "id": "F24",
+    "name": "Noise and curiosities",
+    "area": "Other",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Odd searches like a bus driver playing Mitski or a gold quarter.",
+    "could_be": "",
+    "next": ""
+   }
+  ]
+ },
+ "o60": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "Writing a check or money order",
+    "area": "Money and taxes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has to pay by check or money order or give a voided check for direct deposit and is unsure where the numbers and words go.",
+    "could_be": "They enter the payee, amount and date, and see a filled-in check image with the amount spelled out, cents and all, ready to copy.",
+    "next": "How do I deposit it?"
+   },
+   {
+    "id": "F2",
+    "name": "Addressing an envelope or postcard",
+    "area": "Other",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is mailing a letter, postcard or package, maybe to the UK or Japan or a PO box, and needs the address in the right order.",
+    "could_be": "They type the sender and recipient addresses and country, and get a correctly formatted envelope layout to print.",
+    "next": "How many stamps do I need?"
+   },
+   {
+    "id": "F3",
+    "name": "Writing a resume or cover letter",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone is applying for jobs and needs a resume, CV, cover letter or job application email.",
+    "could_be": "They paste the job post and their work history, and leave with a formatted resume and a cover letter matched to that job, as a file.",
+    "next": "How do I follow up after applying?"
+   },
+   {
+    "id": "F4",
+    "name": "Resigning or giving two weeks notice",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is leaving a job and has to put it in writing.",
+    "could_be": "They enter their name, manager, role and last day, and get a short resignation letter to print or email.",
+    "next": "What should I say in the meeting?"
+   },
+   {
+    "id": "F5",
+    "name": "Writing a recommendation or reference letter",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has been asked to vouch for a student, employee or friend.",
+    "could_be": "They enter who the person is, how they know them and two or three examples, and get a structured letter draft.",
+    "next": ""
+   },
+   {
+    "id": "F6",
+    "name": "Personal letters, notes and cards",
+    "area": "Relationships and feelings",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone needs to write a formal letter, apology, love letter, thank you note, birthday or wedding card, or a letter to Santa.",
+    "could_be": "They choose the kind of letter and add the names and a few facts, and get a draft laid out with greeting and sign-off to copy by hand.",
+    "next": ""
+   },
+   {
+    "id": "F7",
+    "name": "Professional and follow-up emails",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone needs to email a professor, follow up after an interview or write a formal email.",
+    "could_be": "They pick the purpose and add the names and key point, and get a subject line and short email to paste.",
+    "next": "How long should I wait for a reply?"
+   },
+   {
+    "id": "F8",
+    "name": "Writing a school essay",
+    "area": "Kids and school",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "A student has an essay due and needs a thesis, hook, introduction, conclusion, quotes or outline.",
+    "could_be": "They enter the prompt and their argument, and build an outline step by step with a thesis, topic sentences and evidence slots, printed as a plan.",
+    "next": "How do I cite my sources?"
+   },
+   {
+    "id": "F9",
+    "name": "Research papers, citations and lab reports",
+    "area": "Kids and school",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "A student or researcher needs an abstract, hypothesis, literature review, methods section, APA citations or a works cited page.",
+    "could_be": "They paste their sources or DOIs and pick the style, and get a formatted bibliography and a section by section paper template.",
+    "next": "How long should each section be?"
+   },
+   {
+    "id": "F10",
+    "name": "College and grad school application essays",
+    "area": "Kids and school",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is applying to college or grad school and needs a personal statement, why us essay or UC PIQ.",
+    "could_be": "They enter the prompts, word limits and deadlines for each school, and get a checklist and a draft tracker with word counts.",
+    "next": "Which stories should I use?"
+   },
+   {
+    "id": "F11",
+    "name": "Writing a book or story",
+    "area": "Hobbies and making",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to write a novel, kids book, memoir, short story or DnD campaign, or get it published.",
+    "could_be": "They set a word target and deadline and outline chapters, and get a writing schedule and a query letter checklist.",
+    "next": "How do I get it published?"
+   },
+   {
+    "id": "F12",
+    "name": "Poems, songs and jokes",
+    "area": "Hobbies and making",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to write a poem, haiku, sonnet, song or a joke.",
+    "could_be": "They pick the form and get the line and syllable pattern laid out with a syllable counter as they type.",
+    "next": ""
+   },
+   {
+    "id": "F13",
+    "name": "Scripts and screenplays",
+    "area": "Hobbies and making",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is writing a movie, YouTube or video script or a one act play.",
+    "could_be": "They type scenes and dialogue and get them formatted as a screenplay page with a timing estimate.",
+    "next": ""
+   },
+   {
+    "id": "F14",
+    "name": "Speeches, eulogies and obituaries",
+    "area": "Celebrations and holidays",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has to speak at a wedding or funeral or write an obituary for a parent or grandparent.",
+    "could_be": "They enter names, dates and a few stories, and get a structured draft with a read-aloud time.",
+    "next": ""
+   },
+   {
+    "id": "F15",
+    "name": "Business plans, proposals and work documents",
+    "area": "Work and side business",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone needs a business plan, grant proposal, invoice, memo, job description, press release or self evaluation.",
+    "could_be": "They pick the document, fill in their details in guided sections, and leave with a formatted file to send.",
+    "next": "How do I get funding?"
+   },
+   {
+    "id": "F16",
+    "name": "Wills, bills of sale and legal statements",
+    "area": "Government and legal",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone is selling a car, writing a will, a demand letter or a witness or victim statement.",
+    "could_be": "For a bill of sale they enter buyer, seller, vehicle and price and get a printable form; for others a checklist of what the document must contain in their state.",
+    "next": "Does it need to be notarized?"
+   },
+   {
+    "id": "F17",
+    "name": "Math notation and equations",
+    "area": "Kids and school",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "A student must write a decimal as a fraction, a number in scientific notation, a quadratic in vertex form or a net ionic equation.",
+    "could_be": "They type the number or equation and see it converted with every step shown.",
+    "next": ""
+   },
+   {
+    "id": "F18",
+    "name": "Excel formulas and code",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone needs a VLOOKUP, XLOOKUP, a Python function or for loop.",
+    "could_be": "They describe their columns or task, and get the formula or code with a worked example on their own sample data.",
+    "next": ""
+   },
+   {
+    "id": "F19",
+    "name": "Writing letters, numbers and dates by hand",
+    "area": "Kids and school",
+    "kind": "fact",
+    "recurs": false,
+    "situation": "Someone wants to form a cursive letter, a zero, a date, a signature or a letter in another script.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F20",
+    "name": "Writing an online review",
+    "area": "Shopping and clothes",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to leave a Google or Yelp review.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F21",
+    "name": "Journals, devotionals and hobby writing",
+    "area": "Hobbies and making",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone wants to keep a journal, write a devotional, a knitting pattern or a zine.",
+    "could_be": "They pick the kind and get a page template and prompts to print.",
+    "next": ""
+   }
+  ]
+ },
+ "o76": {
+  "families": [
+   {
+    "id": "F1",
+    "name": "How to Save a Life song",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "People looking for the Fray song lyrics, chords or meaning.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F2",
+    "name": "Saving progress and items in GTA 6",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Players asking how to save the game, cars, guns or characters in GTA 6.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F3",
+    "name": "Saving characters and progress in other games",
+    "area": "Games and entertainment",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Players of Baldur's Gate 3, Cyberpunk, Until Dawn, Stardew or Minecraft asking how to save a character or progress.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F4",
+    "name": "Saving or converting a file to PDF or another format",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone has a Word document, email, photo, spreadsheet or web page and needs it as a PDF, JPG, CSV or DOCX, or wants only certain pages of a PDF.",
+    "could_be": "They drop the file in the browser, pick the output format and pages, and download the converted file, with nothing uploaded to a server.",
+    "next": "How do I combine several PDFs into one?"
+   },
+   {
+    "id": "F5",
+    "name": "Saving a file to the right place",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone cannot find where to save a Google Doc, Excel file, download or link so it lands in Files, on the desktop or in Photos.",
+    "could_be": "They pick their device and app, and see the exact menu path step by step with pictures for that combination.",
+    "next": "Where did my file go?"
+   },
+   {
+    "id": "F6",
+    "name": "Saving videos, photos and stickers from social apps",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to keep an Instagram reel, TikTok draft, Snapchat memory, X GIF, Twitch VOD or sticker on their phone.",
+    "could_be": "They pick the app and the kind of item, and get the steps for their phone, including what the app allows and what it does not.",
+    "next": "Can I save it without the watermark?"
+   },
+   {
+    "id": "F7",
+    "name": "Keeping contacts, passwords, messages and places",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone wants to keep texts, voicemails, contacts, passwords, bookmarks, QR codes or a Google Maps route before they lose them.",
+    "could_be": "They pick what they want to keep and their device, and get the steps plus a way to export it to a file they hold.",
+    "next": "How do I back up my whole phone?"
+   },
+   {
+    "id": "F8",
+    "name": "Making a battery last longer",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone's iPhone or Apple Watch battery runs out before the day ends.",
+    "could_be": "They enter their device and what drains it from the battery screen, and get a ranked list of settings to change.",
+    "next": "Do I need a new battery?"
+   },
+   {
+    "id": "F9",
+    "name": "Saving up for a house, car or retirement",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants to save for a down payment, a car, an apartment or retirement and does not know how much to set aside.",
+    "could_be": "They enter the goal amount, the date and what they can put away now, and see the monthly amount needed and a month by month tracker.",
+    "next": "Where should I keep the money while I save?"
+   },
+   {
+    "id": "F10",
+    "name": "Cutting grocery, gas and electric costs",
+    "area": "Money and taxes",
+    "kind": "yours",
+    "recurs": true,
+    "situation": "Someone wants their grocery, gas or electric bill to be lower.",
+    "could_be": "They enter their recent bills, car mileage and grocery spend, and see which changes save the most per month for their own usage.",
+    "next": "Is it worth switching providers?"
+   },
+   {
+    "id": "F11",
+    "name": "Saving seeds, bulbs and flowers",
+    "area": "Yard and garden",
+    "kind": "steps",
+    "recurs": true,
+    "situation": "Someone grew tomatoes, zinnias, dahlias or pumpkins and wants seeds or tubers for next year, or to revive cut flowers.",
+    "could_be": "They pick the plant and their area, and get a dated schedule for harvesting, drying, storing and replanting, with labels to print.",
+    "next": "When should I plant them?"
+   },
+   {
+    "id": "F12",
+    "name": "Keeping leftover food fresh",
+    "area": "Food and cooking",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone has half an avocado, onion or banana, bacon grease or undercooked rice.",
+    "could_be": "",
+    "next": "How long will it keep?"
+   },
+   {
+    "id": "F13",
+    "name": "Saving a marriage or yourself from choking",
+    "area": "Relationships and feelings",
+    "kind": "other",
+    "recurs": false,
+    "situation": "Someone is asking how to save a marriage or survive choking alone.",
+    "could_be": "",
+    "next": ""
+   },
+   {
+    "id": "F14",
+    "name": "Saving meeting and screen recordings",
+    "area": "Tech and devices",
+    "kind": "steps",
+    "recurs": false,
+    "situation": "Someone recorded a Zoom meeting or PowerPoint narration and needs the file, chat or transcript.",
+    "could_be": "They pick the tool and where the recording went, and get the steps to find it and save it to their computer.",
+    "next": "How do I share the recording?"
+   }
+  ]
+ }
+}
