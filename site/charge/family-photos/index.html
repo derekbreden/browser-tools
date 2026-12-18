@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How much to charge for family photos, worked out from your own session: the price, what it pays you per hour, a friend price, a message to send and a price list. No sign-up.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>How much to charge for family photos · Price, friend price and a message to send</title>
+<link rel="icon" href="../../assets/fold.svg">
+<link rel="stylesheet" href="../../assets/tools.css">
+<link rel="stylesheet" href="../charge.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../../index.html"><img width="32" height="32" alt="" src="../../assets/fold.svg">File tools</a>
+  <nav aria-label="Tools">
+    <a href="../../join-photos/index.html">Join photos</a>
+    <a href="../../carry-notes/index.html">Carry notes</a>
+    <a href="index.html" aria-current="page">What to charge</a>
+  </nav>
+</header>
+<main>
+  <div class="title">
+    <h1>What to charge for family photos</h1>
+    <p id="lede">A 1-hour session with 25 edited photos: $125, or $100 for someone you know.</p>
+    <p class="private">Nothing you type leaves this page. Your numbers live only in its link.</p>
+  </div>
+
+  <div class="layout">
+    <section class="panel answer" id="answer" aria-labelledby="answer-title">
+      <h2 id="answer-title" class="sr">Your price</h2>
+      <div class="prices">
+        <div class="price" id="for-stranger">
+          <span class="kicker">Usual price</span>
+          <output id="price" aria-live="polite">$125</output>
+        </div>
+        <div class="price" id="for-known">
+          <span class="kicker">Someone you know</span>
+          <output id="friend">$100</output>
+          <small id="friend-gives">$25 off.</small>
+        </div>
+      </div>
+      <ul class="parts" id="parts" aria-label="What the price is made of"></ul>
+      <p class="perhour" id="perhour"></p>
+      <fieldset class="place">
+        <legend>Where you place yourself in the going range</legend>
+        <div class="seg" id="places">
+          <label><input type="radio" name="place" value="careful"><span><b>Careful</b><small id="rate-careful"></small></span></label>
+          <label><input type="radio" name="place" value="typical"><span><b>Typical</b><small id="rate-typical"></small></span></label>
+          <label><input type="radio" name="place" value="confident"><span><b>Confident</b><small id="rate-confident"></small></span></label>
+        </div>
+        <small id="place-says"></small>
+      </fieldset>
+      <div class="dial">
+        <div class="line"><label for="dial">Price you will send</label><output id="dial-value" for="dial">$125</output></div>
+        <input type="range" id="dial" min="25" max="600" step="5" value="125">
+        <p id="dial-says"></p>
+        <button class="quiet" id="dial-reset" hidden>Back to the suggested price</button>
+      </div>
+    </section>
+
+    <div class="inputs">
+      <section class="panel" aria-labelledby="job-title">
+        <h2 id="job-title">The job</h2>
+        <p class="sub">What you can answer right now.</p>
+        <div class="fields">
+          <label class="field wide"><span>Where you live</span><select id="state" data-key="state"></select></label>
+          <label class="field"><span>Session length</span><span class="unit"><input type="number" id="minutes" data-key="minutes" min="10" max="480" step="5" inputmode="numeric"><i>min</i></span></label>
+          <label class="field"><span>Edited photos</span><span class="unit"><input type="number" id="photos" data-key="photos" min="1" max="500" step="1" inputmode="numeric"><i>photos</i></span></label>
+          <label class="field"><span>People in the photos</span><span class="unit"><input type="number" id="people" data-key="people" min="1" max="60" step="1" inputmode="numeric"><i>people</i></span></label>
+          <label class="field"><span>How far away, one way</span><span class="unit"><input type="number" id="miles" data-key="miles" min="0" max="500" step="1" inputmode="numeric"><i>miles</i></span></label>
+          <label class="field"><span>Paid shoots you have done</span><span class="unit"><input type="number" id="shoots" data-key="shoots" min="0" max="999" step="1" inputmode="numeric"><i>shoots</i></span></label>
+          <label class="field"><span>Photos ready within</span><span class="unit"><input type="number" id="weeks" data-key="weeks" min="1" max="12" step="1" inputmode="numeric"><i>weeks</i></span></label>
+          <fieldset class="field wide who">
+            <legend>Who is asking</legend>
+            <label><input type="radio" name="who" value="known"> Someone I know: a friend, neighbor or relative</label>
+            <label><input type="radio" name="who" value="stranger"> Someone I don’t know</label>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="hidden-title">
+        <h2 id="hidden-title">What it really takes</h2>
+        <p class="sub">The hours people forget to count. Typical values are filled in. Change any you know better.</p>
+        <div class="fields" id="hidden-fields"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="extras-title">
+        <h2 id="extras-title">Extras</h2>
+        <div class="fields">
+          <label class="field"><span>Prints</span><span class="unit"><input type="number" id="prints" data-key="prints" min="0" max="200" step="1" inputmode="numeric"><i>prints</i></span><small>0 means digital files only.</small></label>
+          <label class="field"><span>Lab price per print</span><span class="unit"><b>$</b><input type="number" id="printEach" data-key="printEach" min="0" max="200" step="0.5" inputmode="decimal"></span><small id="note-prints"></small></label>
+          <fieldset class="field wide usage">
+            <legend>Who will use the photos</legend>
+            <label><input type="radio" name="usage" value="personal"> The family, for themselves</label>
+            <label><input type="radio" name="usage" value="business"> A small business, on its website and posts</label>
+            <label><input type="radio" name="usage" value="ads"> A business, in paid ads</label>
+            <small id="note-usage"></small>
+          </fieldset>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="path-title">
+    <h2 id="path-title">When to raise your price</h2>
+    <p class="sub" id="path-says"></p>
+    <ol class="path" id="path"></ol>
+    <small id="path-note"></small>
+  </section>
+
+  <section class="block" aria-labelledby="shape-title">
+    <h2 id="shape-title">When the job changes shape</h2>
+    <p class="sub">The same job, with one thing changed. Everything else stays as you set it above.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Prices when one thing changes">
+      <table class="shape">
+        <thead><tr><th scope="col">If</th><th scope="col">Price</th><th scope="col">Per real hour</th></tr></thead>
+        <tbody id="shape"></tbody>
+      </table>
+    </div>
+
+    <div class="panel mini" aria-labelledby="mini-title">
+      <h3 id="mini-title">A day of short sessions</h3>
+      <p class="sub">Several families, one after another, in one place.</p>
+      <div class="fields three">
+        <label class="field"><span>Sessions</span><span class="unit"><input type="number" id="mini-sessions" data-mini="sessions" min="1" max="30" step="1" inputmode="numeric"><i>families</i></span></label>
+        <label class="field"><span>Each session</span><span class="unit"><input type="number" id="mini-minutes" data-mini="minutes" min="5" max="120" step="5" inputmode="numeric"><i>min</i></span></label>
+        <label class="field"><span>Photos each</span><span class="unit"><input type="number" id="mini-photos" data-mini="photos" min="1" max="100" step="1" inputmode="numeric"><i>photos</i></span></label>
+      </div>
+      <dl class="mini-out" id="mini-out"></dl>
+      <small id="mini-note"></small>
+    </div>
+
+    <details class="usage-words">
+      <summary>What “use” means, in plain words</summary>
+      <p>Paying for photos and paying to use them are two different things. A family buys the photos to print, frame and share. When a business puts the same photos on its website or in ads, the photos help it sell, so the price for that use is added on top of the making.</p>
+      <p>Say which use the price covers in your message. If a business asks later to use photos you took for a family, that is a new price, not a favor.</p>
+    </details>
+  </section>
+
+  <section class="block" aria-labelledby="words-title">
+    <h2 id="words-title">Words to send</h2>
+    <div class="send">
+      <div class="panel">
+        <div class="line"><h3>Text message</h3><label class="name"><span>Their name</span><input type="text" id="name" autocomplete="off" placeholder="Optional"></label></div>
+        <p class="message" id="message"></p>
+        <div class="actions"><button class="primary" id="copy-message">Copy message</button><span class="feedback" id="message-status" role="status"></span></div>
+      </div>
+      <div class="panel">
+        <h3>Price list</h3>
+        <pre class="list" id="list"></pre>
+        <div class="actions"><button id="copy-list">Copy price list</button><button id="save-list">Save as a file ↓</button><span class="feedback" id="list-status" role="status"></span></div>
+      </div>
+    </div>
+    <div class="actions keep"><button id="copy-link">Copy a link to these numbers</button><span class="feedback" id="link-status" role="status"></span><small>The link holds your numbers, not their name. Open it later or send it to someone helping you decide.</small></div>
+  </section>
+
+  <section class="block" aria-labelledby="next-title">
+    <h2 id="next-title">What comes next</h2>
+    <ol class="next">
+      <li><b>Send the message today.</b> A clear price with what is included reads as someone who has done this before.</li>
+      <li><b>Show two or three photos you have taken.</b> <a href="../../join-photos/index.html">Join photos</a> puts them side by side in one picture you can text with the price.</li>
+      <li><b>Agree on the date, the place, and what happens if it rains.</b> Write it in the same message thread so both of you can find it.</li>
+      <li><b>Back up the photos the day you take them</b>, in two places, before you start editing.</li>
+      <li><b>Deliver by the date you promised</b>, in a shared online folder or gallery they can download from.</li>
+      <li><b>Keep a note of what you were paid.</b> <span id="next-tax"></span></li>
+    </ol>
+  </section>
+
+  <section class="block how" aria-labelledby="how-title">
+    <h2 id="how-title">How this price is built</h2>
+    <ol class="sum" id="sum"></ol>
+    <h3>Sources</h3>
+    <ul class="sources" id="sources"></ul>
+    <h3>Assumptions you can change</h3>
+    <p>No public survey measures how long photographers spend editing a family session or what wear a camera takes per job. Those values are our assumptions, marked under each box. Change them to yours and every number on the page follows.</p>
+    <p>The wages are for employed photographers. People who work for themselves also pay for their gear, find their own clients and pay both halves of Social Security and Medicare, so a price built from a wage is a floor to stand on, not a ceiling.</p>
+  </section>
+</main>
+
+<div class="dock" id="dock" aria-hidden="true"><div><span id="dock-price">$100</span><small id="dock-hour"></small></div><button type="button" id="dock-up" tabindex="-1">See the parts ↑</button></div>
+
+<script src="../data.js"></script>
+<script src="../charge.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
