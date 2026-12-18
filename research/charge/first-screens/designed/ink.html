@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>What to charge for an hour of family photos</title>
+<meta name="claude:search" content="A phone screen drawn as a hand-inked cartoon panel for working out what to charge for family photos. A parent asks, and the photographer's speech bubble is the reply to send with the price in it. A red price tag hangs on a line of real prices and can be dragged; the photographer slumps or stands tall with the price, and five small panels ink in as the hours get paid. A design study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Shantell+Sans:BNCE,INFM,SPAC,wght@-100..100,0..100,0..100,300..800&display=swap">
+<style>
+:root {
+  --paper: #f2e8d5; --card: #fffaf0; --ink: #241d18; --red: #de4a2b;
+  --teal: #1b7880; --sun: #f6c544; --shade: #e2d5b9; --soft: #6f6456;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--paper); overflow-x: hidden; overscroll-behavior: none; }
+body {
+  -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#stage {
+  position: relative; width: 100%; max-width: 430px; height: 100vh; height: 100dvh; min-height: 640px;
+  margin: 0 auto; overflow: hidden; color: var(--ink);
+  font-family: 'Shantell Sans', 'Bradley Hand', 'Comic Sans MS', cursive;
+  font-variation-settings: 'BNCE' 8, 'INFM' 30, 'SPAC' 4; font-weight: 500;
+  -webkit-user-select: none; user-select: none; opacity: 0; transition: opacity .28s;
+}
+#stage[data-on] { opacity: 1; }
+#ink { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#ink text { font-variation-settings: 'BNCE' 14, 'INFM' 50, 'SPAC' 6; transition: opacity .15s; }
+.t { position: absolute; margin: 0; left: 0; top: 0; }
+.fine {
+  font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-variation-settings: normal;
+  font-weight: 400; font-size: var(--fine, 10px); line-height: 1.32; color: var(--soft); letter-spacing: .006em;
+}
+button { font: inherit; font-variation-settings: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
+
+#ask { font-size: var(--ask, 15.5px); font-weight: 700; line-height: 1.16; padding: 9px 15px 11px; max-width: 64%; text-wrap: balance; }
+
+#say { width: 300px; padding: 13px 19px 14px; text-align: center; text-wrap: balance; font-size: var(--say, 14.8px); line-height: 1.27; will-change: transform; }
+#say span { display: block; }
+#sayP {
+  font-size: var(--big, 54px); font-weight: 800; line-height: .98; color: var(--red); margin: 2px 0 5px;
+  font-variation-settings: 'BNCE' 22, 'INFM' 60, 'SPAC' 10; text-shadow: .04em .05em 0 var(--ink);
+}
+#sayP span { display: inline-block; }
+#tab {
+  position: absolute; right: 20px; top: -13px; padding: 3px 12px 4px; font-size: 12.5px; font-weight: 700;
+  color: var(--card); white-space: nowrap; transform: rotate(3deg); line-height: 1.25;
+}
+#tab[data-on] { padding-left: 27px; }
+#say:focus-visible { outline: 2px dashed var(--ink); outline-offset: 4px; border-radius: 30px; }
+#say[data-pick], #say[data-pick] * { -webkit-user-select: text; user-select: text; }
+
+#who { display: flex; flex-direction: column; gap: 0; font-size: var(--who, 13.2px); }
+#who button { text-align: left; padding: var(--whoPad, 4px) 11px calc(var(--whoPad, 4px) + 1px); white-space: nowrap; color: var(--soft); border-radius: 14px; }
+#who button[aria-checked="true"] { color: var(--ink); font-weight: 700; }
+#who button:focus-visible { outline: 2px dashed var(--ink); outline-offset: 1px; }
+
+#band { width: 100%; touch-action: none; cursor: ew-resize; }
+#tagbox { width: 68px; height: 62px; touch-action: none; cursor: grab; border-radius: 10px; outline: none; }
+#tagbox:active { cursor: grabbing; }
+#tagbox:focus-visible { outline: 2px dashed var(--ink); outline-offset: 0; }
+.lab { font-size: var(--lab, 12.5px); font-weight: 600; white-space: nowrap; transform: translateX(-50%); line-height: 1.1; }
+#lblB { color: var(--teal); }
+
+.pick { position: relative; display: inline-block; padding: 0 14px 1px 1px; cursor: pointer; font-weight: 800; }
+.pick select { position: absolute; left: -6px; top: -8px; width: calc(100% + 12px); height: calc(100% + 16px); opacity: 0; font-size: 16px; cursor: pointer; }
+.pick:focus-within { outline: 2px dashed var(--ink); outline-offset: 2px; border-radius: 4px; }
+
+.cap { font-size: 11px; white-space: nowrap; line-height: 1.1; }
+#pay { font-size: var(--pay, 16px); line-height: 1.2; min-height: 1.2em; white-space: nowrap; }
+#pay b { font-weight: 800; color: var(--red); }
+#told { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <svg id="ink" aria-hidden="true" focusable="false"></svg>
+
+  <h1 id="ask" class="t">What would you charge for family photos?</h1>
+
+  <button id="say" class="t" type="button">
+    <span id="sayA"></span>
+    <span id="sayP" aria-hidden="true"></span>
+    <span id="sayB"></span>
+    <span id="tab" aria-hidden="true">Tap to copy</span>
+  </button>
+
+  <div id="who" class="t" role="radiogroup" aria-label="Where you are with paid photography"></div>
+
+  <div id="band" class="t" aria-hidden="true"></div>
+  <div id="lblA" class="t lab"></div>
+  <label id="lblB" class="t lab"><span id="nearN"></span> <span class="pick"><span id="stName"></span><select id="state" aria-label="Your state"></select></span></label>
+  <div id="tagbox" class="t" role="slider" tabindex="0" aria-label="Your price for the hour" aria-orientation="horizontal"></div>
+
+
+  <div id="cap1" class="t cap">the hour they see</div>
+  <div id="cap2" class="t cap">and the four they don't</div>
+  <p id="pay" class="t" aria-live="polite"><span id="payA"></span><b id="payB"></b><span id="payC"></span></p>
+  <p id="fine2" class="t fine"></p>
+  <p id="told" class="t"></p>
+</main>
+
+<script src="facts.js"></script>
+<script type="module">
+const F = globalThis.ChargeFacts;
+let getStroke;
+try { ({ getStroke } = await import('https://cdn.jsdelivr.net/npm/perfect-freehand@1.2.3/+esm')); }
+catch { getStroke = plainStroke; }
+
+const { PI, sin, cos, abs, min, max, hypot, atan2, round, pow, log } = Math;
+const clamp = (x, a, b) => min(b, max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const fx = (n) => round(n * 100) / 100;
+const INK = '#241d18', CARD = '#fffaf0', PAPER = '#f2e8d5', RED = '#de4a2b', TEAL = '#1b7880', SUN = '#f6c544', SHADE = '#e2d5b9';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const $ = (id) => document.getElementById(id);
+const stage = $('stage'), svg = $('ink'), ask = $('ask'), say = $('say'), sayA = $('sayA'), sayP = $('sayP'), sayB = $('sayB'),
+  tab = $('tab'), who = $('who'), band = $('band'), tagbox = $('tagbox'), lblA = $('lblA'), lblB = $('lblB'), nearN = $('nearN'),
+  stName = $('stName'), sel = $('state'), cap1 = $('cap1'), cap2 = $('cap2'),
+  pay = $('pay'), payB = $('payB'), fine2 = $('fine2');
+
+/* ---------- the hand: a seeded pen over perfect-freehand ---------- */
+
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const noises = new Map();
+function noise(id) {
+  let f = noises.get(id);
+  if (!f) {
+    const r = rng(hash(id)), v = Array.from({ length: 48 }, () => r() * 2 - 1);
+    f = (x) => { const i = Math.floor(x), t = x - i, a = v[((i % 48) + 48) % 48], b = v[(((i + 1) % 48) + 48) % 48]; return a + (b - a) * t * t * (3 - 2 * t); };
+    noises.set(id, f);
+  }
+  return f;
+}
+function resample(pts, step) {
+  const out = [[pts[0][0], pts[0][1]]]; let need = step;
+  for (let i = 1; i < pts.length; i++) {
+    let x0 = pts[i - 1][0], y0 = pts[i - 1][1]; const x1 = pts[i][0], y1 = pts[i][1];
+    let d = hypot(x1 - x0, y1 - y0);
+    while (d >= need) { const t = need / d; x0 += (x1 - x0) * t; y0 += (y1 - y0) * t; out.push([x0, y0]); d -= need; need = step; }
+    need -= d;
+  }
+  const e = pts[pts.length - 1], l = out[out.length - 1];
+  if (hypot(e[0] - l[0], e[1] - l[1]) > step * 0.35) out.push([e[0], e[1]]); else if (out.length > 1) out[out.length - 1] = [e[0], e[1]];
+  return out;
+}
+function toD(o) {
+  const n = o.length; if (n < 3) return '';
+  let d = 'M' + fx(o[0][0]) + ' ' + fx(o[0][1]) + 'Q';
+  for (let i = 0; i < n; i++) { const a = o[i], b = o[(i + 1) % n]; d += fx(a[0]) + ' ' + fx(a[1]) + ' ' + fx((a[0] + b[0]) / 2) + ' ' + fx((a[1] + b[1]) / 2) + ' '; }
+  return d + 'Z';
+}
+function plainStroke(p, o) {
+  const A = [], B = [], n = p.length;
+  for (let i = 0; i < n; i++) {
+    const a = p[max(0, i - 1)], b = p[min(n - 1, i + 1)]; let tx = b[0] - a[0], ty = b[1] - a[1]; const l = hypot(tx, ty) || 1; tx /= l; ty /= l;
+    const t = i / (n - 1), r = o.size * (0.5 - o.thinning * (0.5 - p[i][2])) * min(1, t * n / 5, (1 - t) * n / 5);
+    A.push([p[i][0] - ty * r, p[i][1] + tx * r]); B.push([p[i][0] + ty * r, p[i][1] - tx * r]);
+  }
+  return A.concat(B.reverse());
+}
+let U = 1;
+// One stroke: thin at its ends, fat through the middle of a long run, thinner round a tight bend, and never quite straight.
+function inkD(id, pts, o = {}) {
+  const size = o.abs ? o.size : (o.size ?? 3) * U;
+  let len = 0; for (let i = 1; i < pts.length; i++) len += hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  if (len < 0.6) return '';
+  const P = resample(pts, o.step ?? clamp(len / 12, 1.1, 3.3));
+  if (o.closed) { const n0 = P.length, over = (o.over ?? 10) * U; let acc = 0; for (let i = 1; i < n0 && acc < over; i++) { acc += hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); P.push(P[i]); } }
+  const n = P.length, S = new Float32Array(n); let L = 0;
+  for (let i = 1; i < n; i++) { L += hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); S[i] = L; }
+  const nz = noise(id), nz2 = noise(id + '~');
+  const wob = (o.wobble ?? 0.8) * U, wave = o.wave ?? 34;
+  const lo = o.pmin ?? 0.3, hi = min(1, (o.pmax ?? 0.66) + 0.2 * min(1, L / 170));
+  let cx = 0, cy = 0; if (o.closed) { for (const q of P) { cx += q[0]; cy += q[1]; } cx /= n; cy /= n; }
+  const out = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const a = P[max(0, i - 1)], b = P[min(n - 1, i + 1)], q = P[i];
+    let tx = b[0] - a[0], ty = b[1] - a[1]; const tl = hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+    let bend = 0;
+    if (i > 1 && i < n - 2) { const q0 = P[i - 2], q2 = P[i + 2]; let da = abs(atan2(q2[1] - q[1], q2[0] - q[0]) - atan2(q[1] - q0[1], q[0] - q0[0])); if (da > PI) da = 2 * PI - da; bend = min(1, da / 1.05); }
+    const t = S[i] / L;
+    const swell = o.closed ? 0.7 + 0.3 * nz2(S[i] / 64) : pow(max(0, sin(PI * t)), 0.5);
+    let pr = (lo + (hi - lo) * swell) * (1 - 0.42 * bend) + 0.05 * nz2(S[i] / 17);
+    if (o.closed) { const dx = q[0] - cx, dy = q[1] - cy, dl = hypot(dx, dy) || 1; pr *= 1 + (o.lit ?? 0.34) * (dx * 0.5 + dy * 0.87) / dl; }
+    const off = wob * nz(S[i] / wave) * (o.closed ? 1 : min(1, t * 7, (1 - t) * 7));
+    out[i] = [q[0] - ty * off, q[1] + tx * off, clamp(pr, 0.04, 1)];
+  }
+  const tp = o.taper != null ? o.taper * U : min(L * 0.3, size * 6);
+  return toD(getStroke(out, {
+    size, thinning: o.thin ?? 0.62, smoothing: 0.5, streamline: o.stream ?? 0.26, simulatePressure: false, last: true,
+    start: { taper: o.t0 != null ? o.t0 * U : tp, cap: true }, end: { taper: o.t1 != null ? o.t1 * U : tp, cap: true },
+  }));
+}
+
+/* ---------- shapes ---------- */
+
+function spline(c, closed = false, seg = 9) {
+  const n = c.length, out = [];
+  const at = (i) => closed ? c[((i % n) + n) % n] : c[clamp(i, 0, n - 1)];
+  for (let i = 0, e = closed ? n : n - 1; i < e; i++) {
+    const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+    for (let j = 0; j < seg; j++) {
+      const t = j / seg, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map((d) => 0.5 * (2 * p1[d] + (p2[d] - p0[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (3 * p1[d] - p0[d] - 3 * p2[d] + p3[d]) * t3)));
+    }
+  }
+  out.push(closed ? [out[0][0], out[0][1]] : [c[n - 1][0], c[n - 1][1]]);
+  return out;
+}
+function circ(cx, cy, rx, ry = rx, a0 = -2.2, n = 22) { const p = []; for (let i = 0; i <= n; i++) { const a = a0 + 2 * PI * i / n; p.push([cx + rx * cos(a), cy + ry * sin(a)]); } return p; }
+function rrect(x, y, w, h, r, bow = 0, start = 0.3) {
+  const p = [];
+  const edge = (ax, ay, bx, by, nx, ny, t0 = 0, t1 = 1) => { const n = max(2, round(hypot(bx - ax, by - ay) * (t1 - t0) / 9)); for (let i = 0; i <= n; i++) { const t = t0 + (t1 - t0) * i / n, b = bow * sin(PI * t); p.push([ax + (bx - ax) * t + nx * b, ay + (by - ay) * t + ny * b]); } };
+  const arc = (cx, cy, a0) => { for (let i = 1; i < 6; i++) { const a = a0 + PI / 2 * i / 6; p.push([cx + r * cos(a), cy + r * sin(a)]); } };
+  edge(x + r, y, x + w - r, y, 0, -1, start, 1); arc(x + w - r, y + r, -PI / 2);
+  edge(x + w, y + r, x + w, y + h - r, 1, 0); arc(x + w - r, y + h - r, 0);
+  edge(x + w - r, y + h, x + r, y + h, 0, 1); arc(x + r, y + h - r, PI / 2);
+  edge(x, y + h - r, x, y + r, -1, 0); arc(x + r, y + r, PI);
+  edge(x + r, y, x + w - r, y, 0, -1, 0, start);
+  return p;
+}
+function brace(xa, xb, y, dir = -1, h = 6 * U) {
+  const xm = (xa + xb) / 2, a = min(8 * U, (xb - xa) / 5);
+  return spline([[xa, y - dir * h * 1.1], [xa + a * 0.3, y - dir * h * 0.3], [xa + a, y], [xm - a, y], [xm - a * 0.32, y + dir * h * 0.35], [xm, y + dir * h * 1.15],
+    [xm + a * 0.32, y + dir * h * 0.35], [xm + a, y], [xb - a, y], [xb - a * 0.3, y - dir * h * 0.3], [xb, y - dir * h * 1.1]], false, 7);
+}
+function blob(cx, cy, r, seed) { const g = rng(seed), c = []; for (let i = 0; i < 8; i++) { const a = 2 * PI * i / 8 + g() * 0.3, q = r * (0.9 + g() * 0.24); c.push([cx + q * cos(a), cy + q * sin(a)]); } return spline(c, true, 4); }
+const polyD = (pts, dx = 0, dy = 0) => 'M' + pts.map((p) => fx(p[0] + dx) + ' ' + fx(p[1] + dy)).join('L') + 'Z';
+
+/* ---------- the page of ink ---------- */
+
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, parent, at) => { const e = document.createElementNS(NS, tag); if (at) for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+const defs = mk('defs', svg);
+const layers = {};
+for (const n of ['flat', 'ask', 'folk', 'me', 'sayShadow', 'say', 'rule', 'near', 'strip', 'hint', 'tag', 'who', 'pick']) layers[n] = mk('g', svg);
+let els = new Map();
+function node(parent, id, tag = 'path') { let e = els.get(id); if (!e) { e = mk(tag, typeof parent === 'string' ? layers[parent] : parent); els.set(id, e); } return e; }
+let roll = null;
+const note = (e, y, more) => { if (roll) roll.push({ e, y: y + (e.parentNode === layers.tag || e.parentNode === layers.hint ? G.L : 0), ...more }); };
+function pen(parent, id, pts, o = {}) { const e = node(parent, id); e.setAttribute('d', inkD(id, pts, o)); e.setAttribute('fill', o.color || INK); note(e, (pts[0][1] + pts[pts.length - 1][1]) / 2, { id, pts, o }); return e; }
+function flat(parent, id, pts, color, dx = 0, dy = 0) { const e = node(parent, id); e.setAttribute('d', polyD(pts, dx, dy)); e.setAttribute('fill', color); note(e, pts[0][1]); return e; }
+function dot(parent, id, x, y, rx, ry, color) { const e = node(parent, id, 'ellipse'); e.setAttribute('cx', fx(x)); e.setAttribute('cy', fx(y)); e.setAttribute('rx', fx(rx)); e.setAttribute('ry', fx(ry ?? rx)); e.setAttribute('fill', color || INK); note(e, y); return e; }
+function wipe() { for (const k in layers) { layers[k].textContent = ''; layers[k].removeAttribute('transform'); } defs.textContent = ''; els = new Map(); }
+
+/* ---------- what is true right now ---------- */
+
+const st = { stage: F.stages[0].key, state: F.default_state, price: 0, touched: false, copied: false };
+st.price = F.suggest(st.stage, st.state);
+const PMIN = F.starting_out.low, PMAX = F.published.high;
+const toPos = (p) => log(p / PMIN) / log(PMAX / PMIN);
+const toPrice = (u) => PMIN * pow(PMAX / PMIN, u);
+const stepAt = (p) => p < 200 ? 5 : p < 600 ? 25 : 50;
+const RULED = [25, 50, 100, 200, 400, 800, 1600];   // the prices lettered under the line
+const snap = (p) => { const s = stepAt(p); return clamp(round(p / s) * s, PMIN, PMAX); };
+const money = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+function mood(p) {               // 0 worn out, 1 easy, 2 standing tall
+  const hp = F.hours_paid(p, st.state), all = F.session.hours;
+  if (hp < all) return pow(hp / all, 1.3);
+  const fl = F.floor(st.state), top = max(fl * 2, F.suggest('pro', st.state));
+  return 1 + clamp(log(p / fl) / log(top / fl), 0, 1);
+}
+
+let G = null;                    // the layout, in screen pixels
+const X = (p) => G.x0 + toPos(p) * (G.x1 - G.x0);
+const spr = (x = 0) => ({ x, v: 0, t: x });
+const sp = { u: spr(), th: spr(), m: spr(), hp: spr(), bh: spr(), press: spr() };
+const drawn = {};
+let dragging = false, grab = 0, running = false, last = 0, shown = st.price;
+
+/* ---------- people, as parts joined at pivots ---------- */
+
+const POSE = {
+  tired: { hip: 32, torso: 30, lean: 0.36, bend: 5, bw: 23, hx: -8, hy: 7, knee: 7, stance: 9, hf: [-3, 40], ef: [-1, 21], hb: [4, 40], eb: [6, 20], cam: [-6, 33], camA: 0.3, eye: 0.2, brow: -1, mouth: -0.85, mw: 4.4, sweat: 1, shine: 0 },
+  easy: { hip: 38, torso: 36, lean: 0.03, bend: 0, bw: 22, hx: -2, hy: 0, knee: 0, stance: 10, hf: [-2, 21], ef: [-12, 13], hb: [5, 34], eb: [8, 17], cam: [-3, 25], camA: 0, eye: 1, brow: 0, mouth: 0.6, mw: 5, sweat: 0, shine: 0 },
+  tall: { hip: 41, torso: 40, lean: -0.07, bend: -3, bw: 22, hx: 1, hy: -3, knee: 0, stance: 13, hf: [-11.6, 25], ef: [-20, 12], hb: [5.6, 25], eb: [20, 12], cam: [-1, 23], camA: -0.05, eye: 1, brow: 0.7, mouth: 1, mw: 6.4, sweat: 0, shine: 1 },
+};
+const NEIGHBOR = { hip: 37, torso: 35, lean: 0.05, bend: 0, bw: 21, hx: -2, hy: 0, knee: 0, stance: 9, hf: [-17, -5], ef: [-11, 12], hb: [9, 33], eb: [8, 17], cam: [0, 0], camA: 0, eye: 1, brow: 0.45, mouth: 0.75, mw: 5, sweat: 0, shine: 0 };
+function poseAt(m) {
+  const a = m <= 1 ? POSE.tired : POSE.easy, b = m <= 1 ? POSE.easy : POSE.tall, t = clamp(m <= 1 ? m : m - 1, -0.1, 1.1), o = {};
+  for (const k in a) o[k] = Array.isArray(a[k]) ? [lerp(a[k][0], b[k][0], t), lerp(a[k][1], b[k][1], t)] : lerp(a[k], b[k], t);
+  return o;
+}
+function person(layer, id, ox, oy, k, face, p, opt) {
+  const sx = face < 0 ? 1 : -1, T = (v) => [ox + sx * v[0] * k, oy + v[1] * k], Ts = (a) => a.map(T);
+  const z = (size, more) => ({ size: size * k, abs: true, ...more });
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+  const hip = [0, -p.hip], sh = [hip[0] - sin(p.lean) * p.torso, hip[1] - cos(p.lean) * p.torso];
+  const ctl = [(hip[0] + sh[0]) / 2 + 2 * p.bend, (hip[1] + sh[1]) / 2];
+  const ax = (t) => [(1 - t) * (1 - t) * hip[0] + 2 * (1 - t) * t * ctl[0] + t * t * sh[0], (1 - t) * (1 - t) * hip[1] + 2 * (1 - t) * t * ctl[1] + t * t * sh[1]];
+  const tg = (t) => { const a = ax(max(0, t - 0.05)), b = ax(min(1, t + 0.05)), l = hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+  const front = [], back = [];
+  for (let i = 0; i <= 5; i++) { const t = i / 5, a = ax(t), g = tg(t), w = p.bw * (1 - 0.16 * t) * (1 + 0.08 * sin(PI * t)); front.push([a[0] + g[1] * w, a[1] - g[0] * w]); back.push([a[0] - g[1] * w, a[1] + g[0] * w]); }
+  const g1 = tg(1), g0 = tg(0);
+  const body = spline(Ts([...front, [sh[0] + g1[0] * p.bw * 0.5, sh[1] + g1[1] * p.bw * 0.5], ...back.reverse(), [hip[0] - g0[0] * p.bw * 0.42, hip[1] - g0[1] * p.bw * 0.42]]), true, 6);
+
+  // legs and feet
+  const hF = [hip[0] - p.stance * 0.42, hip[1] + 3], hB = [hip[0] + p.stance * 0.5, hip[1] + 3], fF = [-p.stance, 0], fB = [p.stance * 0.95, 0];
+  pen(layer, id + 'legB', spline(Ts([hB, [(hB[0] + fB[0]) / 2 - p.knee * 0.7, (hB[1] + fB[1]) / 2 + 1], fB]), false, 8), z(4.2, { taper: 0, wobble: 0.5, pmin: 0.5, pmax: 0.7 }));
+  pen(layer, id + 'legF', spline(Ts([hF, [(hF[0] + fF[0]) / 2 - p.knee, (hF[1] + fF[1]) / 2 + 1], fF]), false, 8), z(4.2, { taper: 0, wobble: 0.5, pmin: 0.5, pmax: 0.7 }));
+  pen(layer, id + 'ftB', Ts([[fB[0] + 1.5, -0.4], [fB[0] - 9, 0.2]]), z(4.6, { wobble: 0.2, t0: 0, t1: 2.5, pmin: 0.6, pmax: 0.8 }));
+  pen(layer, id + 'ftF', Ts([[fF[0] + 1.5, -0.4], [fF[0] - 9, 0.2]]), z(4.6, { wobble: 0.2, t0: 0, t1: 2.5, pmin: 0.6, pmax: 0.8 }));
+
+  // back arm, body, then whatever hangs on it
+  const sF = [sh[0] - p.bw * 0.5, sh[1] + 9], sB = [sh[0] + p.bw * 0.52, sh[1] + 9];
+  const handF = add(sF, p.hf), elF = add(sF, p.ef), handB = add(sB, p.hb), elB = add(sB, p.eb);
+  pen(layer, id + 'armB', spline(Ts([sB, elB, handB]), false, 8), z(3.9, { taper: 0, wobble: 0.5, pmin: 0.5, pmax: 0.72 }));
+  dot(layer, id + 'hdB', ...T(handB), 3.5 * k);
+  flat(layer, id + 'coat', body, opt.coat, 1.5 * k, 1.3 * k);
+  pen(layer, id + 'body', body, z(3.5, { closed: true, over: 9, wobble: 0.7, wave: 40 }));
+  if (opt.cam) {
+    const cc = add(sh, p.cam), ca = p.camA, rot = (x, y) => [cc[0] + x * cos(ca) - y * sin(ca), cc[1] + x * sin(ca) + y * cos(ca)];
+    pen(layer, id + 'st1', Ts([[sh[0] - 5.5, sh[1] + 2], rot(-9, -7)]), z(1.9, { taper: 0, wobble: 0.3, pmin: 0.5, pmax: 0.6 }));
+    pen(layer, id + 'st2', Ts([[sh[0] + 6.5, sh[1] + 2], rot(9, -7)]), z(1.9, { taper: 0, wobble: 0.3, pmin: 0.5, pmax: 0.6 }));
+    flat(layer, id + 'cam', Ts(rrect(-11.5, -7.5, 23, 15, 3.2).map(([x, y]) => rot(x, y))), INK);
+    flat(layer, id + 'bump', Ts([[-8.5, -7], [-8, -10.6], [-2, -10.6], [-1.5, -7]].map(([x, y]) => rot(x, y))), INK);
+    dot(layer, id + 'lens', ...T(rot(1.5, 0.3)), 4.7 * k, 4.7 * k, CARD);
+    dot(layer, id + 'iris', ...T(rot(1.5, 0.3)), 1.9 * k);
+  }
+  pen(layer, id + 'armF', spline(Ts([sF, elF, handF]), false, 8), z(3.9, { taper: 0, wobble: 0.5, pmin: 0.5, pmax: 0.72 }));
+  dot(layer, id + 'hdF', ...T(handF), 3.5 * k);
+
+  // head, hair, face
+  const R = 18.6, hc = [sh[0] + p.hx, sh[1] - R * 0.9 + p.hy], [hx, hy] = T(hc);
+  const head = circ(hx, hy, R * k * 1.03, R * k, -1.9);
+  flat(layer, id + 'skin', head, CARD);
+  pen(layer, id + 'head', head, z(3.3, { closed: true, over: 8, wobble: 0.6, wave: 30 }));
+  const hair = [], bob = opt.hair === 'bob';
+  for (let a = bob ? -158 : -165; a <= (bob ? 46 : 22); a += 16.4) { const r = R + 2.4 + (!bob && a > -152 && a < -122 ? 3.6 : 0); hair.push([hc[0] + cos(a * PI / 180) * r, hc[1] + sin(a * PI / 180) * r]); }
+  if (bob) hair.push([hc[0] + R * 0.5, hc[1] + R * 0.42], [hc[0] + R * 0.52, hc[1] + R * 0.05], [hc[0] + R * 0.15, hc[1] - R * 0.5], [hc[0] - R * 0.5, hc[1] - R * 0.6]);
+  else hair.push([hc[0] + R * 0.62, hc[1] - R * 0.02], [hc[0] + R * 0.2, hc[1] - R * 0.5], [hc[0] - R * 0.45, hc[1] - R * 0.62]);
+  flat(layer, id + 'hair', spline(Ts(hair), true, 5), INK);
+  if (bob) dot(layer, id + 'bun', ...T([hc[0] + R * 0.62, hc[1] - R * 1.02]), 6.2 * k);
+  const eF = [hc[0] - R * 0.56, hc[1] - R * 0.06], eB = [hc[0] - R * 0.02, hc[1] - R * 0.08];
+  const erx = (1.95 + (1 - p.eye) * 1.3) * k, ery = max(0.8, 2.05 * p.eye) * k;
+  dot(layer, id + 'eyF', ...T(eF), erx, ery); dot(layer, id + 'eyB', ...T(eB), erx, ery);
+  const wr = max(0, -p.brow), ra = max(0, p.brow), bo = clamp(abs(p.brow) * 1.7, 0, 1);
+  pen(layer, id + 'brF', Ts([[eF[0] - 3.8, eF[1] - 5.8 + 1.7 * wr - 1.7 * ra], [eF[0] + 3.4, eF[1] - 5.8 - 1.5 * wr - 1.7 * ra]]), z(1.9, { wobble: 0.1, taper: 1.5 })).setAttribute('opacity', fx(bo));
+  pen(layer, id + 'brB', Ts([[eB[0] - 3.4, eB[1] - 5.8 - 1.5 * wr - 1.7 * ra], [eB[0] + 3.8, eB[1] - 5.8 + 1.7 * wr - 1.7 * ra]]), z(1.9, { wobble: 0.1, taper: 1.5 })).setAttribute('opacity', fx(bo));
+  pen(layer, id + 'nose', spline(Ts([[hc[0] - R * 0.34, hc[1] + R * 0.06], [hc[0] - R * 0.54, hc[1] + R * 0.22], [hc[0] - R * 0.34, hc[1] + R * 0.27]]), false, 5), z(1.8, { wobble: 0.1, taper: 1.5 }));
+  const mc = [hc[0] - R * 0.28, hc[1] + R * 0.52];
+  pen(layer, id + 'mouth', spline(Ts([[mc[0] - p.mw, mc[1] - p.mouth * 0.9], [mc[0], mc[1] + p.mouth * 2.7], [mc[0] + p.mw, mc[1] - p.mouth * 0.9]]), false, 6), z(2.1, { wobble: 0.1, taper: 2 }));
+
+  // what the body says without words
+  if (opt.cam) {
+    [[R * 1.18, -R * 0.78, 1], [R * 1.62, -R * 0.2, 0.8]].forEach(([dx, dy, s], i) => {
+      const c = [hc[0] + dx, hc[1] + dy];
+      pen(layer, id + 'sw' + i, spline(Ts([[c[0] - 1, c[1] - 5 * s], [c[0] + 2.6 * s, c[1] + 1.5 * s], [c[0], c[1] + 4 * s], [c[0] - 2.6 * s, c[1] + 1.5 * s]]), true, 5), z(1.7, { closed: true, over: 3, wobble: 0.1 })).setAttribute('opacity', fx(clamp(p.sweat * 1.4 - 0.2 * i, 0, 1)));
+    });
+    [-84, -56, -28].forEach((a, i) => {
+      const c = cos(a * PI / 180), s = sin(a * PI / 180);
+      pen(layer, id + 'sh' + i, Ts([[hc[0] + c * (R + 7), hc[1] + s * (R + 7)], [hc[0] + c * (R + 14.5), hc[1] + s * (R + 14.5)]]), z(2.1, { wobble: 0.1, taper: 2.5 })).setAttribute('opacity', fx(clamp(p.shine * 1.5 - 0.25, 0, 1)));
+    });
+  }
+  return { x: hx, y: hy, r: R * k, top: hy - R * k - 2.4 * k, handB: T(handB) };
+}
+function kid(x, gy, k, hand) {
+  const T = (a, b) => [x + a * k, gy + b * k], z = (size, more) => ({ size: size * k, abs: true, ...more });
+  pen('folk', 'kLegA', [T(-4.5, -15), T(-5, -0.5)], z(3.4, { taper: 0, wobble: 0.2 }));
+  pen('folk', 'kLegB', [T(4.5, -15), T(5, -0.5)], z(3.4, { taper: 0, wobble: 0.2 }));
+  pen('folk', 'kFtA', [T(-6, -0.3), T(1.5, 0)], z(3.8, { t0: 0, t1: 2, wobble: 0.1 }));
+  pen('folk', 'kFtB', [T(3.5, -0.3), T(11, 0)], z(3.8, { t0: 0, t1: 2, wobble: 0.1 }));
+  const body = spline([T(-9, -15), T(-10.5, -28), T(-6.5, -38), T(6.5, -38), T(10.5, -28), T(9, -15), T(0, -12.5)], true, 6);
+  flat('folk', 'kCoat', body, CARD);
+  pen('folk', 'kStripe1', [T(-9.6, -29.5), T(9.6, -29.5)], z(2.4, { wobble: 0.3, taper: 1, color: RED }));
+  pen('folk', 'kStripe2', [T(-9.8, -22), T(9.8, -22)], z(2.4, { wobble: 0.3, taper: 1, color: RED }));
+  pen('folk', 'kBody', body, z(3, { closed: true, over: 6, wobble: 0.4, wave: 26 }));
+  pen('folk', 'kArmA', spline([T(-8.5, -33), T(-13.5, -25), T(-12, -18.5)], false, 6), z(3.2, { taper: 0, wobble: 0.2 }));
+  pen('folk', 'kArmB', spline([T(8, -34), [(x + 8 * k + hand[0]) / 2, (gy - 34 * k + hand[1]) / 2 + 3 * k], hand], false, 6), z(3.2, { taper: 0, wobble: 0.2 }));
+  const head = circ(x + 1 * k, gy - 50.5 * k, 12.4 * k, 12 * k, -1.9);
+  flat('folk', 'kSkin', head, CARD);
+  pen('folk', 'kHead', head, z(3, { closed: true, over: 7, wobble: 0.4, wave: 24 }));
+  pen('folk', 'kCurl', spline([T(-3, -61.5), T(1, -68.5), T(6.5, -66), T(4, -62)], false, 6), z(2.6, { wobble: 0.1, taper: 2 }));
+  dot('folk', 'kEyA', ...T(2.2, -51.5), 1.75 * k); dot('folk', 'kEyB', ...T(8.6, -51.5), 1.75 * k);
+  pen('folk', 'kSmile', spline([T(1.2, -45.8), T(5.4, -42.6), T(9.6, -45.8)], false, 6), z(2, { wobble: 0.1, taper: 2 }));
+}
+
+/* ---------- measuring the page ---------- */
+
+function lay() {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  U = clamp(W / 375, 0.86, 1.1);
+  const tight = H < 740, narrow = W < 352, pad = round(15 * U);
+  const css = (k, v) => stage.style.setProperty(k, v);
+  css('--say', (narrow ? 13.2 : tight ? 13.8 : 14.8) + 'px'); css('--big', (narrow ? 42 : tight ? 44 : 54) + 'px');
+  css('--ask', (narrow ? 14 : 15.5) + 'px'); css('--who', (narrow ? 12.2 : 13.2) + 'px');
+  css('--fine', (tight ? 9.6 : 10.2) + 'px'); css('--whoPad', (H < 700 ? 1.5 : 4) + 'px'); css('--pay', (narrow ? 14.5 : 16) + 'px'); css('--lab', (narrow ? 11.5 : 12.5) + 'px');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const put = (e, x, y, w) => { e.style.left = fx(x) + 'px'; e.style.top = fx(y) + 'px'; if (w != null) e.style.width = fx(w) + 'px'; };
+
+  // from the bottom up: hours, then the ruler, and the scene gets the rest
+  let y = H - (tight ? 7 : 12);
+  put(fine2, pad, 0, W - 2 * pad); y -= fine2.offsetHeight; fine2.style.top = y + 'px';
+  y -= tight ? 4 : 8; put(pay, pad, 0, W - 2 * pad); y -= pay.offsetHeight; pay.style.top = y + 'px';
+  y -= tight ? 7 : 9; const capH = round(22 * U); y -= capH; const capY = y;
+  const fh = round((tight ? 36 : 46) * U); y -= fh; const sy = y;
+  y -= round((tight ? 63 : 69) * U); const L = y, ruleTop = L - round(95 * U);
+  const x0 = round(34 * U), x1 = W - round(34 * U);
+  const gap = 6 * U, sw = W - 2 * pad, fw = (sw - 4 * gap) / 5;
+
+  const sTop = tight ? 6 : 12, gy = ruleTop - (tight ? 3 : 9);
+  const sayX = round(30 * U), sayW = W - sayX - round(13 * U);
+  put(ask, round(7 * U), sTop);
+  put(say, sayX, 0, sayW);
+  const keep = [sayA.textContent, sayB.textContent];
+  const longest = F.reply(F.suggest('new', st.state), 'new'), cut = longest.indexOf('$');
+  sayA.textContent = longest.slice(0, cut).trim(); sayP.textContent = '$100'; sayB.textContent = longest.slice(cut).replace(/^\$\d+[.\s]*/, '');
+  const askW = ask.offsetWidth, askH = ask.offsetHeight, sayMax = say.offsetHeight;
+  sayA.textContent = keep[0]; sayB.textContent = keep[1];
+  const ov = round(7 * U), room = gy - sTop - (askH - ov) - sayMax;
+  const fig = clamp(room - 16, 76, 122 * U), air = max(0, room - 16 - fig), k = fig / 126;
+  const askY = sTop + air * 0.2, sayY = askY + askH - ov + air * 0.3;
+  const kx = pad + 15 * k, nx = kx + 45 * k, mx = W - pad - 42 * k;
+
+  G = { W, H, pad, tight, narrow, L, ruleTop, x0, x1, sx: pad, sy, fw, fh, gap, capY, gy, k, kx, nx, mx,
+    askX: round(7 * U), askY, askW, askH, sayX, sayW, sayCy: sayY + sayMax / 2, sayMax };
+  put(ask, G.askX, askY);
+  put(band, 0, L - 30 * U); band.style.height = fx(88 * U) + 'px';
+  put(cap1, pad + 2, capY + 9 * U);
+  put(cap2, clamp(pad + fw + gap + (4 * fw + 3 * gap) / 2 - cap2.offsetWidth / 2, pad + cap1.offsetWidth + 12, W - pad - cap2.offsetWidth), capY + 9 * U);
+  put(who, 0, 0); const ww = who.offsetWidth, wh = who.offsetHeight;
+  put(who, (nx + 36 * k + mx - 30 * k) / 2 - ww / 2, gy - wh - 5 * U);
+}
+
+/* ---------- drawing what stays put ---------- */
+
+function drawStill() {
+  const { k, gy, kx, nx, mx, L, x0, x1 } = G;
+  [['shK', kx + 2, 14], ['shN', nx, 25], ['shM', mx, 27]].forEach(([id, x, r]) => dot('flat', id, x, gy + 1.5 * k, r * k, 4.2 * k, SHADE));
+  const nb = person('folk', 'n', nx, gy, k * 0.95, 1, NEIGHBOR, { coat: SUN, hair: 'bob' });
+  kid(kx, gy, k * 0.98, nb.handB);
+
+  // the question, with a long tail down the margin to whoever asked it
+  const { askX, askY, askW, askH } = G;
+  const b = rrect(askX, askY, askW, askH, min(askH * 0.42, 24 * U), 1.6 * U, 0.6);
+  flat('ask', 'askFill', b, CARD);
+  pen('ask', 'askInk', b, { closed: true, size: 3.1, wobble: 1, wave: 62, over: 14, pmin: 0.34, pmax: 0.72 });
+  const tip = [nb.x - 6 * k, nb.top - 6 * U], y0 = askY + askH;
+  const c = spline([[askX + 21 * U, y0 - 5], [13 * U, y0 + 24 * U], [10.5 * U, (y0 + tip[1]) / 2 + 8], [13 * U, tip[1] - 50 * U], [tip[0] - 15 * U, tip[1] - 12 * U], tip], false, 10);
+  const A = [], B = [];
+  c.forEach((q, i) => { const a = c[max(0, i - 1)], d = c[min(c.length - 1, i + 1)], l = hypot(d[0] - a[0], d[1] - a[1]) || 1, t = i / (c.length - 1), w = 4.6 * U * pow(1 - t, 2.6) + 0.1; A.push([q[0] - (d[1] - a[1]) / l * w, q[1] + (d[0] - a[0]) / l * w]); B.push([q[0] + (d[1] - a[1]) / l * w, q[1] - (d[0] - a[0]) / l * w]); });
+  flat('ask', 'askTail', [...A, ...B.slice().reverse()], CARD);
+  pen('ask', 'askTailA', A.slice(2), { size: 2.4, wobble: 0.5, wave: 50, t0: 0, t1: 40, pmin: 0.42, pmax: 0.56 });
+  pen('ask', 'askTailB', B.slice(2), { size: 2.4, wobble: 0.5, wave: 50, t0: 0, t1: 40, pmin: 0.42, pmax: 0.56 });
+
+  // the string of prices, tied between two pins
+  node('rule', 'string');
+  pen('rule', 'pinA', circ(x0 - 13 * U, L, 3.2 * U), { closed: true, size: 1.9, over: 4, wobble: 0.2 });
+  pen('rule', 'pinB', circ(x1 + 13 * U, L, 3.2 * U), { closed: true, size: 1.9, over: 4, wobble: 0.2 });
+  const q = F.published.quarters, h0 = X(q[0]), h1 = X(q[2]), nh = round((h1 - h0) / (4.4 * U));
+  for (let i = 0; i <= nh; i++) { const x = h0 + (h1 - h0) * i / nh; pen('rule', 'ht' + i, [[x - 2.2 * U, L + 8.5 * U], [x + 2.2 * U, L + 2.4 * U]], { size: 1.35, wobble: 0.2, color: TEAL, taper: 1.5, pmin: 0.5, pmax: 0.8 }); }
+  for (const v of RULED) {
+    const x = X(v);
+    pen('rule', 'tk' + v, [[x, L + 0.5], [x + 0.3, L + 8 * U]], { size: 1.8, wobble: 0.15, pmin: 0.5, pmax: 0.7, taper: 2 });
+    const t = node('rule', 'nm' + v, 'text'); t.textContent = '$' + v.toLocaleString('en-US');
+    t.setAttribute('x', fx(x)); t.setAttribute('y', fx(L + 21 * U)); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', fx(10.5 * U)); t.setAttribute('fill', '#6f6456'); note(t, L + 21 * U);
+  }
+  G.dots = [];
+  F.starting_out.prices.forEach((p, i) => { const x = X(p); let lv = 0; while (G.dots.some((q) => q.lv === lv && abs(q.x - x) < 6.9 * U)) lv++; G.dots.push({ x, lv, e: flat('rule', 'd' + i, blob(x, L - 6.2 * U - lv * 7.3 * U, 3.05 * U, hash('d' + i)), INK) }); });
+  const yA = L - 37 * U, a0 = X(F.starting_out.low) - 3 * U, a1 = X(F.starting_out.high) + 3 * U;
+  pen('rule', 'braceA', brace(a0, a1, yA), { size: 2.2, wobble: 0.5, pmin: 0.4, pmax: 0.7 });
+  lblA.textContent = F.starting_out.n + ' people starting out';
+  lblA.style.left = fx((a0 + a1) / 2) + 'px'; lblA.style.top = fx(yA - 8 * U - lblA.offsetHeight) + 'px';
+
+  drawNear(); drawStrip(); buildTag(); drawPick();
+}
+function drawNear() {
+  layers.near.textContent = ''; for (const key of [...els.keys()]) if (key.startsWith('r:')) els.delete(key);
+  const placed = G.dots.slice(), near = F.pages_in(st.state), L = G.L;
+  near.forEach((pg, i) => {
+    const x = X(pg.price); let lv = 0; while (placed.some((q) => q.lv === lv && abs(q.x - x) < 6.9 * U)) lv++;
+    placed.push({ x, lv, e: null }); placed[placed.length - 1].e = pen('near', 'r:' + st.state + i, circ(x, L - 6.2 * U - lv * 7.3 * U, 3 * U), { closed: true, size: 2, over: 3, wobble: 0.2, color: TEAL, pmin: 0.6, pmax: 0.85 });
+  });
+  G.marks = placed;
+  const yB = L - 68 * U, b0 = X(near[0].price) - 3 * U, b1 = X(near[near.length - 1].price) + 3 * U;
+  pen('near', 'r:brace', brace(b0, b1, yB), { size: 2.2, wobble: 0.5, pmin: 0.4, pmax: 0.7, color: TEAL });
+  nearN.textContent = near.length + ' photographers in'; stName.textContent = F.states[st.state].name;
+  $('told').textContent = `${F.starting_out.n} people starting out posted prices from $${F.starting_out.low} to $${F.starting_out.high}, half of them between $${F.starting_out.quarters[0]} and $${F.starting_out.quarters[2]}. ${near.length} photographers in ${F.states[st.state].name} publish $${near[0].price} to $${near[near.length - 1].price}. Half of all ${F.published.n} photographers' pages fall between $${F.published.quarters[0]} and $${F.published.quarters[2]}.`;
+  const w = lblB.offsetWidth;
+  lblB.style.left = fx(clamp((b0 + b1) / 2, G.pad + w / 2, G.W - G.pad - w / 2)) + 'px'; lblB.style.top = fx(yB - 8 * U - lblB.offsetHeight) + 'px';
+}
+function drawPick() {
+  layers.pick.textContent = ''; for (const key of [...els.keys()]) if (key.startsWith('pk')) els.delete(key);
+  const s = stage.getBoundingClientRect(), r = stName.parentElement.getBoundingClientRect(), x = r.left - s.left, y = r.bottom - s.top, w = r.width;
+  pen('pick', 'pkLine', [[x, y + 0.5], [x + w - 14, y + 0.2]], { size: 1.8, wobble: 0.5, wave: 18, color: TEAL, taper: 3 });
+  pen('pick', 'pkV', [[x + w - 11.5, y - 9], [x + w - 7, y - 4.4], [x + w - 2.5, y - 9]], { size: 2.1, wobble: 0.1, color: TEAL, taper: 2 });
+}
+function drawStrip() {
+  const { sx, sy, fw, fh, gap, capY } = G; G.clips = []; G.frames = [];
+  for (let i = 0; i < 5; i++) {
+    const x = sx + i * (fw + gap);
+    G.clips.push(mk('rect', mk('clipPath', defs, { id: 'hr' + i }), { x: fx(x - 3), y: fx(sy - 3), width: 0, height: fx(fh + 6) }));
+    const zig = [], nzz = Math.ceil((fw - 4) / (5.2 * U));
+    for (let j = 0; j <= nzz; j++) zig.push([x + 5 * U + (fw - 10 * U) * j / nzz, j % 2 ? sy + fh - 7.5 * U : sy + 7.5 * U]);
+    pen('strip', 'mk' + i, zig, { size: 9, thin: 0.22, wobble: 0.8, wave: 22, color: SUN, pmin: 0.6, pmax: 0.9, taper: 3, stream: 0.08 }).setAttribute('clip-path', `url(#hr${i})`);
+    const g = node('strip', 'fg' + i, 'g'); G.frames.push(g);
+    pen(g, 'fr' + i, rrect(x, sy, fw, fh, 5 * U, 0.7 * U, 0.4), { closed: true, size: 2.3, wobble: 0.7, wave: 44, over: 8 });
+    picture(g, i, x, sy, fw, fh);
+  }
+  const yb = capY + 3.5 * U;
+  pen('strip', 'capA', brace(sx + 2, sx + fw - 2, yb, 1, 4.5 * U), { size: 1.9, wobble: 0.3, pmin: 0.4, pmax: 0.7 });
+  pen('strip', 'capB', brace(sx + fw + gap + 2, sx + 5 * fw + 4 * gap - 2, yb, 1, 4.5 * U), { size: 1.9, wobble: 0.3, pmin: 0.4, pmax: 0.7 });
+}
+// five small pictures: the session, then the hours nobody watches
+function picture(g, i, x, y, fw, fh) {
+  const s = min(fw / 60, fh / 40), ox = x + (fw - 60 * s) / 2, oy = y + (fh - 40 * s) / 2, M = (a, b) => [ox + a * s, oy + b * s], Ms = (a) => a.map(([p, q]) => M(p, q));
+  const z = (more) => ({ size: 1.9 * s, abs: true, wobble: 0.25, ...more }), id = 'px' + i;
+  if (i === 0) {
+    [[16, 20.5, 7.6], [33.5, 18, 8.4], [48, 25.5, 5.3]].forEach(([cx, cy, r], j) => {
+      pen(g, id + 'h' + j, circ(...M(cx, cy), r * s, r * s, -1.8, 14), z({ closed: true, over: 3 }));
+      dot(g, id + 'a' + j, ...M(cx - r * 0.34, cy - r * 0.16), 0.95 * s); dot(g, id + 'b' + j, ...M(cx + r * 0.34, cy - r * 0.16), 0.95 * s);
+      pen(g, id + 'm' + j, spline(Ms([[cx - r * 0.42, cy + r * 0.26], [cx, cy + r * 0.6], [cx + r * 0.42, cy + r * 0.26]]), false, 5), z({ size: 1.5 * s, taper: 1 }));
+    });
+  } else if (i === 1) {
+    pen(g, id + 'car', Ms([[9, 29], [9, 23], [17, 21.5], [23, 13.5], [38, 13.5], [44, 21.5], [51, 23], [51, 29], [9, 29]]), z({ closed: true, over: 3 }));
+    pen(g, id + 'win', Ms([[25.5, 21], [27.5, 16.6], [36, 16.6], [39, 21], [25.5, 21]]), z({ size: 1.5 * s, closed: true, over: 2 }));
+    [[19, 30], [41, 30]].forEach(([cx, cy], j) => { dot(g, id + 'w' + j, ...M(cx, cy), 4.3 * s, 4.3 * s, INK); dot(g, id + 'v' + j, ...M(cx, cy), 1.5 * s, 1.5 * s, CARD); });
+  } else if (i < 4) {
+    pen(g, id + 'scr', Ms(rrect(17, 8.5, 26, 18.5, 2, 0, 0.4)), z({ closed: true, over: 3 }));
+    pen(g, id + 'base', Ms([[10.5, 31.2], [49.5, 31.2]]), z({ size: 2.8 * s, taper: 2, pmin: 0.6, pmax: 0.8 }));
+    if (i === 2) { pen(g, id + 'mt', Ms([[21, 23.5], [26.5, 16], [30.5, 20.5], [34, 17.2], [39, 23.5]]), z({ size: 1.5 * s, taper: 1 })); dot(g, id + 'sun', ...M(37.5, 12.8), 1.4 * s); }
+    else [[15, 27.5], [21, 33.5]].forEach(([yy, kx], j) => { pen(g, id + 'sl' + j, Ms([[21, yy], [39, yy]]), z({ size: 1.4 * s, taper: 1 })); dot(g, id + 'kn' + j, ...M(kx, yy), 2 * s); });
+  } else {
+    pen(g, id + 'env', Ms(rrect(14, 11.5, 32, 19, 1.5, 0, 0.4)), z({ closed: true, over: 3 }));
+    pen(g, id + 'flap', Ms([[14.5, 12.5], [30, 23], [45.5, 12.5]]), z({ size: 1.6 * s, taper: 1 }));
+  }
+}
+function buildTag() {
+  const TS = 1.18 * U;
+  const body = [[-6, 7], [6, 7], [24, 19], [24, 43.5], [21.5, 46], [-21.5, 46], [-24, 43.5], [-24, 19], [-6, 7]].map(([a, b]) => [a * TS, b * TS]);
+  flat('tag', 'tagShade', body, '#d6c7a6', 2.6 * U, 3.2 * U);
+  flat('tag', 'tagFill', body, RED);
+  pen('tag', 'tagInk', body, { closed: true, size: 2.6, wobble: 0.45, wave: 30, over: 6, pmin: 0.4, pmax: 0.7 });
+  dot('tag', 'tagHole', 0, 14.5 * TS, 2.6 * TS, 2.6 * TS, PAPER);
+  pen('tag', 'tagLoop', spline([[0.6 * TS, 0], [-2.4 * TS, 6 * TS], [-1 * TS, 12 * TS], [0, 14.6 * TS]], false, 6), { size: 1.7, wobble: 0.1, taper: 0, pmin: 0.5, pmax: 0.7 });
+  pen('tag', 'tagKnot', circ(0, 0, 2.7 * U), { closed: true, size: 1.8, over: 4, wobble: 0.1 });
+  const t = node('tag', 'tagText', 'text');
+  t.setAttribute('x', 0); t.setAttribute('y', fx(38.6 * TS)); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', fx(16.5 * TS)); t.setAttribute('font-weight', 800); t.setAttribute('fill', CARD); note(t, 30 * U);
+  pen('hint', 'hintL', [[-36 * U, 29 * U], [-43 * U, 36.5 * U], [-36 * U, 44 * U]], { size: 2.5, wobble: 0.1, taper: 2.5 });
+  pen('hint', 'hintR', [[36 * U, 29 * U], [43 * U, 36.5 * U], [36 * U, 44 * U]], { size: 2.5, wobble: 0.1, taper: 2.5 });
+  layers.hint.style.transition = 'opacity .4s'; layers.hint.style.opacity = st.touched ? 0 : 1;
+}
+
+/* ---------- drawing what moves ---------- */
+
+function drawMe() { G.me = person('me', 'me', G.mx, G.gy, G.k, -1, poseAt(sp.m.x), { coat: RED, hair: 'short', cam: true }); }
+function drawSay() {
+  const h = sp.bh.x, x = G.sayX, w = G.sayW, y = G.sayCy - h / 2;
+  const pts = rrect(x, y, w, h, min(36 * U, h * 0.3), 2.4 * U, 0.42);
+  flat('sayShadow', 'sayShadow', pts, SUN, 5 * U, 6 * U);
+  flat('say', 'sayFill', pts, CARD);
+  pen('say', 'sayInk', pts, { closed: true, size: 3.5, wobble: 1.25, wave: 76, over: 18, pmin: 0.34, pmax: 0.74 });
+  G.sayBottom = y + h; drawTail(); drawTab();
+}
+function drawTail() {
+  const hd = G.me; if (!hd || G.sayBottom == null) return;
+  const yb = G.sayBottom + 1.6 * U, tip = [hd.x - hd.r * 0.62, hd.top - 5 * U];
+  const bx = clamp(tip[0] - 15 * U, G.sayX + 60 * U, G.sayX + G.sayW - 44 * U);
+  const a = [bx - 10 * U, yb], b = [bx + 9 * U, yb];
+  const sA = spline([a, [(a[0] + tip[0]) / 2 - 2.5 * U, (a[1] + tip[1]) / 2 + 1], tip], false, 7), sB = spline([b, [(b[0] + tip[0]) / 2 + 3 * U, (b[1] + tip[1]) / 2 - 1], tip], false, 7);
+  flat('say', 'tailFill', [[a[0] - 0.5, yb - 7 * U], ...sA, ...sB.slice().reverse(), [b[0] + 0.5, yb - 7 * U]], CARD);
+  pen('say', 'tailA', sA, { size: 3.2, wobble: 0.4, t0: 0, t1: 5, pmin: 0.5, pmax: 0.7 });
+  pen('say', 'tailB', sB, { size: 3.2, wobble: 0.4, t0: 0, t1: 5, pmin: 0.5, pmax: 0.7 });
+}
+function drawTab() {
+  const top = parseFloat(say.style.top) || 0, x = G.sayX + tab.offsetLeft, y = top + tab.offsetTop, w = tab.offsetWidth, h = tab.offsetHeight;
+  const cx = x + w / 2, cy = y + h / 2, a = 3 * PI / 180, R = ([px, py]) => [cx + (px - cx) * cos(a) - (py - cy) * sin(a), cy + (px - cx) * sin(a) + (py - cy) * cos(a)];
+  const pts = rrect(x - 1, y, w + 2, h, h * 0.46, 0.7, 0.3).map(R);
+  flat('say', 'tabFill', pts, st.copied ? INK : RED);
+  pen('say', 'tabInk', pts, { closed: true, size: 2.1, wobble: 0.5, wave: 30, over: 6 });
+  const tick = [[x + 10, cy + 0.5], [x + 14, cy + 4.5], [x + 21, cy - 4.5]].map(R);
+  pen('say', 'tabTick', tick, { size: 2.6, wobble: 0.1, color: SUN, t0: 1, t1: 3, pmin: 0.55, pmax: 0.8 }).setAttribute('opacity', st.copied ? 1 : 0);
+}
+function fillHours() {
+  const hp = sp.hp.x;
+  for (let i = 0; i < 5; i++) { const f = clamp(hp - i, 0, 1); G.clips[i].setAttribute('width', fx((G.fw + 6) * f)); G.frames[i].setAttribute('opacity', fx(0.36 + 0.64 * f)); }
+}
+function placeTag() {
+  const px = G.x0 + sp.u.x * (G.x1 - G.x0), a = G.x0 - 11 * U, b = G.x1 + 11 * U, L = G.L, dip = 2.4 * U;
+  if (abs(px - drawn.px) > 0.3 || drawn.px == null) { drawn.px = px; pen('rule', 'string', spline([[a, L], [lerp(a, px, 0.55), L + dip * 0.42], [px, L + dip], [lerp(b, px, 0.55), L + dip * 0.42], [b, L]], false, 12), { size: 2.5, wobble: 0.7, wave: 84, pmin: 0.5, pmax: 0.6, taper: 3 }); }
+  if (!calm && G.was != null && G.marks) for (const m of G.marks) if ((G.was - m.x) * (px - m.x) < 0) m.e.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${fx(-4.5 * U)}px)` }, { transform: 'translateY(0)' }], { duration: 300, delay: m.lv * 28, easing: 'cubic-bezier(.3,1.4,.6,1)' });
+  G.was = px;
+  // A price on the line steps aside while the tag hangs over it.
+  for (const v of RULED) { const t = els.get('nm' + v); if (t) t.style.opacity = abs(X(v) - px) < 41 * U ? 0 : 1; }
+  layers.tag.setAttribute('transform', `translate(${fx(px)} ${fx(L + dip)}) rotate(${fx(sp.th.x * 180 / PI)})`);
+  layers.hint.setAttribute('transform', `translate(${fx(px)} ${fx(L + dip)})`);
+  tagbox.style.transform = `translate(${fx(px - 34)}px, ${fx(G.L - 2)}px)`;
+}
+let whoRun = 0;
+function drawWho(animate) {
+  const b = who.querySelector('[aria-checked="true"]'); if (!b) return;
+  const x = who.offsetLeft + b.offsetLeft, y = who.offsetTop + b.offsetTop, w = b.offsetWidth, h = b.offsetHeight;
+  const loop = circ(x + w / 2, y + h / 2 + 0.5, w / 2 + 1.5 * U, h / 2 + 0.5, -2.5, 30).map(([px, py]) => [px + (py - y - h / 2) * 0.12, py - (px - x - w / 2) * 0.035]);
+  const dense = resample(loop.concat(loop.slice(1, 5)), 3), run = ++whoRun, t0 = performance.now();
+  const o = { size: 2.4, wobble: 0.9, wave: 40, color: RED, pmin: 0.4, pmax: 0.78, t0: 3, t1: 16 };
+  const stepIn = (now) => {
+    if (run !== whoRun) return;
+    const t = animate && !calm ? clamp((now - t0) / 300, 0, 1) : 1, e = 1 - pow(1 - t, 3);
+    pen('who', 'whoLoop', dense.slice(0, max(3, round(dense.length * e))), o);
+    if (t < 1) requestAnimationFrame(stepIn);
+  };
+  stepIn(t0);
+}
+
+/* ---------- words ---------- */
+
+const said = {};
+function glyphs(key) {
+  sayP.textContent = ''; const r = rng(hash('p' + key));
+  for (const ch of key) { const s = document.createElement('span'); s.textContent = ch; s.style.transform = `translateY(${fx((r() - 0.5) * 3.6)}px) rotate(${fx((r() - 0.5) * 7)}deg)`; sayP.appendChild(s); }
+}
+function words(p) {
+  const full = F.reply(p, st.stage), key = '$' + p, i = full.indexOf(key);
+  const a = full.slice(0, i).trim(), b = full.slice(i + key.length).replace(/^[.\s]+/, '');
+  let grew = false;
+  if (a !== said.a) { sayA.textContent = said.a = a; grew = true; }
+  if (b !== said.b) { sayB.textContent = said.b = b; grew = true; }
+  if (key !== said.key) { glyphs(key); said.key = key; const t = els.get('tagText'); if (t) t.textContent = key; }
+  if (grew) { const h = say.offsetHeight; say.style.top = fx(G.sayCy - h / 2) + 'px'; sp.bh.t = h; }
+  const per = money(round(F.pays_per_hour(p))), hp = F.hours_paid(p, st.state), short = hp < F.session.hours;
+  const line = short ? ['Minimum wage for ', (round(hp * 10) / 10) + ' of 5 hours', '.'] : ['About ', per + ' an hour', ' for the five hours.'];
+  if (line.join('') !== said.per) { said.per = line.join(''); $('payA').textContent = line[0]; payB.textContent = line[1]; $('payC').textContent = line[2]; }
+  tagbox.setAttribute('aria-valuenow', p); tagbox.setAttribute('aria-valuetext', `${key}, about ${per} an hour`);
+}
+function facts() {
+  const s = F.states[st.state], near = F.pages_in(st.state), w = F.work;
+  const day = new Date(F.read + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  fine2.textContent = `Dots: ${F.starting_out.n} people's own posts. Rings: photographers' own price pages, read ${day}; the hatching is where half of all ${F.published.n} are. The five hours are our own estimate.`;
+  tagbox.setAttribute('aria-valuemin', PMIN); tagbox.setAttribute('aria-valuemax', PMAX);
+}
+function sync() {                 // after any change to price, stage or state
+  say.setAttribute('aria-label', 'Copy this reply: ' + F.reply(st.price, st.stage));
+  if (st.copied) { st.copied = false; tab.textContent = 'Tap to copy'; tab.removeAttribute('data-on'); say.removeAttribute('data-pick'); getSelection()?.removeAllRanges(); drawTab(); }
+  sp.u.t = toPos(st.price); kick();
+}
+
+/* ---------- time ---------- */
+
+const step = (s, k, c, h) => { s.v += (-k * (s.x - s.t) - c * s.v) * h; s.x += s.v * h; };
+function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
+function tick(now) {
+  const dt = clamp((now - last) / 1000, 0.001, 0.05); last = now;
+  const len = G.x1 - G.x0, n = Math.ceil(dt / 0.008), h = dt / n;
+  const now$ = dragging || abs(sp.u.x - sp.u.t) < 0.006 ? st.price : snap(toPrice(clamp(sp.u.x, 0, 1)));
+  if (now$ !== shown) { shown = now$; words(shown); }
+  sp.m.t = mood(shown); sp.hp.t = F.hours_paid(shown, st.state);
+  if (calm) { for (const k in sp) { sp[k].x = sp[k].t; sp[k].v = 0; } }
+  else for (let i = 0; i < n; i++) {
+    const v0 = sp.u.v * len;
+    step(sp.u, dragging ? 1500 : 150, dragging ? 74 : 19, h);
+    const acc = (sp.u.v * len - v0) / h, th = sp.th;
+    th.v += (acc / 34 * 0.42 * cos(th.x) - 105 * sin(th.x) - 5.2 * th.v) * h; th.x = clamp(th.x + th.v * h, -1.05, 1.05);
+    step(sp.m, 130, 15, h); step(sp.hp, 230, 26, h); step(sp.bh, 380, 30, h); step(sp.press, 620, 27, h);
+  }
+  placeTag();
+  if (abs(sp.bh.x - drawn.bh) > 0.12) { drawn.bh = sp.bh.x; drawSay(); }
+  if (abs(sp.m.x - drawn.m) > 0.0015) { drawn.m = sp.m.x; drawMe(); drawTail(); }
+  if (abs(sp.hp.x - drawn.hp) > 0.003) { drawn.hp = sp.hp.x; fillHours(); }
+  if (abs(sp.press.x - drawn.press) > 0.002) {
+    drawn.press = sp.press.x; const dx = fx(4.3 * U * sp.press.x), dy = fx(5.2 * U * sp.press.x);
+    layers.say.setAttribute('transform', `translate(${dx} ${dy})`); say.style.transform = `translate(${dx}px, ${dy}px)`;
+  }
+  const quiet = (s, e) => abs(s.x - s.t) < e && abs(s.v) < e * 6;
+  if (dragging || !quiet(sp.u, 0.0004) || abs(sp.th.x) > 0.003 || abs(sp.th.v) > 0.02 || !quiet(sp.m, 0.002) || !quiet(sp.hp, 0.003) || !quiet(sp.bh, 0.1) || !quiet(sp.press, 0.003)) requestAnimationFrame(tick);
+  else running = false;
+}
+
+/* ---------- hands on it ---------- */
+
+function setPrice(p, placed) { st.price = clamp(p, PMIN, PMAX); if (!placed && !st.touched) { st.touched = true; layers.hint.style.opacity = 0; } sync(); }
+const uAt = (cx) => clamp((cx - stage.getBoundingClientRect().left - G.x0) / (G.x1 - G.x0), 0, 1);
+function down(e) {
+  if (e.button) return; e.preventDefault();
+  const at = e.clientX - stage.getBoundingClientRect().left - (G.x0 + sp.u.x * (G.x1 - G.x0));
+  grab = abs(at) < 32 * U ? at : 0; dragging = true; e.currentTarget.setPointerCapture(e.pointerId);
+  move(e);
+}
+function move(e) { if (!dragging) return; const u = uAt(e.clientX - grab); setPrice(snap(toPrice(u))); sp.u.t = u; }
+function up() { if (!dragging) return; dragging = false; sp.u.t = toPos(st.price); kick(); }
+for (const el of [band, tagbox]) { el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
+tagbox.addEventListener('keydown', (e) => {
+  const p = st.price; let q = null;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') q = p + stepAt(p);
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') q = p - stepAt(p - 1);
+  else if (e.key === 'PageUp') q = p * 1.5; else if (e.key === 'PageDown') q = p / 1.5;
+  else if (e.key === 'Home') q = PMIN; else if (e.key === 'End') q = PMAX;
+  if (q == null) return; e.preventDefault(); setPrice(snap(q));
+});
+
+F.stages.forEach((s, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.k = s.key; b.textContent = s.label;
+  b.setAttribute('aria-checked', String(s.key === st.stage)); b.tabIndex = s.key === st.stage ? 0 : -1;
+  b.addEventListener('click', () => choose(s.key));
+  b.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const nx = F.stages[(i + d + F.stages.length) % F.stages.length]; choose(nx.key); who.querySelector(`[data-k="${nx.key}"]`).focus(); });
+  who.appendChild(b);
+});
+function choose(key) {
+  st.stage = key; st.touched = false;
+  for (const b of who.children) { const on = b.dataset.k === key; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; }
+  drawWho(true); said.a = said.b = null; setPrice(F.suggest(key, st.state), true); words(shown);
+}
+for (const code of Object.keys(F.states).sort((a, b) => F.states[a].name.localeCompare(F.states[b].name))) { const o = document.createElement('option'); o.value = code; o.textContent = F.states[code].name; sel.appendChild(o); }
+sel.value = st.state;
+sel.addEventListener('change', () => {
+  st.state = sel.value; facts(); redraw();
+  if (!st.touched) st.price = F.suggest(st.stage, st.state);
+  sync();
+});
+
+say.addEventListener('pointerdown', () => { sp.press.t = 1; kick(); });
+for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) say.addEventListener(ev, () => { sp.press.t = 0; kick(); });
+say.addEventListener('click', async () => {
+  const text = F.reply(st.price, st.stage); let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch {
+    try { const ta = document.createElement('textarea'); ta.value = text; ta.readOnly = true; ta.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0;font-size:16px'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch { ok = false; }
+    if (!ok) { say.setAttribute('data-pick', ''); const r = document.createRange(); r.setStartBefore(sayA); r.setEndAfter(sayB); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  }
+  st.copied = true; tab.textContent = ok ? 'Copied' : 'Selected, now copy'; if (ok) tab.setAttribute('data-on', ''); else tab.removeAttribute('data-on');
+  drawTab(); if (!ok) els.get('tabTick').setAttribute('opacity', 0);
+  if (!calm) { sp.press.x = max(sp.press.x, 0.9); sp.press.t = 0; kick(); }
+});
+
+/* ---------- begin ---------- */
+
+function redraw() {
+  intro++; if (roll && intro > 1) roll = null;
+  wipe(); lay(); drawStill();
+  said.a = said.b = said.key = said.per = null; words(shown);
+  sp.bh.x = sp.bh.t; sp.bh.v = 0; sp.u.x = sp.u.t = toPos(st.price); sp.u.v = 0;
+  sp.m.x = sp.m.t = mood(shown); sp.hp.x = sp.hp.t = F.hours_paid(shown, st.state);
+  for (const k in drawn) delete drawn[k];
+  drawMe(); drawSay(); fillHours(); placeTag(); drawWho(false); drawTab();
+  say.setAttribute('aria-label', 'Copy this reply: ' + F.reply(st.price, st.stage));
+  drawn.m = sp.m.x; drawn.hp = sp.hp.x; drawn.bh = sp.bh.x; drawn.press = 0;
+}
+// The page inks itself in once, top to bottom, then the tag swings to rest. Any touch finishes it at once.
+let intro = 0;
+function entrance() {
+  const items = roll; roll = null;
+  if (calm || !items) return Promise.resolve();
+  const run = ++intro, t0 = performance.now(), SPAN = 620, DUR = 300, H = G.H, sr = stage.getBoundingClientRect();
+  for (const e of [ask, say, who, lblA, lblB, cap1, cap2, pay, fine2]) items.push({ e, y: e.getBoundingClientRect().top - sr.top + 10, html: true });
+  for (const it of items) {
+    it.at = clamp(it.y / H, 0, 1) * SPAN + (it.id ? hash(it.id) % 70 : 90);
+    if (it.pts) { it.full = it.e.getAttribute('d'); it.dense = resample(it.pts, 3); it.e.setAttribute('d', ''); }
+    else { it.e.style.transition = 'none'; it.e.style.opacity = 0; }
+  }
+  return new Promise((done) => {
+    const end = () => { for (const it of items) { if (it.pts) { if (it.full != null && it.e.isConnected && !it.done) it.e.setAttribute('d', it.full); } else if (!it.done) { it.e.style.transition = ''; it.e.style.opacity = ''; } } removeEventListener('pointerdown', skip, true); removeEventListener('keydown', skip, true); done(); };
+    const skip = () => { if (run === intro) { intro++; end(); } };
+    addEventListener('pointerdown', skip, true); addEventListener('keydown', skip, true);
+    const frame = (now) => {
+      if (run !== intro) { end(); return; }
+      const t = now - t0; let busy = false;
+      for (const it of items) {
+        if (it.done) continue;
+        const f = (t - it.at) / DUR;
+        if (f < 0) { busy = true; continue; }
+        if (!it.pts) { it.e.style.transition = 'opacity .26s'; it.e.style.opacity = ''; it.done = true; continue; }
+        if (f >= 1) { it.e.setAttribute('d', it.full); it.done = true; continue; }
+        busy = true;
+        const cut = max(2, round(it.dense.length * (1 - pow(1 - f, 2.2))));
+        it.e.setAttribute('d', inkD(it.id, it.dense.slice(0, cut), { ...it.o, closed: false, t1: 1 }));
+      }
+      if (busy) requestAnimationFrame(frame); else { intro++; end(); }
+    };
+    requestAnimationFrame(frame);
+  });
+}
+await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1800))]);
+facts(); roll = calm ? null : []; redraw();
+stage.setAttribute('data-on', '');
+await entrance();
+if (!calm) { sp.th.v = 3.2; kick(); }
+let again = 0;
+addEventListener('resize', () => { cancelAnimationFrame(again); again = requestAnimationFrame(() => { facts(); redraw(); fit = girth(); }); });
+const girth = () => [ask.offsetWidth, ask.offsetHeight, say.offsetHeight, who.offsetWidth, pay.offsetHeight, fine2.offsetHeight, lblA.offsetWidth].join();
+let fit = girth();
+document.fonts.addEventListener?.('loadingdone', () => { if (dragging || girth() === fit) return; cancelAnimationFrame(again); again = requestAnimationFrame(() => { redraw(); fit = girth(); }); });
+</script>
+</body>
+</html>

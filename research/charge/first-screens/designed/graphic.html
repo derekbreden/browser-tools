@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What to charge for family photos</title>
+<meta name="claude:search" content="A one-screen data graphic that answers what to charge for family photos. Every dot is a real price: 306 that photographers publish and 13 that people starting out posted. Drag the red line across them to set a price, see how many of the job's five hours it pays for, and get a reply to send. Paper ground, serif numerals, a dot plot you can hold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F4F2EC; --slip: #FFFEFB; --ink: #17191D; --mute: #5F646B; --rule: rgba(23, 25, 29, .17);
+  --pub: #33373E; --new: #1F6FD0; --new-t: #1A5CB0; --you: #DB3B25; --you-t: #BE301C;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --side: 22px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button, select { font: inherit; color: inherit; }
+.app { position: relative; height: 100dvh; min-height: 640px; max-width: 430px; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; padding: max(15px, env(safe-area-inset-top)) 0 max(11px, env(safe-area-inset-bottom)); isolation: isolate; }
+.app::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); opacity: .5; mix-blend-mode: multiply; pointer-events: none; }
+
+/* The head of the page: what it is, where, and who is asking. */
+header { padding: 0 var(--side); }
+.kicker { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; letter-spacing: .005em; color: var(--mute); border-top: 1px solid var(--ink); padding-top: 7px; white-space: nowrap; }
+.kicker > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.where { position: relative; flex: none; margin-left: 12px; display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-weight: 600; }
+.where svg { width: 7px; height: 5px; }
+.where select { position: absolute; inset: -12px -6px; opacity: 0; width: calc(100% + 12px); height: calc(100% + 24px); cursor: pointer; }
+.where:focus-within { outline: 1.5px solid var(--you); outline-offset: 4px; }
+h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 4.1dvh, 34px); line-height: 1.04; letter-spacing: -.015em; margin: clamp(7px, 1.4dvh, 12px) 0 0; font-variation-settings: "opsz" 72; }
+.who { display: flex; justify-content: space-between; gap: 6px; margin-top: clamp(2px, .7dvh, 7px); max-width: 350px; }
+.who button { position: relative; background: none; border: 0; padding: 11px 0 9px; font-size: clamp(11px, 3.35vw, 13px); font-weight: 500; color: var(--mute); cursor: pointer; white-space: nowrap; transition: color .2s; }
+.who button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; background: var(--you); transform: scaleX(0); transform-origin: 0 50%; transition: transform .32s cubic-bezier(.2, .9, .3, 1); }
+.who button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.who button[aria-pressed="true"]::after { transform: scaleX(1); }
+.who button:focus-visible, .act button:focus-visible, .slip button:focus-visible { outline: 1.5px solid var(--you); outline-offset: 3px; }
+
+/* The graphic. The chart is the control. */
+.fig { position: relative; flex: 1 1 auto; min-height: 0; margin: 0; }
+#chart { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: ew-resize; outline: none; user-select: none; -webkit-user-select: none; }
+#chart:focus-visible .knob-ring { stroke-width: 2.6; }
+#chart text { font-family: var(--sans); font-size: 9.5px; fill: var(--mute); font-variant-numeric: tabular-nums lining-nums; }
+#chart .tick { font-size: 9px; }
+#chart .city { fill: var(--ink); font-weight: 600; }
+#chart .strong { fill: var(--ink); font-weight: 600; }
+#chart .it { font-family: var(--serif); font-style: italic; font-size: 12px; fill: var(--ink); }
+#chart .line { font-family: var(--serif); font-size: 13.5px; fill: var(--ink); font-variant-numeric: lining-nums; }
+#chart .line .n { font-weight: 600; fill: var(--you-t); }
+#chart .new-t { fill: var(--new-t); font-weight: 600; }
+#chart .notes text { paint-order: stroke fill; stroke: var(--paper); stroke-width: 3.4px; stroke-linejoin: round; }
+#chart .notes text.plate { stroke-width: 9px; }
+.d { transform-box: fill-box; transform-origin: center; transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), fill .15s, stroke .15s; }
+.d.pub { fill: var(--pub); stroke: var(--pub); }
+.d.new { fill: var(--new); stroke: var(--new); }
+.d.fee { fill: var(--paper); }
+.d.near { transform: scale(1.2); }
+.d.eq.near { transform: none; }
+.d.eq { fill: var(--you); stroke: var(--you); }
+.d.fee.eq { fill: var(--paper); }
+.ring { fill: none; stroke: var(--ink); stroke-width: .9; }
+.hair { fill: none; stroke: var(--you); stroke-width: 1.5; stroke-linecap: round; }
+#chart .num, #chart .dol { font-family: var(--serif); font-weight: 500; fill: var(--ink); letter-spacing: -.035em; font-variant-numeric: lining-nums proportional-nums; }
+#chart .dol { font-weight: 400; letter-spacing: 0; }
+#chart .mark { transition: opacity .16s; }
+#chart .tag { font-family: var(--serif); font-style: italic; font-size: 13.5px; fill: var(--you-t); transition: opacity .22s; }
+.name { position: absolute; left: 0; top: 0; z-index: 3; background: var(--slip); border: .8px solid var(--ink); font-size: 11px; line-height: 15px; padding: 5px 8px 6px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity .16s, transform .24s cubic-bezier(.2, .9, .3, 1.3); box-shadow: 0 10px 18px -12px rgba(23, 25, 29, .6); font-variant-numeric: tabular-nums lining-nums; }
+.name::after { content: ""; position: absolute; left: var(--stem, 50%); top: 100%; width: .8px; height: 8px; background: var(--ink); }
+.name.under::after { top: auto; bottom: 100%; }
+.name.show { opacity: 1; transform: none; pointer-events: auto; }
+.name b { font-weight: 600; }
+.name a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(23, 25, 29, .4); text-underline-offset: 2px; }
+.name i { font-style: normal; color: var(--mute); }
+
+/* What the position means, in counts of people. */
+.cap { margin: clamp(6px, 1.2dvh, 12px) 0 0; padding: 0 var(--side); font-family: var(--serif); font-size: clamp(14.5px, 2dvh, 16px); line-height: 1.34; letter-spacing: -.003em; min-height: 4.02em; font-variation-settings: "opsz" 16; text-wrap: pretty; }
+.cap b { font-weight: 600; font-variant-numeric: lining-nums; }
+.cap b.me { color: var(--you-t); }
+.act { padding: 0 var(--side); margin-top: clamp(2px, .7dvh, 9px); }
+.act button { background: none; border: 0; padding: 8px 0 9px; cursor: pointer; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 21px; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 9px; }
+.act button span { background: linear-gradient(var(--you), var(--you)) 0 100% / 100% 2px no-repeat; padding-bottom: 3px; }
+.act svg { width: 26px; height: 12px; transition: transform .3s cubic-bezier(.2, .9, .3, 1.4); }
+.act button:active svg { transform: translateX(5px); }
+.src { padding: 0 var(--side); margin: clamp(3px, .8dvh, 9px) 0 0; font-size: 9px; line-height: 12.5px; color: var(--mute); letter-spacing: .012em; text-wrap: pretty; }
+.src svg { width: 6px; height: 6px; vertical-align: -.5px; }
+
+/* The reply, on a slip of paper that rises over the lower half. */
+.slip { position: absolute; z-index: 5; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); background: var(--slip); border: 1px solid rgba(23, 25, 29, .16); border-radius: 3px; padding: 15px 18px 12px; box-shadow: 0 26px 50px -18px rgba(23, 25, 29, .45), 0 3px 9px rgba(23, 25, 29, .07); transform: translateY(calc(100% + 40px)); transition: transform .5s cubic-bezier(.2, .95, .25, 1.06), visibility 0s .5s; visibility: hidden; }
+.slip.up { transform: none; visibility: visible; transition: transform .5s cubic-bezier(.2, .95, .25, 1.06), visibility 0s; }
+.slip-h { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 600; }
+.slip-h button { background: none; border: 0; padding: 8px; margin: -8px -8px -8px 0; cursor: pointer; line-height: 0; }
+.slip-h svg { width: 12px; height: 12px; }
+.slip-t { font-family: var(--serif); font-size: clamp(16px, 2.2dvh, 18px); line-height: 1.45; margin: 10px 0 12px; font-variation-settings: "opsz" 18; }
+.slip-t b { font-weight: 600; background: linear-gradient(var(--you), var(--you)) 0 100% / 100% 2px no-repeat; padding-bottom: 1px; font-variant-numeric: lining-nums tabular-nums; }
+.slip-f { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--rule); padding-top: 4px; }
+.slip-f button { background: none; border: 0; padding: 9px 0; cursor: pointer; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 20px; display: inline-flex; align-items: center; gap: 8px; }
+.slip-f button span { background: linear-gradient(var(--you), var(--you)) 0 100% / 100% 2px no-repeat; padding-bottom: 3px; }
+.slip-f button svg { width: 15px; height: 12px; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .35s cubic-bezier(.2, .9, .3, 1.6); }
+.slip-f button.done svg { opacity: 1; transform: none; }
+.slip-f small { font-size: 10.5px; color: var(--mute); text-align: right; line-height: 13px; max-width: 46%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { .d, .slip, .slip.up, .who button::after, .name, .act svg, #chart .tag { transition: none; } }
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <header>
+    <div class="kicker">
+      <span>One hour, 25 edited photos</span>
+      <label class="where"><span id="whereName">Nebraska</span><svg viewBox="0 0 7 5" aria-hidden="true"><path d="M.6.8 3.5 4 6.4.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="where" aria-label="Your state"></select></label>
+    </div>
+    <h1>What to charge<br>for family photos</h1>
+    <div class="who" id="who" role="group" aria-label="Where you are in this"></div>
+  </header>
+
+  <figure class="fig" id="fig">
+    <svg id="chart" role="slider" tabindex="0" aria-label="Your price" aria-valuemin="20" aria-valuemax="1700"></svg>
+    <div class="name" id="name" role="status"></div>
+  </figure>
+
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <div class="act"><button id="open" type="button"><span>See my reply</span><svg viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6h23M19.5 1.5 24.5 6l-5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <p class="src" id="src"></p>
+
+  <section class="slip" id="slip" role="dialog" aria-label="Your reply" aria-hidden="true">
+    <div class="slip-h"><span>Your reply</span><button id="close" type="button" aria-label="Back to the chart"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button></div>
+    <p class="slip-t" id="reply"></p>
+    <div class="slip-f"><button id="copy" type="button"><span id="copyWord">Copy it</span><svg viewBox="0 0 15 12" aria-hidden="true"><path d="M1.5 6.5 5.5 10.5 13.5 1.5" fill="none" stroke="#BE301C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><small>Move the line above and the price here follows.</small></div>
+    <span class="sr" id="said" aria-live="polite"></span>
+  </section>
+</main>
+
+<script src="facts.js"></script>
+<script>
+(() => {
+  const F = globalThis.ChargeFacts;
+  const $ = s => document.querySelector(s);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (name, attrs, parent) => { const n = document.createElementNS(NS, name); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  // City names and addresses were read from other people's pages, so they go in as text.
+  const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const svg = $('#chart'), fig = $('#fig'), nameTip = $('#name'), pen = document.createElement('canvas').getContext('2d');
+  // The scale runs from the lowest price anyone posted to the highest anyone publishes,
+  // and gives every doubling the same width, so the low prices get room.
+  const LO = F.starting_out.low, HI = F.published.high, SPAN = Math.log(HI / LO);
+  const S = { state: F.default_state, stage: 'new', price: LO, vel: 0, target: LO, lean: 0, leanV: 0, drag: false, shown: null, named: null, touched: false };
+  let G = null, raf = 0, last = 0;
+
+  // A little tooth in the paper.
+  (() => { const c = document.createElement('canvas'); c.width = c.height = 120; const x = c.getContext('2d'), im = x.createImageData(120, 120); for (let i = 0; i < im.data.length; i += 4) { const v = 90 + Math.random() * 120; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = Math.random() * 20; } x.putImageData(im, 0, 0); $('#app').style.setProperty('--grain', `url(${c.toDataURL()})`); })();
+
+  // Each dot finds the lowest free place over its own price.
+  function pile(items, pad) {
+    const placed = []; let top = 0;
+    for (const it of items) {
+      const near = placed.filter(p => Math.abs(p.x - it.x) < it.r + p.r + pad);
+      const tries = [it.r];
+      for (const p of near) { const d = it.r + p.r + pad, dx = p.x - it.x; tries.push(p.y + Math.sqrt(d * d - dx * dx)); }
+      tries.sort((a, b) => a - b);
+      it.y = tries.find(c => near.every(p => { const d = it.r + p.r + pad, dx = p.x - it.x, dy = p.y - c; return dx * dx + dy * dy >= d * d - 1e-6; }));
+      placed.push(it); top = Math.max(top, it.y + it.r);
+    }
+    return top;
+  }
+  const snap = v => { const s = v < 200 ? 5 : v < 500 ? 10 : 25; return clamp(Math.round(v / s) * s, LO, HI); };
+  const hm = h => { const m = Math.round(h * 60), a = Math.floor(m / 60), b = m % 60; return a && b ? `${a} h ${String(b).padStart(2, '0')}` : a ? `${a} h` : `${b} min`; };
+
+  function build() {
+    const W = fig.clientWidth, H = fig.clientHeight;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.textContent = '';
+    const x0 = 22, x1 = W - 22;
+    const X = p => x0 + Math.log(clamp(p, LO, HI) / LO) / SPAN * (x1 - x0);
+    const P = x => LO * Math.exp(clamp((x - x0) / (x1 - x0), 0, 1) * SPAN);
+    const st = F.states[S.state], cost = F.session.costs, hours = F.session.hours, full = cost + st.minimum * hours;
+
+    // Vertical budget: numeral, notes, dots, ruler, the people starting out, the five hours.
+    const numSize = Math.round(clamp(H * .16, 44, 88)), tight = H < 400;
+    pen.font = `500 ${numSize}px Newsreader, Georgia, serif`;
+    const asc = pen.measureText('0689').actualBoundingBoxAscent || numSize * .7, yNum = Math.round(22 + asc), numH = yNum + 11;
+    const starters = F.starting_out.prices.map(v => ({ v, x: X(v) }));
+    const noteH = tight ? 46 : 57, rulerH = 15, barH = 18, tailFor = r => rulerH + 3 + 3 * (2 * r + .6) + 21 + 9 + barH + 29;
+    const mine = new Set(F.pages_in(S.state));
+    let r = 4.3, dots, top;
+    for (; r >= 1.35; r -= .1) {
+      const rest = F.published.pages.filter(p => !mine.has(p)).map(p => ({ p, x: X(p.price), r }));
+      const home = [...mine].map(p => ({ p, x: X(p.price), r: r + 2.2, home: true }));
+      dots = [...rest, ...home]; top = pile(dots, .6);
+      if (top <= H - numH - noteH - tailFor(r)) break;
+    }
+    for (const d of starters) d.r = r;
+    const low = pile(starters, .6), tail = tailFor(r);
+    const yR0 = H - tail, yR1 = yR0 + rulerH, yBase = yR0 - 2.5, yTop = yBase - top, yNote = yTop - noteH;
+    const yBar = H - 29 - barH, yHead = yBar - 9, yLab = yBar + barH;
+
+    const defs = el('defs', {}, svg);
+    const hatch = (id, ink) => { const p = el('pattern', { id, width: 4, height: 4, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs); el('path', { d: 'M0 0V4', stroke: ink, 'stroke-width': .9 }, p); };
+    hatch('thin', 'rgba(23,25,29,.11)'); hatch('free', 'rgba(23,25,29,.3)');
+    const g = name => el('g', { class: name }, svg);
+    const under = g('under'), marks = g('marks'), thread = g('thread'), notes = g('notes'), gd = g('dots'), bar = g('bar'), you = g('you');
+    const say = (parent, x, y, text, cls, anchor) => { const t = el('text', { x, y, class: cls || '', 'text-anchor': anchor || 'start' }, parent); t.textContent = text; return t; };
+
+    // Under this price the five hours earn less than the minimum wage.
+    const xf = X(full), zoneTop = Math.min(numH + 6, yNote);
+    el('rect', { x: x0, y: zoneTop, width: xf - x0, height: yR0 - zoneTop, fill: 'url(#thin)' }, under);
+    el('path', { d: `M${xf} ${zoneTop}V${yR0}`, stroke: 'rgba(23,25,29,.5)', 'stroke-width': .7, 'stroke-dasharray': '2 2' }, under);
+    const roomy = xf - x0 > 84, zx = xf - (roomy ? 6 : 4);
+    say(notes, zx, zoneTop + 11, `Under ${money(F.minimum_price(S.state))}`, 'strong plate', 'end');
+    (roomy ? ['the job pays less', 'than minimum wage'] : ['the job pays', 'less than', 'minimum wage']).forEach((t, i) => say(notes, zx, zoneTop + 22.5 + i * 11.5, t, roomy ? 'plate' : 'tick plate', 'end'));
+
+    // The middle half of what photographers publish.
+    const [q1, , q3] = F.published.quarters, xq = (X(q1) + X(q3)) / 2, yQ = yTop - 33;
+    el('path', { d: `M${X(q1)} ${yQ + 4}V${yQ}H${X(q3)}V${yQ + 4}`, fill: 'none', stroke: 'rgba(23,25,29,.6)', 'stroke-width': .8 }, notes);
+    const head = tight ? null : say(notes, xq, yQ - 17, `${F.published.n} photographers publish a price`, 'strong', 'middle');
+    const noteX = head ? Math.min(xq, x1 - head.getComputedTextLength() / 2) : xq;
+    if (head) head.setAttribute('x', noteX);
+    say(notes, noteX, yQ - 5.5, `half ask ${money(q1)} to ${money(q3)}`, '', 'middle');
+
+    // The ruler. Its marks crowd toward each round number because every doubling takes the same width.
+    el('path', { d: `M${x0} ${yR0}H${x1}M${x0} ${yR1}H${x1}`, stroke: 'rgba(23,25,29,.75)', 'stroke-width': .8 }, marks);
+    let ticks = '';
+    const labelled = [20, 50, 100, 200, 500];
+    for (const v of [20, 30, 40, 50, 60, 70, 80, 90, 100, 150, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1500, 1700]) { const t = labelled.includes(v) || v >= 1000 ? 3.6 : 2.2; ticks += `M${X(v)} ${yR0}v${t}M${X(v)} ${yR1}v${-t}`; }
+    el('path', { d: ticks, stroke: 'rgba(23,25,29,.75)', 'stroke-width': .8, fill: 'none' }, marks);
+    // Each label steps aside while the handle is over it.
+    const rulerLabels = [];
+    const mark = (x, text, anchor) => { const node = say(marks, x, yR0 + rulerH / 2 + 3.2, text, 'tick mark', anchor), w = node.getComputedTextLength(); rulerLabels.push({ node, mid: anchor === 'start' ? x + w / 2 : anchor === 'end' ? x - w / 2 : x, half: w / 2 }); };
+    for (const v of labelled) mark(X(v) + (v === LO ? 3 : 0), v === LO ? '$20' : v.toLocaleString('en-US'), v === LO ? 'start' : 'middle');
+    mark(x1 - 3, money(HI), 'end');
+
+    // 306 published prices over the ruler, the reader's own state last so it sits on top.
+    const list = [];
+    const wake = (node, x, y, dir) => { if (!calm.matches && !S.touched) node.animate([{ transform: `translateY(${dir * (14 + y * .3)}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: (x - x0) / (x1 - x0) * 420 + y * 2.2, easing: 'cubic-bezier(.3,1.45,.5,1)', fill: 'backwards' }); };
+    for (const d of dots) {
+      const cy = yBase - d.y, fee = !d.p.photos_included;
+      const c = el('circle', { cx: d.x, cy, r: fee ? r - .45 : r, class: 'd pub' + (fee ? ' fee' : ''), 'stroke-width': fee ? .9 : 0 }, gd);
+      wake(c, d.x, d.y, -1);
+      if (d.home) wake(el('circle', { cx: d.x, cy, r: r + 1.9, class: 'ring' }, gd), d.x, d.y, -1);
+      list.push({ v: d.p.price, x: d.x, y: cy, node: c, page: d.p });
+    }
+    for (const d of starters) {
+      const cy = yR1 + 3 + d.y, c = el('circle', { cx: d.x, cy, r, class: 'd new' }, gd);
+      wake(c, d.x, d.y, 1);
+      list.push({ v: d.v, x: d.x, y: cy, node: c });
+    }
+    const lastNew = Math.max(...starters.map(d => d.x)) + r + 7, newT = say(notes, lastNew, yR1 + 3 + r + 3.3, `${F.starting_out.n} people starting out`, 'new-t');
+    if (lastNew + newT.getComputedTextLength() > x1 + 1) newT.textContent = `${F.starting_out.n} starting out`;
+
+    // The reader's state, named by city, each name on a thread to its dot.
+    const groups = [];
+    for (const d of dots.filter(d => d.home).sort((a, b) => a.x - b.x)) {
+      const city = d.p.city.split(/ \(|,| and /)[0], gr = groups[groups.length - 1];
+      if (gr && d.x - gr.x1 < 13) { gr.x1 = d.x; if (!gr.cities.includes(city)) gr.cities.push(city); gr.xs.push(d.x); gr.tops.push(yBase - d.y); }
+      else groups.push({ x0: d.x, x1: d.x, cities: [city], xs: [d.x], tops: [yBase - d.y] });
+    }
+    const lanes = [yTop - 6, yTop - 17], taken = [[], []], strung = [];
+    const clear = (t, a, b, gap) => t.every(([c, d]) => a > d + gap || b < c - gap);
+    for (const gr of groups) {
+      const text = gr.cities.join(', '), w = text.length * 5.45 + 2, mid = (gr.x0 + gr.x1) / 2;
+      let lx = clamp(mid - w / 2, x0 - 1, x1 + 1 - w), lane = -1;
+      // On the lower line a name may step aside a little for a thread dropping past it from the upper line.
+      for (const nudge of [0, 3, -3, 6, -6, 9, -9]) if (clear(taken[0], lx + nudge, lx + nudge + w, 6) && clear(strung, lx + nudge, lx + nudge + w, 3) && lx + nudge + w <= x1 + 1 && lx + nudge >= x0 - 1) { lx += nudge; lane = 0; break; }
+      const pin = clamp(mid, lx + 5, lx + w - 5), threads = [pin, ...gr.xs];
+      if (lane < 0 && clear(taken[1], lx, lx + w, 6) && threads.every(x => clear(taken[0], x, x, 3))) lane = 1;
+      if (lane < 0) continue;
+      taken[lane].push([lx, lx + w]);
+      if (lane) for (const x of threads) strung.push([x, x]);
+      const drop = lanes[lane] + 4;
+      let d = `M${pin} ${drop}V${drop + 3}`;
+      gr.xs.forEach((x, i) => { if (gr.tops[i] - r - 3 > drop + 3.5) d += `M${x} ${gr.tops[i] - r - 3}V${drop + 3}`; });
+      if (gr.xs.length > 1 || Math.abs(pin - mid) > .5) d += `M${Math.min(pin, gr.x0)} ${drop + 3}H${Math.max(pin, gr.x1)}`;
+      el('path', { d, fill: 'none', stroke: 'rgba(23,25,29,.5)', 'stroke-width': .7 }, notes);
+      say(notes, lx + w / 2, lanes[lane], text, 'city', 'middle');
+    }
+
+    // The five hours, to scale.
+    const barW = x1 - x0;
+    el('rect', { x: x0, y: yBar, width: barW, height: barH, fill: '#FBFAF6' }, bar);
+    el('rect', { x: x0, y: yBar, width: barW, height: barH, fill: 'url(#free)' }, bar);
+    const paid = el('rect', { x: x0, y: yBar, width: 0, height: barH, fill: '#F6C9BD' }, bar);
+    let t = 0, cuts = '', seen = '';
+    for (const part of F.work) {
+      const a = x0 + t / (hours * 60) * barW, b = x0 + (t + part.minutes) / (hours * 60) * barW, mid = (a + b) / 2; t += part.minutes;
+      if (t < hours * 60) cuts += `M${b} ${yBar}v${barH}`;
+      const short = { plan: 'plan', drive: 'drive', shoot: 'shoot', sort: 'sort', edit: 'edit', deliver: 'send' }[part.key];
+      if (part.seen) { seen = `M${a} ${yLab + .7}H${b}`; say(bar, mid, yLab + 13, b - a > 76 ? 'what they see' : 'they see', 'it', 'middle'); }
+      else say(bar, mid, yLab + 12, short, '', 'middle');
+      say(bar, mid, yLab + 24.5, part.minutes < 60 ? part.minutes + (part.key === 'plan' ? ' min' : '') : hm(part.minutes / 60), 'tick', 'middle');
+    }
+    el('path', { d: cuts, stroke: '#17191D', 'stroke-width': .7, opacity: .5 }, bar);
+    el('rect', { x: x0, y: yBar, width: barW, height: barH, fill: 'none', stroke: '#17191D', 'stroke-width': .9 }, bar);
+    el('path', { d: seen, stroke: '#17191D', 'stroke-width': 2.6 }, bar);
+    const paidEdge = el('path', { class: 'hair' }, bar);
+    const line = el('text', { x: x0, y: yHead, class: 'line' }, bar);
+
+    // You.
+    const hair = el('path', { class: 'hair' }, thread);
+    const flagG = el('g', { 'aria-hidden': 'true' }, you);
+    const tagT = el('text', { class: 'tag', 'text-anchor': 'middle', y: 14 }, flagG);
+    const dolT = el('text', { class: 'dol', 'text-anchor': 'end', y: yNum - asc + numSize * .4 * .74, style: `font-size:${numSize * .4}px` }, flagG); dolT.textContent = '$';
+    const numT = el('text', { class: 'num', 'text-anchor': 'middle', y: yNum, style: `font-size:${numSize}px` }, flagG);
+    const knob = el('g', {}, you);
+    el('circle', { r: 8.8, fill: 'rgba(23,25,29,.15)', cy: 1.3 }, knob);
+    el('circle', { r: 8.2, fill: '#fff', stroke: '#DB3B25', 'stroke-width': 1.6, class: 'knob-ring' }, knob);
+    el('path', { d: 'M-2.1 -2.9v5.8M2.1 -2.9v5.8', stroke: '#DB3B25', 'stroke-width': 1.3, 'stroke-linecap': 'round' }, knob);
+    const hint = el('path', { d: 'M-14.5 -3.2l-3 3.2 3 3.2M14.5 -3.2l3 3.2 -3 3.2', fill: 'none', stroke: '#DB3B25', 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: S.touched ? 0 : 1 }, knob);
+    if (!S.touched && !calm.matches) hint.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: .2 }, { opacity: 1 }, { opacity: .2 }, { opacity: 1 }], { duration: 3400, delay: 1100, fill: 'backwards' });
+
+    G = { W, H, X, P, x0, x1, list, r, numH, numSize, yNum, flagG, tagT, dolT, numT, nw: 0, tw: 0, yR0, yR1, yBar, barH, barW, rulerH, rulerLabels, low, full, cost, hair, knob, hint, paid, paidEdge, line, near: new Set() };
+    S.shown = null;
+    paint();
+  }
+
+  const shownPrice = () => !S.drag && Math.abs(S.price - S.target) < .6 ? S.target : snap(S.price);
+
+  function paint() {
+    if (!G) return;
+    const p = clamp(S.price, LO, HI), x = G.X(p), V = shownPrice(), st = F.states[S.state];
+    if (V !== S.shown) { S.shown = V; words(V); }
+    // The numeral rides the line and leans as it moves. Its dollar sign hangs outside the figure.
+    const half = Math.max(G.nw, G.tw) / 2, hang = Math.max(0, G.nw / 2 + G.numSize * .3 - half), cx = clamp(x, 10 + half + hang, G.W - 10 - half);
+    G.numT.setAttribute('x', cx); G.tagT.setAttribute('x', cx); G.dolT.setAttribute('x', cx - G.nw / 2 - G.numSize * .03);
+    const gliding = !S.drag && Math.abs(Math.log(S.price / S.target)) > .06;
+    if (gliding !== G.gliding) { G.gliding = gliding; G.tagT.style.opacity = gliding ? 0 : 1; }
+    G.flagG.setAttribute('transform', `rotate(${S.lean.toFixed(2)} ${x.toFixed(1)} ${G.yNum + 7})`);
+    G.hair.setAttribute('d', `M${x} ${G.yNum + 7}V${G.yR1 + 3 + G.low + 2}`);
+    G.knob.setAttribute('transform', `translate(${x} ${G.yR0 + G.rulerH / 2})`);
+    for (const t of G.rulerLabels) t.node.style.opacity = Math.abs(t.mid - x) < t.half + 12 ? 0 : 1;
+    const paidHours = clamp((p - G.cost) / st.minimum, 0, F.session.hours), xe = G.x0 + paidHours / F.session.hours * G.barW;
+    G.paid.setAttribute('width', Math.max(0, xe - G.x0));
+    G.paidEdge.setAttribute('d', paidHours >= F.session.hours || paidHours <= 0 ? '' : `M${xe} ${G.yBar - 3}V${G.yBar + G.barH + 3}`);
+    // The dots the line touches swell.
+    for (const d of G.near) if (Math.abs(d.x - x) >= 4.2) { d.node.classList.remove('near'); G.near.delete(d); }
+    for (const d of G.list) if (Math.abs(d.x - x) < 4.2 && !G.near.has(d)) { d.node.classList.add('near'); G.near.add(d); }
+  }
+
+  function words(V) {
+    G.numT.textContent = Math.round(V).toLocaleString('en-US');
+    for (const d of G.list) d.node.classList.toggle('eq', d.v === V);
+    const st = F.states[S.state], sug = F.suggest(S.stage, S.state), b3 = F.starting_out.quarters[2], [q1, , q3] = F.published.quarters;
+    const tag = G.tagT;
+    tag.textContent = V < G.full ? 'under minimum wage'
+      : V === sug ? { new: 'a fair first price', few: 'fair after a few shoots', pro: `the middle in ${st.name}` }[S.stage]
+      : V <= b3 ? 'where people starting out are'
+      : V < q1 ? 'between beginners and working pros'
+      : V <= q3 ? 'what working photographers ask'
+      : 'the top quarter of published prices';
+    G.nw = G.numT.getComputedTextLength(); G.tw = tag.getComputedTextLength();
+    // Counts of real people on either side of the line.
+    const s = F.starting_out.prices, n = s.length, less = s.filter(v => v < V).length, same = s.filter(v => v === V).length;
+    const a = less === n ? `more than all <b>${n}</b> people starting out asked`
+      : less + same === 0 ? `less than all <b>${n}</b> people starting out asked`
+      : less === 0 ? `the lowest any of the <b>${n}</b> people starting out asked`
+      : `more than <b>${less} of the ${n}</b> people starting out asked`;
+    const local = F.pages_in(S.state), m = local.length, lo = local.filter(p => p.price < V).length, eq = local.filter(p => p.price === V).length;
+    const who = `${st.name} photographers who publish a price`;
+    const b = lo === m ? `more than all <b>${m}</b> ${who}`
+      : lo + eq === 0 ? `less than all <b>${m}</b> ${who}`
+      : lo === 0 ? `the lowest of the <b>${m}</b> ${who}`
+      : `more than <b>${lo} of the ${m}</b> ${who}`;
+    $('#cap').innerHTML = `<b class="me">${money(V)}</b> is ${a}, and ${b}.`;
+    const hp = F.hours_paid(V, S.state), rate = `${money(F.pays_per_hour(V))} an hour`;
+    const fit = ways => { for (const way of ways) { G.line.textContent = ''; for (const [text, cls] of way) el('tspan', cls ? { class: cls } : {}, G.line).textContent = text; if (G.line.getComputedTextLength() <= G.barW) return; } };
+    if (V < G.full) fit([
+      [['Minimum wage for '], [hm(hp), 'n'], [`. The other ${hm(F.session.hours - hp)} is unpaid.`]],
+      [['Minimum wage for '], [hm(hp), 'n'], [' of the five hours.']]]);
+    else fit([
+      [['It comes to '], [rate, 'n'], [' for the five hours it takes.']],
+      [['It comes to '], [rate, 'n'], [' for five hours.']]]);
+    svg.setAttribute('aria-valuenow', V); svg.setAttribute('aria-valuetext', `${money(V)}, ${tag.textContent}`);
+    $('#reply').innerHTML = F.reply(V, S.stage).replace('$' + V, `<b>${money(V)}</b>`);
+    $('#copy').classList.remove('done'); $('#copyWord').textContent = 'Copy it';
+  }
+
+  // The line has weight: a spring carries it, and the numeral leans against the motion.
+  function tick(now) {
+    const dt = Math.min(.032, (now - last) / 1000 || .016); last = now;
+    // The spring works along the ruler, so it feels the same at $40 and at $900.
+    const u = Math.log(S.price / LO), ut = Math.log(S.target / LO), k = S.drag ? 760 : 150, c = S.drag ? 46 : 19;
+    S.vel += (-k * (u - ut) - c * S.vel) * dt;
+    S.price = clamp(LO * Math.exp(u + S.vel * dt), LO * .9, HI * 1.05);
+    const want = clamp(-S.vel / SPAN * (G.x1 - G.x0) * .011, -5, 5);
+    S.leanV += (-190 * (S.lean - want) - 17 * S.leanV) * dt; S.lean += S.leanV * dt;
+    paint();
+    if (S.drag || Math.abs(u - ut) > .0015 || Math.abs(S.vel) > .01 || Math.abs(S.lean) > .04 || Math.abs(S.leanV) > .4) raf = requestAnimationFrame(tick);
+    else { S.price = S.target; S.vel = S.lean = S.leanV = 0; raf = 0; paint(); }
+  }
+  function go(to) { S.target = clamp(to, LO, HI); if (calm.matches) { S.price = S.target; S.vel = 0; paint(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+
+  // Hands on the chart.
+  const local = e => { const b = svg.getBoundingClientRect(); return { x: (e.clientX - b.left) * G.W / b.width, y: (e.clientY - b.top) * G.H / b.height }; };
+  const fromBar = x => { const st = F.states[S.state], f = clamp((x - G.x0) / G.barW, 0, 1); return f >= .99 ? F.floor(S.state) : Math.max(LO, Math.round(G.cost + f * F.session.hours * st.minimum)); };
+  let press = null;
+  function unname() { if (S.named) { S.named = null; nameTip.classList.remove('show'); } }
+  function touched() { if (!S.touched) { S.touched = true; G.hint.getAnimations().forEach(a => a.cancel()); G.hint.setAttribute('opacity', 0); } }
+  svg.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    const at = local(e); press = { x: e.clientX, moved: false, bar: at.y > G.yBar - 5 };
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!press) return;
+    if (!press.moved && Math.abs(e.clientX - press.x) > 4) { press.moved = true; S.drag = true; unname(); touched(); }
+    if (press.moved) { const at = local(e); go(press.bar ? fromBar(at.x) : snap(G.P(at.x))); }
+  });
+  const lift = e => {
+    if (!press) return;
+    const was = press; press = null; S.drag = false;
+    if (!was.moved && e.type === 'pointerup') {
+      const at = local(e); touched();
+      if (was.bar) { unname(); go(fromBar(at.x)); return; }
+      let best = null, far = 12;
+      for (const d of G.list) { const q = Math.hypot(d.x - at.x, d.y - at.y); if (q < far) { far = q; best = d; } }
+      if (best) { go(best.v); name(best); } else { unname(); go(snap(G.P(at.x))); }
+    } else go(S.target);
+  };
+  svg.addEventListener('pointerup', lift); svg.addEventListener('pointercancel', lift);
+  svg.addEventListener('keydown', e => {
+    const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key], t = S.target, from = dir < 0 ? t - 1 : t, one = from < 200 ? 5 : from < 500 ? 10 : 25;
+    if (dir) { e.preventDefault(); unname(); touched(); go(snap(t + dir * one * (e.shiftKey ? 5 : 1))); }
+    else if (e.key === 'Home') { e.preventDefault(); go(LO); } else if (e.key === 'End') { e.preventDefault(); go(HI); }
+  });
+
+  // Tapping a dot says whose it is.
+  function name(d) {
+    S.named = d;
+    nameTip.innerHTML = d.page
+      ? `<b>${esc(d.page.city)}, ${esc(d.page.state)}</b> &nbsp;${d.page.starting_at ? 'from ' : ''}${money(d.v)}${d.page.photos_included ? '' : ' <i>sitting fee only</i>'}<br><a href="${esc(d.page.url)}" target="_blank" rel="noopener">${esc(d.page.site.length > 34 ? d.page.site.slice(0, 32) + '…' : d.page.site)}</a>`
+      : `<b>Someone starting out</b> &nbsp;asked ${money(d.v)}<br><i>from their own post, 2026</i>`;
+    const w = nameTip.offsetWidth, h = nameTip.offsetHeight;
+    const left = clamp(d.x - w / 2, 8, G.W - 8 - w);
+    nameTip.style.left = left + 'px';
+    nameTip.style.top = (d.page ? d.y - h - 8 - G.r - 3 : d.y + 8 + G.r + 3) + 'px';
+    nameTip.style.setProperty('--stem', (d.x - left - .9) + 'px');
+    nameTip.classList.toggle('under', !d.page);
+    nameTip.classList.add('show');
+  }
+
+  // Who and where.
+  const who = $('#who');
+  for (const s of F.stages) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.dataset.key = s.key; b.setAttribute('aria-pressed', s.key === S.stage); who.appendChild(b); }
+  who.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.stage = b.dataset.key; for (const o of who.children) o.setAttribute('aria-pressed', o === b); unname(); S.shown = null; go(F.suggest(S.stage, S.state)); paint(); });
+  const where = $('#where');
+  for (const code of Object.keys(F.states).sort((a, b) => F.states[a].name.localeCompare(F.states[b].name))) { const o = document.createElement('option'); o.value = code; o.textContent = F.states[code].name; where.appendChild(o); }
+  where.value = S.state;
+  where.addEventListener('change', () => { S.state = where.value; $('#whereName').textContent = F.states[S.state].name; unname(); S.touched = true; build(); go(F.suggest(S.stage, S.state)); });
+
+  // The reply.
+  const slip = $('#slip');
+  const show = up => { slip.classList.toggle('up', up); slip.setAttribute('aria-hidden', !up); unname(); (up ? $('#copy') : $('#open')).focus({ preventScroll: true }); };
+  $('#open').addEventListener('click', () => show(true));
+  $('#close').addEventListener('click', () => show(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && slip.classList.contains('up')) show(false); });
+  $('#copy').addEventListener('click', async () => {
+    const text = F.reply(S.shown, S.stage); let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {
+      try { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch (_) {}
+    }
+    $('#copy').classList.toggle('done', ok);
+    $('#copyWord').textContent = ok ? 'Copied' : 'Select it above to copy';
+    $('#said').textContent = ok ? 'Copied.' : 'Copying is blocked here. Select the reply to copy it.';
+  });
+
+  $('#src').innerHTML = `${F.published.n} photographers’ own price pages and ${F.starting_out.n} posts by people starting out, read 17 Dec 2026. <svg viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="2.3" fill="none" stroke="#33373E" stroke-width=".9"/></svg> is a sitting fee, photos extra. The hours are our estimate. Each doubling in price gets the same width.`;
+
+  // Open on the answer.
+  const start = () => { build(); const to = F.suggest(S.stage, S.state); if (calm.matches) { S.price = S.target = to; paint(); } else setTimeout(() => go(to), 280); };
+  let sized = 0; addEventListener('resize', () => { clearTimeout(sized); sized = setTimeout(() => { const keep = S.touched; S.touched = true; build(); S.touched = keep; if (!keep) G.hint.setAttribute('opacity', 1); }, 90); });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start, start);
+})();
+</script>
+</body>
+</html>

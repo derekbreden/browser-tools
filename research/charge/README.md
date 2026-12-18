@@ -29,7 +29,8 @@ Then visit <http://127.0.0.1:8794/>. The same two files are also a private Claud
 - `evidence/census.json`: what Google suggests for 20 ways of asking what to charge, two letters deep for the main one: 7,239 searches, 618 kinds of work.
 - `briefs/`: the instructions each reader followed, so the same study can be run for one kind of work in a few minutes.
 - `collect_suggestions.py`, `collect_posts.py`: the two collectors. `build.py` joins the evidence into `data.js`.
-- [first-screens/](first-screens/README.md): who arrives for photo pricing, what the tool's first screen holds today, and three other first screens drawn beside it.
+- [first-screens/](first-screens/README.md): who arrives for photo pricing, what the tool's first screen holds today, and three other first screens drawn beside it as forms and text.
+- [first-screens/designed/](first-screens/designed/README.md): the same first screen drawn three ways as working pictures: a viewfinder, an inked panel and a data graphic.
 
 ## Reading it
 

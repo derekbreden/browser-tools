@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What to charge for family photos</title>
+<meta name="claude:search" content="A phone screen drawn as a camera for working out what to charge for family photos. A picture of a family in a park gets darker or brighter as a price ring is turned, a histogram shows real prices, and a shutter button hands over a reply to send. A design study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #EDE9E0; --dim: #9B968B; --faint: #66625A;
+  --orange: #FF6A1F; --yellow: #F0C24B;
+  --paper: #F4EFE4; --paper-ink: #1C1A17;
+  --text: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --cond: "Barlow Condensed", "Barlow", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0B0A09; }
+body { color: var(--ink); font-family: var(--text); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow-x: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible, .ring:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+/* The body of the camera: one screen, seven rows, the finder takes what is left. */
+.cam {
+  position: relative; isolation: isolate; overflow: hidden;
+  height: 100vh; height: 100dvh; min-height: 640px; max-width: 430px; margin: 0 auto;
+  padding: max(15px, env(safe-area-inset-top)) 16px max(15px, env(safe-area-inset-bottom));
+  display: grid; grid-template-rows: auto minmax(150px, 1fr) auto auto auto auto; row-gap: 14px;
+  background: radial-gradient(130% 70% at 50% -10%, #25231F 0%, #151413 55%, #100F0E 100%);
+}
+.cam::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+h1 { margin: 0 0 -3px 1px; font-family: var(--cond); font-weight: 500; font-size: clamp(22px, 6.8vw, 26px); line-height: 1.05; letter-spacing: .004em; }
+
+/* The finder. */
+.bezel { position: relative; min-height: 0; border-radius: 18px; padding: 3px; background: linear-gradient(#383632, #0D0C0B); box-shadow: 0 1px 0 rgba(255,255,255,.05), 0 16px 30px rgba(0,0,0,.45); }
+.finder { position: relative; height: 100%; border-radius: 15px; overflow: hidden; background: #000; }
+.scene { position: absolute; inset: 0; filter: brightness(var(--b, 1)) saturate(var(--s, 1)) contrast(var(--c, 1)); will-change: filter; }
+.scene svg, .over { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cold { position: absolute; inset: 0; background: #06102A; opacity: var(--cold, 0); mix-blend-mode: multiply; }
+.hot { position: absolute; inset: 0; background: #FFF8EA; opacity: var(--hot, 0); }
+.grain { position: absolute; inset: 0; opacity: var(--grain, .08); mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.topshade { position: absolute; left: 0; right: 0; top: 0; height: 70px; pointer-events: none; background: linear-gradient(rgba(0,0,0,.44), rgba(0,0,0,0)); }
+.over { pointer-events: none; }
+#zebrasvg { opacity: var(--zebra, 0); will-change: opacity; }
+.glass { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 70px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.07); }
+.hud { position: absolute; inset: 0; pointer-events: none; font-family: var(--cond); font-weight: 500; font-size: 12px; letter-spacing: .13em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.65); }
+.tag { position: absolute; left: 17px; top: 15px; display: flex; align-items: center; gap: 8px; }
+.tag i { display: block; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #fff; background: #fff; box-shadow: 0 0 7px rgba(255,255,255,.8); transition: background .2s, box-shadow .2s; }
+.tag.warn i { background: transparent; box-shadow: none; }
+.spec { position: absolute; right: 17px; top: 15px; opacity: .8; }
+@media (max-width: 345px) { .spec { right: auto; left: 33px; top: 33px; font-size: 11px; opacity: .7; } }
+
+/* The market, as the camera's histogram. */
+.strip { position: absolute; left: 0; right: 0; bottom: 0; height: 82px; touch-action: none; cursor: ew-resize; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.6) 28%, rgba(0,0,0,.82)); }
+.strip svg.h { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.strip text { font-family: var(--cond); font-weight: 500; letter-spacing: .08em; }
+.legend { position: absolute; left: 16px; right: 15px; top: 5px; height: 16px; display: flex; align-items: center; gap: 10px; font-family: var(--cond); font-weight: 500; font-size: 10.5px; letter-spacing: .085em; text-transform: uppercase; white-space: nowrap; color: rgba(255,255,255,.88); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.lg { display: flex; align-items: center; gap: 5px; }
+.lg i { display: block; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+.lg i.bar { width: 8px; height: 6px; border-radius: 0; background: rgba(255,255,255,.42); }
+.lg.st { position: relative; margin-left: auto; color: var(--yellow); cursor: pointer; }
+.lg.st i { background: var(--yellow); }
+.lg.st svg { width: 7px; height: 5px; margin-left: 1px; }
+.lg.st select { position: absolute; left: -10px; right: -10px; top: -20px; bottom: -8px; width: calc(100% + 20px); height: calc(100% + 28px); opacity: 0; font-size: 16px; cursor: pointer; }
+.pline { position: absolute; top: 28px; bottom: 19px; left: 0; width: 2px; margin-left: -1px; background: var(--orange); box-shadow: 0 0 8px rgba(255,106,31,.9); will-change: transform; pointer-events: none; }
+.pline::before { content: ""; position: absolute; left: -4px; top: -6px; border: 5px solid transparent; border-top: 6px solid var(--orange); }
+
+/* The reading. */
+.readout { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: end; margin-top: 4px; }
+.price { display: flex; align-items: flex-start; font-family: var(--cond); font-weight: 600; font-size: clamp(88px, 29.6vw, 114px); line-height: .78; letter-spacing: -.012em; font-variant-numeric: tabular-nums; min-width: 1.58em; }
+.price .cur { font-size: .4em; font-weight: 500; color: var(--dim); line-height: 1; margin: .1em .08em 0 0; }
+.pays { min-width: 0; }
+.perhour { display: flex; align-items: baseline; gap: 7px; font-family: var(--cond); }
+.perhour b { font-weight: 600; font-size: 25px; line-height: .92; font-variant-numeric: tabular-nums; }
+.perhour span { font-weight: 500; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+.frames { display: flex; gap: 3px; margin: 6px 0 5px; }
+.f { position: relative; display: block; width: 27px; height: 17px; border-radius: 2px; overflow: hidden; background: #0A0908; box-shadow: inset 0 0 0 1px rgba(255,255,255,.17); }
+.f u { position: absolute; inset: 0; background: #E6E1D6; transform-origin: left center; transform: scaleX(var(--v, 0)); }
+.f:first-child u { background: linear-gradient(160deg, #FFE2A6, #F2A04F); }
+.fcap { font-size: 12.5px; line-height: 1.24; color: var(--dim); min-height: 2.48em; }
+.says { margin: 0; font-size: 14.5px; line-height: 1.4; color: #D9D5CC; min-height: 4.2em; text-wrap: pretty; }
+
+/* The price ring. */
+.ringwrap { position: relative; padding-top: 12px; }
+.index { position: absolute; left: 50%; top: 0; z-index: 2; width: 3px; height: 17px; margin-left: -1.5px; border-radius: 1px; background: var(--orange); box-shadow: 0 0 6px rgba(255,106,31,.55); }
+.ring { position: relative; height: 64px; border-radius: 7px; overflow: hidden; touch-action: none; cursor: grab;
+  background: linear-gradient(90deg, #030303 0%, #151413 9%, #2A2826 32%, #36332F 50%, #2A2826 68%, #151413 91%, #030303 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), inset 0 -1px 0 rgba(0,0,0,.85), 0 8px 16px rgba(0,0,0,.5); }
+.ring:active { cursor: grabbing; }
+.ring::after { content: ""; position: absolute; left: 0; right: 0; top: 37.5%; height: 1px; background: rgba(0,0,0,.75); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+.ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Who is asking, and the release. */
+.deck { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; }
+.mode { position: relative; height: 104px; }
+.mode > svg.leads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.knob { position: absolute; left: 0; top: 14px; width: 76px; height: 76px; border-radius: 50%; filter: drop-shadow(0 7px 8px rgba(0,0,0,.6)); }
+.knob svg { display: block; width: 100%; height: 100%; }
+#knobtop { transform-origin: 38px 38px; transform: rotate(var(--a, -30deg)); transition: transform .55s cubic-bezier(.2, 1.45, .35, 1); }
+.opt { position: absolute; left: 97px; height: 30px; display: flex; align-items: center; font-size: 15px; font-weight: 500; color: var(--faint); white-space: nowrap; transition: color .25s; }
+.opt[aria-checked="true"] { color: var(--ink); }
+.opt:nth-of-type(2) { top: 7px; } .opt:nth-of-type(3) { top: 37px; } .opt:nth-of-type(4) { top: 67px; }
+.fire { display: grid; justify-items: center; row-gap: 9px; padding-right: 2px; }
+.shutter { width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 32%, #403D39, #1C1B19 58%, #0A0A09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(0,0,0,.6), 0 9px 18px rgba(0,0,0,.6); }
+.shutter .cap { display: block; width: 62px; height: 62px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, #FF9052, var(--orange) 55%, #D24E07);
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.4), inset 0 -4px 7px rgba(0,0,0,.22), 0 2px 5px rgba(0,0,0,.55);
+  transition: transform .12s, filter .12s; }
+.shutter:active .cap, .shutter.down .cap { transform: translateY(1.5px) scale(.965); filter: brightness(.88); }
+.firecap { font-size: 14px; font-weight: 500; white-space: nowrap; }
+.firecap b { font-family: var(--cond); font-weight: 600; font-size: 17px; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+
+/* The print. */
+.tray { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+.scrim { position: absolute; inset: 0; background: rgba(5,5,4,.8); opacity: 0; transition: opacity .35s; }
+.print { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 11px 11px 13px; border-radius: 5px; background: var(--paper); color: var(--paper-ink);
+  box-shadow: 0 26px 50px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.65);
+  transform: translateY(118%) rotate(-3.5deg); transition: transform .62s cubic-bezier(.18, 1.18, .32, 1); }
+.tray.on { pointer-events: auto; } .tray.on .scrim { opacity: 1; } .tray.on .print { transform: translateY(0) rotate(-.8deg); }
+.photo { position: relative; height: 116px; border-radius: 2px; overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.photo .pscene { position: absolute; inset: 0; }
+.photo .pscene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo .ptint { position: absolute; inset: 0; }
+.stamp { position: absolute; right: 10px; bottom: 7px; font-family: var(--cond); font-weight: 600; font-size: 17px; letter-spacing: .1em; color: #FFB05C; text-shadow: 0 0 1px rgba(60,20,0,.9), 0 0 6px rgba(255,120,30,.95), 0 1px 2px rgba(0,0,0,.5); font-variant-numeric: tabular-nums; }
+.reply { margin: 13px 5px 12px; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.reply b { font-weight: 600; box-shadow: inset 0 -2px 0 var(--orange); }
+.acts { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 0 1px; }
+.copy { display: flex; align-items: center; gap: 13px; padding: 0 8px 0 0; border-radius: 30px; font-size: 16.5px; font-weight: 600; color: var(--paper-ink); text-align: left; white-space: nowrap; }
+.copy i { position: relative; display: block; flex: none; width: 44px; height: 44px; margin: 6px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, #FF9052, var(--orange) 55%, #D24E07);
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.4), inset 0 -4px 7px rgba(0,0,0,.2), 0 0 0 6px #201E1B, 0 5px 9px rgba(0,0,0,.35); transition: transform .12s, filter .12s; }
+.copy:active i { transform: scale(.95); filter: brightness(.9); }
+.copy i::after { content: ""; position: absolute; left: 16.500px; top: 10px; width: 8px; height: 16px; border: solid #201E1B; border-width: 0 3px 3px 0; transform: rotate(42deg) scale(.4); opacity: 0; transition: transform .25s cubic-bezier(.2, 1.6, .4, 1), opacity .15s; }
+.copy.done i::after { transform: rotate(42deg) scale(1); opacity: 1; }
+.back { padding: 12px 6px; font-size: 14px; color: #6A655B; text-decoration: underline; text-decoration-color: rgba(0,0,0,.25); text-underline-offset: 3px; }
+
+@media (max-height: 740px) {
+  .cam { row-gap: 10px; padding-top: max(11px, env(safe-area-inset-top)); padding-bottom: max(11px, env(safe-area-inset-bottom)); }
+  .price { font-size: clamp(74px, 23.5vw, 90px); }
+  .says { min-height: 0; } .says .more { display: none; }
+  .ring { height: 54px; }
+  .mode { height: 90px; } .knob { top: 7px; } .opt:nth-of-type(2) { top: 2px; } .opt:nth-of-type(3) { top: 30px; } .opt:nth-of-type(4) { top: 58px; }
+  .mode > svg.leads { top: -7px; }
+  .shutter { width: 74px; height: 74px; } .shutter .cap { width: 52px; height: 52px; } .fire { row-gap: 6px; }
+}
+@media (max-width: 345px) { .leads { display: none; } .knob { width: 62px; height: 62px; top: 21px; } .opt { font-size: 14px; left: 74px; } .shutter { width: 76px; height: 76px; } .shutter .cap { width: 54px; height: 54px; } .firecap { font-size: 13px; } .firecap b { font-size: 16px; } .readout { column-gap: 12px; } .price { font-size: 86px; } .f { width: 23px; } .fcap { font-size: 12px; } .legend { gap: 8px; letter-spacing: .07em; left: 13px; right: 12px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } #iris, #blades { display: none; } }
+</style>
+</head>
+<body>
+<main class="cam" id="cam">
+  <h1>What to charge for family photos</h1>
+
+  <div class="bezel">
+    <section class="finder" id="finder" aria-label="A family in a park, exposed by your price">
+      <div class="scene" id="scene">
+        <svg id="scenesvg" viewBox="0 0 360 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#55759E"/><stop offset=".36" stop-color="#8FA2BC"/><stop offset=".62" stop-color="#D3B7A6"/><stop offset=".84" stop-color="#F6CF9E"/><stop offset="1" stop-color="#FFDDA0"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="314" cy="240" r="200" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#FFF6D8" stop-opacity=".98"/><stop offset=".15" stop-color="#FFE6AC" stop-opacity=".7"/><stop offset=".5" stop-color="#FFD58C" stop-opacity=".25"/><stop offset="1" stop-color="#FFD58C" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="field" x1="0" y1="260" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#D9C870"/><stop offset=".2" stop-color="#A9B157"/><stop offset=".58" stop-color="#6F8B45"/><stop offset="1" stop-color="#38522D"/>
+            </linearGradient>
+            <linearGradient id="trees" x1="-120" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#4F6849"/><stop offset=".4" stop-color="#5F7650"/><stop offset=".68" stop-color="#9C9A59"/><stop offset=".74" stop-color="#B9AA5F"/><stop offset=".85" stop-color="#8E9457"/><stop offset="1" stop-color="#6E8250"/>
+            </linearGradient>
+            <linearGradient id="hillA" x1="-120" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#A9989F"/><stop offset=".45" stop-color="#C0A6A3"/><stop offset=".72" stop-color="#E6BE97"/><stop offset="1" stop-color="#CDAC98"/>
+            </linearGradient>
+            <linearGradient id="bark" x1="50" y1="0" x2="116" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#261A14"/><stop offset=".7" stop-color="#34231A"/><stop offset="1" stop-color="#5A3A24"/>
+            </linearGradient>
+            <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="softer" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
+            <filter id="blk"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+            <path id="hillGeo" d="M-120 244 C-70 232 -20 234 30 240 C80 246 130 228 186 236 C236 243 282 230 330 236 C380 242 430 230 480 236 L480 320 L-120 320Z"/>
+            <g id="canopyGeo">
+              <circle cx="-86" cy="34" r="84"/><circle cx="-24" cy="20" r="84"/><circle cx="52" cy="2" r="84"/><circle cx="128" cy="0" r="78"/><circle cx="196" cy="20" r="68"/><circle cx="252" cy="42" r="52"/><circle cx="292" cy="58" r="28"/>
+              <circle cx="-80" cy="116" r="58"/><circle cx="-14" cy="118" r="56"/><circle cx="50" cy="108" r="54"/><circle cx="118" cy="98" r="50"/><circle cx="178" cy="94" r="40"/><circle cx="230" cy="88" r="32"/><circle cx="266" cy="84" r="20"/>
+            </g>
+            <path id="trunkGeo" d="M52 312 C62 272 64 236 66 204 C68 178 60 150 44 118 L70 122 C80 146 86 166 88 182 C94 158 112 138 140 124 L148 140 C124 152 108 174 104 202 C102 238 106 274 116 312 Z"/>
+          </defs>
+          <g id="sceneroot">
+            <rect x="-120" y="0" width="600" height="300" fill="url(#sky)"/>
+            <circle cx="314" cy="240" r="200" fill="url(#glow)"/>
+            <circle cx="314" cy="240" r="14" fill="#FFF9E6"/>
+            <use href="#hillGeo" fill="url(#hillA)"/>
+            <path d="M-120 256 C-60 248 0 254 60 251 C120 248 170 256 230 251 C280 247 340 252 400 248 C430 246 460 250 480 248 L480 320 L-120 320Z" fill="#C2A27E"/>
+            <g fill="url(#trees)">
+              <circle cx="-110" cy="254" r="15"/><circle cx="-88" cy="257" r="12"/><circle cx="-68" cy="253" r="14"/><circle cx="-46" cy="257" r="11"/><circle cx="-26" cy="254" r="13"/><circle cx="-6" cy="257" r="10"/><circle cx="12" cy="254" r="12"/><circle cx="30" cy="258" r="9"/>
+              <circle cx="126" cy="259" r="9"/><circle cx="142" cy="256" r="12"/><circle cx="162" cy="259" r="9"/><circle cx="180" cy="255" r="13"/><circle cx="202" cy="258" r="10"/><circle cx="220" cy="254" r="13"/><circle cx="242" cy="258" r="10"/>
+              <circle cx="262" cy="255" r="12"/><circle cx="282" cy="259" r="8"/><circle cx="300" cy="255" r="12"/><circle cx="320" cy="252" r="15"/><circle cx="342" cy="256" r="12"/><circle cx="362" cy="253" r="15"/><circle cx="384" cy="257" r="11"/>
+              <circle cx="404" cy="253" r="14"/><circle cx="426" cy="257" r="11"/><circle cx="446" cy="253" r="14"/><circle cx="468" cy="256" r="12"/>
+              <rect x="-120" y="257" width="600" height="16"/>
+            </g>
+            <path d="M-120 266 C0 259 180 264 480 258 L480 400 L-120 400Z" fill="url(#field)"/>
+            <ellipse cx="300" cy="273" rx="140" ry="5" fill="#FFEB98" opacity=".5"/>
+            <ellipse cx="246" cy="291" rx="180" ry="7" fill="#F0DD80" opacity=".24"/>
+            <ellipse cx="196" cy="318" rx="210" ry="9" fill="#E4D478" opacity=".12"/>
+            <path d="M-120 284 C-20 272 110 284 178 316 C150 352 20 392 -120 388Z" fill="#20351D" opacity=".42" filter="url(#soft)"/>
+            <g id="famwrap" transform="translate(222 302) scale(1.38) translate(-208.500 -256)">
+              <g id="shadows" opacity=".56" filter="url(#softer)"></g>
+              <g id="family" transform="translate(-6 0)">
+                <g class="fig">
+                  <g transform="rotate(3.500 184 255.500)">
+                    <path d="M180.200 207.500 L179.600 250" fill="none" stroke="#33435C" stroke-width="8.600" stroke-linecap="round"/>
+                    <path d="M188.200 207.500 Q190.600 229 190.800 250" fill="none" stroke="#33435C" stroke-width="8.600" stroke-linecap="round"/>
+                    <ellipse cx="178" cy="253.800" rx="5.500" ry="2.600" fill="#241D1A"/>
+                    <ellipse cx="192.600" cy="253.800" rx="5.500" ry="2.600" fill="#241D1A"/>
+                    <path d="M182 164 h5.600 v9 h-5.600z" fill="#D8A27C"/>
+                    <path d="M172.400 183 Q167.600 190 166.600 198.500" fill="none" stroke="#2B5A60" stroke-width="6.600" stroke-linecap="round"/>
+                    <path d="M173.800 211 C173 201 170.200 191.500 170.600 182.500 Q171.200 171.600 184 171.200 Q196.800 171.600 197.400 182.500 C197.800 191.500 195 201 194.200 211 Z" fill="#2B5A60"/>
+                    <circle cx="185" cy="159.200" r="9.300" fill="#D8A27C"/>
+                    <path d="M175.500 158.800 C175.300 152.200 179.600 148.800 184.800 148.400 C188.800 146.200 196 149.600 194.700 159.200 C193 155.400 189.600 153.600 186 153.800 C182.400 154.200 178.400 156.400 175.500 158.800 Z" fill="#34261D" transform="rotate(11 185 159.200)"/>
+                  </g>
+                </g>
+                <g class="fig">
+                  <g transform="rotate(12 172.500 197)">
+                    <path d="M166.200 198.500 C165.600 192 166 187 167.400 184.600 Q169 182 172.500 182 Q176 182 177.600 184.600 C179 187 179.400 192 178.800 198.500 Z" fill="#7DB39B"/>
+                    <circle cx="172.500" cy="174.600" r="6.700" fill="#D8A27C"/>
+                    <path d="M165.700 174.600 a6.900 6.900 0 0 1 13.600 -1.200 q-3 -3 -6.800 -2.700 t-6.800 3.900z" fill="#B98A4E"/>
+                    <circle cx="172.400" cy="167.200" r="1.900" fill="#B98A4E"/>
+                  </g>
+                  <path d="M179.400 185.400 Q184.500 182.500 188 175.800" fill="none" stroke="#D8A27C" stroke-width="3.600" stroke-linecap="round"/>
+                  <path d="M169.600 198.500 Q168.600 204 168.200 208.500" fill="none" stroke="#D8A27C" stroke-width="3.800" stroke-linecap="round"/>
+                  <path d="M175.800 199 Q176.600 204.500 176.400 208.800" fill="none" stroke="#D8A27C" stroke-width="3.800" stroke-linecap="round"/>
+                  <ellipse cx="167.900" cy="210.400" rx="2.700" ry="2.100" fill="#EFE8D6"/>
+                  <ellipse cx="176.700" cy="210.700" rx="2.700" ry="2.100" fill="#EFE8D6"/>
+                </g>
+                <g class="fig">
+                  <path d="M168.400 198 Q175 200.800 180.600 199.900" fill="none" stroke="#2B5A60" stroke-width="6.400" stroke-linecap="round"/>
+                  <circle cx="182.800" cy="199.600" r="3.100" fill="#D8A27C"/>
+                </g>
+                <g class="fig">
+                  <g transform="rotate(-4.500 211 255.500)">
+                    <path d="M208.600 231 L208.200 250.300" fill="none" stroke="#C48C68" stroke-width="5.200" stroke-linecap="round"/>
+                    <path d="M214.600 231 Q216.800 241.500 213.800 250.300" fill="none" stroke="#C48C68" stroke-width="5.200" stroke-linecap="round"/>
+                    <ellipse cx="207" cy="253.900" rx="4.600" ry="2.400" fill="#8E3D2B"/>
+                    <ellipse cx="213.800" cy="254" rx="4.600" ry="2.400" fill="#8E3D2B"/>
+                    <path d="M208.400 175 h5 v11 h-5z" fill="#C48C68"/>
+                    <path d="M202 193 Q202.400 184.600 211 184 Q219.600 184.600 220 193 C220.200 198 219 201 218.600 204 C220 212 225 224 228.600 234.500 Q213.500 239.500 198 234.500 C200.500 224 203.600 212 204.400 204 C203.600 201 202.200 198 202 193 Z" fill="#C9553A"/>
+                    <circle cx="214.800" cy="160.600" r="4.300" fill="#5A3925"/>
+                    <circle cx="210.400" cy="171" r="8.700" fill="#C48C68"/>
+                    <path d="M201.500 171.500 C201 164.200 205.100 161.500 210.400 161.600 C216.100 161.700 219.600 165.700 218.900 171.300 C217.100 167.500 213.100 166.100 209.100 167.100 C205.600 168 203.100 169.700 201.500 171.500 Z" fill="#5A3925" transform="rotate(-8 210.400 171)"/>
+                  </g>
+                </g>
+                <g class="fig">
+                  <path d="M215.200 193.600 Q219.800 206.500 229 215" fill="none" stroke="#C48C68" stroke-width="4.800" stroke-linecap="round"/>
+                </g>
+                <g class="fig">
+                  <path d="M218.600 187.200 L216.600 189.200" fill="none" stroke="#2B5A60" stroke-width="5.600" stroke-linecap="round"/>
+                  <circle cx="215.200" cy="190.600" r="3.100" fill="#D8A27C"/>
+                </g>
+                <g class="fig">
+                  <g transform="rotate(-3 199 258)">
+                    <path d="M196.400 239 L196 252.500" fill="none" stroke="#D8A27C" stroke-width="4.800" stroke-linecap="round"/>
+                    <path d="M202.400 239 Q203.200 246 204.400 252.600" fill="none" stroke="#D8A27C" stroke-width="4.800" stroke-linecap="round"/>
+                    <ellipse cx="195" cy="256.200" rx="4.200" ry="2.300" fill="#EFE8D6"/>
+                    <ellipse cx="205.200" cy="256.200" rx="4.200" ry="2.300" fill="#EFE8D6"/>
+                    <path d="M192.600 229 h13.600 l.900 11.500 h-6.300 l-1.300 -6.500 l-1.400 6.500 h-6.400 z" fill="#33435C"/>
+                    <path d="M192.800 216.800 Q186.600 222.500 192 228.200" fill="none" stroke="#D8A27C" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M206 216.800 Q208.400 223 207.400 229.600" fill="none" stroke="#D8A27C" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M192.200 231 C191.800 225 191.600 220 192.400 216.500 Q193.400 212.400 199.300 212.200 Q205.200 212.400 206.200 216.500 C207 220 206.800 225 206.400 231 Z" fill="#E8BF52"/>
+                    <circle cx="192.900" cy="216.600" r="3.100" fill="#E8BF52"/>
+                    <circle cx="205.900" cy="216.600" r="3.100" fill="#E8BF52"/>
+                    <path d="M197 208.500 h4.400 v5 h-4.400z" fill="#D8A27C"/>
+                    <circle cx="198.600" cy="203.600" r="7.800" fill="#D8A27C"/>
+                    <g fill="#6B4A2E" transform="rotate(-7 198.600 203.600)">
+                      <path d="M190.900 202.800 a7.900 7.900 0 0 1 15.600 -.400 q-4 -3.600 -7.800 -3.400 t-7.800 3.800z"/>
+                      <circle cx="192.400" cy="201.600" r="3.400"/><circle cx="194.400" cy="197.600" r="3.700"/><circle cx="198.400" cy="195.600" r="3.900"/><circle cx="202.600" cy="196.600" r="3.700"/><circle cx="205.200" cy="200" r="3.300"/>
+                    </g>
+                  </g>
+                </g>
+                <g class="fig">
+                  <ellipse cx="204.400" cy="215.200" rx="3.300" ry="2.600" fill="#C48C68" transform="rotate(15 204.400 215.200)"/>
+                </g>
+                <g class="fig">
+                  <path d="M239.800 222.400 Q234.600 220.600 230.200 216.200" fill="none" stroke="#C48C68" stroke-width="3.800" stroke-linecap="round"/>
+                  <circle cx="229.600" cy="215.600" r="2.900" fill="#C48C68"/>
+                  <g transform="rotate(9 238.500 257)">
+                    <path d="M237.600 242 L237.900 251.800" fill="none" stroke="#C48C68" stroke-width="4.200" stroke-linecap="round"/>
+                    <path d="M241.600 242 Q246.500 245.500 250.500 245" fill="none" stroke="#C48C68" stroke-width="4.200" stroke-linecap="round"/>
+                    <ellipse cx="237.400" cy="255.400" rx="3.800" ry="2.200" fill="#9A4630"/>
+                    <ellipse cx="252.600" cy="244.600" rx="3.400" ry="2.100" fill="#9A4630" transform="rotate(-15 252.600 244.600)"/>
+                    <path d="M244.600 222.500 Q249.500 220 252 214.500" fill="none" stroke="#C48C68" stroke-width="3.800" stroke-linecap="round"/>
+                    <path d="M234.200 223.500 Q234.600 218.800 239.400 218.600 Q244.200 218.800 244.800 223.500 L251.400 242 Q241 247.500 229.400 243.400 Z" fill="#F3EDDA"/>
+                    <path d="M237.600 214.600 h3.800 v5 h-3.800z" fill="#C48C68"/>
+                    <path d="M244.600 205.400 C248.600 201.400 253.800 200.400 258 203 C254 203.400 250.600 205.600 248.200 209.600 Z" fill="#34261D"/>
+                    <circle cx="239.600" cy="210.400" r="7.200" fill="#C48C68"/>
+                    <path d="M232.300 212.600 a7.450 7.450 0 1 1 14.600 -1 c-.600 -3 -3.600 -4.900 -7.200 -4.800 s-6.900 2.400 -7.400 5.800z" fill="#34261D"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <use href="#trunkGeo" fill="url(#bark)"/>
+            <path d="M146.500 141 C124 153 109 175 105 203 C103 238 107 274 117 312" fill="none" stroke="#D29A5A" stroke-width="1.700" stroke-linecap="round" opacity=".75"/>
+            <use href="#canopyGeo" fill="#2E472B"/>
+            <g fill="#3F5F36">
+              <circle cx="-30" cy="40" r="62"/><circle cx="58" cy="26" r="62"/><circle cx="136" cy="20" r="60"/><circle cx="202" cy="38" r="52"/><circle cx="254" cy="56" r="38"/>
+              <circle cx="-20" cy="120" r="40"/><circle cx="56" cy="110" r="40"/><circle cx="126" cy="100" r="38"/><circle cx="184" cy="94" r="30"/><circle cx="234" cy="90" r="24"/>
+            </g>
+            <g fill="#587A3E">
+              <circle cx="262" cy="64" r="27"/><circle cx="216" cy="56" r="25"/><circle cx="238" cy="94" r="17"/><circle cx="194" cy="100" r="20"/><circle cx="286" cy="66" r="15"/><circle cx="150" cy="112" r="15"/>
+            </g>
+            <g fill="#86A04C">
+              <circle cx="276" cy="73" r="14"/><circle cx="250" cy="99" r="9"/><circle cx="294" cy="70" r="7"/><circle cx="206" cy="109" r="10"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="cold"></div><div class="hot"></div><div class="grain"></div><div class="topshade"></div>
+      <svg class="over" id="zebrasvg" viewBox="0 0 360 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <pattern id="zeb" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="1.500" height="5" fill="#1B1A18" opacity=".6"/>
+          </pattern>
+          <radialGradient id="zglow" cx="314" cy="240" r="215" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+          </radialGradient>
+          <mask id="skymask" maskUnits="userSpaceOnUse" x="-120" y="0" width="600" height="400">
+            <rect x="-120" y="0" width="600" height="262" fill="url(#zglow)"/>
+            <use href="#hillGeo" fill="#000"/>
+            <ellipse cx="300" cy="273" rx="110" ry="4" fill="#fff"/>
+            <use href="#canopyGeo" fill="#000"/><use href="#trunkGeo" fill="#000"/>
+            <use href="#famwrap" filter="url(#blk)"/>
+          </mask>
+        </defs>
+        <rect id="zebra" x="-120" y="0" width="600" height="400" fill="url(#zeb)" mask="url(#skymask)"/>
+      </svg>
+      <svg class="over" id="oversvg" viewBox="0 0 360 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".9">
+          <path d="M138 158 v-12 h12 M296 146 h12 v12 M308 296 v12 h-12 M150 308 h-12 v-12"/>
+        </g>
+        <path id="iris" fill="#050505" fill-rule="evenodd" d="M-200 -200h800v800h-800Z"/>
+        <g id="blades" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1"></g>
+      </svg>
+      <div class="hud">
+        <div class="tag" id="tag"><i></i><span id="tagtext">Fair for a first job</span></div>
+        <div class="spec">1 hr · 25 photos</div>
+      </div>
+      <div class="strip" id="strip">
+        <svg class="h" id="histo" aria-hidden="true"></svg>
+        <div class="legend" id="legend">
+          <span class="lg"><i></i><span id="n1">13 starting out</span></span>
+          <span class="lg"><i class="bar"></i><span id="n2">306 price pages</span></span>
+          <label class="lg st"><i></i><span id="stname">Nebraska</span><svg viewBox="0 0 8 6" aria-hidden="true"><path d="M1 1l3 3.400L7 1" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="state" aria-label="Your state"></select></label>
+        </div>
+        <div class="pline" id="pline"></div>
+      </div>
+      <div class="glass"></div>
+    </section>
+  </div>
+
+  <section class="readout">
+    <div class="price"><span class="cur">$</span><span id="price">100</span></div>
+    <div class="pays">
+      <div class="perhour"><b id="perhour">$18</b><span>an hour</span></div>
+      <div class="frames" aria-hidden="true"><i class="f"><u></u></i><i class="f"><u></u></i><i class="f"><u></u></i><i class="f"><u></u></i><i class="f"><u></u></i></div>
+      <div class="fcap" id="fcap">5 hours, we estimate:<br>1 they see, 4 they don't</div>
+    </div>
+  </section>
+
+  <p class="says" id="says"></p>
+
+  <div class="ringwrap">
+    <i class="index" aria-hidden="true"></i>
+    <div class="ring" id="ring" tabindex="0" role="slider" aria-label="Your price for the session, in dollars" aria-valuemin="0" aria-valuemax="800" aria-valuenow="100" aria-valuetext="100 dollars">
+      <canvas id="ringc"></canvas>
+    </div>
+  </div>
+
+  <div class="deck">
+    <div class="mode" role="radiogroup" aria-label="Where you are">
+      <svg class="leads" aria-hidden="true">
+        <g fill="none" stroke-width="1" stroke-linecap="round">
+          <path data-lead="0" d="M72.500 30.500 L89 22"/><path data-lead="1" d="M78 52 L89 52"/><path data-lead="2" d="M72.500 73.500 L89 82"/>
+        </g>
+        <g><circle data-dot="0" cx="89" cy="22" r="1.700"/><circle data-dot="1" cx="89" cy="52" r="1.700"/><circle data-dot="2" cx="89" cy="82" r="1.700"/></g>
+      </svg>
+      <button class="knob" id="knob" aria-label="Turn to the next one">
+        <svg viewBox="0 0 76 76" aria-hidden="true">
+          <defs>
+            <radialGradient id="kbody" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#3D3A36"/><stop offset=".6" stop-color="#1F1E1C"/><stop offset="1" stop-color="#0B0B0A"/></radialGradient>
+            <linearGradient id="ktop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35332F"/><stop offset="1" stop-color="#1A1918"/></linearGradient>
+          </defs>
+          <circle cx="38" cy="38" r="36" fill="url(#kbody)"/>
+          <g id="knobtop">
+            <circle cx="38" cy="38" r="33.500" fill="none" stroke="#000" stroke-opacity=".65" stroke-width="5" stroke-dasharray="1.500 2.010"/>
+            <circle cx="38" cy="38" r="33.500" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="5" stroke-dasharray=".5 3.010" stroke-dashoffset="-1.600"/>
+            <circle cx="38" cy="38" r="27.500" fill="url(#ktop)" stroke="#000" stroke-opacity=".5"/>
+            <circle cx="38" cy="38" r="27" fill="none" stroke="#fff" stroke-opacity=".1"/>
+            <rect x="51" y="36.900" width="13" height="2.200" rx="1.100" fill="#EDE9E0"/>
+          </g>
+        </svg>
+      </button>
+      <button class="opt" role="radio" data-stage="new" aria-checked="true">Just starting</button>
+      <button class="opt" role="radio" data-stage="few" aria-checked="false">A few paid shoots</button>
+      <button class="opt" role="radio" data-stage="pro" aria-checked="false">It is my business</button>
+    </div>
+    <div class="fire">
+      <button class="shutter" id="shutter" aria-label="Get the reply to send"><span class="cap"></span></button>
+      <div class="firecap" aria-hidden="true">Reply with <b id="sprice">$100</b></div>
+    </div>
+  </div>
+
+  <div class="tray" id="tray" aria-hidden="true">
+    <div class="scrim" id="scrim"></div>
+    <div class="print" role="dialog" aria-label="Your reply">
+      <div class="photo"><div class="pscene" id="pscene"><svg viewBox="-34 150 428 158" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sceneroot"/></svg></div><div class="ptint" id="ptint"></div><span class="stamp" id="stamp">$100</span></div>
+      <p class="reply" id="reply"></p>
+      <div class="acts">
+        <button class="copy" id="copy"><i></i><span id="copytext">Copy the reply</span></button>
+        <button class="back" id="back">Back</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="facts.js"></script>
+<script>
+(() => {
+  const F = globalThis.ChargeFacts;
+  const $ = s => document.querySelector(s);
+  const MIN = 0, MAX = 800, PX = 2.4;                       // dollars on the ring, and pixels per dollar under the index
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = MIN, b = MAX) => Math.max(a, Math.min(b, v));
+  const round5 = v => Math.round(v / 5) * 5;
+  const money = n => '$' + n.toLocaleString('en-US');
+
+  const S = { state: F.default_state, stage: 'new', pos: F.suggest('new', F.default_state), vel: 0, target: null, drag: null };
+  const A = { ev: -1.8, hours: 0 };                          // what follows the ring, on springs
+  const V = { ev: 0, hours: 0 };
+  let shown = null;                                          // the price last written into the page
+
+  // ---- what is fair, for the person and the place ----------------------------------------
+  const local = () => F.pages_in(S.state).filter(p => p.photos_included).map(p => p.price).sort((a, b) => a - b);
+  const localStart = () => { const L = local(); return L.length ? L[0] : F.published.with_photos_quarters[0]; };
+  function band() {
+    const floor = F.floor(S.state), Q = F.starting_out.quarters;
+    if (S.stage === 'new') return [floor, Math.max(Q[2], floor + 25)];
+    if (S.stage === 'few') return [floor, Math.max(localStart(), 200)];
+    const fair = F.suggest('pro', S.state);
+    return [Math.min(F.published.quarters[0], Math.round(fair * .72)), Math.max(F.published.quarters[2], Math.round(fair * 1.35))];
+  }
+  function verdict(p) {
+    const [lo, hi] = band();
+    if (p < F.floor(S.state)) return ['Below minimum wage', true];
+    if (p < lo) return ['Below most businesses', true];
+    if (p <= hi) return [{ new: 'Fair for a first job', few: 'Fair after a few shoots', pro: 'Fair for a business here' }[S.stage], false];
+    return [{ new: 'Above most first jobs', few: 'A full business price', pro: 'Above most businesses' }[S.stage], true];
+  }
+  function sentence(p) {
+    const name = F.states[S.state].name, floor = F.floor(S.state), B = F.starting_out.prices, n = B.length, L = local();
+    const near = L.length ? `${name} photographers who publish a price with photos start at ${money(L[0])}.` : `Half of ${F.published.n} photographers who publish a price ask ${money(F.published.quarters[0])} to ${money(F.published.quarters[2])}.`;
+    if (p < floor) return [`That is $${Math.floor(F.pays_per_hour(p))} an hour once the driving and editing are counted.`, `${name}'s minimum wage would make it ${money(F.minimum_price(S.state))}.`];
+    if (p < localStart()) {
+      const less = B.filter(b => b < p).length;
+      const first = p === F.starting_out.quarters[1] ? `The middle of what ${n} people starting out asked.` : less === n ? `More than all ${n} people starting out asked.` : `More than ${less} of ${n} people starting out asked.`;
+      return [first, near];
+    }
+    const more = L.filter(l => l > p).length, asMuch = B.filter(b => b >= p).length;
+    const first = L.length ? `${more} of ${L.length} ${name} photographers who publish a price with photos ${more === 1 ? 'asks' : 'ask'} more.` : near;
+    const second = S.stage === 'pro' ? `Half of ${F.published.n} across the country ask ${money(F.published.quarters[0])} to ${money(F.published.quarters[2])}.` : asMuch ? `${asMuch} of ${n} people starting out asked this much.` : `None of ${n} people starting out asked this much.`;
+    return [first, second];
+  }
+
+  // ---- exposure: the picture answers the price --------------------------------------------
+  // Zero is the fair price for who is asking. Across the fair range the light barely moves;
+  // below it the frame goes dark and cold, above it the highlights go.
+  function evOf(v) {
+    const [lo, hi] = band(), fair = F.suggest(S.stage, S.state);
+    let e;
+    if (v < lo) e = -.16 + 1.25 * Math.log2(Math.max(v, 8) / lo);
+    else if (v > hi) e = .2 + Math.log2(v / hi);
+    else e = v <= fair ? -.16 * (fair - v) / Math.max(1, fair - lo) : .2 * (v - fair) / Math.max(1, hi - fair);
+    return clamp(e, -3, 2.6);
+  }
+  const finder = $('#finder');
+  function look(ev) {
+    if (ev <= 0) return { b: Math.pow(2, .9 * ev), s: 1 + .12 * ev, c: 1 + .02 * ev, cold: Math.min(.55, -ev * .16), hot: 0, grain: .08 + -ev * .09, zebra: 0 };
+    return { b: 1 + .5 * ev, s: 1 - .17 * ev, c: 1 - .09 * ev, cold: 0, hot: Math.min(.6, ev * .19), grain: .08, zebra: clamp((ev - .75) / .6, 0, 1) };
+  }
+  function expose(ev) {
+    const k = look(ev), st = finder.style;
+    st.setProperty('--b', k.b.toFixed(3)); st.setProperty('--s', k.s.toFixed(3)); st.setProperty('--c', k.c.toFixed(3));
+    st.setProperty('--cold', k.cold.toFixed(3)); st.setProperty('--hot', k.hot.toFixed(3));
+    st.setProperty('--grain', k.grain.toFixed(3)); st.setProperty('--zebra', k.zebra.toFixed(3));
+  }
+
+  // ---- the family's rim light and long shadows, made from the family itself ---------------
+  (function light() {
+    const fam = $('#family'), paint = (g, c) => g.querySelectorAll('*').forEach(e => { if (e.getAttribute('fill') && e.getAttribute('fill') !== 'none') e.setAttribute('fill', c); if (e.getAttribute('stroke')) e.setAttribute('stroke', c); });
+    const sh = fam.cloneNode(true); sh.removeAttribute('id'); paint(sh, '#1F341C');
+    sh.setAttribute('transform', 'translate(0 256) matrix(1 0 1.5 -.15 0 0) translate(0 -256) ' + (fam.getAttribute('transform') || '')); $('#shadows').appendChild(sh);
+    for (const fig of [...fam.children]) { const rim = fig.cloneNode(true); paint(rim, '#FFE9B4'); rim.setAttribute('transform', 'translate(1 -.3)'); fam.insertBefore(rim, fig); }
+  })();
+
+  // ---- the scene keeps the family in frame whatever shape the glass is ---------------------
+  const sceneSvg = $('#scenesvg'), overSvg = $('#oversvg'), zebraSvg = $('#zebrasvg');
+  let VB = { x: 0, y: 0, w: 360, h: 400 };
+  function frameScene() {
+    const w = finder.clientWidth, h = finder.clientHeight; if (!w || !h) return;
+    const s = Math.min(Math.max(w / 360, h / 400), h / 285);
+    VB = { w: w / s, h: h / s }; VB.x = 180 - VB.w / 2; VB.y = 400 - VB.h;
+    const vb = [VB.x, VB.y, VB.w, VB.h].map(n => n.toFixed(1)).join(' ');
+    sceneSvg.setAttribute('viewBox', vb); overSvg.setAttribute('viewBox', vb); zebraSvg.setAttribute('viewBox', vb);
+  }
+
+  // ---- the histogram ----------------------------------------------------------------------
+  const histo = $('#histo'), strip = $('#strip'), pline = $('#pline');
+  let HX0 = 16, HX1 = 327;
+  const hx = v => HX0 + clamp(v) / MAX * (HX1 - HX0);
+  function buildHisto() {
+    const W = strip.clientWidth, base = 54, top = 26, BW = 25, nb = MAX / BW, hh = base - top;
+    HX0 = W < 300 ? 13 : 16; HX1 = W - (W < 300 ? 27 : 30);
+    const bins = new Array(nb).fill(0); let over = 0;
+    for (const p of F.published.pages) { if (p.price >= MAX) over++; else bins[Math.floor(p.price / BW)]++; }
+    const mx = Math.max(over, ...bins), ox = HX1 + 10.5;
+    let d = `M${hx(0)} ${base}`;
+    bins.forEach((c, i) => { d += ` V${(base - c / mx * hh).toFixed(1)} H${hx((i + 1) * BW).toFixed(1)}`; });
+    d += ` V${base}Z`;
+    let out = `<path d="${d}" fill="#fff" fill-opacity=".32"/>`;
+    out += `<rect x="${ox - 4.5}" y="${(base - over / mx * hh).toFixed(1)}" width="9" height="${(over / mx * hh).toFixed(1)}" fill="#fff" fill-opacity=".32"/>`;
+    out += `<path d="M${HX0} ${base + .5} H${ox + 4.5}" stroke="#fff" stroke-opacity=".55"/>`;
+    for (let v = 0; v <= MAX; v += 100) out += `<path d="M${hx(v).toFixed(1)} ${base + 1} v${v % 200 ? 3 : 5}" stroke="#fff" stroke-opacity=".6"/>`;
+    for (let v = 0; v <= MAX; v += 200) out += `<text x="${hx(v).toFixed(1)}" y="${base + 18}" font-size="10.500" fill="#fff" fill-opacity=".76" text-anchor="middle">${v ? v : '$0'}</text>`;
+    out += `<text x="${ox}" y="${base + 18}" font-size="10.500" fill="#fff" fill-opacity=".76" text-anchor="middle">+</text>`;
+    // every dot is one real price: white for a person starting out, yellow for a page in this state
+    const marks = [...F.starting_out.prices.map(v => ({ v, x: hx(v), kind: 'new' })),
+      ...F.pages_in(S.state).map(p => ({ v: p.price, x: p.price >= MAX ? ox : hx(p.price), kind: p.photos_included ? 'page' : 'fee' }))].sort((a, b) => a.v - b.v);
+    const placed = [];
+    for (const m of marks) { let lvl = 0; while (placed.some(q => q.lvl === lvl && Math.abs(q.x - m.x) < 6)) lvl++; m.lvl = lvl; placed.push(m); }
+    for (const m of placed) {
+      const cy = base - 3.6 - m.lvl * 6.2;
+      out += m.kind === 'new' ? `<circle cx="${m.x.toFixed(1)}" cy="${cy}" r="2.500" fill="#fff"/>`
+        : m.kind === 'page' ? `<circle cx="${m.x.toFixed(1)}" cy="${cy}" r="2.500" fill="#F0C24B"/>`
+        : `<circle cx="${m.x.toFixed(1)}" cy="${cy}" r="2" fill="none" stroke="#F0C24B" stroke-width="1.100"/>`;
+    }
+    histo.innerHTML = out;
+    $('#n1').textContent = F.starting_out.n + ' starting out'; $('#n2').textContent = F.published.n + ' price pages';
+    const nm = $('#stname'), lg = $('#legend'); nm.textContent = F.states[S.state].name;
+    const need = [...lg.children].reduce((w, el) => w + el.getBoundingClientRect().width, 0) + 2 * parseFloat(getComputedStyle(lg).columnGap || 10);
+    if (need > lg.clientWidth) nm.textContent = S.state;
+  }
+
+  // ---- the ring ---------------------------------------------------------------------------
+  const ringEl = $('#ring'), cv = $('#ringc'), cx2 = cv.getContext('2d');
+  let RW = 343, RH = 64, DPR = 1;
+  function sizeRing() { const r = ringEl.getBoundingClientRect(); RW = r.width; RH = r.height; DPR = Math.min(3, window.devicePixelRatio || 1); cv.width = Math.round(RW * DPR); cv.height = Math.round(RH * DPR); }
+  function drawRing(pos) {
+    const c = cx2; c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, RW, RH);
+    const mid = RW / 2, R = RW / 2 * 1.03, k = PX / R, span = (Math.PI / 2 - .2) / k;
+    const knurl = 4 / PX, u = RH / 64;
+    for (let v = Math.ceil((pos - span) / knurl) * knurl; v < pos + span; v += knurl) {
+      const th = (v - pos) * k, f = Math.cos(th), x = mid + R * Math.sin(th);
+      c.globalAlpha = .62 * f; c.fillStyle = '#000'; c.fillRect(x - 1.1 * f, 3 * u, 2.2 * f, 18 * u);
+      c.globalAlpha = .17 * f; c.fillStyle = '#fff'; c.fillRect(x + 1.1 * f, 3 * u, .9 * f, 18 * u);
+    }
+    c.fillStyle = '#EDE9E0';
+    for (let v = Math.ceil((pos - span) / 5) * 5; v <= pos + span; v += 5) {
+      if (v < MIN || v > MAX) continue;
+      const th = (v - pos) * k, f = Math.cos(th), x = mid + R * Math.sin(th), major = v % 50 === 0, half = v % 25 === 0;
+      c.globalAlpha = (major ? .96 : half ? .68 : .4) * Math.pow(f, 1.1);
+      const w = (major ? 1.7 : 1.15) * Math.max(.4, f);
+      c.fillRect(x - w / 2, 29 * u, w, (major ? 12 : half ? 8 : 4.5) * u);
+      if (major) {
+        c.save(); c.translate(x, RH - 6 * u); c.scale(Math.max(.15, f), 1); c.globalAlpha = .97 * Math.pow(f, 1.5);
+        c.font = `500 ${(16.5 * Math.max(.9, u)).toFixed(1)}px "Barlow Condensed", sans-serif`; c.textAlign = 'center'; c.fillText(String(v), 0, 0); c.restore();
+      }
+    }
+    c.globalAlpha = 1;
+  }
+
+  // ---- writing the reading into the page -------------------------------------------------
+  const frames = [...document.querySelectorAll('.f')];
+  function write(p) {
+    if (p === shown) return; shown = p;
+    $('#price').textContent = p;
+    // Below the minimum wage the figure rounds down, so it never reads as the wage it falls short of.
+    const rate = F.pays_per_hour(p); $('#perhour').textContent = '$' + (rate < F.states[S.state].minimum ? Math.floor(rate) : Math.round(rate));
+    $('#sprice').textContent = money(p);
+    const [t, warn] = verdict(p); $('#tagtext').textContent = t; $('#tag').classList.toggle('warn', warn);
+    const [one, two] = sentence(p), more = document.createElement('span'); more.className = 'more'; more.textContent = ' ' + two; $('#says').replaceChildren(one, more);
+    const h = F.hours_paid(p, S.state), all = F.session.hours;
+    $('#fcap').innerHTML = h >= all ? `${all} hours, we estimate:<br>1 they see, 4 they don't` : `Minimum wage for ${h.toFixed(1)}<br>of the ${all} hours it takes`;
+    ringEl.setAttribute('aria-valuenow', p); ringEl.setAttribute('aria-valuetext', p + ' dollars. ' + t);
+  }
+  function paint() {
+    const v = clamp(S.pos), p = round5(v);
+    write(p); drawRing(S.pos);
+    pline.style.transform = `translateX(${hx(v).toFixed(2)}px)`;
+    expose(A.ev);
+    frames.forEach((f, i) => f.style.setProperty('--v', clamp(A.hours - i, 0, 1).toFixed(3)));
+  }
+
+  // ---- motion: inertia on the ring, springs on what follows it ------------------------
+  let raf = 0, last = 0, lastFrame = 0;
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  function follow(key, goal, dt, k, c) {
+    if (calm) { A[key] = goal; V[key] = 0; return false; }
+    V[key] += (-k * (A[key] - goal) - c * V[key]) * dt; A[key] += V[key] * dt;
+    if (Math.abs(A[key] - goal) < .002 && Math.abs(V[key]) < .01) { A[key] = goal; V[key] = 0; return false; }
+    return true;
+  }
+  function step(t) {
+    const dt = Math.min(.032, (t - last) / 1000) || .016; last = t; lastFrame = performance.now(); let moving = false;
+    if (!S.drag) {
+      if (S.target != null) {
+        if (calm) { S.pos = S.target; S.vel = 0; S.target = null; }
+        else {
+          S.vel += (-190 * (S.pos - S.target) - 25 * S.vel) * dt; S.pos += S.vel * dt;
+          if (Math.abs(S.pos - S.target) < .04 && Math.abs(S.vel) < .6) { S.pos = S.target; S.vel = 0; S.target = null; } else moving = true;
+        }
+      } else if (Math.abs(S.vel) > 42) {
+        S.pos += S.vel * dt; S.vel *= Math.exp(-3.1 * dt); moving = true;
+        if (S.pos < MIN - 6 || S.pos > MAX + 6) { S.target = clamp(S.pos); }
+      } else if (S.pos !== round5(clamp(S.pos)) || S.vel) {
+        S.target = round5(clamp(S.pos + S.vel * .1)); moving = true;
+      }
+    }
+    const v = clamp(S.pos);
+    if (follow('ev', evOf(v), dt, 120, 21)) moving = true;
+    if (follow('hours', F.hours_paid(v, S.state), dt, 150, 22)) moving = true;
+    paint();
+    raf = (moving || S.drag) ? requestAnimationFrame(step) : 0;
+  }
+
+  // ---- hands on the ring ------------------------------------------------------------------
+  ringEl.addEventListener('pointerdown', e => {
+    ringEl.setPointerCapture(e.pointerId); S.drag = { x: e.clientX, t: performance.now(), v: 0 }; S.target = null; S.vel = 0; wake();
+  });
+  ringEl.addEventListener('pointermove', e => {
+    if (!S.drag) return;
+    const now = performance.now(), dx = e.clientX - S.drag.x, dt = Math.max(1, now - S.drag.t) / 1000;
+    let d = -dx / PX; if (S.pos < MIN || S.pos > MAX) d *= .3;
+    S.pos += d; S.drag.v = .7 * S.drag.v + .3 * (d / dt); S.drag.x = e.clientX; S.drag.t = now;
+  });
+  const letGo = () => { if (!S.drag) return; S.vel = (performance.now() - S.drag.t > 90 || calm) ? 0 : clamp(S.drag.v, -2400, 2400); S.drag = null; wake(); };
+  ringEl.addEventListener('pointerup', letGo); ringEl.addEventListener('pointercancel', letGo);
+  ringEl.addEventListener('keydown', e => {
+    const by = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 25, PageDown: -25 }[e.key];
+    const base = S.target != null ? S.target : round5(clamp(S.pos));
+    if (by) S.target = clamp(base + by); else if (e.key === 'Home') S.target = MIN; else if (e.key === 'End') S.target = MAX; else return;
+    e.preventDefault(); S.vel = 0; wake();
+  });
+
+  // arrow keys change the price from anywhere on the page, not only with the ring in focus
+  document.addEventListener('keydown', e => {
+    if (e.target !== document.body || tray.classList.contains('on')) return;
+    const by = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (!by) return;
+    e.preventDefault(); S.target = clamp((S.target != null ? S.target : round5(clamp(S.pos))) + by); S.vel = 0; wake();
+  });
+
+  // ---- hands on the histogram: put the line where you touch ------------------------------
+  let scrub = false;
+  const toPrice = e => { const r = strip.getBoundingClientRect(); return clamp((e.clientX - r.left - HX0) / (HX1 - HX0) * MAX); };
+  strip.addEventListener('pointerdown', e => { if (e.target.closest('.st')) return; strip.setPointerCapture(e.pointerId); scrub = { x: e.clientX, moved: false }; S.vel = 0; S.target = round5(toPrice(e)); wake(); });
+  strip.addEventListener('pointermove', e => { if (!scrub) return; if (!scrub.moved && Math.abs(e.clientX - scrub.x) < 4) return; scrub.moved = true; S.target = null; S.vel = 0; S.pos = toPrice(e); wake(); });
+  const endScrub = () => { if (!scrub) return; if (scrub.moved) S.target = round5(clamp(S.pos)); scrub = false; wake(); };
+  strip.addEventListener('pointerup', endScrub); strip.addEventListener('pointercancel', endScrub);
+
+  // ---- who is asking, and where ------------------------------------------------------------
+  const opts = [...document.querySelectorAll('.opt')], ANG = { new: -30, few: 0, pro: 30 };
+  function setStage(key, spin = true) {
+    S.stage = key; shown = null;
+    opts.forEach((o, i) => {
+      const on = o.dataset.stage === key; o.setAttribute('aria-checked', on); o.tabIndex = on ? 0 : -1;
+      document.querySelector(`[data-lead="${i}"]`).setAttribute('stroke', on ? '#EDE9E0' : '#55524B');
+      document.querySelector(`[data-dot="${i}"]`).setAttribute('fill', on ? '#EDE9E0' : '#55524B');
+    });
+    $('#knobtop').style.setProperty('--a', ANG[key] + 'deg');
+    if (spin) { S.target = F.suggest(key, S.state); S.vel = 0; }
+    wake();
+  }
+  opts.forEach(o => o.addEventListener('click', () => setStage(o.dataset.stage)));
+  $('#knob').addEventListener('click', () => { const keys = F.stages.map(s => s.key); setStage(keys[(keys.indexOf(S.stage) + 1) % keys.length]); });
+  document.querySelector('.mode').addEventListener('keydown', e => {
+    const keys = F.stages.map(s => s.key), i = keys.indexOf(S.stage), d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!d) return; e.preventDefault(); const k = keys[(i + d + keys.length) % keys.length]; setStage(k); document.querySelector(`.opt[data-stage="${k}"]`).focus();
+  });
+  const sel = $('#state');
+  Object.entries(F.states).sort((a, b) => a[1].name.localeCompare(b[1].name)).forEach(([code, s]) => { const o = document.createElement('option'); o.value = code; o.textContent = s.name; sel.appendChild(o); });
+  sel.value = S.state;
+  sel.addEventListener('change', () => { S.state = sel.value; shown = null; buildHisto(); S.target = F.suggest(S.stage, S.state); S.vel = 0; wake(); });
+
+  // ---- the shutter, and the print it hands over -------------------------------------------
+  const iris = $('#iris'), blades = $('#blades'), tray = $('#tray');
+  function aperture(open) {                                    // 1 is wide open, 0 is shut
+    if (open >= 1) { iris.setAttribute('d', ''); blades.innerHTML = ''; return; }
+    const cx = VB.x + VB.w / 2, cy = VB.y + VB.h / 2, r = .62 * Math.hypot(VB.w, VB.h) * open, turn = (1 - open) * 1.05, pts = [];
+    for (let i = 0; i < 6; i++) { const a = turn + i * Math.PI / 3; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    iris.setAttribute('d', `M${VB.x - 50} ${VB.y - 50}h${VB.w + 100}v${VB.h + 100}h${-VB.w - 100}Z M` + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + 'Z');
+    blades.innerHTML = pts.map((p, i) => { const a = turn + i * Math.PI / 3 + 2 * Math.PI / 3; return `<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)} l${(Math.cos(a) * 620).toFixed(1)} ${(Math.sin(a) * 620).toFixed(1)}"/>`; }).join('');
+  }
+  function run(from, to, ms, ease, done) {
+    if (calm) { aperture(to); done && done(); return; }
+    const t0 = performance.now();
+    (function f(t) { lastFrame = performance.now(); const u = Math.max(0, Math.min(1, (t - t0) / ms)); aperture(from + (to - from) * ease(u)); if (u < 1) requestAnimationFrame(f); else done && done(); })(t0);
+  }
+  const easeIn = u => u * u, easeOut = u => 1 - (1 - u) * (1 - u);
+  function develop() {
+    const p = round5(clamp(S.target != null ? S.target : S.pos)), k = look(evOf(p));
+    $('#pscene').style.filter = `brightness(${k.b.toFixed(3)}) saturate(${k.s.toFixed(3)}) contrast(${k.c.toFixed(3)})`;
+    $('#ptint').style.background = k.hot ? `rgba(255,248,234,${k.hot.toFixed(3)})` : `rgba(6,16,42,${(k.cold * .8).toFixed(3)})`;
+    $('#stamp').textContent = money(p);
+    const text = F.reply(p, S.stage), mark = '$' + p;
+    $('#reply').innerHTML = text.replace(mark, `<b>${mark}</b>`);
+    $('#copytext').textContent = 'Copy the reply'; $('#copy').classList.remove('done');
+    return text;
+  }
+  const behind = [...$('#cam').children].filter(el => el !== tray);
+  let replyText = '', busy = false;
+  $('#shutter').addEventListener('click', () => {
+    if (busy) return; busy = true; $('#shutter').classList.add('down');
+    run(1, 0, 150, easeIn, () => {
+      replyText = develop();
+      setTimeout(() => {
+        $('#shutter').classList.remove('down'); tray.classList.add('on'); tray.setAttribute('aria-hidden', 'false'); behind.forEach(el => el.inert = true);
+        run(0, 1, 240, easeOut, () => { busy = false; $('#copy').focus({ preventScroll: true }); });
+      }, calm ? 0 : 80);
+    });
+  });
+  function putAway() { tray.classList.remove('on'); tray.setAttribute('aria-hidden', 'true'); behind.forEach(el => el.inert = false); $('#shutter').focus({ preventScroll: true }); }
+  $('#back').addEventListener('click', putAway); $('#scrim').addEventListener('click', putAway);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && tray.classList.contains('on')) putAway(); });
+  $('#copy').addEventListener('click', async () => {
+    const b = $('#copy');
+    try { await navigator.clipboard.writeText(replyText); $('#copytext').textContent = 'Copied. Go paste it.'; b.classList.add('done'); }
+    catch (err) { const r = document.createRange(); r.selectNodeContents($('#reply')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#copytext').textContent = 'Selected. Press copy.'; }
+  });
+
+  // ---- waking up ----------------------------------------------------------------------------
+  function fit() { frameScene(); sizeRing(); buildHisto(); paint(); }
+  addEventListener('resize', fit);
+  setStage('new', false); fit();
+  // Frames stop coming while a page is out of sight, so the opening can also finish by the clock.
+  function settle() {
+    if (S.drag) return;
+    if (S.target != null) { S.pos = S.target; S.target = null; }
+    S.pos = round5(clamp(S.pos)); S.vel = 0;
+    A.ev = evOf(S.pos); V.ev = 0; A.hours = F.hours_paid(S.pos, S.state); V.hours = 0;
+    if (!busy) aperture(1);
+    paint();
+  }
+  if (calm || document.hidden) settle();
+  else {
+    aperture(0); setTimeout(() => { run(0, 1, 340, easeOut); wake(); }, 160);
+    setTimeout(() => { if (performance.now() - lastFrame > 400) settle(); }, 1000);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>

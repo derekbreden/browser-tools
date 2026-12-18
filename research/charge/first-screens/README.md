@@ -28,6 +28,10 @@ In A, B and C the three choices, the plus and minus, and the slider work. The Co
 - **The prices**: `site/charge/family-photos/rates.js`. People starting out, 13 posts: $50, $100, $150 at the quarters. Nebraska photographers who publish a price with photos included: $275, $450, $450, $500 and $1,195.
 - **The hours**: the tool's own arithmetic for an hour-long session with 25 photos, 15 minutes away, gives 5 hours of work and $11.40 of costs. The editing time in it is still our own estimate.
 
+## What came after
+
+Derek could not judge between A, B and C: "this is cookie cutter forms and text". They are what an engineer makes alone. The same first screen, drawn as three working pictures, is in [designed/](designed/README.md).
+
 ## Reading it
 
 - The askers are 17 posts on Reddit. Nobody who typed the search into Google was asked.

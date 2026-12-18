@@ -4,7 +4,7 @@ A person types "how much should i charge for family photos" into Google. What th
 sits somewhere on a pole. Each step up means another kind of maker gave the question their
 attention, and the person is left with less of the work to do themselves.
 
-Derek's words for the top, 18 December 2026: "what a team of design and engineer and interchangeable-third-leg does", against "what an engineer with bootstrap does". The third leg changes with the subject: for family photos, someone who has shot families for money.
+Derek's words for the top, 18 December 2026: "what a team of design and engineer and interchangeable-third-leg does", against "what an engineer with bootstrap does". Our reading of the third leg, which he has not confirmed: whoever else the answer needs, and it changes with the job. In the three first screens drawn that day (`first-screens/designed/`) it is a camera maker, a cartoonist and a data journalist.
 
 Each step keeps what the one below it gave. A calculator at the top still has the designer's picture in it: the person reads the answer from the picture and operates the picture. More boxes and more explanation in text do not climb the pole. A form that shows its working in words is still a form.
 

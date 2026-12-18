@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three designed first screens for the photo pricing page</title>
+<meta name="claude:search" content="Three working, fully drawn first screens for a page that answers what to charge for family photos, shown as phones: a camera viewfinder whose exposure is the price, a hand-inked cartoon panel whose speech bubble is the reply, and a newspaper-style graphic where every real price is a dot. Each can be dragged and tapped. The screen the page opens on today sits beside them for comparison. A design comparison, also called art directions or concepts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+/* A gallery wall. The three screens are the work; this page only hangs them.
+   Wide: all four phones in a row. Narrow: one at a time, chosen from the strip at the top,
+   and on a phone the chosen screen fills everything under the strip. */
+:root { --wall: #17181A; --ink: #ECEAE4; --dim: #9A9891; --line: #2C2E31; --mark: #F0A15C; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 15px/1.45 "Archivo", system-ui, sans-serif; display: flex; flex-direction: column; min-height: 100dvh; }
+header { flex: none; display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+header h1 { margin: 0; font-size: 13px; font-weight: 600; font-stretch: 82%; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+nav { display: flex; gap: 2px; flex: none; }
+nav button { font: inherit; font-size: 14px; font-weight: 600; font-stretch: 88%; color: var(--dim); background: none; border: 0; border-radius: 7px; padding: 8px 10px; min-height: 40px; cursor: pointer; }
+nav button[aria-pressed="true"] { color: var(--wall); background: var(--ink); }
+nav button:focus-visible { outline: 2px solid var(--mark); outline-offset: 1px; }
+main { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-start; gap: 28px; padding: 22px 16px 28px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 12px; flex: none; }
+.frame { width: calc(375px * var(--s, 1)); height: calc(812px * var(--s, 1)); border-radius: calc(34px * var(--s, 1)); overflow: hidden; overflow: clip; background: #000; box-shadow: 0 0 0 1px #3A3C40, 0 18px 50px #0009; }
+.frame iframe, .frame img { display: block; width: 375px; height: 812px; border: 0; transform: scale(var(--s, 1)); transform-origin: 0 0; background: #111; }
+figcaption { width: calc(375px * var(--s, 1)); display: flex; flex-direction: column; gap: 2px; }
+figcaption b { font-size: 17px; font-weight: 700; font-stretch: 88%; }
+figcaption span { color: var(--dim); font-size: 14px; }
+figcaption i { font-style: normal; color: var(--mark); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+/* One at a time. */
+body.one nav { display: flex; }
+body.one main { position: relative; }
+body.one figure:not(.on) { position: absolute; visibility: hidden; pointer-events: none; }
+body.all nav { display: none; }
+/* On a phone the chosen screen is the page. */
+body.fill main { padding: 0; }
+body.fill figcaption { display: none; }
+body.fill .frame { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+body.fill figure { width: 100%; height: 100%; }
+body.fill figure:not(.on) { inset: 0; }
+body.fill .frame iframe { width: 100%; height: 100%; transform: none; }
+body.fill .frame img { width: 100%; height: auto; transform: none; }
+body.fill header h1 { display: none; }
+body.fill nav { flex: 1; justify-content: space-between; }
+body.fill header { padding: 4px 8px; }
+body.fill nav button { min-height: 36px; padding: 6px 10px; }
+</style>
+</head>
+<body class="one">
+<header>
+  <h1>What to charge · first screens</h1>
+  <nav aria-label="Which screen">
+    <button data-show="viewfinder" aria-pressed="true">Viewfinder</button>
+    <button data-show="ink" aria-pressed="false">Ink</button>
+    <button data-show="graphic" aria-pressed="false">Graphic</button>
+    <button data-show="today" aria-pressed="false">Today</button>
+  </nav>
+</header>
+<main>
+  <figure id="viewfinder" class="on">
+    <div class="frame"><iframe allow="clipboard-write" data-src="viewfinder.html" title="The viewfinder: a camera pointed at the job"></iframe></div>
+    <figcaption><i>Third leg: a camera maker</i><b>The viewfinder</b><span>The picture's exposure is your price. Turn the ring, press the shutter.</span></figcaption>
+  </figure>
+  <figure id="ink">
+    <div class="frame"><iframe allow="clipboard-write" data-src="ink.html" title="The inked panel: someone asked, and your speech bubble is the reply"></iframe></div>
+    <figcaption><i>Third leg: a cartoonist</i><b>The inked panel</b><span>Someone asked. Your speech bubble is the reply. Drag the price tag.</span></figcaption>
+  </figure>
+  <figure id="graphic">
+    <div class="frame"><iframe allow="clipboard-write" data-src="graphic.html" title="The graphic: every real price is a dot"></iframe></div>
+    <figcaption><i>Third leg: a data journalist</i><b>The graphic</b><span>Every real price is a dot, and you are one of them. Drag across it.</span></figcaption>
+  </figure>
+  <figure id="today">
+    <div class="frame"><img src="now.jpg" alt="The screen the page opens on today: a sentence with six boxes to change, five folded lines, and a price at the bottom edge."></div>
+    <figcaption><i>An engineer alone</i><b>Today</b><span>The form the page opens on now.</span></figcaption>
+  </figure>
+</main>
+<script>
+const names = ["viewfinder", "ink", "graphic", "today"];
+const buttons = [...document.querySelectorAll("nav button")];
+const main = document.querySelector("main");
+
+// A screen is loaded the first time it is on the wall at its real size.
+function load(figure) {
+  const frame = figure.querySelector("iframe[data-src]");
+  if (frame) { frame.src = frame.dataset.src; frame.removeAttribute("data-src"); }
+}
+
+function show(name) {
+  if (!names.includes(name)) name = names[0];
+  for (const f of document.querySelectorAll("figure")) f.classList.toggle("on", f.id === name);
+  for (const f of document.querySelectorAll(document.body.classList.contains("all") ? "figure" : "figure.on")) load(f);
+  for (const b of buttons) b.setAttribute("aria-pressed", b.dataset.show === name ? "true" : "false");
+  if (location.hash.slice(1) !== name) history.replaceState(null, "", "#" + name);
+}
+
+// Hang all four when each can be shown at about two thirds of its size or more; else one at a time.
+// A screen is never drawn smaller than that: a short window scrolls instead.
+function hang() {
+  const W = innerWidth, H = innerHeight, head = document.querySelector("header").offsetHeight;
+  const all = W >= 4 * 375 * 0.62 + 3 * 28 + 32;
+  const fill = !all && W <= 500;
+  document.body.className = all ? "all" : fill ? "one fill" : "one";
+  let s = 1;
+  const tall = (H - head - 22 - 28 - 86) / 812;
+  if (all) s = Math.min(1, (W - 32 - 3 * 28) / (4 * 375), Math.max(0.62, tall));
+  else if (!fill) s = Math.min(1, Math.max(0.62, tall), (W - 32) / 375);
+  main.style.setProperty("--s", s.toFixed(4));
+  if (all) document.querySelectorAll("figure").forEach(load);
+}
+
+buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.show)));
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+addEventListener("resize", hang);
+// Some hosts change the size of the page without a resize event, so the page's own box is watched too.
+let sized = "";
+new ResizeObserver(() => { const now = innerWidth + "x" + innerHeight; if (now !== sized) { sized = now; hang(); show(location.hash.slice(1)); } }).observe(document.documentElement);
+hang();
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
