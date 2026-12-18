@@ -1,125 +1,242 @@
 'use strict';
-// Three situations from research/charge/evidence/askers-creative.tsv, run through the family photos door.
+// The family photos door, run on the five cards in bars/top-of-the-pole/checks/family-photos/cards
+// and on cases from bars/top-of-the-pole/cases.md that a search for photo prices also brings.
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 require('../site/charge/data.js');
 require('../site/charge/charge.js');
-const C = globalThis.Charge, D = globalThis.ChargeData;
+require('../site/charge/family-photos/rates.js');
+const C = globalThis.Charge, D = globalThis.ChargeData, R = globalThis.ChargeRates;
 const door = C.doors['family-photos'];
 const near = (a, b, tol, what) => assert(Math.abs(a - b) <= tol, `${what}: ${a} is not within ${tol} of ${b}`);
 
-function consistent(job, s, place, label) {
-  const p = C.price(job, door, D, s, place);
-  const sum = p.parts.reduce((t, x) => t + x.amount, 0);
-  assert.equal(sum, p.suggested, `${label}: parts add up to the price`);
-  assert.equal(p.suggested % 5, 0, `${label}: price is a round number`);
-  assert(p.parts.every(x => x.amount >= 0 && x.text && !/[!\u2014]/.test(x.text)), `${label}: parts are plain`);
-  const o = C.outcome(p.suggested, p, D);
-  near(o.perHour * p.hours.total + p.cash, p.suggested, 0.01, `${label}: per-hour figure explains the price`);
-  near(o.perHour, p.rate, 2.5, `${label}: per-hour sits next to the rate it was built from`);
-  near(o.keep, o.earned * (1 - D.tax.seRate * D.tax.seBase), 0.01, `${label}: take-home applies self-employment tax`);
-  return {p, o};
-}
-
-function plainMessage(text, label) {
+function plain(text, label) {
   assert(!/[!\u2014]/.test(text), `${label}: no exclamation marks or em dashes`);
-  assert(!/undefined|NaN/.test(text), `${label}: no broken values`);
+  assert(!/undefined|NaN|null|Infinity/.test(text), `${label}: no broken values`);
 }
 
-// Sources: every market figure has a source with a date read.
+// Run a job the way the page does, and check what every job must hold.
+function run(over, label) {
+  const job = {...door.job, ...over};
+  const w = C.work(job, door, D, R, {});
+  const p = C.parts(job, door, D, w, w.total);
+  assert.equal(p.list.reduce((t, x) => t + x.amount, 0), w.total, `${label}: parts add up to the price`);
+  for (const x of p.list) plain(x.text, label);
+  const o = C.outcome(w.total, w, D, job);
+  near(o.perHour * w.cover.h.total + w.cover.c.total, w.total, 0.01, `${label}: per hour explains the price`);
+  if (!w.grew && job.price == null && job.stand === 'ask') assert(o.perHour >= w.basis.hour - 0.005, `${label}: the price shown never pays less than the hour it rests on`);
+  const msg = C.message(job, door, D, w, {name: 'Sam'});
+  plain(msg, label + ' message');
+  const t = C.trims(job, door, D, R, w, w.price);
+  for (const x of t) assert(x.price < w.price && x.saves === w.price - x.price, `${label}: ${x.key} buys less for less`);
+  plain(C.pushback(job, door, D, w, t[0], 'Sam'), label + ' pushback');
+  const m = C.market(R, job, D);
+  return {job, w, p, o, msg, t, m, st: C.standing(w.price, m, w.F > 1)};
+}
+
+// Every figure the page brings has a source, a date and a basis.
 for (const src of Object.values(D.sources)) assert(src.url.startsWith('https://') && /^\d{4}-\d{2}-\d{2}$/.test(src.read));
 assert.equal(D.mileage, 0.76);
-assert.equal(D.tax.seRate, 0.153);
-assert.equal(D.tax.seBase, 0.9235);
-near(C.selfEmployedFactor(D.tax), 1.0755, 0.0001, 'self-employed factor');
-const us = D.wages['27-4021'].US;
-assert(us.p25 < us.p50 && us.p50 < us.p75);
-// A state the survey did not publish falls back to the national band scaled by its price level.
-const mi = C.band(D, '27-4021', 'MI');
-assert(mi.scaled);
-near(mi.p50, us.p50 * D.wages['27-4021'].MI.rpp / 100, 1e-9, 'Michigan scaled median');
-
-// 1. 1yeep2s and 1wv6f87: a first paid job, asked by someone they know. One hour, 25 photos, a family of four, 5 miles away.
-{
-  const job = {...door.job, state: 'NE', minutes: 60, photos: 25, people: 4, miles: 5, who: 'known', shoots: 0};
-  const s = C.settings(door);
-  const place = C.placeFor(job.shoots, door);
-  assert.equal(place, 'careful');
-  const {p, o} = consistent(job, s, place, 'first job');
-  assert(p.suggested >= 75 && p.suggested <= 250, `first job price ${p.suggested} is in a sensible range`);
-  assert(o.perHour > D.wages['27-4021'].NE.p25 * 0.9, 'first job pays at least about the careful wage');
-  const friend = C.friendPrice(p.suggested, s);
-  assert.equal(friend, Math.round(p.suggested * 0.8 / 5) * 5);
-  assert(friend < p.suggested);
-  const msg = C.message({job, amount: friend, regular: p.suggested, door, s, name: 'Dana'});
-  plainMessage(msg, 'first job');
-  assert(msg.startsWith('Hi Dana,'));
-  assert(msg.includes(`My usual price for a 1-hour family photo session is ${C.money(p.suggested)}. For you it is ${C.money(friend)}.`));
-  assert(msg.includes('25 edited photos') && msg.includes('within 2 weeks'));
-  // Raising later costs more, never less.
-  const typical = C.price(job, door, D, s, 'typical').suggested, confident = C.price(job, door, D, s, 'confident').suggested;
-  assert(p.suggested <= typical && typical <= confident);
-  assert.equal(C.placeFor(5, door), 'typical');
-  assert.equal(C.placeFor(15, door), 'confident');
-  // The job that changes shape: more people, farther away, prints, a business using them.
-  const bigger = C.price({...job, people: 12}, door, D, s, place).suggested;
-  const farther = C.price({...job, miles: 40}, door, D, s, place).suggested;
-  const prints = C.price(job, door, D, {...s, prints: 10}, place);
-  const ads = C.price(job, door, D, {...s, usage: 'ads'}, place);
-  assert(bigger > p.suggested && farther > p.suggested && prints.suggested > p.suggested);
-  near(ads.suggested - p.suggested, ads.makingTotal, 5, 'ads add the making again');
-  assert(ads.parts.some(x => x.key === 'usage'));
-  const list = C.priceList(C.tiers(job, door, D, s, place), job, door, s);
-  const prices = [...list.matchAll(/\$(\d+)/g)].map(m => +m[1]);
-  assert.equal(prices.length, 3);
-  assert(prices[0] < prices[1] && prices[1] < prices[2], 'price list rises');
-  assert.equal(prices[1], p.suggested, 'standard level is the job as described');
-  plainMessage(list, 'price list');
+assert.equal(D.minimum.OH, 11);
+assert.equal(D.minimum.TN, 7.25);
+assert.equal(Object.keys(D.minimum).length, 52);
+for (const t of Object.values(door.time)) assert(/^Our guess: |^Our guess for /.test(t.rests) && t.rests.length > 30, 'every guess says it is ours and what it rests on');
+assert(/^Our rule/.test(door.rush.rests), 'the rush fee says it is our rule');
+assert.equal(R.published.n, 306);
+assert.equal(R.beginners.posts.length, 13);
+for (const [st, list] of Object.entries(R.published.by_state)) {
+  assert.equal(list.length, 6, `${st} has six pages`);
+  for (const r of list) assert(r.url.startsWith('http'), `${st} pages are reachable`);
+}
+for (const f of ['site/charge/family-photos/index.html', 'site/charge/family-photos/page.js', 'site/charge/charge.js']) {
+  assert(!/\u2014/.test(fs.readFileSync(path.join(__dirname, '..', f), 'utf8')), `${f} has no em dash`);
 }
 
-// 2. 1y5lcl6: a friend insists on paying; the asker's usual rate is $200 and they have done a few shoots.
+// Card: an aunt who insists on paying (1snfdgw). A teenager in Ohio, never paid, someone else drives.
 {
-  const job = {...door.job, state: 'CA', minutes: 60, photos: 30, people: 3, miles: 12, who: 'known', shoots: 8};
-  const s = C.settings(door, {friend: 25});
-  const place = C.placeFor(job.shoots, door);
-  assert.equal(place, 'typical');
-  const {p} = consistent(job, s, place, 'friend');
-  const chosen = 200;
-  const o = C.outcome(chosen, p, D);
-  const friend = C.friendPrice(chosen, s);
-  assert.equal(friend, 150);
-  const of = C.outcome(friend, p, D);
-  assert(of.perHour < o.perHour && of.perHour > 0, 'the discount shows as a lower hourly pay');
-  near(o.perHour - of.perHour, 50 / p.hours.total, 0.01, 'the $50 given shows per hour');
-  assert(['upper', 'above'].includes(o.standing), `$200 for this job stands well in California (${o.standing})`);
-  const msg = C.message({job, amount: friend, regular: chosen, door, s, name: ''});
-  plainMessage(msg, 'friend');
-  assert(msg.includes('My usual price for a 1-hour family photo session is $200. For you it is $150.'));
-  assert(msg.includes('Travel up to 12 miles is included.'));
-  // Someone they do not know gets the full price in plain words.
-  const stranger = C.message({job: {...job, who: 'stranger'}, amount: chosen, regular: chosen, door, s, name: 'Sam'});
-  assert(stranger.includes('For a 1-hour family photo session for 3 people, I charge $200.'));
-  plainMessage(stranger, 'stranger');
+  const r = run({state: 'OH', shoots: 0, payer: 'relative', insists: true, people: 5, away: 15, drives: false, oftenUnit: 'once'}, 'aunt');
+  assert.equal(r.w.basis.from, 'minimum');
+  assert.equal(r.w.basis.hour, 11);
+  assert(r.w.basis.note.includes('$11.00') && r.w.basis.note.includes('$7.25'), 'the tiers are said, with the one used named');
+  assert.equal(r.w.cover.c.mileage, 0);
+  assert(r.w.price >= 50 && r.w.price <= 100, `a first-job price for family: ${r.w.price}`);
+  assert(!/usual/i.test(r.msg), 'never claims a usual price she does not have');
+  assert(r.msg.includes('download, print anywhere'), 'says the photos can be downloaded and printed');
+  assert(/Pay on the day/i.test(r.msg), 'says how and when to pay');
+  assert(r.msg.includes('shared folder link'), 'promises only the delivery chosen');
+  assert(!/More edited photos/.test(r.msg), 'promises no extra photos unless chosen');
+  assert(r.msg.length < 400, 'a short message to family');
+  assert(!r.o.taxed, 'one small job owes no self-employment tax');
+  const choices = C.closeChoices(r.w, r.job, door, D);
+  assert.deepEqual(choices.map(x => x.key), ['gift', 'time'], 'no costs choice when she spends nothing');
+  assert.equal(choices[1].price, r.w.price);
+  // "Could you do it for $50 if you edit fewer, like 15 photos?"
+  const fewer = r.t.find(x => x.key === 'photos');
+  const reply = C.pushback(r.job, door, D, r.w, fewer, 'Lisa', 50);
+  assert(/For \$50 I can do 1 hour with \d+ edited photos/.test(reply), reply);
 }
 
-// 3. 1vu8fcv: a working photographer asked for a day of short sessions, seven families back to back.
+// Card: seven families in one afternoon (1vu8fcv). Colorado, years in, usual $400 for an hour and 30 photos.
 {
-  const job = {...door.job, state: 'TX', miles: 15, who: 'stranger', shoots: 60};
-  const s = C.settings(door);
-  const place = C.placeFor(job.shoots, door);
-  assert.equal(place, 'confident');
-  consistent(job, s, place, 'working photographer');
-  const m = {...door.mini, sessions: 7, minutes: 20, photos: 5};
-  const day = C.miniDay(job, door, D, s, place, m);
-  assert.equal(day.total, day.perSession * 7);
-  assert.equal(day.perSession % 5, 0);
-  near(day.keep, (day.total - day.cash) * (1 - D.tax.seRate * D.tax.seBase), 0.01, 'the day take-home');
-  assert(day.onSite < day.hours, 'editing makes the day longer than the time on site');
-  near(day.onSite, (30 + 7 * 30) / 60, 1e-9, 'time on site');
-  near(day.perHour, day.rate, 3, 'the day pays close to the rate it was built from');
-  const single = C.price({...job, minutes: 20, photos: 5}, door, D, s, place).suggested;
-  assert(day.perSession < single, 'a short session in a day costs less than the same session alone, because travel and setup are shared');
-  const fewer = C.miniDay(job, door, D, s, place, {...m, sessions: 3});
-  assert(fewer.perSession >= day.perSession, 'fewer sessions share the travel among fewer families');
+  const r = run({state: 'CO', shoots: 60, payer: 'client', families: 7, minutes: 20, photos: 8, away: 25, awayUnit: 'mi', usual: 400, usualMinutes: 60, usualPhotos: 30}, 'families');
+  assert.equal(r.w.basis.from, 'usual');
+  assert.equal(r.w.total, r.w.price * 7);
+  const ratio = R.published.mini.mid / R.published.all.mid;
+  assert.equal(r.w.price, Math.max(r.w.floor, C.round5(400 * ratio)), 'a working photographer\'s group day is in line with their own price');
+  assert(r.w.price > r.w.floor && r.w.price < 400);
+  assert(r.msg.includes(`${C.money(r.w.price)} a session, ${C.money(r.w.total)} for all 7`));
+  const more = run({state: 'CO', shoots: 60, payer: 'client', families: 7, minutes: 20, photos: 8, away: 25, awayUnit: 'mi', usual: 400, usualMinutes: 60, usualPhotos: 30, offerMore: true}, 'families with more photos');
+  const each = C.extraEach(more.job, door, D, more.w);
+  assert.equal(each.price, Math.ceil(5 / 60 * each.hour), 'an extra photo is its editing minutes at the hour');
+  assert(more.msg.includes(`More edited photos are ${C.money(each.price)} each`), 'says what more photos cost when chosen');
+  // The price list line for the same session agrees with the answer.
+  assert(r.w.price === C.work({...r.job}, door, D, R, {}).price);
+  assert(r.msg.includes('If some drop out'), 'says what a smaller group pays');
+  // "Can it come down with fewer photos or shorter sessions?"
+  assert(r.t.some(x => x.key === 'photos') && r.t.some(x => x.key === 'minutes'), 'fewer photos and shorter sessions are both priced');
+  const reply = C.pushback(r.job, door, D, r.w, r.t.find(x => x.key === 'minutes'), '');
+  assert(reply.includes('for all 7'), reply);
+  // A usual price for this very job comes back exactly as typed.
+  const single = run({state: 'CO', shoots: 60, photos: 30, away: 15, usual: 400, usualMinutes: 60, usualPhotos: 30}, 'their usual session');
+  assert.equal(single.w.price, 400);
+}
+
+// Card: seven inquiries after shooting for free (1xh25mc). Tennessee, three paid shoots, 150 and 225 in mind.
+{
+  const r = run({state: 'TN', shoots: 5, payer: 'client', kind: 'familySenior', photos: 20, stand: 'mine', amount: 225}, 'seven');
+  assert.equal(r.w.price, 225);
+  assert.equal(r.st.beginners, 'above the upper quarter');
+  assert.equal(r.st.sixBelow, 0);
+  assert.equal(r.m.collected, 'some');
+  const list = C.priceList('Family and senior portraits', [{minutes: 30, photos: 20, price: 150}, {minutes: 60, photos: 20, price: 225}], r.job, door, D, r.w);
+  assert(list.startsWith('Thanks for asking.'), 'one message for everyone who asked');
+  assert(list.includes('30 minutes, 20 edited photos: $150') && list.includes('1 hour, 20 edited photos: $225'));
+  assert(list.includes('download, print anywhere'));
+  assert(!list.includes('1.5 hours'), 'only the lines they kept');
+  plain(list, 'price list');
+  // "Is there any way to do the hour for $150, or the 30 minute one with a few extra photos?"
+  const reply = C.pushback(r.job, door, D, r.w, null, '', 150);
+  assert(/For \$150 I can do (1 hour|30 minutes) with \d+ edited photos/.test(reply), reply);
+}
+
+// Card: a friend's holiday shoot with a venue fee (1y5lcl6). Georgia, usual $200, venue $85.
+{
+  const base = {state: 'GA', shoots: 10, payer: 'friend', insists: true, away: 20, where: 'booked', usual: 200, usualMinutes: 60, usualPhotos: 25, extra: 85, extraFor: 'the venue'};
+  const r = run(base, 'venue');
+  assert.equal(r.w.price, 285, 'their usual 200 comes back as typed, plus the venue');
+  assert(r.p.list.some(x => x.key === 'extra' && x.amount === 85), 'the venue is its own line');
+  const mine = run({...base, stand: 'mine', amount: 235}, 'venue at 235');
+  assert(mine.o.perHour < (235 - 85) / mine.w.cover.h.total + 0.01, 'the venue is never counted as pay');
+  assert(mine.msg.includes('$85 of that is the venue') && mine.msg.includes('the other $150 is for my time'), mine.msg);
+  assert(!mine.msg.includes('place you have in mind') && !mine.msg.includes('thank you for offering'), 'a booked venue and a friend who asked what they owe');
+  assert(!mine.t.some(x => x.key === 'near'), 'a booked venue is not offered as a cut');
+  const choices = C.closeChoices(r.w, r.job, door, D);
+  const venue = choices.find(x => x.key === 'extra');
+  assert(venue && venue.price === 85, 'covering the venue only is one of the choices');
+  const only = run({...base, price: 85}, 'venue only');
+  assert(only.msg.includes('just the $85 for the venue'), only.msg);
+  const full = choices.find(x => x.key === 'full');
+  assert(full && full.price === 285 && full.text === 'Your usual price');
+}
+
+// Card: eight friends at a discount, and now a rush (1t2tb5i). Texas, eight sessions on one two-hour trip.
+{
+  const base = {state: 'TX', shoots: 5, payer: 'friend', kind: 'portrait', families: 8, people: 1, minutes: 30, photos: 10, away: 120, stand: 'grew', amount: 80};
+  const nothing = run(base, 'grew by nothing');
+  assert.equal(nothing.w.grew.change, 0, 'nothing grown adds nothing');
+  assert.equal(nothing.w.price, 80);
+  assert(nothing.msg.includes('just confirming $80'), nothing.msg);
+  const r = run({...base, rushDays: 2, rushCount: 3}, 'rush');
+  const g = r.w.grew;
+  assert.equal(g.change, 0);
+  assert.equal(g.rushing, 3);
+  assert.equal(g.fee, g.rule);
+  assert(g.fee >= 5 && g.fee % 5 === 0);
+  assert.equal(r.w.price, 80 + g.fee, 'each who rushes pays the agreed price and the rush');
+  assert.equal(r.w.total, 640 + 3 * g.fee);
+  assert(r.p.list.some(x => x.key === 'rush'), 'the rush is its own part');
+  assert(C.message(r.job, door, D, r.w, {}).startsWith('Hi all,') && r.msg.includes('$10 extra each') && r.msg.includes('The $80 we agreed stays'), r.msg);
+  assert(r.msg.includes('2 days instead of 2 weeks') && r.msg.includes('at no extra'), r.msg);
+  assert(!/more, worked out/.test(r.msg), 'a rush never reads as a raised price');
+  const own = run({...base, rushDays: 2, rushCount: 3, rushFee: 20}, 'rush of their own');
+  assert.equal(own.w.grew.fee, 20, 'their own rush fee is kept');
+  near(nothing.w.cover.h.drive, 4, 1e-9, 'one trip for all eight sessions');
+}
+
+// Card: two free shoots, then a budget form (1rd8bxw). A high schooler; the school wants an invoice it can file.
+{
+  const r = run({state: 'NE', shoots: 0, payer: 'group', use: 'business', kind: 'event', families: 2, trips: 'separate', people: 30, minutes: 120, photos: 40, away: 10, drives: false, stand: 'done', wasFree: true, oftenUnit: 'once'}, 'school');
+  const h = r.w.cover.h;
+  near(h.onSite, (2 * 15 + 2 * (120 + 6 * 5)) / 60, 1e-9, 'two shoots on separate days: setup each time, posing capped');
+  near(h.drive, 2 * 2 * 10 / 60, 1e-9, 'a trip each day');
+  const v = C.invoice(r.job, door, D, r.w, {from: 'Ana Ruiz, ana@example.com', to: 'Lincoln Middle School', dates: 'March 3 and March 17', payTo: 'A check to Ana Ruiz', date: '2026-12-17'});
+  assert.equal(v.number, '20261217-1');
+  assert.equal(v.lines.reduce((t, x) => t + x.amount, 0), v.total, 'the invoice lines add up');
+  const text = C.invoiceText(v);
+  for (const want of ['INVOICE 20261217-1', 'Date: 2026-12-17', 'From: Ana Ruiz', 'To: Lincoln Middle School', 'March 3 and March 17', 'Total due:', 'Payment is due within 30 days', 'Pay to: A check']) assert(text.includes(want), want);
+  assert(v.note.includes('volunteer'));
+  assert(r.msg.includes('invoice') && r.msg.includes('attached'));
+  const gift = C.work({...r.job, price: 0}, door, D, R, {});
+  const gv = C.invoice({...r.job, price: 0}, door, D, gift, {date: '2026-12-17'});
+  assert.equal(gv.total, 0);
+  assert.equal(gv.lines.reduce((t, x) => t + x.amount, 0), 0, 'a gift invoice shows the value and takes it off');
+}
+
+// Card: a family from a free event wants maternity photos now and newborn photos in the spring (1rk9fr3).
+{
+  const r = run({state: 'MI', shoots: 0, payer: 'client', kind: 'maternity', people: 2, minutes: 60, photos: 20, away: 30, where: 'home', second: 'newborn', secondMinutes: 90, secondPhotos: 20}, 'maternity');
+  const sc = r.w.second;
+  assert(sc && sc.kind === 'newborn' && sc.price > 0);
+  assert.equal(sc.both, r.w.price + sc.price - sc.saves, 'the two booked together save the planning done once');
+  assert(sc.saves >= 0);
+  assert(r.msg.includes('maternity session at your home'), r.msg);
+  assert(r.msg.includes(`newborn photos later`) && r.msg.includes(C.money(sc.both)), r.msg);
+  assert(!r.msg.includes('place you have in mind'), 'never asks for a place when it is their home');
+  assert.equal(r.w.basis.from, 'minimum');
+  assert.equal(r.m.collected, 'none');
+}
+
+// Case: a wedding four and a half hours away (1v4p1qa). The drive is a part the couple can see.
+{
+  const hrs = run({state: 'CA', shoots: 60, payer: 'client', kind: 'couple', minutes: 240, photos: 300, away: 4.5, awayUnit: 'hr', usual: 2500, usualMinutes: 240, usualPhotos: 300}, 'far away in hours');
+  near(hrs.w.cover.h.drive, 9, 1e-9, 'hours of driving taken as hours');
+  const r = run({state: 'CA', shoots: 60, payer: 'client', kind: 'couple', minutes: 240, photos: 300, away: 270, usual: 2500, usualMinutes: 240, usualPhotos: 300}, 'far away');
+  const travel = r.p.list.find(x => x.key === 'travel');
+  assert(travel.text.includes('9 hours') && travel.text.includes('miles'), travel.text);
+  assert(r.w.price > 2500, 'a far job costs more than the same job close by');
+}
+
+// A group total typed as a total is split per session.
+{
+  const r = run({state: 'TX', shoots: 8, payer: 'friend', families: 8, people: 1, minutes: 30, photos: 10, away: 2, awayUnit: 'hr', stand: 'mine', amount: 640, amountIs: 'all'}, 'total typed');
+  assert.equal(r.w.price, 80);
+  assert.equal(r.w.total, 640);
+}
+
+// A buyer names an amount, below what covers the work: say what it buys.
+{
+  const r = run({state: 'OH', shoots: 5, payer: 'friend', stand: 'offer', amount: 100}, 'offer');
+  assert(!r.w.offer.covers && r.w.offer.buys);
+  assert(C.at({...r.job, ...r.w.offer.buys}, door, r.w.s, D, r.w.basis.hour).total <= 100);
+  const yes = run({state: 'OH', shoots: 5, payer: 'friend', stand: 'offer', amount: 300}, 'offer yes');
+  assert(yes.w.price === 300 && yes.msg.includes('$300 works for me'));
+}
+
+// A job that grew: the change is its own part, at the agreed rate.
+{
+  const r = run({state: 'CO', shoots: 60, stand: 'grew', amount: 400, addPhotos: 20, photos: 45}, 'grew');
+  const g = r.w.grew;
+  assert(g.covers);
+  near(g.change, 20 * 5 / 60 * g.rate, 5, 'twenty more photos at the agreed rate');
+  assert(r.msg.includes('We agreed $400') && r.msg.includes(`${C.money(g.change)} more`));
+}
+
+// The same job reads differently to a relative and to a client, and for a teen and a veteran.
+{
+  const a = run({state: 'OH', payer: 'relative'}, 'relative'), b = run({state: 'OH', payer: 'client'}, 'client');
+  assert.notEqual(a.msg.replace('Hi Sam, ', ''), b.msg.replace('Hi Sam, ', ''));
+  assert.notEqual(run({state: 'OH', shoots: 0}, 'teen').w.price, run({state: 'OH', shoots: 60}, 'veteran').w.price);
 }
 
 console.log('charge tests passed');

@@ -7,7 +7,7 @@ An artifact serves index.html from its root, runs the page in a sandboxed frame 
 it whenever a new version is published. The frame refuses downloads, so a preview holds one
 tool: the page, and the styles, scripts and pictures it loads. The staged page differs from
 the site's in five ways: it sits at the root with its paths rewritten, links to the site's
-other pages are text (and leave the navigation), it carries no content security policy of
+other pages are text (and leave the navigation), in the page and in its scripts, it carries no content security policy of
 its own, what the person typed is handed to claude.hot so a reload puts it back, and the two
 controls the frame refuses (saving a file, a link that holds the numbers) are replaced by a
 line saying where they work.
@@ -25,10 +25,10 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 
 SEARCH = {
     "charge/family-photos": (
-        "A calculator for what to charge for a family photo session. It opens with a price already "
-        "worked out, then lets a person change the session, the photos, the travel and who is asking, "
-        "and shows what the price pays per hour of real work. It also writes a message to send and a "
-        "short price list. A pricing tool for people starting out in photography."
+        "What to charge for a family photo session, worked out from the job as the person tells it: "
+        "who is asking and paying, where the job stands, the time it really takes, what people starting "
+        "out and photographers in their state publish, what the price pays per hour and week, and the "
+        "message, reply or price list to send."
     ),
 }
 
@@ -48,8 +48,8 @@ if (hot) {
 
 REFUSED = """<style>#save-list,#copy-link{display:none}</style>
 """
-LINK_NOTE = "The link holds your numbers, not their name. Open it later or send it to someone helping you decide."
-LINK_NOTE_HERE = "On the site, a link here keeps your numbers so you can come back to them, and the price list saves as a file. This preview can do neither."
+LINK_NOTE = "Nothing you type is sent anywhere. This job is kept in this browser, so it is here when you come back. The link takes it to another phone or computer."
+LINK_NOTE_HERE = "Nothing you type is sent anywhere. On the site, this job is kept in your browser and a link takes it elsewhere, and the price list saves as a file. This preview can do neither."
 
 
 def stage(page, out):
@@ -92,7 +92,11 @@ def stage(page, out):
     for path in sorted(loads):
         dest = out / path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(SITE / path, dest)
+        if path.endswith(".js"):
+            # A link a script makes to another page of the site has nowhere to go in a preview.
+            dest.write_text(re.sub(r"'(?:\.\./)+[\w-]+/index\.html'", "null", (SITE / path).read_text()))
+        else:
+            shutil.copyfile(SITE / path, dest)
 
     files = [{"as": f.relative_to(out).as_posix(), "path": str(f)} for f in sorted(out.rglob("*")) if f.is_file()]
     print(json.dumps(files, indent=1))

@@ -1,0 +1,44 @@
+{
+  "reader": "asker3-budget",
+  "what_i_did": [
+    "opened the page, saw a family-photo example at $135",
+    "scrolled the example to see how it works",
+    "changed to: only free shoots so far, a business or school, event, 2 sessions, ~30 people, 90 minutes, 40 photos each, someone else drives me, pay when photos arrive, it is done no price agreed",
+    "read the new price: $105 a session, $210 for both, at $7.25 minimum wage",
+    "read 'three ways to price the group' and the $300 mini-session alternative",
+    "read what the price pays for, including $65 for the right for a business to use them",
+    "read 'The bill' message under What to send",
+    "skimmed the price list, what comes next and where figures come from, then left"
+  ],
+  "first_stop": "The very first line: the page is titled family photos and the example is a family asking; my job was school promotion photos already done for free. Then 'sessions on one trip' - my two shoots were separate days, so I wasn't sure 2 was right.",
+  "price": "$210 for both, $105 a shoot",
+  "what_it_pays_for": [
+    "time at the two shoots, about $59",
+    "picking and editing the photos, about $58",
+    "planning, messages, delivering, about $9",
+    "getting there, about $4 (I don't drive)",
+    "camera and software wear, $15",
+    "the school's right to use the photos, $65"
+  ],
+  "per_hour": "about $11 an hour, around $9.80 after self-employment tax (I think)",
+  "per_week": "about $39 a week if I did one a month, roughly $2,000 a year",
+  "what_it_goes_for_here": "could not tell - I left the state as the United States; it said event sessions weren't collected and family mini sessions go around $238 to $375, middle $300",
+  "sent": "Hi, here is the bill for the event photos. Time on site for 2 sessions: $59. Picking and editing 2 x 40 photos: $58. Planning, messages and delivery: $9. Getting there and back: $4. Camera and software wear: $15. The right for the school to use them: $65. Total: $210 ($105 a session). Thank you. Let me know if you have any questions about it.",
+  "kept": null,
+  "had_to_translate": "School promotion shoots became 'event' photos for 'a business or school'; two separate shoot days became '2 sessions on one trip'; I guessed people count, length and photo count; 'free so far' vs. now being billed for work already given free wasn't something I could say; nowhere to enter my name, the school's name, dates of the shoots, or that it was already delivered for free",
+  "could_not_trace": [
+    "$65 for usage rights - 'half the time part again', their guess",
+    "time guesses: setup, 20 min picking per hour, 5 min per photo editing",
+    "$15 camera and software wear",
+    "the line items in the bill say '7 hours 45 min on site' which is way more than I was there"
+  ],
+  "asked_who_i_am": false,
+  "done_or_again": "again - I have a figure, but 'the bill' is a chat message, not an invoice a school budget office can file (no invoice number, date, my name, school name, shoot dates or how to pay me), so I'd search for a school invoice template.",
+  "still_do_not_know": [
+    "what an invoice to a school has to look like (invoice number, W-9, who to address it to, payment method)",
+    "whether I'm allowed to bill now for shoots I said were free",
+    "whether a high schooler should charge the school for usage rights at all",
+    "what other students or local photographers charge a school for event photos",
+    "whether the 7h45 on-site figure is right - it would look odd to the school"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "reader": "asker3-venue",
+  "what_i_did": [
+    "opened the page from Google, saw an example $135 for a generic client",
+    "set Georgia, 'a friend', 20 minutes away, $85 for the venue, usual price $200",
+    "set 'where it stands' to 'I have a price in mind' and typed 235 (my 150 plus the 85 venue)",
+    "read the 'should you charge them at all' box with $0 / $85 / $120 / $225 / $285 choices",
+    "scrolled past the 'where your price sits' chart and Georgia comparison",
+    "read the breakdown of what the price pays for, with the venue as its own $85 line",
+    "glanced at the 'if you asked something else' table",
+    "read the message to my friend and would copy it, then cut it down before sending",
+    "skimmed 'if they say it is too much' and left"
+  ],
+  "first_stop": "Right after I typed my $200 usual price, the box got a red ring around it and I wasn't sure if I had done something wrong. Then the comparison text said Georgia was '4 pages we read' at $295 to $750, but the chart just below said 'Georgia, 6 pages: $295 to $900', and I couldn't tell which was right.",
+  "price": "$235",
+  "what_it_pays_for": [
+    "$85 for the venue, which I pay to book and which goes straight back out",
+    "$150 for my time and travel: about an hour and a quarter at the shoot, about two and a half hours picking and editing 25 photos, about 40 minutes of driving, and about 50 minutes of planning and delivering",
+    "a bit of that $150 covers gas, car wear and camera/software wear (roughly $30 and $15, as I remember it)"
+  ],
+  "per_hour": "about $23 an hour (around $20 after self-employment tax)",
+  "per_week": "about $24 a week, or about $100 a month, if I did one like this a month",
+  "what_it_goes_for_here": "Georgia photographers list a family session at roughly $295 and up, to $750 or $900 depending on which line I believed, from only a handful of pages",
+  "sent": "Hey! Honestly, $235 total. $85 of that is the venue, which I pay to book for the hour; the other $150 is my time (shoot, editing about 25 photos, and the drive). That's less than I charge clients, because it's you. You'll get the photos in an online gallery within 2 weeks to download and print. You can pay on the day, cash or Venmo is fine. Send me a couple of dates that work!",
+  "kept": null,
+  "had_to_translate": "'About ten paid shoots' had to become 'a few paid shoots'. The page didn't seem to know the venue was already booked by me: its message ended with 'send me the place you have in mind', and it suggested 'a place near me instead' as a way to cut the price, which doesn't fit a venue I've booked. The two of us trading favors had no place to go except picking 'a friend'.",
+  "could_not_trace": [
+    "the Georgia price range ($295 to $750 vs $295 to $900; 4 pages vs 6 pages)",
+    "the 13 'starting out' posts at $50 to $150 (I didn't open the list)",
+    "the time guesses (15 min setup, 5 min per photo editing, 20 min per gallery delivery), labeled only as 'our guess'",
+    "the $15 camera and software wear"
+  ],
+  "asked_who_i_am": false,
+  "done_or_again": "done: it confirmed $150 plus the $85 venue was fair, gave me a breakdown, and wrote a message that names the venue plainly, which is all I needed for my friend this morning.",
+  "still_do_not_know": [
+    "whether $235 is too formal or too much for a close friend who's done me favors, or whether I should just ask for the $85; the page said all of them were fair but backed my number without really choosing",
+    "how to cut its long message down so it sounds like me texting a friend and not a client invoice (the '$3 per extra photo' and 'thank you for offering to pay' parts felt wrong for her)"
+  ]
+}
