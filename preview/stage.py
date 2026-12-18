@@ -9,8 +9,8 @@ tool: the page, and the styles, scripts and pictures it loads. The staged page d
 the site's in five ways: it sits at the root with its paths rewritten, links to the site's
 other pages are text (and leave the navigation), in the page and in its scripts, it carries no content security policy of
 its own, what the person typed is handed to claude.hot so a reload puts it back, and the two
-controls the frame refuses (saving a file, a link that holds the numbers) are replaced by a
-line saying where they work.
+controls the frame refuses (saving a file, printing, a link that holds the numbers) are
+hidden, with a line saying where they work.
 
 Prints the staged files as JSON for publishing.
 """
@@ -46,10 +46,10 @@ if (hot) {
 </script>
 """
 
-REFUSED = """<style>#save-list,#copy-link{display:none}</style>
+REFUSED = """<style>#save-list,#copy-link,#print-invoice{display:none}</style>
 """
 LINK_NOTE = "Nothing you type is sent anywhere. This job is kept in this browser, so it is here when you come back. The link takes it to another phone or computer."
-LINK_NOTE_HERE = "Nothing you type is sent anywhere. On the site, this job is kept in your browser and a link takes it elsewhere, and the price list saves as a file. This preview can do neither."
+LINK_NOTE_HERE = "Nothing you type is sent anywhere. This job is kept in this browser, so it is here when you come back. On the site a link also takes it to another phone, the price list saves as a file and the invoice prints. This preview cannot do those three."
 
 
 def stage(page, out):

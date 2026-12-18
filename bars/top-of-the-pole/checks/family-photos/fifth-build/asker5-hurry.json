@@ -1,0 +1,17 @@
+{
+  "reader": "asker5-hurry",
+  "what_i_did": ["opened page from Google, saw it was about family photos", "set state to Washington, 'shot a lot unpaid', 'A friend', 'event'", "set paid shoots to 0 and minutes to 120", "watched bottom bar go from $130 to $160", "tapped See why", "read the gift / costs / your-time choices and the breakdown", "scrolled for a message to paste, found only 'keep this job: copy its link'", "left to write my own text"],
+  "first_stop": "The page opened as 'family photos' with a family-session example and a big form; I had to hunt through dropdowns to make it a band gig, and the hint under the photo count still talked about family sessions after I picked 'event'.",
+  "price": "$160 (with $0 gift and $15 gas-only options shown for a friend)",
+  "what_it_pays_for": ["about 6 hours of work total, not just the 2-hour gig: on site, editing ~25 photos, driving, planning/delivering", "around $23 an hour, what staff photographers in Washington make", "about $11 for gas and car wear"],
+  "per_hour": "about $23.46 an hour, roughly $20 after self-employment tax",
+  "per_week": "about $29 a week / about $1,500 a year if once a month",
+  "what_it_goes_for_here": "could not tell — it said it has no event prices yet; family sessions in Washington were $150 to several hundred, which it said is a different job",
+  "sent": "Yeah I'd love to! Since it's my first paid one, how about $160 for the 2 hours — that covers editing ~25 photos and gas. Or if money's tight, just cover gas ($15) and I'll do it.",
+  "kept": null,
+  "had_to_translate": "band gig became 'event' 'session' of '4 people'; left people at 4 and edited photos at 25 because I had no idea; never told it the band might use photos to promote themselves; didn't know if a friend's band counts as 'a friend' or 'a business'",
+  "could_not_trace": ["the 25 edited photos default and the editing time from it", "$11 gas and car wear", "50 min planning and delivering", "self-employment tax share"],
+  "asked_who_i_am": false,
+  "done_or_again": "done — I had a number and the three gift/gas/full options were enough to answer my friend before break ended, though I wrote the text myself.",
+  "still_do_not_know": ["whether $160 is normal for concert/gig photos (page had no event prices)", "how many photos a band expects", "whether to charge more since the band may post them to promote shows", "a ready message to paste — I didn't find one"]
+}

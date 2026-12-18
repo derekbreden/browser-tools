@@ -1,0 +1,44 @@
+{
+  "reader": "asker5-uk",
+  "what_i_did": [
+    "opened the page from Google; it said 'family photos' and showed $120 for a 1-hour family session",
+    "scrolled the example: $120, where-your-price-sits bars in dollars by US state",
+    "opened the 'I live in' list looking for England or the UK: only the United States and US states",
+    "opened the photo-type list looking for wedding: none, picked 'event'",
+    "set client to 'A friend', people 80 (guessed guests), 360 minutes, 300 edited photos (guess), 40 minutes away",
+    "set 'where it stands' to 'I have a price in mind' hoping to enter my 300; no box for it appeared that I found",
+    "read the new answer: $805, 'should you charge them at all' cards ($0 gift, $35 costs, $805 at cost), 35 hours 55 min of work",
+    "scrolled to the message to my friend, which said $805 for 6 hours of event photos",
+    "left without copying anything"
+  ],
+  "first_stop": "The 'I live in' list: only the United States and its states. I'm near Leeds; everything after that (dollars, gas, IRS mileage, self-employment tax, US staff wages) isn't about me. Then no 'wedding' in the photo types.",
+  "price": "$805 as the page showed it (in dollars, for a US 'event'); I never got a figure in pounds",
+  "what_it_pays_for": [
+    "about 6 hours 45 min on the day",
+    "about 27 hours picking and editing 300 photos (5 min each)",
+    "about 1 hour 20 min driving there and back",
+    "about 50 min planning and delivering",
+    "about $30 of gas and car wear",
+    "all paid at about $21.47 an hour, a US staff photographer's middle wage"
+  ],
+  "per_hour": "about $21.57 an hour in dollars, US terms; I could not tell what my 300 pounds pays per hour",
+  "per_week": "it said about $153 a week if I did one a month, in dollars after US tax; not useful to me",
+  "what_it_goes_for_here": "could not tell: only US states and dollars, and nothing for weddings",
+  "sent": "nothing sent. The page's message ('Hi, for 6 hours of event photos, it's $805...') is in dollars and calls my friend's wedding an event, so I would not send it.",
+  "kept": null,
+  "had_to_translate": "England to 'the United States'; pounds to dollars (could not); wedding to 'event'; guests to 'people' (guessed 80); my 300 pound figure had nowhere I could see to go; whether my entry-level gear is good enough had no place at all.",
+  "could_not_trace": [
+    "the 5 minutes to edit one photo it filled in for me",
+    "15 minutes of setup and 50 minutes of planning and delivering",
+    "turning drive minutes into miles at 30 mph"
+  ],
+  "asked_who_i_am": false,
+  "done_or_again": "again: the page only knows the US and dollars and has no wedding, so I still don't know if 300 pounds is fair near Leeds.",
+  "still_do_not_know": [
+    "whether 300 pounds is fair for a whole wedding day near Leeds",
+    "what wedding photographers around Leeds charge, especially beginners",
+    "how many edited photos a wedding usually gets and how long that editing really takes me",
+    "whether to take a wedding at all with entry-level gear",
+    "what to say to my friend in pounds"
+  ]
+}

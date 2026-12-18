@@ -225,5 +225,66 @@
     "whether to trust $110 when it is so far below what I'd heard"
    ]
   }
- ]
+ ],
+ "rounds": {
+  "tool": "What to charge for family photos",
+  "rounds": [
+   {
+    "build": "First build",
+    "askers": [
+     "again",
+     "again",
+     "nearly"
+    ],
+    "note": "Built before the standard. None of three done."
+   },
+   {
+    "build": "Second build",
+    "askers": [
+     "done",
+     "done",
+     "nearly",
+     "nearly",
+     "again"
+    ],
+    "note": "Rebuilt to the standard."
+   },
+   {
+    "build": "Third build",
+    "askers": [
+     "done",
+     "done",
+     "done",
+     "done",
+     "done",
+     "again",
+     "again"
+    ],
+    "note": "Both who would search again played situations no builder had seen."
+   },
+   {
+    "build": "Fourth build",
+    "askers": [
+     "done",
+     "done",
+     "done",
+     "done",
+     "done",
+     "again"
+    ],
+    "note": "Four of the six situations were unseen, and three of those were done. All 5 people waiting could act. All 5 who came back the next day found their job."
+   },
+   {
+    "build": "Fifth build",
+    "askers": [
+     "done",
+     "done",
+     "done",
+     "again",
+     "again"
+    ],
+    "note": "Five situations at the edge of the page: a wedding, a bar night, five minutes to answer, England."
+   }
+  ]
+ }
 }

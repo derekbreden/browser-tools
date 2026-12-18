@@ -1,0 +1,47 @@
+{
+  "reader": "asker5-barnight",
+  "what_i_did": [
+    "opened the page from Google; first load showed 'Still loading' with empty boxes, reloaded",
+    "saw a family-photo example at $120; set Missouri and 80 paid shoots",
+    "set the client to 'A school, club or business' and the kind to 'event'; the title changed to event photos",
+    "picked 'I shoot for a living on staff' as the closest skill option (I am self-employed, not on staff)",
+    "entered 40 people (a guess for a bar crowd), 210 minutes, 60 photos, 10 minutes away",
+    "set use to 'to promote a school, club or business' and 'they asked what I charge'",
+    "price jumped to $1,665 based on published family prices; entered my usual $350, then it said $1,125",
+    "noticed it assumed my $350 was for 25 photos; scrolled back and changed it to 20; price became $1,220",
+    "read the breakdown: on-site time, editing 60 photos, planning, travel, and a separate line for business use of the photos",
+    "read the 'if they say it is too much' options (fewer photos, use-only-for-themselves, etc.)",
+    "copied the job link and copied the message"
+  ],
+  "first_stop": "The very first options: the page is titled family photos and the skill list only has 'new', 'shot a lot unpaid' or 'for a living on staff' — none is a self-employed portrait photographer with 80 paid shoots; and 'session of __ people' made no sense for a bar night with a crowd coming and going, so I guessed 40 without knowing whether it mattered.",
+  "price": "$1,220",
+  "what_it_pays_for": [
+    "about 4 hours on site including setup (roughly $300)",
+    "picking and editing 60 photos, about 6 hours (roughly $430)",
+    "planning, messages and delivery, under an hour (about $55-60)",
+    "driving there and back, gas and car wear (about $30)",
+    "the right for the bar to use the photos to promote itself, about $400 (half the time part again)"
+  ],
+  "per_hour": "about $69.78 an hour for my time, from my own $350 session; the bottom bar said about $104 an hour, which I think counts the usage fee — I was not sure which to believe",
+  "per_week": "about $240 a week / $12,500 a year if I did one a month, after costs and self-employment tax (the 'a month' column said a different figure, around $960-1,000, and I was not sure if that was before tax)",
+  "what_it_goes_for_here": "could not tell — the page said it has not collected event prices; it only showed Missouri family sessions at $350 to $595 from 6 pages, which is a different job",
+  "sent": "Hi, thanks for asking. A 210-minute event session is $1,220. That includes 60 edited photos, in a shared folder link within 2 weeks, for you to use on your website and in your own posts. Travel to a place up to 10 minutes from me is included. You can pay on the day, in cash or by a payment app. If that works, send me a couple of dates and the place you have in mind.",
+  "kept": "http://localhost:8795/charge/family-photos/#st=MO&sh=80&sk=staff&py=group&u=business&kd=event&pe=40&m=210&ph=60&aw=10&us=350&up=20",
+  "had_to_translate": "Self-employed pro became 'I shoot for a living on staff'; a bar crowd became 'session of 40 people' (a guess); 'three to four hours' became 210 minutes; the bar became 'a place they choose'; the bar owner became 'a school, club or business'. The usual-price photo count defaulted to 25 and I nearly missed that it should be 20. The message asks for 'a couple of dates and the place you have in mind', but the owner already has a date and it is their bar — I would have to edit that line before sending.",
+  "could_not_trace": [
+    "the business-use fee as 'half the time part again' — called 'our guess', no source",
+    "5 minutes to edit each photo and 20 minutes of picking per hour shot (said to be the page's own guesses)",
+    "30 minutes of 'posing 6 more people' added to on-site time",
+    "the $1,665 figure from a 'middle published price' of $468 before I entered my own price",
+    "the bottom-bar per-hour figure (~$104) not matching the $69.78 in the explanation"
+  ],
+  "asked_who_i_am": false,
+  "done_or_again": "again — the math for my time is reasonable, but the page has no event or commercial prices for Kansas City and the usage fee is its own guess, so I would google what KC bar/event photographers charge before sending $1,220 to the owner.",
+  "still_do_not_know": [
+    "what event or commercial photographers in Kansas City actually charge for a 3-4 hour night",
+    "whether ~$400 extra for business use is normal, too high, or too low",
+    "whether a bar owner expects a flat event rate or an hourly rate",
+    "whether the 'people' number changed my price, and what to put for a crowd",
+    "which per-hour figure is the true one ($69.78 vs about $104)"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "reader": "asker5-wedding",
+  "what_i_did": [
+    "opened the page; the first time it showed empty boxes and 'Still loading', so I reloaded",
+    "read the family-session example ($120)",
+    "set Florida, 15 paid shoots, 'I am new to taking photos', a client",
+    "looked for 'wedding' in the photo kinds, found none, picked 'event'",
+    "entered 30 people, 240 minutes, 150 edited photos, 90 minutes away, I drive myself",
+    "saw it suggest about $530 at a Florida staff photographer's wage",
+    "chose 'I have a price in mind' but first typed 1000 into the 'For this job I also pay' box by mistake; the price jumped to $1,920, so I cleared it",
+    "typed 1000 into the price-in-mind box, then my usual $250 for 60 minutes; changed the photos from its 25 to my 30",
+    "read the breakdown, where the price sits, what the price pays for, what photographers say the work takes, and 'If you asked something else'",
+    "read and copied the message to the client; read 'If they say it is too much'",
+    "tapped 'Keep this job: copy its link' and left"
+  ],
+  "first_stop": "The photo-kind list has no 'wedding'. I had to call my first wedding an 'event', and the hint under it still talked about what family session pages promise, so I was not sure the page was really pricing a wedding.",
+  "price": "$1,000",
+  "what_it_pays_for": [
+    "about 4 hours 45 minutes on site, setup included: about $197",
+    "picking and editing 150 photos, about 13 hours 50 minutes: about $575",
+    "planning, messages and delivery, about 50 minutes: about $35",
+    "3 hours of driving there and back plus gas and car wear: about $193 (the gas part was about $68)",
+    "all of it about 22 hours 25 minutes of work"
+  ],
+  "per_hour": "about $41.56 an hour after costs; about $35.69 after self-employment tax",
+  "per_week": "if I did one a month, about $185 a week, about $9,600 a year after costs and that tax",
+  "what_it_goes_for_here": "could not tell for weddings: the page said it has not collected event prices. It only told me family sessions in Florida run about $325 to $950 on 6 pages, and people starting out post $50 to $150, both for a different job.",
+  "sent": "Hi, thanks for asking. A 4-hour wedding is $1,000. That includes 150 edited photos, in a shared folder link within 2 weeks, yours to download, print anywhere and share. Travel to your venue, about 90 minutes from me, is included. You can pay on the day, in cash or by a payment app. If that works, let me know and I will hold your date.",
+  "kept": "the job's link, copied with 'Keep this job: copy its link' (I never saw the link itself, it went to my clipboard)",
+  "had_to_translate": "Wedding became 'event'. My experience fit none of the three choices: I have done 15 paid shoots and my work went viral, but I picked 'I am new to taking photos'. The 90-minute drive is highway in Florida; the page turned minutes into miles at 30 mph, which I think undercounts my gas. The page's message said 'event session' and 'send me a couple of dates and the place you have in mind', but the couple already have a wedding date and venue, so I rewrote it. No place to say pay half up front to hold a wedding date (I did not open that list).",
+  "could_not_trace": [
+    "the $20.50 Florida staff photographer hour (it named the Bureau of Labor Statistics but I could not see the figure there)",
+    "13 starting-out posts at $50 to $150 (I did not open the list) and that they were family sessions, not weddings",
+    "the time guesses: 20 minutes per hour shot to pick, 5 minutes to edit each photo, 30 minutes posing extra people, 15 minutes setup",
+    "30 mph to turn my drive into miles",
+    "the self-employment tax amount"
+  ],
+  "asked_who_i_am": false,
+  "done_or_again": "done, mostly: it showed my $1,000 covers about 22 hours of work at a little over my usual hourly, so I would send it, but I might still search what first weddings go for in Florida since the page had no wedding prices.",
+  "still_do_not_know": [
+    "what other photographers in Florida charge for a small first wedding",
+    "whether I should take a deposit to hold the date, and how much",
+    "whether my real editing time is close to 5 minutes a photo for a wedding",
+    "whether 90 minutes of Florida highway should cost more in gas than the page counted"
+  ]
+}

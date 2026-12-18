@@ -6,7 +6,8 @@
 Each judge-*.json in the first folder is one reader's verdicts on a list of tools, way by way,
 made as judge.md asks. A tool several readers judged gets one row: a verdict where they agree,
 "split" where they do not. Nothing is averaged. The second folder, when given, holds what
-readers who each played one person wrote after using a build (asker.md, with its card-*.md).
+readers who each played one person wrote after using a build; rounds.json beside it says how
+each build did, taken by hand from the reports.
 """
 import glob
 import json
@@ -94,7 +95,7 @@ def askers(folder):
     return out
 
 
-def checked(result, played):
+def checked(result, played, rounds=None):
     existing = [r for r in result["rows"] if r["tool"] != "Our first build"]
     operated = [r for r in existing if not r["tool"].startswith("Google")]
     none = [i + 1 for i, n in enumerate(result["met_per_way"]) if n == 0]
@@ -110,6 +111,7 @@ def checked(result, played):
         "rows": [{"tool": r["tool"], "note": r["note"], "ways": r["ways"]} for r in result["rows"]],
         "notes": [n for n in notes if n],
         "askers": played,
+        "rounds": rounds,
     }
 
 
@@ -119,7 +121,11 @@ if __name__ == "__main__":
     result = tally(sys.argv[1])
     json.dump(result, open(os.path.join(sys.argv[1], "tally.json"), "w"), indent=1, ensure_ascii=False)
     played = askers(sys.argv[2]) if len(sys.argv) == 3 else []
-    json.dump(checked(result, played), open(os.path.join(BAR, "checked.json"), "w"), indent=1, ensure_ascii=False)
+    rounds = None
+    if len(sys.argv) == 3:
+        f = os.path.join(os.path.dirname(os.path.abspath(sys.argv[2])), "rounds.json")
+        rounds = json.load(open(f)) if os.path.exists(f) else None
+    json.dump(checked(result, played, rounds), open(os.path.join(BAR, "checked.json"), "w"), indent=1, ensure_ascii=False)
     key = {"met": "M", "partly": "p", "not": "-", "cannot_tell": "?", "split": "/"}
     for r in result["rows"]:
         print(r["tool"][:22].ljust(22), " ".join(key[c] for c in r["ways"]), f'({r["readers"]})', "; ".join(r["act"]))
