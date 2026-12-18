@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First screens for the photo pricing tool</title>
+<meta name="claude:search" content="Four phone-sized first screens for a tool that answers what to charge for family photos, side by side: the current one and three alternatives built for a beginner arriving from a Google search. One leads with an answer drawn from real prices, one with the message to send, one with a slider over real prices. The three alternatives can be tapped and dragged. A design comparison of mockups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: who the common person is, then four phones in a row showing only what is on
+     screen when the page opens, each with what it leads with and what it gives up. */
+  --paper: #F2F4F6; --card: #FFFFFF; --ink: #15202A; --ink-2: #465662; --ink-3: #6F7E8B; --line: #D7DEE4;
+  --accent: #2545D3; --accent-soft: #E3E8FC;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #10161B; --card: #182028; --ink: #E7ECF0; --ink-2: #A8B5C0; --ink-3: #8593A0; --line: #2B3741; --accent: #8CA3FF; --accent-soft: #1D2850; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #10161B; --card: #182028; --ink: #E7ECF0; --ink-2: #A8B5C0; --ink-3: #8593A0; --line: #2B3741; --accent: #8CA3FF; --accent-soft: #1D2850; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+main { max-width: 1400px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-weight: 700; font-size: clamp(26px, 4vw, 38px); line-height: 1.1; letter-spacing: -0.02em; max-width: 24ch; }
+h2 { font-weight: 700; font-size: 22px; line-height: 1.2; }
+h3 { font-weight: 700; font-size: 18px; line-height: 1.2; }
+p { margin: 0; }
+.sub { color: var(--ink-2); max-width: 68ch; }
+.eyebrow { font-family: var(--display); font-weight: 500; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.top { display: flex; flex-direction: column; gap: 12px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.fact b { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.1; }
+.fact span { color: var(--ink-2); font-size: 14px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 32px 24px; align-items: start; }
+.opt { display: flex; flex-direction: column; gap: 10px; min-width: 0; align-items: flex-start; }
+.opt .tag { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
+.opt .tag.now { color: var(--ink-3); }
+.opt dl { margin: 2px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 14px; max-width: 300px; }
+.opt dt { color: var(--ink-3); white-space: nowrap; }
+.opt dd { margin: 0; color: var(--ink-2); }
+.list { margin: 0; padding-left: 20px; color: var(--ink-2); max-width: 72ch; display: flex; flex-direction: column; gap: 6px; }
+.list b { color: var(--ink); font-weight: 600; }
+
+/* A phone: exactly what a 375 by 812 screen shows when the page opens, drawn at 80%. */
+.phone { width: 300px; height: 650px; border-radius: 30px; overflow: hidden; overflow: clip; border: 1px solid var(--line); background: #121917; box-shadow: 0 6px 24px #0002; flex: none; position: relative; }
+.phone img { display: block; width: 300px; height: 650px; }
+.screen { width: 375px; height: 812px; margin: 0 -75px -162px 0; transform: scale(.8); transform-origin: 0 0; background: #121917; color: #e8efe9; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 0 16px; position: relative; overflow: hidden;
+  --p: #121917; --c: #1a2320; --i: #e8efe9; --m: #a7b8b0; --a: #8fd3b4; --g: #1f3a30; --l: #2f3d38; --w: #f0a184; --b: #22332c; --od: #0d1a15; }
+.screen .brand { display: flex; align-items: center; gap: 8px; padding: 12px 0 6px; font-weight: 730; font-size: 16px; letter-spacing: -.03em; }
+.screen .brand i { width: 22px; height: 22px; border-radius: 5px; background: #134e44; box-shadow: -5px 2px 0 #ee693f; margin-left: 5px; display: block; }
+.screen h4 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.04em; line-height: 1.08; font-size: 28px; margin: 8px 0 0; }
+.screen .pill { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border: 1px solid #3f514a; border-radius: 9px; background: var(--c); color: var(--i); font: inherit; font-size: 15px; }
+.screen .pill::after { content: "▾"; color: var(--m); font-size: 12px; }
+.screen .card { border: 1px solid var(--l); border-radius: 16px; background: var(--c); padding: 14px; margin-top: 12px; }
+.screen .lab { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
+.screen .lab b { font-family: Georgia, serif; font-weight: 400; font-size: 20px; white-space: nowrap; }
+.screen small { display: block; color: var(--m); font-size: 12.5px; line-height: 1.4; }
+.track { position: relative; height: 18px; border-radius: 9px; background: var(--p); border: 1px solid var(--l); margin: 6px 0 4px; }
+.track .band { position: absolute; top: 4px; bottom: 4px; border-radius: 4px; background: #3f7a5f; }
+.track .tick { position: absolute; top: 1px; bottom: 1px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--a); }
+.track .dot { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--a); }
+.track .dot.fee { background: none; border: 2px dashed var(--m); }
+.track .you { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--w); transition: left .15s; }
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+.chips button, .screen .btn { font: inherit; color: var(--i); background: var(--c); border: 1px solid #3f514a; border-radius: 9px; min-height: 40px; padding: 6px 4px; font-size: 14px; font-weight: 600; cursor: pointer; line-height: 1.15; }
+.chips button[aria-pressed="true"] { background: var(--a); color: var(--od); border-color: var(--a); }
+.screen .btn.primary { display: block; width: 100%; background: var(--a); color: var(--od); border-color: var(--a); font-size: 16px; min-height: 46px; margin-top: 12px; }
+.screen .q { font-size: 14px; font-weight: 600; margin-top: 14px; }
+.answer { border: 1px solid var(--a); box-shadow: inset 0 0 0 1px var(--a); border-radius: 16px; padding: 14px; margin-top: 12px; background: var(--c); }
+.answer .k { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--m); font-weight: 700; }
+.big { font-family: Georgia, serif; font-size: 50px; line-height: 1.05; letter-spacing: -.03em; }
+.answer p { font-size: 15px; margin-top: 4px; }
+.bubble { margin-top: 10px; padding: 13px 15px; border-radius: 18px 18px 18px 5px; background: var(--b); font-size: 16px; line-height: 1.45; }
+.bubble b { color: var(--a); font-weight: 700; }
+.step { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.step .btn { width: 46px; min-height: 46px; font-size: 22px; padding: 0; }
+.step .big { font-size: 40px; min-width: 2.6em; text-align: center; }
+.step span.pay { color: var(--a); font-weight: 600; font-size: 15px; line-height: 1.25; }
+.said { font-size: 15px; line-height: 2.2; margin-top: 10px; color: var(--m); }
+.said .pill { height: 30px; font-size: 14px; }
+.range { width: 100%; margin: 4px 0 0; accent-color: var(--w); height: 30px; }
+.axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--m); }
+.says { margin-top: 12px; font-size: 17px; line-height: 1.4; min-height: 150px; }
+.says b { color: var(--a); font-weight: 600; }
+.says p + p { margin-top: 8px; color: var(--m); font-size: 15px; }
+.more { display: flex; gap: 16px; margin-top: 12px; font-size: 14px; color: var(--a); font-weight: 600; }
+.below { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 16px 10px; font-size: 12.5px; color: var(--m); background: linear-gradient(#12191700, #121917 40%); text-align: center; }
+@media (max-width: 700px) { main { padding: 22px 14px 56px; } .row { justify-items: center; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <span class="eyebrow">What to charge for family photos · the first screen</span>
+    <h1>Four ways to meet the person who just came from Google</h1>
+    <p class="sub">The common person is new, wants a number, and has someone waiting. Each phone shows only what is on the screen when the page opens. A, B and C can be tapped and dragged, and every figure in them is real.</p>
+  </header>
+
+  <section aria-label="Who arrives">
+    <div class="facts">
+      <div class="fact"><b>12 of 17</b><span>people who posted about pricing a portrait session were on their first paid job or just past it. Three were established.</span></div>
+      <div class="fact"><b>14 of 17</b><span>already had someone waiting for a reply, and 11 of the 17 asked for one thing: a number</span></div>
+      <div class="fact"><b>“as a beginner”</b><span>is in 6 of the 77 ways Google finishes a photo pricing search. It names no other stage.</span></div>
+      <div class="fact"><b>9 screens long</b><span>is the current page on a phone: 1,555 words and 71 things to tap. The message starts on the second screen.</span></div>
+    </div>
+  </section>
+
+  <section aria-label="The four first screens">
+    <div class="row">
+      <div class="opt">
+        <span class="tag now">Now</span>
+        <h3>A form about the job</h3>
+        <div class="phone"><img src="now.jpg" alt="The current first screen on a phone: a sentence with six boxes to change, five folded lines, and at the very bottom a price of 120 dollars marked as an example."></div>
+        <dl><dt>Leads with</dt><dd>questions. The example is someone with three paid shoots.</dd><dt>Gives up</dt><dd>the answer, which starts at the bottom edge.</dd><dt>On it</dt><dd>114 words, 18 things to tap</dd></dl>
+      </div>
+
+      <div class="opt">
+        <span class="tag">A</span>
+        <h3>An answer</h3>
+        <div class="phone"><div class="screen" id="A">
+          <div class="brand"><i></i>File tools</div>
+          <h4>What to charge for family photos</h4>
+          <p style="margin-top:8px"><span class="pill">Nebraska</span></p>
+          <div class="card">
+            <div class="lab"><span>Starting out</span><b>$50 to $150</b></div>
+            <div class="track"><span class="band" style="left:7.7%;width:15.4%"></span><span class="tick" style="left:15.4%"></span><span class="you" data-you></span></div>
+            <small>13 people who posted their price this year</small>
+            <div class="lab" style="margin-top:12px"><span>Nebraska photographers</span><b>$275 to $500</b></div>
+            <div class="track"><span class="dot" style="left:42.3%"></span><span class="dot" style="left:69.2%"></span><span class="dot" style="left:70.6%"></span><span class="dot" style="left:76.9%"></span><span class="you" data-you></span></div>
+            <small>4 of the 5 price pages we read there, each linked. The fifth asks $1,195.</small>
+          </div>
+          <p class="q">Which is you?</p>
+          <div class="chips" role="group" aria-label="Which is you"><button aria-pressed="true" data-who="0">Just starting</button><button aria-pressed="false" data-who="1">A few paid shoots</button><button aria-pressed="false" data-who="2">It is my business</button></div>
+          <div class="answer">
+            <span class="k" data-k>A fair first price</span>
+            <div class="big" data-price>$100</div>
+            <p data-why></p>
+            <button class="btn primary">Copy a message with this price</button>
+          </div>
+          <div class="below">Below, when they need it: their job in detail · “that is too much” · a price list</div>
+        </div></div>
+        <dl><dt>Leads with</dt><dd>what people like them charge, as a picture, then one question.</dd><dt>Gives up</dt><dd>anything about their own job until they ask for it.</dd><dt>On it</dt><dd data-count="A"></dd></dl>
+      </div>
+
+      <div class="opt">
+        <span class="tag">B</span>
+        <h3>A message</h3>
+        <div class="phone"><div class="screen" id="B">
+          <div class="brand"><i></i>File tools</div>
+          <h4 style="font-size:24px">What to charge for family photos</h4>
+          <small style="font-size:14px;margin-top:6px">Someone asked what you charge. Here is your reply.</small>
+          <div class="bubble">Hi, thanks for asking. An hour of family photos is <b data-price>$100</b>. <span data-new>I am new to paid sessions, so that is below what established photographers ask. </span>You get about 25 edited photos within 2 weeks, yours to print and share. Send me a couple of dates that work.</div>
+          <button class="btn primary">Copy</button>
+          <div class="step"><button class="btn" data-step="-25" aria-label="Lower the price">−</button><div class="big" data-price>$100</div><button class="btn" data-step="25" aria-label="Raise the price">+</button><span class="pay" data-pay></span></div>
+          <div class="track" style="margin-top:12px"><span class="band" style="left:7.7%;width:15.4%"></span><span class="dot" style="left:42.3%"></span><span class="dot" style="left:69.2%"></span><span class="dot" style="left:70.6%"></span><span class="dot" style="left:76.9%"></span><span class="you" data-you></span></div>
+          <small data-where></small>
+          <p class="said">I am <span class="pill">just starting</span> in <span class="pill">Nebraska</span>, asked by <span class="pill">a client</span>.</p>
+          <div class="below">Below, when they need it: why this price · their job in detail · “that is too much”</div>
+        </div></div>
+        <dl><dt>Leads with</dt><dd>the thing they came to send, already written.</dd><dt>Gives up</dt><dd>the reasons, which shrink to one line under it.</dd><dt>On it</dt><dd data-count="B"></dd></dl>
+      </div>
+
+      <div class="opt">
+        <span class="tag">C</span>
+        <h3>An instrument</h3>
+        <div class="phone"><div class="screen" id="C">
+          <div class="brand"><i></i>File tools</div>
+          <h4 style="font-size:24px">What to charge for family photos</h4>
+          <p style="margin-top:8px"><span class="pill">Nebraska</span></p>
+          <div class="big" style="margin-top:14px;font-size:60px" data-price>$100</div>
+          <input class="range" type="range" min="0" max="650" step="5" value="100" aria-label="The price you would ask">
+          <div class="track" style="margin-top:2px"><span class="band" style="left:7.7%;width:15.4%"></span><span class="dot" style="left:42.3%"></span><span class="dot" style="left:69.2%"></span><span class="dot" style="left:70.6%"></span><span class="dot" style="left:76.9%"></span><span class="you" data-you></span></div>
+          <div class="axis"><span>starting out</span><span>Nebraska photographers</span></div>
+          <div class="says" data-says></div>
+          <button class="btn primary">Copy a message with this price</button>
+          <div class="more"><span>What the 5 hours are ›</span><span>The 5 pages ›</span></div>
+          <div class="below">Below, when they need it: their job in detail · “that is too much” · a price list</div>
+        </div></div>
+        <dl><dt>Leads with</dt><dd>the trade itself: drag the price and read what it means.</dd><dt>Gives up</dt><dd>being told. It starts at a suggestion and lets them move.</dd><dt>On it</dt><dd data-count="C"></dd></dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="same">
+    <h2 id="same">The same in all three</h2>
+    <ul class="list">
+      <li><b>The example is the common person.</b> Someone just starting, an hour, about 25 photos. Today the example is someone with three paid shoots.</li>
+      <li><b>Nothing the tool can do goes away.</b> The job in detail, a friend or a relative, an offer, a change, a group day, the invoice and the reply to “that's too much” sit below the first screen and open when a person's job needs them.</li>
+      <li><b>The other tools' tabs leave the top.</b> Someone arriving for a price does not need them before the answer.</li>
+      <li><b>Every figure is from tonight's evidence.</b> 13 posts by people starting out, which is a thin sample. The five Nebraska photographers who publish a price with photos included. About five hours of work behind an hour of shooting, which is still our own estimate.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+// Real figures for someone just starting in Nebraska: an hour, 25 photos, 15 minutes away.
+const HOURS = 5, COSTS = 11.4, TOP = 650;
+const PAGES = [275, 450, 450, 500, 1195];
+const perHour = p => Math.max(0, Math.round((p - COSTS) / HOURS));
+const money = p => "$" + p.toLocaleString("en-US");
+const left = p => Math.min(100, p / TOP * 100) + "%";
+const put = (root, price) => { root.querySelectorAll("[data-price]").forEach(e => e.textContent = money(price)); root.querySelectorAll("[data-you]").forEach(e => e.style.left = left(price)); };
+
+// A: one question changes the suggestion.
+const WHO = [
+  {k: "A fair first price", price: 100, why: "The middle of what people starting out ask. It pays you $18 an hour for the 5 hours an hour-long session really takes."},
+  {k: "A fair price now", price: 150, why: "The top of where people starting out are, and under every Nebraska photographer who publishes a price. It pays you $28 an hour."},
+  {k: "The middle in Nebraska", price: 450, why: "The middle of the five Nebraska photographers who publish a price with photos included. It pays you $88 an hour."}
+];
+const A = document.getElementById("A");
+function showA(i) {
+  A.querySelectorAll("[data-who]").forEach(b => b.setAttribute("aria-pressed", b.dataset.who == i ? "true" : "false"));
+  A.querySelector("[data-k]").textContent = WHO[i].k;
+  A.querySelector("[data-why]").textContent = WHO[i].why;
+  put(A, WHO[i].price);
+}
+A.querySelectorAll("[data-who]").forEach(b => b.addEventListener("click", () => showA(+b.dataset.who)));
+showA(0);
+
+// B: the price lives inside the message.
+const B = document.getElementById("B");
+let priceB = 100;
+function showB() {
+  put(B, priceB);
+  B.querySelector("[data-pay]").textContent = `pays you $${perHour(priceB)} an hour`;
+  B.querySelector("[data-new]").hidden = priceB >= 275;
+  const more = PAGES.filter(x => x > priceB).length;
+  B.querySelector("[data-where]").textContent = priceB <= 150 ? "People starting out ask $50 to $150. Four of five Nebraska photographers ask $275 to $500." : `${more} of the 5 Nebraska photographers who publish a price ask more.`;
+}
+B.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => { priceB = Math.max(0, Math.min(600, priceB + (+b.dataset.step))); showB(); }));
+showB();
+
+// C: a slider over the same prices, and a sentence that follows it.
+const C = document.getElementById("C");
+function showC(p) {
+  put(C, p);
+  const more = PAGES.filter(x => x > p).length;
+  const first = p <= 11 ? "This does not cover your gas."
+    : p < 50 ? "Below where people starting out are."
+    : p <= 150 ? "<b>Where most people starting out are.</b>"
+    : p < 275 ? "More than most people starting out ask, and less than any Nebraska photographer who publishes a price."
+    : p <= 500 ? "<b>What Nebraska photographers with a business ask.</b>"
+    : "More than four of the five Nebraska photographers who publish a price.";
+  const pay = p <= 11 ? "" : `<p>It pays you $${perHour(p)} for each of the 5 hours an hour-long session really takes.${p < 90 ? " Minimum wage for those hours would be $90." : ""}</p>`;
+  const pages = p > 11 && p < 275 ? "<p>All 5 Nebraska photographers who publish a price ask more.</p>" : p >= 275 ? `<p>${more} of the 5 ask more.</p>` : "";
+  C.querySelector("[data-says]").innerHTML = `<p>${first}</p>${pay}${pages}`;
+}
+C.querySelector(".range").addEventListener("input", e => showC(+e.target.value));
+showC(100);
+
+// The same count as the current screen got: words a person can read, and things they can tap.
+for (const dd of document.querySelectorAll("[data-count]")) {
+  const screen = document.getElementById(dd.dataset.count).cloneNode(true);
+  screen.querySelectorAll(".below").forEach(e => e.remove());
+  const words = screen.textContent.trim().split(/\s+/).length;
+  const taps = screen.querySelectorAll("button, input, .pill, .more span").length;
+  dd.textContent = `${words} words, ${taps} things to tap`;
+}
+</script>
+</body>
+</html>
