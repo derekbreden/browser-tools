@@ -12,9 +12,11 @@ import tarfile
 import tempfile
 
 if __package__:
-    from . import intake
+    from . import adjudicate, intake, serp
 else:
+    import adjudicate
     import intake
+    import serp
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -38,7 +40,11 @@ def packs(working=False):
                 path = Path(ref["file"]).parent / name
                 plan = read(path)
                 plan["terms"] = read(path.parent / plan["terms"])
+                if isinstance(plan.get("sources"), str):
+                    plan["sources_data"] = read(path.parent / plan["sources"])
                 family["theme"] = plan
+            if serp_file := family.get("serps"):
+                family["serps"] = read(Path(ref["file"]).parent / serp_file)
         yield repo, pack
 
 
@@ -200,6 +206,15 @@ def build(out, working=False):
             for row in group["rows"]:
                 if row["kind"] == "search":
                     intake.entrances(out, group, row)
+                    if serp_entry := (f.get("serps") or {}).get(row["id"]):
+                        capture = serp_entry["capture"] if "capture" in serp_entry else serp_entry
+                        serp.entrances(out, group, row, capture)
+                        if visits := serp_entry.get("visits"):
+                            normalized = []
+                            for v in visits:
+                                stage, summary = serp.earliest_stop(v)
+                                normalized.append({**v, "earliestStop": v.get("earliestStop") or {"stage": stage, "summary": summary}})
+                            row["blindVisits"] = normalized
                     row["revisions"] = []
                     for i, view in enumerate(row["views"].values()):
                         path = re.split(r"[?#]", view[len(pack["id"])+1:])[0]
@@ -300,8 +315,16 @@ def main():
     research.add_argument("out",type=Path)
     report = commands.add_parser("report",help="Review every search disposition in a built directory")
     report.add_argument("out",type=Path)
+    serp_cmd = commands.add_parser("serp", help="Competing-SERP capture, offer checks and blind-visitor replay")
+    serp_cmd.add_argument("args", nargs=argparse.REMAINDER)
+    adj_cmd = commands.add_parser("adjudicate", help="Multi-judge agreement, seeded flaws, wrench post-mortems and 6-source intake")
+    adj_cmd.add_argument("args", nargs=argparse.REMAINDER)
     args = p.parse_args()
-    if args.action == "research":
+    if args.action == "serp":
+        serp.main(args.args)
+    elif args.action == "adjudicate":
+        adjudicate.main(args.args)
+    elif args.action == "research":
         count = intake.seed(args.pattern, args.out)
         print(count, "distinct phrases in", args.out)
     elif args.action == "report":

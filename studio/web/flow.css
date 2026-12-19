@@ -97,6 +97,7 @@
 .proof .frame-top{height:56px;justify-content:space-between;margin:0 2%;flex-wrap:nowrap}
 .proof .frame-top b,.proof .reasoning small{color:#984129}
 .proof .frame-top button,.proof .frame-top a{font-size:13px;font-weight:500}
+.proof .serp-actions{display:flex;gap:10px;align-items:center}
 .proof .frame-top select{padding:5px 8px;max-width:58%}
 .proof .cut iframe{position:static;width:100%;height:100%;box-shadow:none}
 .cut{height:48%;min-height:235px;box-shadow:0 2px 9px #10231c19}
@@ -113,3 +114,11 @@
  .proofbar select{max-width:65vw}.proofbar .controls,.proofbar .tools{gap:7px}
  .proofbar .controls select{max-width:38vw}
 }
+.serp-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.serp-list li{display:grid;grid-template-columns:36px 1fr;gap:10px;background:var(--white);border:1px solid var(--light);border-radius:6px;padding:12px 14px}
+.serp-list li.proposed{background:#fff8eb;border-color:#d89c6a}
+.serp-list .rank{font:700 13px ui-monospace,monospace;color:var(--accent);padding-top:2px}
+.serp-list .meta{font-size:13px;color:#475f55;margin-bottom:2px}
+.serp-list .meta b{color:var(--ink);margin-right:4px}
+.serp-list strong{display:block;font-size:16px;color:#1b399b;font-weight:600}
+.serp-list p{margin:4px 0 0;font-size:14px;color:#475f55}

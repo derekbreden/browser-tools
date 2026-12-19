@@ -59,21 +59,45 @@ function journey(f,r){
  return `<div class="row where"><a href="#flow/${f.id}/${r.id}">← ${esc(f.title)} map</a>
  <select id="which" aria-label="Exact search">${rows.map(x=>opt(x.id,x.words,x===r)).join('')}</select></div>`
 }
+function serpPreview(r,versions){
+ if(!r.serp)return ''
+ const s=r.serp
+ const mismatch=s.capturedQuery&&s.capturedQuery.toLowerCase()!==r.words.toLowerCase()
+ const note=[s.device==='desktop'?'Desktop':'Phone',s.capturedAt.slice(0,10)+' UTC',s.source].filter(Boolean).join(' · ')
+ return `<div class="take serp-box"><small>Competing Google results · ${esc(note)}</small>
+ ${s.note?`<p class="hint">${esc(s.note)}</p>`:mismatch?`<p class="hint">Captured on sibling wording “${esc(s.capturedQuery)}”. Recapture on “${esc(r.words)}” before live spend.</p>`:''}
+ <div class="visits">${versions.map((name,i)=>link(r.serpVisits[i],'Competing SERP · '+name)).join('')}</div>
+ <ol class="serp-list">${s.list.slice(0,6).map(item=>`<li class="${item.proposed?'proposed':''}">
+ <span class="rank">#${item.position}</span>
+ <div><div class="meta">${item.sponsored?'<b>Sponsored</b> ':''}${esc(item.host)}</div>
+ <strong>${esc(item.title)}</strong>${item.description?`<p>${esc(item.description)}</p>`:''}</div></li>`).join('')}</ol></div>`
+}
+function blindVisitSummary(r){
+ if(!r.blindVisits?.length)return ''
+ return `<div class="take"><small>Recorded blind SERP visits</small><div class="columns">${r.blindVisits.map(v=>`<section>
+ <h3>${esc(v.person||'Reader')} · ${esc(v.earliestStop?.summary||v.outcome||'Recorded')}</h3>
+ <p>${esc(v.result||v.doubt||'')}</p>
+ <p class="hint">${esc([v.device,v.verdict,v.selected?'Clicked #'+v.selected.position+' ('+v.selected.host+')':''].filter(Boolean).join(' · '))}</p>
+ </section>`).join('')}</div></div>`
+}
 function termCase(f,r,nav){
  const b=r.brief, t=f.theme, key=f.id+'/'+r.id,versions=Object.keys(r.views)
+ const deviceTag=r.device==='desktop'?' · Desktop-first':r.device==='phone'?' · Phone-first':''
  main.innerHTML=`<div class="wrap study">${nav}${journey(f,r)}
- <div class="casehead"><small>${esc(b.group)} · Team notes</small><h1>${esc(r.words)}</h1>
+ <div class="casehead"><small>${esc(b.group)}${deviceTag} · Team notes</small><h1>${esc(r.words)}</h1>
  <div class="row"><p>${provenance(t,r.words)}</p><a href="#flow/${key}/proof">See ad and opening together →</a></div></div>
  <div class="split">
  <section><small>Read the proposed result</small><div class="ad"><article><b>Sponsored</b>${esc(f.brand)}
  <div class="host">${esc(f.host)} › ${esc(r.ad[2].replaceAll('/',' › '))}</div>
  <a href="#${key}/page/${r.entry}">${esc(r.ad[0])}</a><p>${esc(r.ad[1])}</p></article></div>
  <small>Give a new reader only this visit</small>
- <div class="visits">${versions.map((name,i)=>link(r.visits[i],name)).join('')}</div>
+ <div class="visits">${versions.map((name,i)=>link(r.visits[i],name)).join('')}${r.serpVisits?versions.map((name,i)=>link(r.serpVisits[i],'SERP · '+name)).join(''):''}</div>
  <a class="cta" href="#round/${key}/3">Prepare independent visits →</a></section>
  <section><small>What we think they need</small><h3>${esc(b.need)}</h3><p>${esc(b.alternative)}</p>
  <small>What the click owes them</small><p>${esc(b.promise)}</p>
  <small>Try the neighbor’s ad</small><p>${esc(b.swap)}</p></section></div>
+ ${serpPreview(r,versions)}
+ ${blindVisitSummary(r)}
  <div class="split read">
  <section><small>Read the checkpoint in sight order</small><ol>${b.scan.map(v=>'<li>'+esc(v)+'</li>').join('')}</ol></section>
  <section><small>Make a consequential change</small><p>${esc(b.change)}</p>

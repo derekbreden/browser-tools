@@ -13,6 +13,8 @@ function proof(f,r,n){
    <div class="viewport"><iframe title="${esc(designs[i][0])}" src="${esc(routes[i])}"></iframe></div>
   </section>`
  document.body.className='stage'
+ const initialEntrance=(r.serpVisits||r.visits)[designs.length>1?second:0]
+ let useSerp=Boolean(r.serpVisits)
  main.innerHTML=`<div class="bar proofbar">
  <div class="tools"><a href="${root}">← Search map</a><select aria-label="Search to review" id="review-query">${queryOptions}</select></div>
  <div class="controls">${examples.length>1?`<select aria-label="Example" id="example">${examples.map(([name],i)=>opt(i,name,i===index)).join('')}</select>`:''}
@@ -20,13 +22,13 @@ function proof(f,r,n){
  <a href="${root}/case">Decision notes</a><a href="${root}/method">14 steps →</a></div></div>
  <div class="bench compare proof">
  <section class="pane">
- <div class="frame-top"><b>01 &nbsp; Their search & ad</b><button id="reset">Show ad ↺</button></div>
- <div class="cut"><iframe id="result" title="Proposed ad" src="${esc(r.visits[designs.length>1?second:0])}"></iframe></div>
+ <div class="frame-top"><b>01 &nbsp; ${useSerp?'Competing SERP':'Their search & ad'}</b><div class="serp-actions">${r.serpVisits?'<button id="toggle-serp">Isolated ad</button>':''}<button id="reset">${useSerp?'Reset ↺':'Show ad ↺'}</button></div></div>
+ <div class="cut"><iframe id="result" title="Proposed ad" src="${esc(initialEntrance)}"></iframe></div>
  <div class="reasoning"><small>${observation?'First reading · '+esc(observation[0]):'Expected on arrival'}</small>
  <p>${esc(observation?.[1]||r.brief.promise)}</p>
  <small>${index?'Changed case':'Next test'}</small>
  <p>${esc(index?examples[index][1]:r.brief.next)}</p>
- ${link(r.visits[designs.length>1?second:0],'Start a clean visit')}</div></section>
+ ${link(initialEntrance,useSerp?'Start a competing-SERP visit':'Start a clean visit')}</div></section>
  ${panel(0,'02 &nbsp; Checkpoint')}
  ${designs.length>1?panel(second,'03 &nbsp; Alternative'):`<section class="pane"><div class="frame-top"><b>03 &nbsp; Read the opening</b></div>
  <div class="reasoning"><ol>${r.brief.scan.map(v=>'<li>'+esc(v)+'</li>').join('')}</ol><p>${esc(r.brief.change)}</p><a href="#round/${key}/2">Commission alternatives →</a></div></section>`}
@@ -34,11 +36,21 @@ function proof(f,r,n){
  $('review-query').onchange=()=>location.hash='flow/'+$('review-query').value+'/proof'
  if($('example'))$('example').onchange=()=>location.hash=root+'/proof/'+$('example').value
  const reset=()=>{
-  const path=r.visits[+($('other')?.value||0)]
+  const list=useSerp&&r.serpVisits?r.serpVisits:r.visits
+  const path=list[+($('other')?.value||0)]
   $('result').src=path
-  main.querySelector('.reasoning a').href=path
+  const anchor=main.querySelector('.reasoning a')
+  anchor.href=path
+  anchor.textContent=(useSerp?'Start a competing-SERP visit':'Start a clean visit')+' ↗'
  }
  $('reset').onclick=reset
+ if($('toggle-serp'))$('toggle-serp').onclick=()=>{
+  useSerp=!useSerp
+  $('toggle-serp').textContent=useSerp?'Isolated ad':'Competing SERP'
+  $('reset').textContent=useSerp?'Reset ↺':'Show ad ↺'
+  main.querySelector('.pane:first-child .frame-top b').innerHTML='01 &nbsp; '+(useSerp?'Competing SERP':'Their search & ad')
+  reset()
+ }
  if($('other'))$('other').onchange=()=>{
   const i=+$('other').value
   const frame=main.querySelector('.pane:last-child iframe')

@@ -44,13 +44,30 @@ function art(id){
     coaching:`<rect width="320" height="188" fill="#1b654e"/>${repeat(5,i=>'<rect x="'+i*71+'" width="33" height="188" fill="#247354"/>')}
       <g fill="none" stroke="#add2ad" stroke-width="2"><path d="M15 16h290v156H15ZM160 16v156M15 53h39v82H15M305 53h-39v82h39"/><circle cx="160" cy="94" r="34"/></g>
       ${[[96,60,2],[104,139,6],[221,97,10]].map(([x,y,n])=>'<circle cx="'+x+'" cy="'+y+'" r="20" fill="'+(n===10?'#ffe697':'#fffcdf')+'"/><text x="'+x+'" y="'+(y+7)+'" fill="#18322a" font-size="19" font-family="system-ui" font-weight="bold" text-anchor="middle">'+n+'</text>').join('')}
-      <path d="M133 117Q165 95 187 96M177 88l11 8-11 9" fill="none" stroke="#ffcf63" stroke-width="4" stroke-linecap="round"/>`
+      <path d="M133 117Q165 95 187 96M177 88l11 8-11 9" fill="none" stroke="#ffcf63" stroke-width="4" stroke-linecap="round"/>`,
+    print:`<rect width="320" height="188" fill="#233742"/>
+      <polygon points="36,126 168,78 286,118 154,166" fill="#3a5260" stroke="#9ec0cc" stroke-width="2"/>
+      <path d="M72 113l118 40M108 100l118 40M144 87l118 40M92 146l132-48M132 159l132-48" stroke="#537282" stroke-width="1.4"/>
+      <g transform="translate(110 70)"><ellipse cx="38" cy="48" rx="28" ry="12" fill="#d97a3a"/><rect x="10" y="16" width="56" height="32" fill="#e6914f"/><ellipse cx="38" cy="16" rx="28" ry="12" fill="#f7b778"/><ellipse cx="38" cy="16" rx="18" ry="7" fill="#7f3d16"/></g>
+      <circle cx="242" cy="54" r="34" fill="#182730" stroke="#f5c48a" stroke-width="6"/><circle cx="242" cy="54" r="14" fill="#233742" stroke="#9ec0cc" stroke-width="2"/>
+      <rect x="22" y="20" width="90" height="34" rx="5" fill="#fffcf5"/><text x="67" y="42" font-family="ui-monospace,monospace" font-size="16" font-weight="700" fill="#182f29" text-anchor="middle">127g · 5h</text>`,
+    bomcad:`<rect width="320" height="188" fill="#1b323b"/>
+      <path d="M0 32h320M0 64h320M0 96h320M0 128h320M0 160h320M40 0v188M80 0v188M120 0v188M160 0v188M200 0v188M240 0v188M280 0v188" stroke="#284652" stroke-width="1"/>
+      <polygon points="54,132 132,96 206,126 128,162" fill="#5d8c9a"/>
+      <polygon points="54,132 54,72 132,36 132,96" fill="#9bc2cc"/>
+      <polygon points="132,36 154,45 154,105 132,96" fill="#3a6674"/>
+      <ellipse cx="93" cy="84" rx="12" ry="16" fill="#1b323b"/><ellipse cx="131" cy="129" rx="14" ry="8" fill="#1b323b"/>
+      <path d="M54 56L132 20M54 49v14M132 13v14" stroke="#f5c48a" stroke-width="2.2"/>
+      <text x="86" y="30" transform="rotate(-24.8 86 30)" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#f5c48a" text-anchor="middle">109.0 mm</text>
+      <g transform="translate(198 30)"><rect width="98" height="118" rx="6" fill="#fffcf5"/><rect width="98" height="26" rx="6" fill="#b33b21"/>
+      <text x="49" y="18" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#fffcf5" text-anchor="middle">BOM · 50x</text>
+      <path d="M12 44h74M12 62h58M12 80h74M12 98h46" stroke="#182f29" stroke-width="3" stroke-linecap="round"/></g>`
   }
   return '<div class="art"><svg aria-hidden="true" viewBox="0 0 320 188">'+(pic[id]||'<rect width="320" height="188" fill="#accdce"/>')+'</svg></div>'
 }
 
 function directory(choice){
- const order=['curtains','pricing','dinner','coaching']
+ const order=['bomcad','print','pricing','curtains','dinner','album','coaching']
  const rank=f=>order.includes(f.id)?order.indexOf(f.id):order.length
  const groups=[...round.families].sort((a,b)=>rank(a)-rank(b))
  const current=findFamily(choice)||groups[0]
@@ -66,21 +83,24 @@ function directory(choice){
  main.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#work/'+b.dataset.group);directory(b.dataset.group);main.querySelector('[aria-pressed=true]').focus({preventScroll:true})})
 }
 
-function arrival(f,r){
+ function arrival(f,r){
  const key=f.id+'/'+r.id
  const search=r.kind==='search'
+ const deviceNote=r.device==='desktop'?'Desktop-first · ':r.device==='phone'?'Phone-first · ':''
+ const serpNote=r.serp?`${r.serp.rivalCount} competing results · Ad at #${r.serp.proposedPosition}`:'Ad preview · No live campaign'
  main.innerHTML=`<div class="ad"><a href="#work/${f.id}">← ${esc(f.title)}</a>
  <h1>${search?'⌕ &nbsp; ':''}${esc(r.words)}</h1>
  ${search?`<article><b>Sponsored</b>${esc(f.brand)}<div class="host">${esc(f.host)} › ${esc(r.ad[2].replaceAll('/',' › '))}</div>
  <a id="enter" href="#${key}/page/${r.entry}">${esc(r.ad[0])}</a><p>${esc(r.ad[1])}</p></article>`:
  `<p>${esc(r.context)}</p><br><a class="cta" id="enter" href="#${key}/page/0">${esc(r.action)} →</a>`}
- <div class="row"><span>${search?'Ad preview · No live campaign':esc(r.label)}</span>
+ <div class="row"><span>${search?deviceNote+serpNote:esc(r.label)}</span>
  ${r.trial?'<label>Open <select id="version">'+Object.keys(r.views).map((v,i)=>opt(i,v,i===(r.entry||0))).join('')+opt('compare','All side by side',false)+'</select></label>':''}</div>
- <footer>${r.brief?'<a href="#flow/'+key+'/case">Trace this search</a>':''}${r.visits?'<span id="visit">'+link(r.visits[r.entry],'Clean ad visit')+'</span>':''}<a href="#round/${key}">Commission a new design</a>${link(f.source,'Research')}</footer></div>`
+ <footer>${r.brief?'<a href="#flow/'+key+'/case">Trace this search</a>':''}${r.serpVisits?'<span id="serp-visit">'+link(r.serpVisits[r.entry],'Competing Google results')+'</span>':''}${r.visits?'<span id="visit">'+link(r.visits[r.entry],'Clean ad visit')+'</span>':''}<a href="#round/${key}">Commission a new design</a>${link(f.source,'Research')}</footer></div>`
  if($('version')) $('version').onchange=()=>{
   const v=$('version').value
   $('enter').href='#'+key+(v==='compare'?'/compare/0':'/page/'+v)
   if($('visit'))$('visit').innerHTML=v==='compare'?'':link(r.visits[+v],'Clean ad visit')
+  if($('serp-visit'))$('serp-visit').innerHTML=v==='compare'?'':link(r.serpVisits[+v],'Competing Google results')
  }
 }
 
@@ -178,18 +198,21 @@ function commission(f,r,i){
  const q=related.find(l=>l.connection?.directions[path])?.question||related[0]?.question||'Which fact can change the right action without changing the headline answer?'
  const words='“'+r.words+'”'
  const ask=r.kind==='search'?'The person searched for '+words+'. The proposed ad reads “'+r.ad[0]+'. '+r.ad[1]+'”':words+' '+r.context
+ const desktop=r.device==='desktop'
+ const onDevice=desktop?'a desktop browser':'a phone'
+ const altDevice=desktop?'a phone':'a wide screen'
  const staff=[
   ['Researcher',words+'\nFind accounts of two different decisions behind these words. What was in hand? Who was waiting? Preserve surprises for an independent trial. Name the existing tool or workaround that could settle each decision. Separate recorded facts from guesses.'],
   ['Lead',ask+'\nFollow the first action through one real output, a change and a return. '+r.challenge+' Record the first wrong belief. The saved baseline is '+(r.revisions?.[0]||f.checkpoint)+'. Name the facts to preserve, the open question and the next design commission.'],
-  ['Fresh designer',ask+'\n'+(r.trial?.preserve||'Get the case facts and constraints from research.')+'\nInvent a working way to do this from first contact to a result another person can use. Make a prediction about the first gesture and where your approach might lose. Read every element and operate the result at both widths before independent visits.'],
-  ['First visit',r.kind==='search'?'You searched Google on your phone for '+words+' and opened this result.':ask],
+  ['Fresh designer',ask+'\n'+(r.trial?.preserve||'Get the case facts and constraints from research.')+'\nInvent a working way to do this from first contact to a result another person can use. Make a prediction about the first gesture and where your approach might lose. Complete the Stage A naive-reader element walk at '+onDevice+' and '+altDevice+' before inviting independent visits.'],
+  ['First visit',r.kind==='search'?'You searched Google on '+onDevice+' for '+words+' and opened this result.':ask],
   ['Decision owner',ask+'\n'+q+' Compare with the strongest alternative on the same facts, including a new case. Name a loss as well as a gain. Which direction would you keep for whom? Where does it break? Send one part back for a fresh attempt.'],
   ['Next family',q+' Test this on another job and try to break it. Show the before and after actions, who benefited, the exception and where the evidence lives. Feed a new need or changed decision back to discovery.']
  ]
  for(const c of r.connections||[]){
   staff[4][1]+='\nFollow “'+c.words+'” through its own proposed ad. '+c.carry+' Try cancel, apply, a changed fact and a saved return. Judge each direction separately. '+new URL(c.visit,location.href).href
  }
- const reads=[...(r.ad?['Ad journey']:[]),'First visit','Visual critic','Challenge the revision']
+ const reads=[...(r.serpVisits?['Competing SERP visit']:[]),...(r.ad?['Ad journey']:[]),'First visit','Visual critic','Challenge the revision']
  const options=round.families.flatMap(g=>g.rows.map(x=>opt(g.id+'/'+x.id,g.title+' · '+x.words,g===f&&x===r))).join('')
  main.innerHTML=`<div class="wrap"><div class="heading"><h1>Run a round<span class="red">.</span></h1><p>The lead decides when a draft is ready to challenge. A fresh attempt can always start from the same saved work.</p></div>
  <div class="row"><select aria-label="Starting point" id="route">${options}</select>${r.brief?'<a href="#flow/'+path+'/method">Full search procedure →</a>':''}<a href="#${path}">Try the entry ↗</a></div>
@@ -206,8 +229,9 @@ function commission(f,r,i){
   $('text').textContent=staff[i][1]+(i===3?'\n'+url.href+'\nBefore you tap or scroll, tell me your first reaction in your own words. Pause there.':'')
   if(i===3){
     const role=$('reader').value
-    if(role==='Ad journey') $('text').textContent='Open this search on a phone. '+new URL(r.visits[+$('target').value],location.href).href+'\nBefore clicking, tell me whether you would click and what you expect. Pause there.'
-    if(role==='Visual critic') $('text').textContent=words+'\n'+url.href+'\nRead the picture on a phone before scrolling. What does it suggest you can do? Predict the effect of your first gesture. Try it, then inspect the same work on a wide screen. Show the first misleading detail.'
+    if(role==='Competing SERP visit') $('text').textContent='Open these competing search results on '+onDevice+'. '+new URL(r.serpVisits[+$('target').value],location.href).href+'\nChoose whichever result earns your click — including a rival, a new search, or stopping. Pause before clicking and after landing.'
+    if(role==='Ad journey') $('text').textContent='Open this search on '+onDevice+'. '+new URL(r.visits[+$('target').value],location.href).href+'\nBefore clicking, tell me whether you would click and what you expect. Pause there.'
+    if(role==='Visual critic') $('text').textContent=words+'\n'+url.href+'\nRead the picture on '+onDevice+' before scrolling. What does it suggest you can do? Predict the effect of your first gesture. Try it, then inspect the same work on '+altDevice+'. Show the first misleading detail.'
     if(role==='Challenge the revision') $('text').textContent=ask+'\n'+url.href+'\nFind an assumption this team may have made about the person or the situation. Construct a different case that exposes it. Reopen a saved result after a change. Who would trust the wrong thing, and what actually happened?'
   }
   $('text').textContent+='\nOnly the main agent spawns subagents. Report directly to the main agent.'

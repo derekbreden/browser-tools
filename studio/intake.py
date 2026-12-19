@@ -15,12 +15,24 @@ def sample(path, pattern):
 
 
 def observations(out, plan):
-    if revision := plan.get("archiveRevision"):
-        if not re.fullmatch("[0-9a-f]{40}", revision):
-            raise ValueError("Use a full notebook revision")
-        html = subprocess.check_output(["git", "-C", ROOT, "show", revision + ":research/index.html"], text=True)
-        return select_words(html, plan["pattern"])
-    return sample(out / "browser/research/index.html", plan["pattern"])
+    merged = {}
+    if plan.get("pattern"):
+        if revision := plan.get("archiveRevision"):
+            if not re.fullmatch("[0-9a-f]{40}", revision):
+                raise ValueError("Use a full notebook revision")
+            html = subprocess.check_output(["git", "-C", ROOT, "show", revision + ":research/index.html"], text=True)
+            found = select_words(html, plan["pattern"])
+        else:
+            found = sample(out / "browser/research/index.html", plan["pattern"])
+        for words, entries in found.items():
+            merged[words] = list(entries)
+    if family_sources := plan.get("sources_data"):
+        for words, entries in family_sources.items():
+            bucket = merged.setdefault(words, [])
+            for entry in entries:
+                if entry not in bucket:
+                    bucket.append(entry)
+    return dict(sorted(merged.items()))
 
 
 def select_words(html, pattern):
@@ -55,7 +67,7 @@ def attach(family, plan, source_rows):
     searches = {r["id"]:r for r in family["rows"] if r["kind"] == "search"}
     by_id = set()
     used = set()
-    theme = {k:v for k,v in plan.items() if k != "terms"}
+    theme = {k:v for k,v in plan.items() if k not in ("terms", "sources", "sources_data")}
     for field in ("title","scope","shared","split","rival","groups"):
         if not theme.get(field):
             raise ValueError(f"Missing {field} for {family['id']}")

@@ -2,7 +2,7 @@
 
 **The lead owns the moment a working draft becomes a design opportunity.** Take the journey personally. Preserve the working version. Give designers the freedom to begin again. Decide what earns a place in the product and what another team should try.
 
-From browser-tools with [howmuchshouldichargefor.com](https://github.com/derekbreden/howmuchshouldichargefor.com) beside it, use Python 3.12+, Git and Node with the saved commits available locally.
+From browser-tools with [howmuchshouldichargefor.com](https://github.com/derekbreden/howmuchshouldichargefor.com) and [bomcad](https://github.com/derekbreden/bomcad) beside it, use Python 3.12+, Git and Node with the saved commits available locally.
 
 ```sh
 python3 studio/round.py build
@@ -14,7 +14,7 @@ Open the [Christmas study](cases/meal.html) for an example of the decision itsel
 
 ## Search-led families
 
-Use [From the search to the next visit](search.md) for each round. The viewer reads the same steps. Open **Search to landing**. Select the family and click the actual search. The new tab shows the result alone. Follow the visible headline. A clean reader gets this visit before seeing the team’s reasoning. For team review, **See ad and opening together** puts the promise, original and revision side by side. **Trace the decision** shows sources, alternate intent, the ad, opening observations, the changed case and return, an attempted swap with a neighboring ad and what to refine. Open **Record a visit** to download a separate record for each version and reader. Retain de-identified evidence in the owning study. A completed form grants no approval.
+Use [From the search to the next visit](search.md) for each round. The viewer reads the same steps. Open **Search to landing**. Select the family and click the actual search. The new tab shows the result alone. Follow the visible headline. A clean reader gets this visit before seeing the team’s reasoning. When a family supplies captured competing Google results (`"serps": "serps.json"` in its manifest), the studio also builds an offline competing-SERP entrance (`visits/<family>/<route>/serp-<i>.html`) where a cold reader can click a rival, reformulate the query, or enter our landing page, and respects `"device": "desktop"` vs. `"phone"` across briefs. For team review, **See ad and opening together** puts the promise (or competing SERP), original and revision side by side. **Trace the decision** shows sources, alternate intent, the ad, competing Google results, recorded blind visits, opening observations, the changed case and return, an attempted swap with a neighboring ad and what to refine. Open **Record a visit** to download a separate record for each version and reader. Retain de-identified evidence in the owning study. A completed form grants no approval.
 
 ### When one tool asks for another tool’s answer
 
@@ -118,7 +118,14 @@ python3 studio/round.py start late-goalkeeper /tmp/keeper-brief
 python3 studio/round.py fresh browser /tmp/window-baseline
 python3 studio/round.py fresh pricing /tmp/price-baseline
 python3 studio/round.py build --working
+python3 studio/serp.py import-bomcad ../bomcad/.local/visits/Max-0yIeKd/visit.json /tmp/max-serp.json
+python3 studio/serp.py replay /tmp/max-serp.json /tmp/max-replay.html
+python3 studio/adjudicate.py agreement runs.json
+python3 studio/adjudicate.py seeded judge-reports.json
 ```
+
+- **Competing SERP & blind-visitor replay.** Use `studio/serp.py` (or `python3 studio/round.py serp ...`) to capture live Google results via Mac Chrome (`capture`), match whole-word sponsored offers (`check-offer`), import Bomcad `visit.json` runs (`import-bomcad`), or render standalone offline replays (`replay`) highlighting the earliest unresolved stop. Families can attach `"serps": "serps.json"` in their manifest and optional `"sources": "sources.json"` in `theme.json` for family-owned Keyword Planner samples.
+- **AI adjudication & real ↔ hypothetical intake.** Use `studio/adjudicate.py` (or `python3 studio/round.py adjudicate ...`) and [adjudication.md](adjudication.md) on demand for blind multi-judge agreement, seeded-flaw detection benchmarks, structured "wrench" post-mortems promoted into permanent test cases, and the 6-source real-circumstances ↔ hypothetical loop.
 
 - **Return to discovery.** A lesson's optional discovery entry names a stable notebook job and an unresolved test. The selector shows the current disposition, even when an existing specialist wins. Use a topic after `--studio` to filter. Record new evidence as a revisit in the notebook under its own procedure. A proposed follow-up by itself does not change the disposition.
 - **Start a family.** The brief uses merged observations and revisits. Keep the source evidence and edit the proposed arrival for this situation. It starts as a field example with no ad. Replace the evidence reference with a rendered study for the reader. A genuine search entry supplies `kind: "search"`, the exact words and an ad array of headline, body and display path, with advertiser and host on the family. Keep separate wording even when the destination is shared.

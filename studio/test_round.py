@@ -66,7 +66,7 @@ class RoundTests(TestCase):
         pages = openings(self.out)
         counts = {f["id"]: len(f["rows"]) for f in data["families"]}
         self.assertEqual(len(counts), len(data["families"]))
-        for name, minimum in {"curtains": 20, "dinner": 9, "pricing": 10, "coaching": 1, "print": 3}.items():
+        for name, minimum in {"curtains": 20, "dinner": 9, "pricing": 10, "coaching": 1, "print": 3, "bomcad": 5}.items():
             self.assertGreaterEqual(counts[name], minimum)
         self.assertEqual(len(pages), sum(counts.values()))
         versions = {f["id"] + "/" + r["id"]: len(r["views"]) for f in data["families"] for r in f["rows"]}
@@ -280,6 +280,205 @@ class RoundTests(TestCase):
         with patch.object(studio, "HERE", self.out), patch.object(studio, "packs", return_value=[]):
             with self.assertRaisesRegex(ValueError, "missing/case"):
                 studio.build(self.out / "review")
+
+    def test_bomcad_competing_serp_entrances_and_rivals(self):
+        data = studio.build(self.out, working=True)
+        bomcad = next(f for f in data["families"] if f["id"] == "bomcad")
+        by_id = {r["id"]: r for r in bomcad["rows"]}
+        self.assertEqual(by_id["step-viewer"]["device"], "desktop")
+        self.assertEqual(by_id["electrician-estimate"]["device"], "phone")
+        for key in ("step-viewer", "electrician-estimate", "bom-calculator"):
+            row = by_id[key]
+            self.assertIn("serp", row)
+            self.assertGreaterEqual(row["serp"]["rivalCount"], 5)
+            self.assertGreaterEqual(len(row["blindVisits"]), 2)
+            for serp_visit, target in zip(row["serpVisits"], row["views"].values(), strict=True):
+                html = unescape((self.out / serp_visit).read_text())
+                self.assertIn(row["words"], html)
+                self.assertIn(row["ad"][0], html)
+                self.assertIn(f'href="../../../{target}"', html)
+                self.assertIn('data-kind="rival"', html)
+                self.assertNotIn(row["challenge"], html)
+                self.assertNotIn(row["brief"]["next"], html)
+        self.assertTrue((self.out / "serp.css").is_file())
+
+    def test_serp_offer_matching_placement_and_replay(self):
+        offer = studio.serp.validate_offer({
+            "title": "Free Printable Electrical Estimate",
+            "description": "Fill in labor and materials and save a PDF.",
+            "url": "https://bomcad.com/quoting-software/",
+            "queryTerms": [
+                ["electrical", "electrician"],
+                ["estimate", "quote"],
+                ["template", "printable", "pdf"],
+            ],
+            "excludeTerms": ["square"],
+        })
+        self.assertTrue(studio.serp.matches_offer(offer, "electrician estimate template"))
+        self.assertTrue(studio.serp.matches_offer(offer, "free electrical quote pdf"))
+        self.assertFalse(studio.serp.matches_offer(offer, "square electrician estimate template"))
+        self.assertFalse(studio.serp.matches_offer(offer, "oee calculator"))
+
+        capture = {
+            "query": "step viewer online",
+            "capturedAt": "2026-12-17T17:44:29Z",
+            "device": "desktop",
+            "list": [
+                {"title": "Meshy STEP Viewer", "description": "Online 3D viewer", "url": "https://www.meshy.ai/step"},
+                {"title": "Autodesk Viewer", "description": "Cloud viewer", "url": "https://viewer.autodesk.com/"},
+            ],
+        }
+        family = {"id": "bomcad", "brand": "Bomcad", "host": "bomcad.com"}
+        row = {"id": "step-viewer", "words": "step viewer online",
+               "ad": ["Online STEP Viewer", "Local in browser.", "step-viewer"]}
+        placed = studio.serp.place_ad(capture, family, row, target_href="../../../bomcad/docs/step-viewer/index.html", position=2)
+        self.assertEqual(placed["proposedPosition"], 2)
+        self.assertEqual([item["title"] for item in placed["list"]],
+                         ["Meshy STEP Viewer", "Online STEP Viewer", "Autodesk Viewer"])
+        self.assertTrue(placed["list"][1]["proposed"])
+        self.assertEqual(len(capture["list"]), 2)
+
+        replay_html = studio.serp.render_replay({
+            "capture": placed,
+            "visit": {
+                "person": "Max",
+                "device": "desktop",
+                "outcome": "rival",
+                "verdict": "not ready",
+                "selected": {"position": 1, "host": "www.meshy.ai", "title": "Meshy STEP Viewer"},
+                "selectedRival": {"position": 1, "host": "www.meshy.ai", "title": "Meshy STEP Viewer"},
+                "reformulations": ["step viewer measure face distance"],
+                "doubt": "Picked the first organic result instead of the sponsored ad.",
+            },
+        }, self.out / "replay.html")
+        text = unescape(replay_html.read_text())
+        self.assertIn("Chose another result (www.meshy.ai)", text)
+        self.assertIn("step viewer measure face distance", text)
+        self.assertIn("Reader clicked", text)
+
+        with self.assertRaises(ValueError):
+            studio.serp.validate_capture({**capture, "list": [{"title": "Bad", "url": "ftp://example.com/a"}]})
+        with self.assertRaises(ValueError):
+            studio.serp.validate_capture({**capture, "proposedPosition": 9})
+
+    def test_adjudicate_agreement_seeded_flaws_wrench_and_loop(self):
+        adj = studio.adjudicate
+        runs = [
+            {
+                "case": "bomcad/step-viewer", "version": "Checkpoint", "judge_id": "reader-a",
+                "model": "codex-gpt5", "role": "serp-visit", "device": "desktop", "blind": True,
+                "naive_walk_completed": True, "outcome": "stop", "earliest_stop": "first-action",
+                "verdict": "frustrating",
+                "findings": [{"element": "Measure tool", "category": "unit-scope", "severity": "blocker",
+                              "misunderstanding": "Could not measure inner face gap."}],
+            },
+            {
+                "case": "bomcad/step-viewer", "version": "Checkpoint", "judge_id": "reader-b",
+                "model": "claude-opus", "role": "visual-critic", "device": "desktop", "blind": True,
+                "naive_walk_completed": True, "outcome": "stop", "earliest_stop": "first-action",
+                "verdict": "usable-but-rough",
+                "findings": [{"element": "Measure tool", "category": "unit-scope", "severity": "blocker",
+                              "misunderstanding": "Inner wall distance missing from readout."}],
+            },
+            {
+                "case": "pricing/brownies", "version": "Draft", "judge_id": "reader-c",
+                "model": "codex-gpt5", "role": "first-visit", "device": "phone", "blind": False,
+                "outcome": "pass", "earliest_stop": "none", "verdict": "solid", "findings": [],
+            },
+        ]
+        ag = adj.evaluate_agreement(runs)
+        by_case = {c["case"]: c for c in ag["cases"]}
+        self.assertEqual(by_case["bomcad/step-viewer"]["status"], "aligned")
+        self.assertEqual(by_case["bomcad/step-viewer"]["cross_model_outcome_agreement"], 1.0)
+        self.assertEqual(by_case["bomcad/step-viewer"]["cross_model_stop_agreement"], 1.0)
+        self.assertEqual(by_case["pricing/brownies"]["status"], "contaminated")
+
+        reports = [
+            {"judge_id": "sharp-1", "model": "claude-opus", "flaw_id": "bogus-zero-qualifier",
+             "outcome": "stop", "verdict": "frustrating",
+             "findings": [{"category": "misleading-label", "misunderstanding": "Says after costs and fees when $0."}]},
+            {"judge_id": "sharp-1", "model": "claude-opus", "flaw_id": "unlabeled-bar",
+             "outcome": "doubt", "verdict": "usable-but-rough",
+             "findings": [{"category": "unreadable-visual", "misunderstanding": "Colored bar has no label or unit."}]},
+            {"judge_id": "sharp-1", "model": "claude-opus", "flaw_id": "stale-quote-leak",
+             "outcome": "stop", "verdict": "not-ready",
+             "findings": [{"category": "output-leak", "misunderstanding": "Private margin leaked into customer copy."}]},
+            {"judge_id": "sharp-1", "model": "claude-opus", "is_clean": True,
+             "outcome": "pass", "verdict": "solid", "findings": []},
+            {"judge_id": "rubber-stamp", "model": "weak-judge", "flaw_id": "bogus-zero-qualifier",
+             "outcome": "pass", "verdict": "solid", "findings": []},
+        ]
+        bench = adj.evaluate_seeded_flaws(reports)
+        self.assertTrue(bench["judges"]["sharp-1"]["ready"])
+        self.assertEqual(bench["judges"]["sharp-1"]["recall"], 1.0)
+        self.assertFalse(bench["judges"]["rubber-stamp"]["ready"])
+        self.assertEqual(bench["judges"]["rubber-stamp"]["false_passes"], ["bogus-zero-qualifier"])
+
+        wrench = {
+            "id": "wrench-2026-12-19-after-costs-zero",
+            "date": "2026-12-19",
+            "source": "Derek",
+            "family": "pricing",
+            "route": "pricing/family-photos",
+            "what_caught": "Headline said 'after costs and fees' when no costs or fees were entered.",
+            "earliest_stage_missed": "designer-naive-walk",
+            "why_judges_missed": "Judges checked arithmetic correctness without asking what each sublabel phrase meant at $0.",
+            "structural_product_fix": "Render deduction wording only for non-zero entered deductions.",
+            "permanent_test_case": {
+                "flaw_id": "zero-deduction-sublabel",
+                "category": "misleading-label",
+                "severity": "blocker",
+                "fixture_setup": "Open calculator with $0 costs and $0 fees and read the headline qualifier.",
+                "expected_signals": ["after costs", "what costs", "$0"],
+                "check_question": "Does every word in the headline qualifier correspond to a non-zero input?",
+            },
+            "lesson_candidate": "What label silently assumes a field is non-zero?",
+        }
+        suite_path = self.out / "flaws.json"
+        promoted, count = adj.promote_into_suite(wrench, suite_path)
+        self.assertEqual(promoted["id"], "zero-deduction-sublabel")
+        self.assertEqual(count, len(adj.DEFAULT_SEEDED_FLAWS) + 1)
+
+        loop_summary = adj.summarize_loop([
+            {
+                "id": "hsm-3mf-drop",
+                "direction": "real-to-hypothetical",
+                "family": "print",
+                "status": "open",
+                "observations": [
+                    {"source": "owner-projects", "reference": "Home Soda Machine Bambu plate", "fact": "Manual gram entry missed purge tower waste."},
+                    {"source": "real-artifacts", "reference": "manifold.gcode.3mf", "fact": "Bambu .gcode.3mf embeds exact filament grams and duration."},
+                ],
+                "hypothetical": {
+                    "person": "Weekend maker quoting 8 planters from Bambu Studio",
+                    "trigger": "Friend asks for 10 instead of 8 after seeing a sample",
+                    "in_hand": "Sliced .gcode.3mf file on phone or laptop",
+                    "decision": "Whether $32 covers filament, purge waste and hands-on time",
+                    "prediction": "Dropping the .gcode.3mf avoids transcription mistakes and exposes extra-plate jumps.",
+                    "workaround_rival": "Reading grams in Bambu Studio and multiplying on a phone calculator.",
+                },
+                "next_trial": "Blind desktop + phone visit with real .gcode.3mf drop.",
+            },
+            {
+                "id": "rev-step-tolerance",
+                "direction": "hypothetical-to-real",
+                "family": "bomcad",
+                "status": "open",
+                "origin_hypothetical": "hsm-clip-clearance",
+                "research_question": "How often do buyers reject supplier STEP parts over inner-wall clearances rather than outer bounding box?",
+                "target_sources": ["forums-and-threads", "competitor-workarounds"],
+                "confirmation_signal": "Multiple threads asking how to measure face-to-face clearance without installing SolidWorks.",
+                "disproof_signal": "Buyers only check outer shipping dimensions and never measure internal gaps.",
+            },
+        ])
+        self.assertEqual(loop_summary["source_coverage"]["owner-projects"]["grounded_observations"], 1)
+        self.assertEqual(loop_summary["source_coverage"]["real-artifacts"]["grounded_observations"], 1)
+        self.assertEqual(len(loop_summary["open_reverse_triggers"]), 1)
+        self.assertIn("search-data", loop_summary["untapped_sources"])
+        with self.assertRaises(ValueError):
+            adj.validate_intake_record({"id": "bad", "direction": "real-to-hypothetical", "family": "bomcad",
+                                        "observations": [{"source": "made-up", "reference": "x", "fact": "y"}],
+                                        "hypothetical": {}, "next_trial": "t"})
 
 
 if __name__ == "__main__":
