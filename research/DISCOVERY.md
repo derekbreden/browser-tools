@@ -12,6 +12,10 @@ Follow independent lines in parallel where useful. The main agent alone spawns a
 
 Use `python3 research/discovery.py curtain drape` or your own terms to inspect all collections, across fields and earlier decisions, including questions with broad or unexpected classifications. Try different words for the same object and the language of another person involved. The [search archive](index.html#searches) also preserves openings and family interpretations. [Phrases linked to studies and ideas](index.html#searches?slice=opportunity) can lead to an existing sketch or an unexplored related job. A suggestion establishes wording. Frequency, user identity and intent require other evidence.
 
+## Follow a decision back from design
+
+Use `python3 research/discovery.py --studio` for questions that came out of working experiences. Follow a lead to its notebook evidence, including an earlier decision to leave the job with an existing tool. When a situation deserves a working attempt, use [the family studio](../studio/README.md) to carry the recorded evidence and open questions into the commission. Keep discovery independent and return a new finding to the same job. An experiment alone gives no evidence that a search fits or that a person would come back.
+
 ## Go deep on a promising situation
 
 - Find people in the middle of something. What happened before they searched? What have they measured, bought, made or promised? Who gets involved later? Follow a real account to the outcome where possible. Mark the line between their experience and the connection we imagine.

@@ -26,3 +26,8 @@ Use Node 22 for `node --test tests/*.test.js`. The independent workbook reader t
 For pixel checks, run `python3 tests/fixtures.py` with Pillow and NumPy. Select a.png then b.png, download the original layout, switch to Stack with left alignment and download again. Run the before and after CSV files through Carry notes. Verify all three exports with `python3 tests/fixtures.py --horizontal PATH1 --vertical PATH2 --csv PATH3`.
 
 Only the contents of `site/` belong on the public host. Neither the product files nor their URLs depend on a particular domain.
+
+
+## Building new product families
+
+[Open the design rounds](studio/README.md) to try the exact searches, proposed ads and working answers from this project and pricing. Run `python3 studio/round.py build` with howmuchshouldichargefor.com beside this checkout. [Compare the curtain studies](research/atelier/review.html) or [make the next substitution](studio/coach/index.html) from disk. Use `python3 research/discovery.py --studio` to take the questions they raised back into the notebook.

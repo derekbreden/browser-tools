@@ -1,0 +1,196 @@
+{
+  "id": "browser",
+  "checkpoint": "804afc25fe859afdf0be0a3e5768fe721698aab5",
+  "paths": [
+    "research/index.html",
+    "research/start.html",
+    "research/start.js",
+    "research/start.css",
+    "research/curtains",
+    "research/dinner",
+    "research/rounds/2026-12-18-2157.json",
+    "research/charge/first-screens/designed",
+    "bars/top-of-the-pole",
+    "research/pictures/2026-12-18-2157.js"
+  ],
+  "studies": [
+    "research/atelier",
+    "studio/coach",
+    "studio/christmas",
+    "studio/cases/meal.html"
+  ],
+  "source": "research/index.html",
+  "families": [
+    {
+      "id": "curtains",
+      "title": "Curtains",
+      "brand": "At the Window",
+      "host": "atthewindow.example",
+      "archive": "curtain",
+      "source": "research/index.html#discoveries/2026-12-18-1948",
+      "experiments": {
+        "measure": {
+          "views": {
+            "The room": "research/atelier/room.html#{id}",
+            "Tape deck": "research/atelier/hand.html#{id}",
+            "Field guide": "research/atelier/fold.html#{id}"
+          },
+          "question": "Two windows need an 89″ curtain. Which side touches the floor?",
+          "preserve": "Measure from fabric top to floor at three points. The shortest drop controls the length. A missing measurement must stay missing in the note.",
+          "risk": "A correct number next to a level floor can teach the wrong thing. Without a rod the first decision may be where the fabric even starts.",
+          "decision": "Lead with the room for tape placement, the keypad for repeated entry and the guide for a bare wall. Keep the full planner for sill lengths and pooling. Try each choice with a real window before inferring preference.",
+          "retry": "Swap 90 / 91 / 89 to 89 / 91 / 90. Then switch from planned marks to installed rings. A 68″ span can survive even when every drop needs remeasuring.",
+          "evidence": "research/atelier/review.html?term={id}"
+        }
+      },
+      "first": "measure",
+      "replays": {
+        "measure": [
+          [
+            "Right side low clearance",
+            "90″ / 91″ / 89″ · Where does the hem touch?",
+            {
+              "*": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=89&gap=0",
+              "Checkpoint": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=89&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap"
+            }
+          ],
+          [
+            "Swap the drops",
+            "89″ / 91″ / 90″ · Where does the hem touch?",
+            {
+              "*": "?fromRod=false&width=60&extra=4&leftDrop=89&drop=91&rightDrop=90&gap=0",
+              "Checkpoint": "?fromRod=false&width=60&extra=4&leftDrop=89&drop=91&rightDrop=90&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap"
+            }
+          ],
+          [
+            "Remeasure",
+            "90″ / 91″ / 88.5″ · Where does the hem touch?",
+            {
+              "*": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=88.5&gap=0",
+              "Checkpoint": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=88.5&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap"
+            }
+          ]
+        ],
+        "measure-b": [
+          [
+            "Right side low clearance",
+            "90″ / 91″ / 89″ · Where does the hem touch?",
+            {
+              "*": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=89&gap=0",
+              "Checkpoint": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=89&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap"
+            }
+          ],
+          [
+            "Swap the drops",
+            "89″ / 91″ / 90″ · Where does the hem touch?",
+            {
+              "*": "?fromRod=true&span=68&leftDrop=89&drop=91&rightDrop=90&gap=0",
+              "Checkpoint": "?fromRod=true&span=68&leftDrop=89&drop=91&rightDrop=90&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap"
+            }
+          ],
+          [
+            "Remeasure",
+            "90″ / 91″ / 88.5″ · Where does the hem touch?",
+            {
+              "*": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=88.5&gap=0",
+              "Checkpoint": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=88.5&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dinner",
+      "title": "Dinner",
+      "brand": "At the Table",
+      "host": "atthetable.example",
+      "archive": "dinner",
+      "source": "research/index.html#discoveries/2026-12-18-2157",
+      "arrivals": [
+        {
+          "id": "oven",
+          "kind": "message",
+          "words": "Can I put the green beans in your oven?",
+          "page": "research/dinner/index.html#oven",
+          "evidence": "research/dinner/review.html#oven",
+          "challenge": "At 3:30, is the guest pulling into the driveway or putting a dish in the oven? Try parking five minutes earlier.",
+          "context": "A guest is asking for 30 minutes of oven time before dinner at four.",
+          "action": "Check the oven",
+          "label": "Constructed invitation"
+        }
+      ],
+      "first": "xmas",
+      "replays": {
+        "xmas": [
+          [
+            "Swap the main dish",
+            "Roast beef for 13 · Check the schedule and the list",
+            {
+              "Checkpoint": "?%7B%22values%22%3A%7B%22task2%22%3A%22Roast%20beef%22%2C%22mins2%22%3A75%2C%22heads%22%3A13%2C%22request%22%3A%22shopping%22%2C%22view%22%3A%22list%22%2C%22buy2%22%3A%22Roast%20beef%22%7D%7D",
+              "Menu card": "#beef"
+            }
+          ],
+          [
+            "Add a family visit",
+            "Back at 3:15 · Dinner for 13 at five · 95 + 25 + 15 min",
+            {
+              "Checkpoint": "?%7B%22values%22%3A%7B%22trip%22%3Atrue%2C%22home%22%3A915%2C%22request%22%3A%22family%22%2C%22heads%22%3A13%2C%22task3%22%3A%22Potatoes%22%2C%22buy3%22%3A%22Potatoes%22%7D%7D",
+              "Menu card": "#family-visit"
+            }
+          ]
+        ],
+        "board": [
+          [
+            "20 guests",
+            "Maya agreed to two packs. What does the text say?",
+            {
+              "Checkpoint": "?%7B%22values%22%3A%7B%22heads%22%3A20%2C%22surface%22%3A%22plates%22%2C%22solo%22%3Afalse%2C%22send%22%3A%22chat%22%2C%22who2%22%3A%22Maya%22%2C%22who4%22%3A%22Me%22%2C%22agreed2%22%3A%22%5B%5C%22maya%5C%22%2C%5C%22cheddar%5C%22%2C20%2C2%5D%22%7D%7D"
+            }
+          ],
+          [
+            "21 guests",
+            "Maya agreed to two packs. What does the text say?",
+            {
+              "Checkpoint": "?%7B%22values%22%3A%7B%22heads%22%3A21%2C%22surface%22%3A%22plates%22%2C%22solo%22%3Afalse%2C%22send%22%3A%22chat%22%2C%22who2%22%3A%22Maya%22%2C%22who4%22%3A%22Me%22%2C%22agreed2%22%3A%22%5B%5C%22maya%5C%22%2C%5C%22cheddar%5C%22%2C20%2C2%5D%22%7D%7D"
+            }
+          ]
+        ]
+      },
+      "experiments": {
+        "xmas": {
+          "views": {
+            "Menu card": "studio/christmas/index.html"
+          },
+          "question": "Do you start with dishes or with a deadline?",
+          "preserve": "The Christmas meal comes first. Swap ham for roast beef for 13. Follow the change into shopping and the day plan. A visit is optional.",
+          "risk": "A beautiful fixed menu can quietly exclude your meal. A believable schedule can depend on somebody else doing two jobs at once.",
+          "decision": "Try the menu card with undecided hosts who want a starting menu and quantities. Keep the checkpoint for custom dishes, family messages and saving a changing plan. Borrow the explicit choice about overlapping tasks for the next planning trial.",
+          "retry": "With 135 minutes of work and 105 left, change only whether dishes can overlap. Check when dinner can start. Then change a dish after marking the shopping done.",
+          "evidence": "studio/cases/meal.html"
+        }
+      }
+    },
+    {
+      "id": "coaching",
+      "title": "Coaching",
+      "source": "research/index.html#job/late-goalkeeper",
+      "arrivals": [
+        {
+          "id": "late",
+          "kind": "field",
+          "words": "A tenth player just arrived. Who goes on now?",
+          "page": "studio/coach/index.html",
+          "evidence": "research/index.html#job/late-goalkeeper",
+          "challenge": "Use the pencil plan, then hand the next whistle to someone else. Check who gets a break, what has already happened and whose agreement you need. The indexed search is about teaching positions. We have no matching ad.",
+          "state": "Sideline study",
+          "context": "The tenth player walks up 15 minutes into a 40-minute match. Seven play at once. You promised #2 the second half in goal.",
+          "action": "Call the next substitution",
+          "label": "Constructed case from coaching accounts",
+          "discovery": "late-goalkeeper"
+        }
+      ],
+      "first": "late"
+    }
+  ],
+  "revision": "8a43d07388592296a7c90fa480e43faeffa56498"
+}

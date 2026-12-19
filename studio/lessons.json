@@ -1,0 +1,159 @@
+[
+  {
+    "title": "The same answer can hide different work.",
+    "question": "What can change while the big number stays put?",
+    "limit": "Change a fact that should alter the next action. Keep irrelevant changes private.",
+    "cases": [
+      [
+        "pricing/family-photos",
+        "$100 either way",
+        "25 edits become 30. At five minutes each, the same payment buys 25 more minutes. The reply and hourly pay must change."
+      ],
+      [
+        "curtains/measure",
+        "89″ either way",
+        "Move the shortest drop from the right to the left. The hem touches the other side. The drawing and the note must move together."
+      ],
+      [
+        "pricing/brownies",
+        "$2.50 either way",
+        "Cut a different size. The sign should show the new portion. Raise the ingredient cost instead. Keep the seller’s margin off the sign."
+      ]
+    ],
+    "next": "Check both directions before accepting the next design. Find one visible difference the recipient needs and one private difference they should never see.",
+    "discovery": {
+      "job": "album-selection",
+      "task": "Hold the quote at $100. Swap a client pick for a file with two matching originals. Does the editor stop at the right photograph while the client still knows what was promised?"
+    },
+    "try": {
+      "curtains/measure": "compare/2",
+      "pricing/brownies": "compare/2"
+    }
+  },
+  {
+    "title": "A question is still a question.",
+    "question": "What did someone actually agree to, and what can still be tried?",
+    "limit": "A change can reopen just one part of the agreement. Don’t erase the rest.",
+    "cases": [
+      [
+        "pricing/a-dozen-homemade-cookies",
+        "An inquiry about six spares",
+        "A dozen costs $24 until the second pickup is confirmed. The two orders can then be $18 and $10. Only one belongs in the first buyer’s text."
+      ],
+      [
+        "dinner/board",
+        "Maya agreed to two packs",
+        "The board needs three packs at 21 guests. A thank-you has to become a question. At 20 the two she agreed to are enough."
+      ],
+      [
+        "pricing/brownies",
+        "Four for $6",
+        "At 16 total sales, ask for $8 if terms are still open. If $6 was promised, leave it alone and try $2.75 for the other twelve. With another two promised for $4 the counter changes to $9."
+      ]
+    ],
+    "next": "Compare a seller’s notes with just the words a buyer receives. Try an offer, change the sign, then reopen. Reject a design that quietly rewrites either agreement.",
+    "discovery": {
+      "job": "gear-rollover",
+      "task": "Someone brought the stove last trip. Can the organizer ask again without putting it on a confirmed packing list?"
+    },
+    "try": {
+      "dinner/board": "compare/2",
+      "pricing/brownies": "page/2"
+    }
+  },
+  {
+    "title": "The next move can come before the choice.",
+    "question": "What can we do now that still works either way?",
+    "limit": "Only defer a decision when the next action really is the same. Name the last moment to decide.",
+    "cases": [
+      [
+        "coaching/late",
+        "The 15′ substitution",
+        "A late arrival complicates a promise to #2. Rest both possible second-half keepers now. The other adult can call the same substitution while you ask at halftime."
+      ],
+      [
+        "pricing/brownies",
+        "The order can wait",
+        "With or without four for $6, 16 sales at a $2.75 sign price cover this example’s $30 goal. Keep the sign separate from a pickup note until the deal is settled."
+      ],
+      [
+        "dinner/oven",
+        "When does the oven have to be free?",
+        "The word ‘arrive’ can mean parking or sliding a dish onto the rack. Work back from dinner. If there’s no slack, get an answer before promising the rack."
+      ]
+    ],
+    "next": "Test the prepared handoff against pencil. If both adults make the call just as reliably from paper, keep the paper. A matching search and voluntary return are still unknown.",
+    "discovery": {
+      "job": "late-goalkeeper",
+      "task": "Both keeper choices allow the same first switch. Give another adult only the card at 15′. Compare the pencil correction at halftime, including whether they keep the promise without a new agreement."
+    },
+    "try": {
+      "coaching/late": "page/0",
+      "pricing/brownies": "page/2",
+      "dinner/oven": "page/0"
+    }
+  },
+  {
+    "title": "The example can give away the answer.",
+    "question": "What did the visitor ask for before we supplied a story?",
+    "limit": "An exceptional case can test a design without taking over the first screen.",
+    "cases": [
+      [
+        "dinner/xmas",
+        "A dinner before a delay",
+        "Start with dishes. Two AI readers wanted turkey. Change the main and check the groceries, the pantry checkmark and the clock. A family visit belongs in a later test."
+      ],
+      [
+        "pricing/brownies",
+        "A price before a fundraiser",
+        "A simulated first reader wanted to know what people pay after doing the math. Give the seller actual school examples to try. A $30 goal says nothing about local demand."
+      ],
+      [
+        "coaching/late",
+        "A real problem, a weak search",
+        "The archive says ‘how to teach u8 soccer positions’. The late arrival came from a coach. A working tool for that situation earns no claim on that phrase."
+      ]
+    ],
+    "next": "Give another reader only the exact words and the opening. Save a separate, harder case. If readers need the invented story, reopen the entry point or the family boundary.",
+    "discovery": {
+      "job": "curtain-packs",
+      "task": "Give the same 52-inch listing to a shopper and an installer. If the existing specialist already resolves the meaning of a pair, leave that decision with it. Look for a separate need at handoff."
+    },
+    "try": {
+      "dinner/xmas": "compare/1",
+      "pricing/brownies": "page/2"
+    }
+  },
+  {
+    "title": "A saved answer can look right and be wrong.",
+    "question": "Which assumption made the old answer valid, and is it still true?",
+    "limit": "Restore unchanged facts. Recheck only the ones whose meaning changed.",
+    "cases": [
+      [
+        "curtains/measure-a",
+        "The same 68″ span",
+        "The rings start the fabric two inches lower than the pencil mark. Preserve the earlier plan, but wait for new measurements. The right drop is now 87″."
+      ],
+      [
+        "pricing/brownies",
+        "The same 16 sales",
+        "Load an agreed order, then change the sign. A new customer’s price must never leak into the earlier pickup note."
+      ],
+      [
+        "dinner/xmas",
+        "A checked shopping list",
+        "The pantry was checked for ham. Swap in roast beef. The overall task must reopen, while unchanged items keep their marks."
+      ]
+    ],
+    "next": "Ask someone to misuse the saved work in a plausible new situation. Compare the wording, picture and exported result with the original agreement. Record what actually survived.",
+    "discovery": {
+      "job": "curtain-handoff",
+      "task": "A pencil mark becomes installed rings. Hand a saved note to the person hemming. Do they know to keep the 68-inch span and ask for fresh drops before cutting?"
+    },
+    "try": {
+      "curtains/measure-a": "page/1",
+      "pricing/brownies": "page/2",
+      "dinner/xmas": "page/1"
+    }
+  }
+]

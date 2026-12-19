@@ -1,0 +1,170 @@
+"""Run on demand with python3 -B studio/test_round.py from browser-tools."""
+import json
+import subprocess
+import sys
+from html import unescape
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase, main
+from unittest.mock import patch
+from urllib.parse import urlsplit
+
+if __package__:
+    from . import round as studio
+else:
+    import round as studio
+
+
+def openings(web, families=None):
+    """Exercise the actual hash router and opening copy without loading the tools."""
+    script = """
+    const fs = require('node:fs')
+    const fixture = JSON.parse(fs.readFileSync(0, 'utf8'))
+    if (fixture) global.round = {families: fixture}
+    else require('node:vm').runInThisContext(fs.readFileSync('round.js', 'utf8'))
+    const main = {}, notes = {close(){}}, events = {}, pages = {}
+    global.document = {body:{}, getElementById:id=>({main,notes})[id], querySelectorAll:()=>[]}
+    global.window = {addEventListener:(event,fn)=>events[event]=fn}
+    global.scrollTo = ()=>{}
+    global.location = {}
+    for (const family of round.families) for (const row of family.rows) {
+      const key = family.id + '/' + row.id
+      location.hash = '#' + key
+      if (events.hashchange) events.hashchange()
+      else require('./studio.js')
+      pages[key] = main.innerHTML
+    }
+    process.stdout.write(JSON.stringify(pages))
+    """
+    return json.loads(subprocess.check_output(
+        ["node", "-e", script], input=json.dumps(families), text=True, cwd=web))
+
+
+class RoundTests(TestCase):
+    def setUp(self):
+        self.out = Path(self.enterContext(TemporaryDirectory()))
+
+    def assert_snapshot(self, root, repo, commit, paths):
+        listing = subprocess.check_output([
+            "git", "-C", repo, "ls-tree", "-rz", "--format=%(objectname) %(path)", commit, "--", *paths
+        ], text=True)
+        files = [record.split(" ", 1) for record in listing.split("\0") if record]
+        self.assertTrue(files)
+        hashes, names = zip(*files)
+        actual = subprocess.check_output(["git", "hash-object", "--no-filters", "--", *names], cwd=root, text=True)
+        for name, expected, observed in zip(names, hashes, actual.splitlines(), strict=True):
+            self.assertEqual(expected, observed, name)
+        return names
+
+    def test_every_arrival_and_study(self):
+        data = studio.build(self.out)
+        for repo, pack in studio.packs():
+            if pack.get("studies"):
+                self.assert_snapshot(self.out / pack["id"], repo, pack["revision"], pack["studies"])
+        pages = openings(self.out)
+        counts = {f["id"]: len(f["rows"]) for f in data["families"]}
+        self.assertEqual(len(counts), len(data["families"]))
+        for name, minimum in {"curtains": 20, "dinner": 9, "pricing": 10, "coaching": 1}.items():
+            self.assertGreaterEqual(counts[name], minimum)
+        self.assertEqual(len(pages), sum(counts.values()))
+        versions = {f["id"] + "/" + r["id"]: len(r["views"]) for f in data["families"] for r in f["rows"]}
+        for term in ("measure", "measure-a", "measure-b", "measure-c"):
+            self.assertGreaterEqual(versions["curtains/" + term], 4)
+        self.assertGreaterEqual(versions["pricing/brownies"], 3)
+        for f in data["families"]:
+            for r in f["rows"]:
+                key = f["id"] + "/" + r["id"]
+                with self.subTest(route=key):
+                    page = unescape(pages[key])
+                    self.assertIn(r["words"], page)
+                    self.assertIn(f'href="#{key}/page/0"', page)
+                    if r["kind"] == "search":
+                        for text in r["ad"][:2]:
+                            self.assertIn(text, page)
+                    else:
+                        self.assertNotIn("ad", r)
+                        for field in ("context", "action", "label"):
+                            self.assertIn(r[field], page)
+                    links = [f["source"], r["evidence"], *r["views"].values()]
+                    self.assertEqual(next(iter(r["views"].values())), r["page"])
+                    if "trial" in r:
+                        self.assertGreater(len(r["views"]), 1)
+                        links.append(r["trial"]["evidence"])
+                    for link in links:
+                        self.assertNotIn("{id}", link)
+                        self.assertTrue((self.out / urlsplit(link).path).is_file(), link)
+
+    def test_working_replay_isolated_from_the_normal_page(self):
+        studio.build(self.out, working=True)
+        self.assertNotIn("replay.js", (self.out / "pricing/live/brownies.html").read_text())
+        self.assertIn("replay.js", (self.out / "pricing/live/trial.html").read_text())
+
+    def test_fresh_only_contains_checkpoint_files(self):
+        for repo, pack in studio.packs():
+            with self.subTest(pack=pack["id"]):
+                dest = self.out / pack["id"]
+                subprocess.check_output([sys.executable, "-B", studio.__file__, "fresh", pack["id"], dest])
+                files = self.assert_snapshot(dest, repo, pack["checkpoint"], pack["paths"])
+                actual = [str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()]
+                self.assertCountEqual(actual, files)
+                for study in pack.get("studies", []):
+                    self.assertFalse((dest / study).exists())
+
+    def test_new_field_visit_from_a_discovery(self):
+        base = self.out / "crochet"
+        studio.start("blanket-rounds", base)
+        case = studio.load(base / "evidence.json")
+        self.assertIn(case["title"], (base / "brief.md").read_text())
+        row = studio.load(base / "arrival.json")
+        self.assertEqual(row["kind"], "field")
+        self.assertEqual(row["discovery"], case["id"])
+        self.assertEqual(row["words"], case["title"])
+        self.assertEqual(row["context"], case["who"])
+        self.assertTrue(row["challenge"])
+        row.update(action="Try the next stripe", label="Crochet trial")
+        (base / row["page"]).write_text("<title>Yarn</title>")
+        pack = dict(id="crochet", title="Crochet", source=row["evidence"], checkpoint="a" * 40, arrivals=[row])
+        groups = list(studio.families(base, pack))
+        page = unescape(openings(studio.HERE / "web", groups)["crochet/" + row["id"]])
+        for field in ("words", "context", "action", "label"):
+            self.assertIn(row[field], page)
+        self.assertNotIn("Sponsored", page)
+
+    def test_design_finding_reaches_the_next_brief(self):
+        destination = self.out / "handoff"
+        studio.start("late-goalkeeper", destination)
+        brief = (destination / "brief.md").read_text()
+        self.assertIn("Follow-up from design review", brief)
+        self.assertIn("only the card at 15′", brief)
+        self.assertIn(studio.load(destination / "evidence.json")["check"]["trial"], brief)
+
+    def test_reject_missing_and_external_files(self):
+        base = self.out / "work"
+        base.mkdir()
+        (base / "index.html").touch()
+        (self.out / "outside.html").touch()
+        for field, path in (("page", "missing.html#example"), ("evidence", "../outside.html"),
+                            ("source", "missing.html"), ("view", "missing.html?trial=1")):
+            with self.subTest(field=field, path=path):
+                row = dict(id="sample", kind="field", context="Trial", action="Try it", label="Sample",
+                           page="index.html", evidence="index.html")
+                pack = dict(id="demo", title="Demo", source="index.html", checkpoint="a" * 40, arrivals=[row])
+                if field == "view":
+                    pack["experiments"] = {"sample": {"evidence": "index.html", "views": {"Trial": path}}}
+                elif field == "source":
+                    pack[field] = path
+                else:
+                    row[field] = path
+                with self.assertRaisesRegex(ValueError, "Missing or external file"):
+                    list(studio.families(base, pack))
+
+    def test_reject_lesson_pointing_to_unknown_case(self):
+        (self.out / "lessons.json").write_text(json.dumps([{"cases": [["missing/case", "Trial", "Text"]]}]))
+        (self.out / "review").mkdir()
+        with patch.object(studio, "HERE", self.out), patch.object(studio, "packs", return_value=[]):
+            with self.assertRaisesRegex(ValueError, "missing/case"):
+                studio.build(self.out / "review")
+
+
+if __name__ == "__main__":
+    main()

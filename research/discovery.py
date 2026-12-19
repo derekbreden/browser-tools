@@ -1,5 +1,7 @@
 """Look for the same activity under different questions. The sample is not a demand estimate."""
 import argparse
+import json
+from pathlib import Path
 import re
 from collections import defaultdict
 from random import Random
@@ -100,8 +102,22 @@ def show_topic(data, terms):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("topics", nargs="*", help="Search across collections, e.g. curtain drape or 'picture frame'")
+    parser.add_argument("--studio", action="store_true", help="Follow leads returned by design teams")
     args = parser.parse_args()
     data = assemble()
+    if args.studio:
+        jobs = {j["id"]: j for j in data["jobs"]}
+        lessons = Path(__file__).resolve().parents[1] / "studio/lessons.json"
+        for item in json.loads(lessons.read_text()):
+            if not (lead := item.get("discovery")):
+                continue
+            job = jobs[lead["job"]]
+            if args.topics and not any(t.lower() in str((job, item)).lower() for t in args.topics):
+                continue
+            print(f"\n{job['title']} · {job['state']} · index.html#job/{job['id']}")
+            print(" ", item["question"], lead["task"])
+            print(f"  python3 studio/round.py start {job['id']} /tmp/{job['id']}-brief")
+        return
     if args.topics:
         show_topic(data, [x.lower().strip() for x in args.topics if x.strip()])
         return

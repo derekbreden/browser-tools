@@ -1,0 +1,11 @@
+[
+  {
+    "repo": ".",
+    "file": "studio/cases/browser.json"
+  },
+  {
+    "repo": "../howmuchshouldichargefor.com",
+    "file": "research/studio/pricing.json",
+    "revision": "4d416dc13effca36ff642557bd06ca8bdf49668e"
+  }
+]
