@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Label a group photo · At the Album</title>
+<link rel="stylesheet" href="editor.css">
+<header><strong><span aria-hidden="true">✳</span> At the Album</strong><button id="open">Open editable file</button><input id="file" hidden type="file" accept=".json"></header>
+<main>
+<div class="heading"><h1 id="job">Label a group photo</h1><button id="choose">Choose a photo</button><input type="file" id="upload" accept="image/png,image/jpeg,image/webp" hidden></div>
+<div class="desk">
+<section aria-label="Your photo">
+<div class="sheet">
+  <div id="stage"><img alt="" id="image"><div id="pins"></div></div>
+  <div id="key"></div>
+  <div id="quick"></div>
+</div>
+<div class="rail"><div id="tabs"></div><button id="mark">Add a number</button></div>
+<p id="help"></p>
+</section>
+<section aria-label="Labels and pictures">
+<small id="scene"></small>
+<h2 id="person"></h2>
+<div id="accounts" aria-live="polite"></div>
+<form id="edit">
+<label id="who">Name<input id="name" required maxlength="32" autocomplete="off"></label>
+<div class="pair">
+<label>Source (optional)<input id="source" maxlength="30" autocomplete="off" placeholder="e.g. Lee"></label>
+<label>How sure?<select id="certainty"><option>Sure</option><option>Maybe</option></select></label>
+</div>
+<button class="primary" id="add">Add name</button>
+</form>
+<div class="bottom">
+  <div class="pair"><button id="record">Labeled photo · PNG</button><button id="question"></button></div>
+  <p id="scope"></p>
+  <button id="save">Save editable file · JSON</button>
+</div>
+</section>
+</div>
+<p id="status" role="status"></p>
+</main>
+<dialog><div class="heading"><h2 id="title"></h2><button id="close">Close</button></div><div id="preview"></div><p id="included"></p><button id="download" class="primary">Download PNG</button></dialog>
+<script src="prints.js"></script>
+<script src="editor.js"></script></html>
