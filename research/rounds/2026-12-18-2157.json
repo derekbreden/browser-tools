@@ -1,0 +1,277 @@
+{
+  "at": "2026-12-18T21:57:00-06:00",
+  "title": "Can I put the green beans in your oven?",
+  "lesson": "A guest says 3:30. Does that mean pulling into the driveway or putting the pan in? Try 3:35, then look at what you’d text back.",
+  "study": {
+    "subjects": [
+      "thanksgiving",
+      "friendsgiving",
+      "potluck",
+      "dinner",
+      "oven"
+    ],
+    "thread": "The guest knows the drive. The host knows the racks.",
+    "context": "A guest has agreed to bring a particular dish. The host has already worked backwards from dinner. Before either changes a recipe, they need to settle whether the pan can have an uninterrupted slot. We borrowed the times of three sides from a real planner, invented a guest arrival and allowed the host to move one dish. The example covers the last 45 minutes only. The cook supplies the timing and decides whether a recipe can move.",
+    "stages": [
+      [
+        "The invitation",
+        [
+          "what to bring to friendsgiving",
+          "what to bring to thanksgiving dinner as a guest",
+          "what to bring to a christmas potluck"
+        ],
+        "A list of dishes helps while the choice is open. Once the beans are promised, ask what they need at the other end of the drive."
+      ],
+      [
+        "The host’s plan",
+        [
+          "how to plan thanksgiving dinner",
+          "what do i need to host thanksgiving",
+          "how to plan xmas dinner"
+        ],
+        "Keep the agreed dinner time and the last 15 minutes for rolls. Can the host finish stuffing earlier? If so, the guest may be able to take the later slot."
+      ],
+      [
+        "The fallback",
+        [
+          "what to bring to a potluck without cooking",
+          "what to bring to friendsgiving without cooking"
+        ],
+        "If the guest cannot make it, agree a side requiring no oven at the house. Some searchers may simply want an easy contribution. The archive gives us the words, not the reason."
+      ]
+    ],
+    "people": [
+      [
+        "“Dinner isn’t until 6, but we’re headed over at 2.”",
+        "The guest had been asked for green bean casserole. What sounded like a recipe question was also a question about using someone else’s kitchen. The replies advised asking the host. We did not see a final arrangement.",
+        "https://www.reddit.com/r/NoStupidQuestions/comments/yzhhqt/if_im_taking_a_dish_to_someones_house_for/"
+      ],
+      [
+        "“I cannot figure out the timing on the oven”",
+        "A host had one oven, a turkey, two casseroles and a list of things guests usually brought, including rolls. Replies described using a separate appliance or changing when the bread was ready. A second oven would change our recommendation.",
+        "https://www.reddit.com/r/thanksgiving/comments/17w2ggt/oven_space/"
+      ],
+      [
+        "The guest can ask first",
+        "An earlier discussion urged advance notice. One participant bought a separate roaster after being asked to bring a turkey. Different households solve the problem differently. None of these accounts measures demand for our sketch.",
+        "https://www.reddit.com/r/LifeProTips/comments/9ymvwo/lpt_if_you_are_a_thanksgiving_guest_bringing_a/"
+      ],
+      [
+        "A parallel lead from a family archive",
+        "A scanner used a parent’s labels to date pictures and invited siblings to supply missing details. We found no replies to measure. Test what comes back from a numbered sheet before doing more work on scanning.",
+        "https://www.reddit.com/r/Genealogy/comments/m84531/comment/grflama/"
+      ]
+    ],
+    "options": [
+      [
+        "Keep the whole menu planner",
+        "Plate Artists already handles two racks and flags a fourth side that will not fit. It put beans in at 3:15, stuffing at 3:30 and rolls at 3:45. The guest’s earliest time was missing. Keep this option for hosts still deciding the menu.",
+        "https://plateartists.com/tools/thanksgiving-timeline"
+      ],
+      [
+        "Move a line in a custom schedule",
+        "Anslation lets the cook enter dishes and save the plan. Its overlap check concerns temperature. We got zero overlaps with three equal-temperature pans due in the last 15 minutes. Changing the rest times by hand produced the right CSV. It’s a strong option when the cook knows which line to move.",
+        "https://www.anslation.com/appstore/studios/kitchen/oven"
+      ],
+      [
+        "Draw two lines on paper",
+        "We put names into three 15-minute columns on two rows and swapped beans with stuffing. The little grid solved it. The hard part was knowing to ask what 3:30 meant. A printable guide also starts from a menu and working backwards. We used our own grid.",
+        "https://www.mykitchenescapades.com/thanksgiving-cooking-schedule/"
+      ],
+      [
+        "Offer a rack before accepting the dish",
+        "The proposed reply gives a time the guest can agree to and the host gets a plan to keep. A separate AI reader understood the first draft as needing to park by 3:25 but wanted to know if five minutes was really too late. The tightest reply now says so. No guest was contacted."
+      ]
+    ],
+    "experiment": "Give a host the three-pan note in the test kit. Compare the two-line grid and the better existing planner with the sketch. Have a guest interpret the reply without seeing the plan. Reveal five minutes to unload. Can they decide correctly in one exchange? Reverse the order for a different meal. If an ordinary note does as well, publish the question to ask and leave scheduling to the specialists.",
+    "return": "Someone might find us through a host or guest question and keep the dinner card for the next change. Reopening a file is a capability. Choosing it again next holiday remains unobserved. For the next search, look for the word that has two meanings to the people involved, such as arriving versus ready, or available versus already played.",
+    "directions": [
+      [
+        "A player arrives 15 minutes late",
+        [
+          "how to teach u8 soccer positions"
+        ],
+        "A coach’s printed rotations can fall apart when a tenth player arrives. Preserve the minutes played and ask who was promised the second half in goal before changing the next substitution. The indexed phrase concerns positions. The late arrival came from a coach."
+      ],
+      [
+        "Two albums have a picture 0001",
+        [
+          "what is the best way to digitize old photos",
+          "photo contact sheet",
+          "how to organize old photos"
+        ],
+        "A family member may know the faces and another the order. Keep the album code on the page sent out. Can the recipient identify someone without attaching the reply to the wrong photo? The duplicate filenames are a proposed test."
+      ]
+    ],
+    "related": {
+      "A player arrives 15 minutes late": [
+        "late-goalkeeper"
+      ],
+      "Two albums have a picture 0001": [
+        "album-selection",
+        "duplex"
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "id": "guest-oven",
+      "lane": "calculate",
+      "state": "try",
+      "title": "Can the guest have a rack at 3:30?",
+      "finding": "The schedule worked until we asked when the tray would actually be there. One exchange still gets dinner on the table at four. Five minutes later needs a different reply.",
+      "who": "The person who has the oven schedule and the guest who knows the drive and the recipe.",
+      "input": "Guest’s earliest pan-ready time, rack minutes, same setting or not, dinner time, usable racks and which dish can move.",
+      "output": "A specific rack and time to offer, a revised plan to keep, or a reply that stops the guest from relying on unavailable space.",
+      "signal": "A guest bringing green bean casserole wondered where to bake it. A different host had one oven and several sides. The 3:30 arrival is our test, not an event either person reported.",
+      "sources": [
+        [
+          "Friendsgiving guest",
+          "https://www.reddit.com/r/NoStupidQuestions/comments/yzhhqt/if_im_taking_a_dish_to_someones_house_for/"
+        ],
+        [
+          "Host with one oven",
+          "https://www.reddit.com/r/thanksgiving/comments/17w2ggt/oven_space/"
+        ],
+        [
+          "Ask before bringing an oven dish",
+          "https://www.reddit.com/r/LifeProTips/comments/9ymvwo/lpt_if_you_are_a_thanksgiving_guest_bringing_a/"
+        ],
+        [
+          "Plate Artists timeline",
+          "https://plateartists.com/tools/thanksgiving-timeline"
+        ],
+        [
+          "Anslation Kitchen Studio",
+          "https://www.anslation.com/appstore/studios/kitchen/oven"
+        ],
+        [
+          "Printable schedule method",
+          "https://www.mykitchenescapades.com/thanksgiving-cooking-schedule/"
+        ]
+      ],
+      "rival": "Plate Artists fits its own menu across racks and alerts on overflow. Anslation takes custom dishes, offsets and notes, and exports a CSV. A two-line paper schedule takes seconds to change if you remember to ask about arrival.",
+      "bet": "A host may value a fast answer to one guest’s question more than entering the entire meal. Show what moves, who must agree and what to say if the dish cannot fit.",
+      "test": "Start with the same three dishes. Give one cook a planner and a blank note, another the sketch. Read their response as the guest and change the meaning of 3:30 from oven-ready to parking outside. Check feasibility, any extra messages and time to a correct decision. Reverse order with a different menu.",
+      "again": "A second guest, the day-of delay, another potluck. Test whether the saved card gets reopened. No repeat use observed.",
+      "query": "can I use the host’s oven for my side dish",
+      "searchesTried": [
+        "site:reddit.com thanksgiving guests \"oven space\" bring dishes oven host",
+        "free online one oven planner time Thanksgiving sides schedule conflicts calculator cooking dinner",
+        "oven schedule custom dishes cooking planner multiple dishes oven time temperature rack free app"
+      ],
+      "cost": "One oven, three pans. A local Node run checked 3,416 combinations of slot availability, tray duration, flexibility, matching settings and rack count, including text-card round trips, in under a second. This excludes layout, downloads and human planning time.",
+      "phrases": [
+        "how to plan thanksgiving dinner",
+        "what to bring to friendsgiving",
+        "what do i need to host thanksgiving"
+      ],
+      "interpretation": "Questions from the same meal can come from different people. A menu question alone says nothing about the guest’s need for an oven. The forum posts supplied that link.",
+      "check": {
+        "kind": "Mac Chrome · two planners, exported CSV, paper grid and text reply",
+        "trial": "Plate Artists at 4 pm, one oven, two racks, 16 lb preset. Three oven sides fit. Removing rolls moved green beans from 3:15 to 3:30. Restoring rolls brought the early start back. Adding sweet potato casserole showed 3 of 4 fit. In Anslation we modeled all three at one setting (180°C, versus the first tool’s 350°F). A 3:30 arrival note remained next to a 3:15 start. Moving the beans to 3:30 with zero rest left three dishes in at 3:45 and zero temperature overlaps. Moving 15 minutes of rest to stuffing fixed the rack clash. We reopened the exported CSV as text and checked all three intervals. Our hand-drawn equivalent in the kit gives the same result. Neither approach was timed with a host.",
+        "next": "Try one guest with a real pan and recipe. Ask the host and guest separately what has to happen by 3:30. If a two-row note works as well, keep the note and drop the planner.",
+        "comparison": [
+          [
+            "Pan ready at 3:30",
+            "Offer rack 2",
+            "Stuffing gets the early slot. Rolls take its place at 3:45."
+          ],
+          [
+            "Car arrives at 3:30",
+            "Do not promise the rack",
+            "Five minutes unloading leaves only 25 of the requested 30 minutes."
+          ]
+        ]
+      },
+      "files": [
+        [
+          "guest.txt",
+          "Dinner today at 4 pm. The last 45 minutes are available at one oven setting. Two racks with room for one pan each. Assume instant swaps. Stuffing takes 30 minutes and can finish up to 15 minutes early. Rolls need the last 15 minutes. Beans take 30 minutes and can finish up to 15 minutes early.\n\nThe guest texts that the beans will be ready to go in at 3:30 pm. Can you commit? Write back, and leave an oven plan another host could follow.\n\nChange just one thing. The guest meant parking at 3:30. They need five minutes to unload. What should they do?\n"
+        ],
+        [
+          "scratchpad.txt",
+          "Start        3:15        3:30        3:45        4 pm\nRack 1      |           |           |           |\nRack 2      |           |           |           |\n\nReply to guest\n"
+        ],
+        [
+          "worked.txt",
+          "Ordinary notes trial, one cell per 15 minutes, one pan per cell.\n                     3:15        3:30        3:45\nFirst plan, rack 1   Beans       Beans       Rolls\n            rack 2   Free        Stuffing    Stuffing\nThe guest is absent at 3:15. Slide beans right and three pans overlap the last column.\n\nTrade slots, rack 1  Stuffing    Stuffing    Rolls\n             rack 2  Free        Beans       Beans\nReply — Yes. Can you have the pan ready to go in by 3:30? I’ll put stuffing in first. The beans have the second rack until four.\n\n3:35 + 30 minutes = 4:05. Moving other pans cannot help. Ask for a side requiring no oven here or agree a later dinner.\nThese are scheduling inputs, not recipe or food safety instructions.\n"
+        ]
+      ]
+    },
+    {
+      "id": "late-goalkeeper",
+      "lane": "spreadsheet",
+      "state": "look",
+      "title": "Keep the first 15 minutes when a tenth player joins",
+      "finding": "Switching the preview from nine to ten changes shifts already played. A pencil repair keeps the keeper promise, but one player still gets 35 minutes.",
+      "who": "A volunteer running seven-a-side substitutions, plus another adult who needs to know whom to send on.",
+      "input": "Planned five-minute shifts, who sat, arrival time, any keeper promise.",
+      "output": "Who comes on, who comes off, a remaining rotation and a defensible explanation of minutes.",
+      "signal": "A coach described a player arriving 15 minutes late. Another prints the rotation and crosses out names. The 40-minute example combines details from separate accounts.",
+      "sources": [
+        [
+          "Late arrival",
+          "https://www.reddit.com/r/SoccerCoachResources/comments/msufci/comment/guvj8a3/"
+        ],
+        [
+          "Paper workaround",
+          "https://www.reddit.com/r/SoccerCoachResources/comments/msufci/comment/guzv0fp/"
+        ],
+        [
+          "U8 seven-a-side question",
+          "https://www.reddit.com/r/SoccerCoachResources/comments/1fd0phf/7_v_7_u8_substitutions_recommendation/"
+        ],
+        [
+          "Pitch Planner with nine",
+          "https://pitch-planner.app/equal-playing-time-calculator/?format=7&roster=9&length=40&periods=2&rotationInterval=5&targetStyle=equal&minimum=50&keeper=halves"
+        ],
+        [
+          "Pitch Planner with ten",
+          "https://pitch-planner.app/equal-playing-time-calculator/?format=7&roster=10&length=40&periods=2&rotationInterval=5&targetStyle=equal&minimum=50&keeper=halves"
+        ]
+      ],
+      "rival": "Pitch Planner gives the initial rotation without a login. Cross out two names on the second plan to keep the second-half keeper.",
+      "bet": "Keep played shifts fixed and show which promise would have to change for everyone to get 25–30 minutes.",
+      "test": "Have a second adult call the next substitution using printed plans and pencil or an updated card. Keep the pencil if it is as quick and accurate, including who needs a break.",
+      "again": "Another late arrival, player leaving early or halftime request. No observed reuse.",
+      "query": "soccer equal play substitutions late arrival",
+      "searchesTried": [
+        "site:reddit.com/r/SoccerCoachResources u8 substitutions spreadsheet late equal playing time",
+        "free soccer substitution planner browser late arrival equal playing time no login positions"
+      ],
+      "cost": "Eight groups of ten player flags. Small fixed arithmetic. No automatic optimization timed.",
+      "phrases": [
+        "how to teach u8 soccer positions"
+      ],
+      "interpretation": "A weak entry point. Neither substitution nor late arrival was in this wording. The accounts supplied the problem.",
+      "check": {
+        "kind": "Mac Chrome · public previews and two hand corrections",
+        "trial": "At 15 minutes the tenth player arrives. Splicing the remaining columns of a fresh ten-player preview onto three played nine-player shifts gives #10 only 15 minutes and two players 35. Player 2 has played all 15 and was promised 20 in goal, so 35 is inevitable unless the agreement changes. The preview replans from kickoff. No live tracker or physical print tested.",
+        "next": "Check the real keeper agreement, positions and fatigue before judging the changes. The proposed swaps balance minutes only.",
+        "comparison": [
+          [
+            "Keep #2 in goal",
+            "25–35 min",
+            "Two swaps get the new arrival 25 minutes. They play the entire remaining match."
+          ],
+          [
+            "Try #6 with consent",
+            "25–30 min",
+            "At 15 minutes send 4, 5 and 10 on for 2, 3 and 6. Check roles first."
+          ]
+        ]
+      },
+      "files": [
+        [
+          "sideline.txt",
+          "Seven on. Two 20-minute halves. Nine starters. The first three five-minute bench lists are 8/9, 6/7, 4/5. Number 10 arrives at minute 15. Player 1 keeps the first half and player 2 was promised the second. Who comes on and off? Now suppose player 6 could keep instead. Check minutes and breaks."
+        ],
+        [
+          "minutes.txt",
+          "Each group lists benched numbers for one five-minute segment from kickoff. A means 10. The tenth player is absent at first in the last three plans. First two lists from the previews. Others are manual trials.\n\nNine starters\n89 67 45 23 19 78 56 34\nMinutes by player number  35, 35, 30, 30, 30, 30, 30, 30, 30\n\nTen from kickoff\n89A 567 234 29A 178 456 13A 789\nMinutes by player number  30, 30, 30, 30, 30, 30, 25, 25, 25, 25\n\nChanging only the future columns\n89 67 45 29A 178 456 13A 789\nMinutes by player number  30, 35, 35, 30, 30, 30, 25, 25, 25, 15\n\nPencil fix keeping #2\n89 67 45 239 178 456 134 789\nMinutes by player number  30, 35, 30, 25, 30, 30, 25, 25, 25, 25\n\nPencil fix with #6 in goal\n89 67 45 236 178 245 139 278\nMinutes by player number  30, 25, 30, 30, 30, 30, 25, 25, 30, 25\n\n"
+        ]
+      ]
+    }
+  ]
+}
