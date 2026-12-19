@@ -16,6 +16,17 @@ Open the [Christmas study](cases/meal.html) for an example of the decision itsel
 
 Use [From the search to the next visit](search.md) for each round. The viewer reads the same steps. Open **Search to landing**. Select the family and click the actual search. The new tab shows the result alone. Follow the visible headline. A clean reader gets this visit before seeing the team’s reasoning. For team review, **See ad and opening together** puts the promise, original and revision side by side. **Trace the decision** shows sources, alternate intent, the ad, opening observations, the changed case and return, an attempted swap with a neighboring ad and what to refine. Open **Record a visit** to download a separate record for each version and reader. Retain de-identified evidence in the owning study. A completed form grants no approval.
 
+### When one tool asks for another tool’s answer
+
+In the built studio, open **What travels** → **When one tool asks for another tool’s answer** → **Try both directions**. The two searches start from their proposed ads. Three editable moments show a round trip. The bake sale below them tests the principle on the pricing calculators.
+
+1. **Find the missing decision.** Look for an input the visitor came to learn. Follow its wording back through discovery. Give the second search a complete promise, an unaided visit and an outcome it can deliver alone.
+2. **Find the smallest useful connection.** At the point of need, compare a direct answer alone, an optional visit with a prepared starting point and separate experiences. A direct turkey query gets a per-person rule. A host already knows the size of the table. Neither needs a directory.
+3. **Name what belongs to whom.** Record source, unit, scope, assumption and owner. A guest count can suggest how many eat turkey. A shopper can correct the subset without changing the whole meal. A package being compared becomes part of dinner only by choice. A private pickup note stays with its dish.
+4. **Prove each direction.** Follow both ads, then try the trip from each end. Inspect the destination before accepting, back out, apply a result, change the original inputs and reopen a save. Compare the actual shopping note, checklist and invitation. If only one direction helps, keep only that one. Return an unresolved question to research.
+
+A worked pair in [lessons.json](lessons.json) carries a study and two directions keyed by existing searches. The studio puts the other exact visit, the handoff and the replay in the decision notes and lead’s brief. Independent readers still receive one unprompted entrance. Keep the calculation and visual treatment in the family. A study can cross projects without a shared interface or a shared customer record.
+
 ### Start from the research
 
 Run discovery across collections and real situations first. Select an explicit slice broad enough to include plausible misses. Exact phrases can have multiple sources. For example, to include host and guest searches around one holiday:

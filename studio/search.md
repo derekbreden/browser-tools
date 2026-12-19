@@ -14,7 +14,7 @@ Family lead
 
 For each phrase, sketch the event before it, the person, what they have, the decision, who depends on the answer and the next occasion. List another plausible reading. Group the jobs around facts or work that actually travel between them. Try the same situation with the strongest rival and a low-tech option. Ask what becomes possible together that a single answer misses.
 
-Write one theme, what carries across, what belongs elsewhere and where a simpler solution wins. If the only commonality is a noun, regroup. A dinner host and a guest can share a meal without sharing a first screen.
+Write one theme, what carries across, what belongs elsewhere and where a simpler solution wins. If the only commonality is a noun, regroup. When a needed input is another search’s output, record both exact phrases, what can travel each way and what each person must still decide. A dinner host and a guest can share a meal without sharing a first screen.
 
 ## 03 · Split back into exact searches
 Family lead and researcher
@@ -35,7 +35,7 @@ Designer, specialist and engineer
 
 Sketch the first view around the actual object, choice or rule. Put a visitor's most diagnostic evidence within sight before scrolling. Give them a real first move. Distinguish examples, defaults and confirmed facts. Work through a normal case, an edge and a meaningful change to the thing someone takes away. Design for thumb, keyboard, narrow and wide views.
 
-Keep a working draft with a prediction of what a stranger sees and does. If only a title, stock picture or instructions tie it to the search, redesign the interaction. Keep an optional branch from taking over the common case.
+Keep a working draft with a prediction of what a stranger sees and does. If only a title, stock picture or instructions tie it to the search, redesign the interaction. Offer a useful default where the second question arises. Try an inline answer, a trip to an independent tool and leaving the experiences separate. Someone who declines the trip must still be able to finish.
 
 ## 06 · Follow the click without help
 Independent journey reader
@@ -54,7 +54,7 @@ Keep annotated views and the first point where confidence goes wrong. Fix a misl
 ## 08 · Follow what leaves
 Engineer, specialist and recipient
 
-Change a fact that should change the result and another that should leave a headline unchanged. Inspect what updates, what survives and what becomes stale. Try a missing input and a plausible misuse. Give the actual copy, file, print or message to someone with only the recipient's context. Reopen, interrupt, revise and undo. Check privacy and accessibility along the way.
+Change a fact that should change the result and another that should leave a headline unchanged. Inspect what updates, what survives and what becomes stale. Try a missing input and a plausible misuse. Give the actual copy, file, print or message to someone with only the recipient's context. Reopen, interrupt, revise and undo. Check privacy and accessibility along the way. For two tools, enter each through its own ad first. Then start at either end, cancel, accept a result and reopen. Change the shared fact, hold a commitment fixed and inspect both outputs.
 
 Keep the inputs, prediction, observed output, recipient's reading and return state. A believable wrong answer, a guess that looks confirmed or a leaked private note sends the work back to repair. Reopening a save proves restoration. Voluntary reuse requires another real occasion.
 
@@ -77,7 +77,7 @@ Independent challenger and decision owner
 
 Replay equal facts and a withheld case through each result and working design. Obtain separate cold readings for the finalists. Attack the assumption shared by all of them. Compare recognition, first prediction, speed to a trustworthy outcome, craft, accessibility, recovery, recipient understanding and the reason to return. Name the strongest argument for the runner-up.
 
-Choose for this wording. Retain the baseline, advance a candidate, combine and retest, discard all or restart from a clean checkpoint. Record the tradeoff, dissent and evidence that would reverse the decision. A pleasing screen cannot outweigh a consequential misunderstanding.
+Choose for this wording. Judge each direction on its own. Keep only a connection that improves the next action without weakening the unaided first answer. Retain the baseline, advance a candidate, combine and retest, discard all or restart from a clean checkpoint. Record the tradeoff, dissent and evidence that would reverse the decision. A pleasing screen cannot outweigh a consequential misunderstanding.
 
 ## 12 · Finish the chosen experience
 Designer and engineer

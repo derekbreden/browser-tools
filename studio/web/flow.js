@@ -35,6 +35,7 @@ function flow(id,route,part,number){
  <details class="reason"><summary>Why these belong together &nbsp;·&nbsp; Where to split</summary>
  <div class="columns"><p>${esc(t.shared)}</p><p>${esc(t.split)}</p><p>${esc(t.rival)}</p></div></details>
  <div class="row start"><h2>Take a search through its ad<span class="red">.</span></h2><a href="${root}/proof">See “${esc(r.words)}” side by side →</a></div>
+ ${(r.connections||[]).map(c=>link(c.study,'Follow the decision between tools')).join(' ')}
  <div class="lanes" style="--count:${Math.min(4,lanes.length)}">${lanes.map(([name,why,list])=>`<section>
  <h3>${esc(name)}</h3><p>${esc(why)}</p>
  ${list.map(x=>`<div class="phrase${x===r?' featured':''}"><a href="${esc(x.visits[x.entry])}" target="_blank" rel="noopener">${esc(x.words)} <span>↗</span></a>
@@ -79,13 +80,14 @@ function termCase(f,r,nav){
  <small>Hand it off and return</small><p>${esc(b.leave)}</p></section></div>
  ${b.observations?.length?`<div class="take"><small>What happened on the visit</small>
  <div class="columns">${b.observations.map(([label, finding])=>`<section><h3>${esc(label)}</h3><p>${esc(finding)}</p></section>`).join('')}</div></div>`:''}
+ ${(r.connections||[]).map(c=>`<section class="take"><small>Another search in this decision</small><h3>${link(c.visit,esc(c.words))}</h3><p>${esc(c.carry)}</p>${link(c.study,'Try the trip both ways')} &nbsp; <a href="#flow/${c.key}/case">Read the other decision →</a></section>`).join('')}
  <div class="split read"><section><small>Next test</small><p>${esc(b.next)}</p>
  <a href="#flow/${key}/method/5">Run the visit step by step →</a></section>
  <section><small>${r.trial?'Design judgment':'Open design question'}</small><p>${esc(r.trial?.decision||r.challenge)}</p>
  ${r.trial?`<a class="cta" href="#${key}/compare/0">Compare ${versions.length} working designs →</a>`:`<a href="#round/${key}/2">Commission alternatives →</a>`}</section></div>
  <p class="hint">These are team interpretations and proposed tests. Record the unprompted visit separately. No release decision is implied.</p>
  <details id="record"><summary>Record a visit and export the decision</summary>${recordForm(r)}</details>
- <footer>${link(r.trial?.evidence||r.evidence,'Study and evidence')}<a href="#flow/${key}/method">Full procedure →</a></footer></div>`
+ <footer>${link(r.connections?.[0]?.study||r.trial?.evidence||r.evidence,'Study and evidence')}<a href="#flow/${key}/method">Full procedure →</a></footer></div>`
  $('which').onchange=()=>location.hash='flow/'+f.id+'/'+$('which').value+'/case'
  bindRecord(f,r)
 }
@@ -95,6 +97,7 @@ function method(f,r,nav,index){
  const n=round.method[index]?index:0, [title,owner,work,decision]=round.method[n]
  const cases=[t.scope,t.shared,t.split,r.ad[0]+' · '+r.ad[1],b.promise,b.need,b.scan.join(' '),b.change+' '+b.leave,
  r.trial?.preserve||r.challenge,r.trial?.question||b.alternative,b.swap,b.next,r.trial?.decision||b.leave,t.rival]
+ for(const c of r.connections||[])cases[7]+=' Test the trip through “'+c.words+'”. '+c.carry
  const role=[0,0,0,0,2,3,3,3,1,2,4,2,4,5][n]
  main.innerHTML=`<div class="wrap study">${nav}${journey(f,r)}
  <select aria-label="Procedure step" id="phase">${round.method.map(([heading],i)=>opt(i,heading,n===i)).join('')}</select>
@@ -110,6 +113,7 @@ function method(f,r,nav,index){
    if(n>=3)items.push([f.brand,f.host,r.ad[2],...r.ad.slice(0,2)].join(' · '))
    if(n!==9)items.push(cases[n],new URL(n<3?f.source:r.visits[r.entry],location.href).href)
    else items.push(b.need,b.promise,'Use the same facts and outcome. Start with no existing screens.')
+   if(n===7)for(const c of r.connections||[])items.push(new URL(c.visit,location.href).href)
    items.push(work,decision,'Only the main agent spawns subagents. Report directly to the main agent.')
    const text=items.join('\n\n')
    try{await navigator.clipboard.writeText(text);$('commission-step').textContent='Copied'}

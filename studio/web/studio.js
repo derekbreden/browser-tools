@@ -157,9 +157,10 @@ function lessons(index){
  main.innerHTML=`<div class="wrap"><div class="heading"><h1>What travels<span class="red">.</span></h1><p>A discovery earns a place here when it changes a decision in another family. Try the cases that put it to the test.</p></div>
  <div class="steps"><nav>${list.map((x,i)=>`<a href="#lessons/${i}" aria-current="${item===x}"><small>0${i+1}</small>${esc(x.title)}</a>`).join('')}</nav>
  <section class="sheet"><small class="red">Question for the next team</small><h2>${esc(item.question)}</h2><p>${esc(item.limit)}</p>
+ ${item.connection?link(item.connection.study,'Try both directions'):''}
  <div class="examples">${item.cases.map(([path,title,body])=>{
  const [k,id]=path.split('/'),f=findFamily(k),r=f.rows.find(x=>x.id===id)
- return `<div><a href="#${path}">${art(k)}<small>${esc(f.title)} ↗</small><h3>${esc(title)}</h3></a><p>${esc(body)}</p>${item.try?.[path]?'<a href=\"#'+path+'/'+item.try[path]+'\">Try it →</a> &nbsp; ':''}${link(r.trial?.evidence||r.evidence,'Evidence')}</div>`
+ return `<div><a href="#${path}">${art(k)}<small>${esc(f.title)} ↗</small><h3>${esc(title)}</h3></a><p>${esc(body)}</p>${item.try?.[path]?'<a href=\"#'+path+'/'+item.try[path]+'\">Try it →</a> &nbsp; ':''}${link(r.connections?.[0]?.study||r.trial?.evidence||r.evidence,'Evidence')}</div>`
  }).join('')}</div><div class="take"><small class="red">What could overturn it?</small><p>${esc(item.next)}</p>${item.discovery?`<p>${link(item.discovery.source,"Return to discovery")} · ${esc(item.discovery.task)}</p>`:""}</div>
  <footer><span>Worked examples and AI readings · Human preference remains open</span><a href="#lessons/${(list.indexOf(item)+1)%list.length}">Next question →</a></footer></section></div></div>`
 }
@@ -174,17 +175,20 @@ const steps=[
 function commission(f,r,i){
  const path=f.id+'/'+r.id, entry=steps[i]||steps[0]
  const related=round.lessons.filter(l=>l.cases.some(([route])=>route===path))
- const q=related[0]?.question||'Which fact can change the right action without changing the headline answer?'
+ const q=related.find(l=>l.connection?.directions[path])?.question||related[0]?.question||'Which fact can change the right action without changing the headline answer?'
  const words='“'+r.words+'”'
  const ask=r.kind==='search'?'The person searched for '+words+'. The proposed ad reads “'+r.ad[0]+'. '+r.ad[1]+'”':words+' '+r.context
  const staff=[
   ['Researcher',words+'\nFind accounts of two different decisions behind these words. What was in hand? Who was waiting? Preserve surprises for an independent trial. Name the existing tool or workaround that could settle each decision. Separate recorded facts from guesses.'],
-  ['Lead',ask+'\nFollow the first action through one real output, a change and a return. '+r.challenge+' Record the first wrong belief. The saved baseline is '+f.checkpoint+'. Name the facts to preserve, the open question and the next design commission.'],
+  ['Lead',ask+'\nFollow the first action through one real output, a change and a return. '+r.challenge+' Record the first wrong belief. The saved baseline is '+(r.revisions?.[0]||f.checkpoint)+'. Name the facts to preserve, the open question and the next design commission.'],
   ['Fresh designer',ask+'\n'+(r.trial?.preserve||'Get the case facts and constraints from research.')+'\nInvent a working way to do this from first contact to a result another person can use. Make a prediction about the first gesture and where your approach might lose. Read every element and operate the result at both widths before independent visits.'],
   ['First visit',r.kind==='search'?'You searched Google on your phone for '+words+' and opened this result.':ask],
   ['Decision owner',ask+'\n'+q+' Compare with the strongest alternative on the same facts, including a new case. Name a loss as well as a gain. Which direction would you keep for whom? Where does it break? Send one part back for a fresh attempt.'],
   ['Next family',q+' Test this on another job and try to break it. Show the before and after actions, who benefited, the exception and where the evidence lives. Feed a new need or changed decision back to discovery.']
  ]
+ for(const c of r.connections||[]){
+  staff[4][1]+='\nFollow “'+c.words+'” through its own proposed ad. '+c.carry+' Try cancel, apply, a changed fact and a saved return. Judge each direction separately. '+new URL(c.visit,location.href).href
+ }
  const reads=[...(r.ad?['Ad journey']:[]),'First visit','Visual critic','Challenge the revision']
  const options=round.families.flatMap(g=>g.rows.map(x=>opt(g.id+'/'+x.id,g.title+' · '+x.words,g===f&&x===r))).join('')
  main.innerHTML=`<div class="wrap"><div class="heading"><h1>Run a round<span class="red">.</span></h1><p>The lead decides when a draft is ready to challenge. A fresh attempt can always start from the same saved work.</p></div>
@@ -196,7 +200,7 @@ function commission(f,r,i){
  ${i===3?'<p>Use a different fresh reader for each visit. After the ad prediction, have them click and pause again for a first reaction. Ask what they expect their first move to do, then observe. Keep the team’s notes out of both visits.</p>':''}
  ${i===4?'<p>'+esc(r.trial?.decision||r.challenge)+'</p>':''}
  ${i===5?related.map(l=>'<p><a href="#lessons/'+round.lessons.indexOf(l)+'">'+esc(l.title)+' →</a></p>').join(''):''}
- <footer>${link(i===0?f.source:r.trial?.evidence||r.evidence,'Open the study')}<a href="#round/${path}/${(i+1)%steps.length}">${steps[(i+1)%steps.length][0]} →</a></footer></section></div></div>`
+ <footer>${link(i===0?f.source:r.connections?.[0]?.study||r.trial?.evidence||r.evidence,'Open the study')}<a href="#round/${path}/${(i+1)%steps.length}">${steps[(i+1)%steps.length][0]} →</a></footer></section></div></div>`
  function brief(){
   const url=new URL(Object.values(r.views)[Number($('target')?.value)||0],location.href)
   $('text').textContent=staff[i][1]+(i===3?'\n'+url.href+'\nBefore you tap or scroll, tell me your first reaction in your own words. Pause there.':'')

@@ -87,7 +87,7 @@
     "change": "Open “Count what I have” and confirm the sample counts. Two places get plus signs. The host needs two chairs, table space for two and a serving spoon.",
     "leave": "Enter Jill and Tuesday, choose “Add 2 chairs” and save the full checklist. Reopen it. The host still needs pickup and return reminders. Only table space and a spoon remain to borrow.",
     "swap": "Use the Thanksgiving menu and timeline ad. The checklist knows which dishes need spoons, but can’t say when the turkey goes in.",
-    "next": "Give a host the guest count but withhold the recipe. Check what gets onto the shopping list. Add a recipe yield and weight, save, then reopen with three more guests.",
+    "next": "Open the turkey tool from a meal for 13. Set only 10 eating, choose leftovers, try a 16 lb bird and return. Reopen the checklist and verify people, places, portions and any promised dishes.",
     "observations": [
       [
         "From the ad",
@@ -110,8 +110,12 @@
         "For 13 guests, changing from eight to six slices per pie changes two pies to three. A recipe using 12 lb for 10 gives an estimate of 15.6 lb. Both survive reopening. Each trial uses example inputs."
       ],
       [
-        "Open question",
-        "Try a host with no recipe in hand. Do they still see how to get a weight and who must confirm the pies? The recipe fields have a working check. Human use and voluntary return remain unmeasured."
+        "Connected visit",
+        "A fresh AI reader coming through the hosting ad would change 10 to 13 and choose People & leftovers for the ten eating turkey. They worried the turkey count could shrink the rest of the meal."
+      ],
+      [
+        "Return to the table",
+        "In Chrome a 16 lb bird for 10 returned to a 13-person checklist with the changed dinner time intact. Opening the dish again and backing out of a different weight kept the chosen package. Test a real host’s confidence before adoption."
       ]
     ]
   },
@@ -168,5 +172,45 @@
     "leave": "Copy the group proposal and keep the packing list for setup. Reopen for 13. Pretzels and chocolate each need a second pack, while the first round still serves six.",
     "swap": "Try the general Friendsgiving ideas ad. Splitting a snack order can’t tell me whether someone already claimed the salad or dessert.",
     "next": "On the cheese board, have Maya confirm two packs for 20. Raise the count to 21. Can a friend reading only the group text tell that three packs need a new yes?"
+  },
+  {
+    "id": "turkey",
+    "words": "how many lbs of turkey per person",
+    "group": "Buying the bird",
+    "need": "I need to buy a whole turkey. How do I turn the number eating into a weight on a label?",
+    "alternative": "I might be serving carved meat or a turkey breast. The ad and weight must make the whole-bird assumption unmistakable.",
+    "promise": "Give pounds per person for a whole turkey, then check a bird in the store against dinner or a generous leftovers goal.",
+    "scan": [
+      "A weight for the whole raw bird and the per-person rate are visible immediately.",
+      "The count includes only people eating turkey. Each choice shows its own rate.",
+      "The optional package weight checks the estimate. The shopping note works on its own.",
+      "Only the Thanksgiving option asks about additional people at the table."
+    ],
+    "change": "Change the count to 10. Try generous leftovers. Compare a 16 lb package with the 15 lb target.",
+    "leave": "Keep the shopping note or continue with three extra guests. Reopen the meal and check the bird against a changed count.",
+    "swap": "Try the broad hosting ad. The weight answers a single decision. A host also needs a menu, seats and supplies on arrival.",
+    "next": "Compare a 16 lb bird to a 19.5 lb goal. Can the shopper distinguish enough for dinner from enough for the leftovers they want?",
+    "observations": [
+      [
+        "From the ad",
+        "A fresh AI reader recognized both rates and the label check. The dinner button looked like a possible way to run the calculation."
+      ],
+      [
+        "Search alone",
+        "A separate AI reader noticed the sample 13 lb before the per-person rule. A shopper with a different headcount had to reinterpret the biggest number."
+      ],
+      [
+        "Second readings",
+        "New phone and desktop AI readers found 1 lb first, then 1½ lb for leftovers. The phone reader wanted the seat count beside the extra guests and both weights on the shopping note. The desktop reader wondered about children."
+      ],
+      [
+        "Reopening",
+        "A personal pickup note disappeared on the trip through dinner. The revised tool kept the note with its own dish after a save and reload in Chrome. A change to the basis preserves that wording separately. The invitation omits it."
+      ],
+      [
+        "Scope",
+        "The example uses Illinois Extension’s whole-bird purchasing estimate. Mixed appetites, multiple mains, stuffed birds and individual cuts need separate judgment. Click the source under the estimate. The checks establish mechanics. We still need observed use by shoppers."
+      ]
+    ]
   }
 ]

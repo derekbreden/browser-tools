@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One dinner, two searches</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="studio.css">
+<style>
+body{background:#f7f5ed;color:#17392f}
+main{max-width:1370px;margin:auto;padding:16px clamp(14px,3vw,44px) 60px}
+nav{justify-content:space-between;font-size:14px;gap:10px}
+nav a{text-decoration:none}
+h1{font-size:clamp(34px,4.5vw,60px);margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:16px 0 22px;border-top:1px solid #c3cabc;padding-top:17px}
+.actions{display:grid;gap:7px}
+.actions a{background:white;border:1px solid #c1c9bf;padding:9px 17px;border-radius:23px;display:flex;align-items:center;text-decoration:none;gap:12px;justify-content:space-between}
+.actions a::after{content:'↗';color:#933722}
+.actions a:hover{border-color:currentColor}
+nav b,small{color:#973b25}
+#scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+figure{margin:0}
+figcaption{font-size:clamp(16px,1.55vw,21px);font-weight:600;letter-spacing:-.025em;margin-bottom:10px}
+figcaption a{text-decoration:none;display:flex;align-items:center;gap:10px}
+figcaption a:after{content:"↗";font-weight:400;margin-left:auto;font-size:16px}
+iframe{width:100%;height:clamp(595px,70vh,810px);display:block;border-radius:11px;border:1px solid #bfc6b8;background:#faf9f4;box-shadow:0 4px 9px #1a2d2610}
+.legend{margin:15px auto;color:#54635a;font-size:14px;text-align:center;max-width:100ch}
+#story{display:flex;gap:6px;margin-bottom:14px}
+button{font-size:14px;font-weight:600}
+button[aria-pressed=true]{background:#174d3d;color:#fff;border-color:transparent}
+#apply{margin:36px auto;background:#e9ecdf;border-top:2px solid #174d3d;padding:clamp(18px,3vw,36px)}
+h2{font-size:clamp(30px,3.5vw,46px);margin:10px 0}
+p{margin:10px 0;line-height:1.52}
+.test{display:grid;gap:36px;grid-template-columns:1fr 1fr;align-items:start}
+.exercise{background:#fffdf7;border:1px solid #c7c9b9;padding:20px;border-radius:12px}
+.exercise label{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:16px}
+input[type=checkbox]{accent-color:#174d3d;width:20px;height:20px;flex-shrink:0}
+#balance{font:normal 31px/1.2 var(--serif);padding-top:12px;border-top:1px solid #c7c9b9}
+#balance.short{color:#993a25}
+#again{font-size:15px}
+#summary{font-weight:600}
+@media(max-width:1000px){
+ header{display:block}.actions{margin-top:16px;max-width:510px}
+ #scenes,.test{grid-template-columns:1fr}
+ #scenes{max-width:570px;margin:auto;gap:28px}
+ iframe{height:clamp(540px,75vh,750px)}
+ #story{flex-wrap:wrap}.legend{text-align:left}
+}
+</style>
+<main>
+<nav><a href="index.html#flow/dinner/host">← Search map</a><b>At the Table &nbsp; / &nbsp; Design study</b><a href="#apply">Try a second family ↓</a></nav>
+<header><div><h1>One dinner, two searches<span class="red">.</span></h1><p>Follow either proposed ad into a working tool.</p></div>
+<div class="actions" id="ads"></div></header>
+<div id="story"><button id="out">Host → shopper → host</button><button id="in">Shopper → host</button><button id="restart">Replay ↺</button></div>
+<section id="scenes"></section>
+<p class="legend">Each view is a separate starting point. Stay in one view to carry your changes through the trip.</p>
+<section id="apply">
+<small>What travels &nbsp; / &nbsp; A second family</small>
+<h2>What exactly did they decide?</h2>
+<div class="test">
+<div>
+<p>A host gives the shopper a headcount. The shopper returns a weight. The host still owns the guest list. A target can change when guests arrive. The weight on a package stays fixed.</p>
+<p>Try the same distinction at a bake sale. A seller has a $50 goal after expenses. Cookies and brownies can each cover part of it. Someone asks about buying six more cookies. Is that enough to lower the brownie target?</p>
+<p>This study uses both pricing calculators on one example order. The shared goal is local to the study.</p>
+<p id="again"><a id="cookies">Cookie search ↗</a> &nbsp; <a id="brownies">Brownie search ↗</a></p>
+</div>
+<div class="exercise">
+<small>$50 goal &nbsp; / &nbsp; 16 brownie sales</small>
+<label><input id="extra" type="checkbox">Six extra cookies confirmed for $10</label>
+<label><input id="promised" type="checkbox">Four brownies already promised for $6</label>
+<p id="summary"></p>
+<div aria-live="polite"><div id="balance"></div><p id="againResult"></p></div>
+</div>
+</div>
+</section>
+<nav><a href="index.html#flow/dinner/turkey/proof/1">Compare the turkey designs →</a><a href="index.html#flow/dinner/host/proof/3">Compare the hosting designs →</a><a href="index.html#flow/dinner/turkey/method/7">See the procedure →</a></nav>
+</main>
+<script src="round.js"></script>
+<script src="pricing/live/a-dozen-homemade-cookies/batch.js"></script>
+<script src="pricing/live/brownies/pan.js"></script>
+<script src="pricing/research/bake-sale/orders.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+function term(family,key){
+ const row=round.families.find(f=>f.id===family).rows.find(r=>r.id===key)
+ return {words:row.words,url:row.visits[row.entry],page:Object.values(row.views)[row.entry].split('#')[0]}
+}
+const host=term('dinner','host'),shop=term('dinner','turkey')
+for(const row of [host,shop]){
+ const a=document.createElement('a')
+ a.href=row.url
+ a.textContent=row.words
+ el('ads').append(a)
+}
+function openAt(row,id,values,related){
+ return row.page+'#'+id+'?'+encodeURIComponent(JSON.stringify({values,related}))
+}
+const dinner={heads:13,request:'plan'}
+const bird={eaters:10,weight:16,left:true}
+const chosen={...dinner,weight0:16,left0:true,eaters0:10}
+const meals=[
+ ['13 places at dinner',openAt(host,'host',dinner)],
+ ['10 eating turkey',openAt(shop,'turkey',{...bird,table:13},{host:{values:dinner}})],
+ ['16 lb in the plan',openAt(host,'host',chosen)]
+]
+const shopping=[
+ ['A target for 10',openAt(shop,'turkey',{eaters:10,left:true})],
+ ['3 more at the table',openAt(shop,'turkey',{...bird,others:3,planning:true})],
+ ['13 seats, same bird',openAt(host,'host',chosen)]
+]
+function paint(reverse){
+ el('out').setAttribute('aria-pressed',!reverse)
+ el('in').setAttribute('aria-pressed',reverse)
+ el('scenes').innerHTML=(reverse?shopping:meals).map(([title,src],i)=>`<figure><figcaption><a href="${src}"><small>0${i+1}</small>${title}</a></figcaption><iframe src="${src}" title="${title}"></iframe></figure>`).join('')
+}
+el('out').onclick=()=>paint(false)
+el('in').onclick=()=>paint(true)
+el('restart').onclick=()=>paint(el('in').getAttribute('aria-pressed')==='true')
+paint(false)
+el('cookies').href=term('pricing','a-dozen-homemade-cookies').url
+el('brownies').href=term('pricing','brownies').url
+function fundraiser(){
+ const s={...CookieBatch.starter,split:el('extra').checked}
+ const dozen=CookieBatch.price(s)
+ const cookieNet=dozen.left+(s.split?CookieBatch.secondOrder(s,dozen).left:0)
+ const money=n=>'$'+(n/100).toFixed(2)
+ const {current,required}=orders.compare({...orders.initial,goal:5000-cookieNet,agreed:+el('promised').checked})
+ const difference=cookieNet+current.cleared-5000
+ el('summary').textContent=`Cookies ${money(cookieNet)} + brownies ${money(current.cleared)}`
+ el('balance').textContent=money(Math.abs(difference))+(difference<0?' short':' above goal')
+ el('balance').classList.toggle('short',difference<0)
+ el('againResult').textContent=`That leaves ${money(5000-current.cleared)} for cookies. At ${money(dozen.total)} for the dozen${s.split?' plus the second order':''}, you need ${required} brownie sales in all.${el('promised').checked?' Keep the four for $6. The rest are $2.50 each.':' Brownies are $2.50 each.'}`
+}
+el('extra').onchange=el('promised').onchange=fundraiser
+fundraiser()
+</script>
+</html>

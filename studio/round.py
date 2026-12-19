@@ -144,6 +144,21 @@ def families(base, pack):
                    brand=f.get("brand"),host=f.get("host"),checkpoint=pack["checkpoint"],revision=pack.get("revision",pack["checkpoint"]))
 
 
+def connect(routes, pair):
+    study, directions = pair["study"], pair["directions"]
+    if Path(study).name != study or not (HERE / "web" / study).is_file():
+        raise ValueError(f"Missing study: {study}")
+    if len(directions) != 2 or not all(key in routes and routes[key].get("visits") and
+                                       text.strip() for key, text in directions.items()):
+        raise ValueError("A connection needs two searches and a reason to travel each way")
+    for key, carry in directions.items():
+        other, = directions.keys() - {key}
+        destination = routes[other]
+        routes[key].setdefault("connections", []).append(dict(
+            key=other, words=destination["words"], carry=carry, study=study,
+            visit=destination["visits"][destination["entry"]]))
+
+
 def build(out, working=False):
     groups = []
     for repo, pack in packs(working):
@@ -203,6 +218,8 @@ def build(out, working=False):
             sizes = {"page":len(row["views"]), "compare":len(row["replays"])+1}
             if mode not in sizes or not 0 <= int(index) < sizes[mode]:
                 raise ValueError(f"Missing example for {key}: {target}")
+        if connection := lesson.get("connection"):
+            connect(routes, connection)
         if lead := lesson.get("discovery"):
             lead["source"] = "browser/research/index.html#job/" + lead["job"]
             if notebook is None:

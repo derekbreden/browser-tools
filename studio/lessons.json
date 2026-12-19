@@ -215,5 +215,40 @@
       "pricing/brownies": "compare/2",
       "album/pictures": "compare/2"
     }
+  },
+  {
+    "title": "When one tool asks for another tool’s answer",
+    "question": "What could the person carry into the second tool, and what would they bring back?",
+    "limit": "Let someone finish either job alone. Offer the trip where an unknown stalls the task. Carry the facts that matter, preview the effect, and protect the other decisions.",
+    "cases": [
+      [
+        "dinner/host",
+        "13 places at the table",
+        "The guest list sets an initial count. Ten eating turkey changes the bird while keeping 13 chairs and 13 portions of stuffing."
+      ],
+      [
+        "dinner/turkey",
+        "A 16 lb bird",
+        "A 15 lb goal can follow changing plans. A 16 lb label stays fixed. The shopper can add guests who skip turkey before planning sides and seats."
+      ],
+      [
+        "pricing/brownies",
+        "A $50 bake sale",
+        "At 16 sales, a second cookie pickup moves the forecast from 25¢ short to $2.75 over. If four brownies were promised for $6, it is $1.25 short. Count commitments separately."
+      ]
+    ],
+    "connection": {
+      "study": "together.html",
+      "directions": {
+        "dinner/host": "Send the size of the table as a starting count. Return the turkey eaters, leftovers choice and either a target or a fixed bird to this dish. Keep the other portions, loans, assignments and time.",
+        "dinner/turkey": "Give the rate and package check first. Only if planning the meal, add people skipping turkey. Return to the same size and shopping note from the dinner. Preserve the chosen weight when the target moves."
+      }
+    },
+    "next": "If a shopper thinks hosting is required, or a host expects the guest list to shrink, compare with the single-task version. A second tool earns its place when the next action gets easier without making the first answer harder to find. Keep a simple answer when it suffices.",
+    "try": {
+      "dinner/host": "page/3",
+      "dinner/turkey": "page/1",
+      "pricing/brownies": "compare/2"
+    }
   }
 ]

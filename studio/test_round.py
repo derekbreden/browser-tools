@@ -139,6 +139,19 @@ class RoundTests(TestCase):
                 expected = subprocess.check_output(["git", "-C", repo, "show", rev+":"+src])
                 self.assertEqual((self.out / pack["id"] / target).read_bytes(), expected)
 
+    def test_each_end_of_a_connection_has_its_own_clean_visit(self):
+        data = studio.build(self.out)
+        routes = {f["id"]+"/"+r["id"]:r for f in data["families"] for r in f["rows"]}
+        for source, dest in [("host","turkey"), ("turkey","host")]:
+            first, other = (routes["dinner/"+r] for r in (source, dest))
+            trip = next(c for c in first["connections"] if c["key"] == "dinner/"+dest)
+            self.assertEqual(trip["visit"], other["visits"][other["entry"]])
+            self.assertNotIn(trip["carry"], (self.out / trip["visit"]).read_text())
+            self.assertTrue((self.out / trip["study"]).is_file())
+        for directions in [{"dinner/host":"Seats"}, {"dinner/host":"Seats","dinner/oven":"Time"}]:
+            with self.assertRaises(ValueError):
+                studio.connect(routes, dict(study="together.html", directions=directions))
+
     def test_dispositions_cannot_hide_a_gap_or_wrong_search(self):
         data = studio.build(self.out)
         family = next(f for f in data["families"] if f["id"]=="dinner")

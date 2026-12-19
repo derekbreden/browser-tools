@@ -1,14 +1,15 @@
 {
   "title": "Plan a holiday meal together",
-  "pattern": "friendsgiving|xmas dinner|what to bring to (?:a )?(?:christmas potluck|thanksgiving dinner|potluck without cooking)|how to plan thanksgiving dinner|what do i need to host thanksgiving",
-  "scope": "Look across hosting, bringing food and avoiding cooking. Include neighboring Friendsgiving and Christmas searches to test whether the same invitation is hiding different jobs.",
+  "pattern": "friendsgiving|xmas dinner|what to bring to (?:a )?(?:christmas potluck|thanksgiving dinner|potluck without cooking)|how to plan thanksgiving dinner|what do i need to host thanksgiving|how (?:many lbs of|much) turkey per person",
+  "scope": "Look across hosting, bringing food and avoiding cooking. Include neighboring Friendsgiving and Christmas searches to test whether the same invitation is hiding different jobs. Include per-person turkey quantities that arise while making the shopping list.",
   "shared": "The people, dishes, commitments and time at the table move between guest and host. A choice on one side changes what is possible on the other.",
   "split": "Keep that shared meal backstage. Open on the decision the words support. A host can need a menu or a chair count. A guest can need ideas or a store trip. A guest’s actual oven request can start a separate journey without an ad.",
   "rival": "Try a paper menu and a group text. Keep them when one answer settles the question. Test the planner when a changed promise has to reach another person.",
   "groups": {
     "The invitation": "The guest is deciding what to offer. Who is hosting and what have they said?",
     "The host’s plan": "The host is responsible for a whole meal. Do they need food, timing or enough places?",
-    "The fallback": "Cooking is off the table. Distinguish picking a contribution from buying enough on a budget."
+    "The fallback": "Cooking is off the table. Distinguish picking a contribution from buying enough on a budget.",
+    "Buying the bird": "A shopper needs a whole weight to compare with the label. A host may arrive with a headcount. Either can finish here."
   },
   "outside": {
     "how to plan friendsgiving": [
@@ -46,6 +47,10 @@
     "what to bring to xmas dinner": [
       "Hold",
       "A host gift and food for a crowd call for different answers. Keep the potluck ad specific."
+    ],
+    "how much turkey per person": [
+      "Hold",
+      "Might mean cooked meat on each plate. Check whether a raw shopping weight satisfies the less specific wording."
     ]
   },
   "terms": "dinner.json"

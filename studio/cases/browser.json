@@ -126,6 +126,20 @@
           "context": "A guest is asking for 30 minutes of oven time before dinner at four.",
           "action": "Check the oven",
           "label": "Constructed invitation"
+        },
+        {
+          "id": "turkey",
+          "kind": "search",
+          "words": "how many lbs of turkey per person",
+          "ad": [
+            "How Much Turkey Per Person? | Check a Whole Bird",
+            "See pounds per person with or without leftovers. Check a package weight for your group.",
+            "turkey/size"
+          ],
+          "page": "research/dinner/size.html#turkey",
+          "evidence": "research/dinner/size.html#turkey",
+          "challenge": "Someone skips turkey. Can everyone still get a seat, and does the chosen bird stay put?",
+          "state": "Sizing"
         }
       ],
       "first": "xmas",
@@ -172,7 +186,8 @@
             "A pie cuts into six slices. Can I tell how many pies to ask for?",
             {
               "*": "?%7B%22values%22%3A%7B%22heads%22%3A13%2C%22request%22%3A%22plan%22%7D%7D",
-              "Portions": "?%7B%22values%22%3A%7B%22heads%22%3A13%2C%22request%22%3A%22plan%22%2C%22editDish%22%3A5%2C%22yield5%22%3A6%7D%7D"
+              "Portions": "?%7B%22values%22%3A%7B%22heads%22%3A13%2C%22request%22%3A%22plan%22%2C%22editDish%22%3A5%2C%22yield5%22%3A6%7D%7D",
+              "Connected": "?%7B%22values%22%3A%7B%22heads%22%3A13%2C%22request%22%3A%22plan%22%2C%22editDish%22%3A5%2C%22yield5%22%3A6%7D%7D"
             }
           ],
           [
@@ -180,6 +195,23 @@
             "Ten guests and eight chairs. Check what someone still needs to borrow.",
             {
               "*": "?%7B%22values%22%3A%7B%22heads%22%3A10%2C%22chairs%22%3A8%2C%22counted%22%3Atrue%2C%22request%22%3A%22gear%22%7D%7D"
+            }
+          ],
+          [
+            "Choosing the turkey",
+            "13 seats. Ten eat turkey. Bring a 16 lb bird back to the same table and keep the 4 pm dinner. What if three more people join?",
+            {
+              "*": "?%7B%22values%22%3A%7B%22heads%22%3A13%2C%22request%22%3A%22plan%22%7D%7D"
+            }
+          ]
+        ],
+        "turkey": [
+          [
+            "At the store",
+            "There is one 16 lb bird. Ten eat turkey, three more will join. Give everyone a seat.",
+            {
+              "*": "?%7B%22values%22%3A%7B%22eaters%22%3A10%2C%22left%22%3Atrue%2C%22weight%22%3A16%2C%22others%22%3A3%7D%7D",
+              "Per person": "?%7B%22values%22%3A%7B%22eaters%22%3A10%2C%22left%22%3Atrue%2C%22weight%22%3A16%2C%22others%22%3A3%2C%22planning%22%3Atrue%7D%7D"
             }
           ]
         ]
@@ -201,15 +233,16 @@
         "host": {
           "views": {
             "Inventory": "research/dinner/refined.html#host",
-            "Portions": "research/dinner/portions.html#host"
+            "Portions": "research/dinner/portions.html#host",
+            "Connected": "research/dinner/connected.html#host"
           },
           "question": "When I change the guest count, what changes besides the chairs?",
           "preserve": "Keep all the people visible before the host checks the cupboards.",
-          "risk": "The turkey estimate depends on both recipe figures. A guest agreeing to bring pie may not have agreed to bring three.",
-          "decision": "Lead with editable portions. Put seats and supplies beside the checklist on phones. Leave pounds open until the host brings a recipe. Keep the inventory comparison to see what the food-first opening pushes down.",
-          "retry": "Start at thirteen guests and six slices per pie. Does the person asking for three pies see that the person bringing dessert still needs to confirm the quantity?",
+          "risk": "Thirteen seats can mean ten turkey eaters. A 16 lb bird can be an option at the store or a decision the host needs to keep.",
+          "decision": "Lead with the headcount and a whole-bird estimate. Open the complete sizing tool at that row. Bring a target or one chosen weight back into the checklist. Keep recipe scaling available to a host who already has a recipe.",
+          "retry": "Try 13 guests, 10 eating turkey and a 16 lb bird. Change the party size and check the weight, chairs and pie separately.",
           "evidence": "research/dinner/review.html#host",
-          "entry": "Portions"
+          "entry": "Connected"
         },
         "thanksgiving": {
           "views": {
@@ -222,6 +255,18 @@
           "retry": "Swap turkey for ham and then a custom main. Remove dessert and compare what you see to the list.",
           "evidence": "research/dinner/review.html#thanksgiving",
           "entry": "Revised planner"
+        },
+        "turkey": {
+          "views": {
+            "Per person": "research/dinner/connected.html#turkey"
+          },
+          "entry": "Per person",
+          "question": "Which number should someone see first?",
+          "preserve": "Keep the package comparison and the option to plan a larger dinner.",
+          "risk": "The example total can look like the per-person answer. The Thanksgiving button can look like the way to run the calculation.",
+          "decision": "Show the rate first on a direct visit. Bring the total forward when the shopper already has a guest list. Let the shopper take away a note before offering a full dinner.",
+          "retry": "Choose a bird and expand the hosting option. Can three additional guests get seats without asking the store for a larger turkey?",
+          "evidence": "research/dinner/connected.html#turkey"
         }
       },
       "theme": "dinner-theme.json"
@@ -254,8 +299,16 @@
     "research/curtains/refined.html": "research/curtains/index.html",
     "research/dinner/portions.html": {
       "path": "research/dinner/index.html",
-      "revision": "1977b0429f850c45da366f05192f89510cbfd3e1",
+      "revision": "1977b0429f850c45da366f05192f89510cbfd3e1"
+    },
+    "research/dinner/connected.html": {
+      "path": "research/dinner/index.html",
+      "revision": "4bcaa559ebf8b205b670bd7e66bf6fed80a3af1e",
       "working": true
+    },
+    "research/dinner/size.html": {
+      "path": "research/dinner/index.html",
+      "revision": "7db678cb6c4fefc6ad373700ef7fba0f20ec09cf"
     }
   }
 }

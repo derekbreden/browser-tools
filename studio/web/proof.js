@@ -16,6 +16,7 @@ function proof(f,r,n){
  main.innerHTML=`<div class="bar proofbar">
  <div class="tools"><a href="${root}">← Search map</a><select aria-label="Search to review" id="review-query">${queryOptions}</select></div>
  <div class="controls">${examples.length>1?`<select aria-label="Example" id="example">${examples.map(([name],i)=>opt(i,name,i===index)).join('')}</select>`:''}
+ ${(r.connections||[]).map(c=>`<a href="${esc(c.study)}">Both searches ↗</a>`).join('')}
  <a href="${root}/case">Decision notes</a><a href="${root}/method">14 steps →</a></div></div>
  <div class="bench compare proof">
  <section class="pane">
