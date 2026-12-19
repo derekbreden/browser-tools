@@ -41,6 +41,13 @@
     const target=piece==='glass'&&need!==1?need+' glasses':qty(need,piece)
     const label=piece==='glass'?'Glasses':piece[0].toUpperCase()+piece.slice(1)+'s'
     const data={unit,example:!!example,label,yieldSize,target}
+    if(dish.toLowerCase()==='turkey'){
+      const lb=s['pounds'+i],serves=s['yield'+i]
+      if(!(lb>0&&serves>0))return {...data,total:target,basis:'Estimate weight',note:target+' · check recipe for weight'}
+      const pounds=Math.ceil(Math.round(lb*100)*need/serves)/100
+      const basis=lb+' lb for '+serves
+      return {...data,total:'≈ '+pounds+' lb',basis:target,note:target+' · ≈ '+pounds+' lb from '+basis,ratio:basis}
+    }
     if(!yieldSize)return {...data,total:target,basis:'Add a yield',note:target+' · check '+unit+' size'}
     if(unit==='recipe'){
       const scale=Math.ceil(need*100/yieldSize)/100
@@ -58,6 +65,7 @@
       const i=key.slice(-1)
       updated['each'+i]=1
       updated['yield'+i]=0
+      updated['pounds'+i]=0
       updated['unit'+i]='recipe'
       if(s['who'+i]==='yes')updated['who'+i]='open'
       updated['name'+i]=''
@@ -102,7 +110,7 @@
     place:'our place',pickup:'Wednesday evening',invitees:false,
     supplies:'Ice, drinks, foil, containers for leftovers',editDish:-1,
     ...Object.assign({},...menu.map(([dish,who,kit,name],i)=>({
-      ['dish'+i]:dish,['who'+i]:who,['kit'+i]:kit,['name'+i]:name,['each'+i]:1,['yield'+i]:0,['unit'+i]:'recipe'
+      ['dish'+i]:dish,['who'+i]:who,['kit'+i]:kit,['name'+i]:name,['each'+i]:1,['pounds'+i]:0,['yield'+i]:0,['unit'+i]:'recipe'
     })))
   }
   function stock(s){

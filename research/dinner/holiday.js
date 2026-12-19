@@ -124,7 +124,7 @@ const plateIcons=new Map([
 function portionRow(s,item,gear){
  const {dish,i,amount:a,owner,name}=item
  const expanded=s.editDish===i
- const who=owner==='me'?'Host plan':owner==='open'?'Still open':(name||'Guest')+' · check amount'
+ const who=owner==='me'?'Host plan':owner==='open'?'Unassigned':(name||'Guest')+' · check amount'
  const picture=plateIcons.get(dish.toLowerCase())||napkin
  const row=`<button class="portion" id="portion-${i}" data-pick="editDish" value="${expanded?-1:i}" aria-expanded="${expanded}">
  <svg aria-hidden="true" viewBox="-65 -65 130 130">${plate(0,0,picture)}</svg>
@@ -137,11 +137,16 @@ function portionEdit(s,i,item,gear){
  const target=a?`${s.heads} × ${s['each'+i]} = ${a.target}. `:''
  const advice=!a?'':!a.yieldSize?'Enter your yield to size the '+a.unit+'.':
    a.unit==='recipe'?'Check your pan size and cooking time.':a.total+' × '+a.yieldSize+' = '+(Number(s.heads)*s['each'+i]+a.spare)+'. '+(a.spare?a.spare+' extra.':'Exact fit.')
+ const turkey=item?.dish.toLowerCase()==='turkey'
+ const optional=(k,label,max,step=1)=>num({...s,[k]:s[k]||''},k,label,step,max,step).replace('required ','')
+ const turkeyFields=()=>`<div class="pair">${optional('pounds'+i,'Turkey in your recipe (lb)',500,0.01)}${optional(key,'Recipe serves',500)}</div>
+   ${num(s,'each'+i,'Servings per person',1,20)}
+   <p class="hint" aria-live="polite">${esc(a.ratio?a.ratio+' scaled to '+a.target+' gives '+a.total+'.':'Enter the weight and servings from the same recipe to estimate pounds for '+a.target+'.')}</p>`
  const amountField=a?num({...s,[key]:a.yieldSize||''},key,a.label+' per '+a.unit,1,500):''
  const editor=field(s,'dish'+i,'Dish or drink',45,false)+(a?
    (!a.example?select(s,'unit'+i,'Measure by',[['recipe','Recipe'],['pack','Pack']]):'')+
-   `<div class="pair">${num(s,'each'+i,a.label+' per person',1,20)}${a.example?amountField:amountField.replace('required ','')}</div>
-   <p class="hint" aria-live="polite">${esc(target+advice)}</p>`+
+   (turkey?turkeyFields():`<div class="pair">${num(s,'each'+i,a.label+' per person',1,20)}${a.example?amountField:amountField.replace('required ','')}</div>
+   <p class="hint" aria-live="polite">${esc(target+advice)}</p>`)+
    select(s,'who'+i,'Who’s covering it?',[['me','Host plan'],['open','Still open'],['yes','Guest confirmed']])+
    (item.owner==='yes'?field(s,'name'+i,'Guest name',32,false)+'<p class="hint">The guest agreed to the dish. Check the amount with them.</p>':'')+
    select(s,'kit'+i,'Serving gear you’ll supply',gear):'')
