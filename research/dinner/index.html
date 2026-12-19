@@ -1,0 +1,1912 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dinner plans</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#202d29;--serif:Georgia,'Times New Roman',serif;--paper:#ede8df;--accent:#20523e;--edge:#d8d8ca}
+html{color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#faf9f4;accent-color:var(--accent);scroll-padding-top:70px}
+body,h1,h2,h3,p,blockquote,fieldset{margin:0}body{padding:0 clamp(14px,3vw,40px) 32px}
+main{max-width:1060px;margin:auto;overflow-wrap:anywhere}
+header,.line,footer,dialog form,.arrival{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding:13px 0;border-bottom:1px solid var(--ink);flex-wrap:nowrap}
+button,a,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,a{cursor:pointer;border:1px solid #b5bbae;border-radius:10px;background:#fffef8;min-height:44px;font-size:15px;text-decoration:none;padding:9px 14px;font-weight:650;color:var(--accent);line-height:1.25}
+button:hover,a:hover{border-color:var(--accent);filter:brightness(.96)}
+:focus-visible{outline:3px solid #cd6128;outline-offset:3px}
+#menu{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-size:18px;letter-spacing:-.4px;text-align:left}
+#menu svg,#keep{flex:none}#intro{padding:22px 0 20px}
+.tag,.group>legend{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:750}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.035em}
+h1{font-size:clamp(34px,4.5vw,54px);margin:6px 0 9px;text-wrap:balance}
+h2{font-size:30px}h3{font-size:18px}#sub{font-size:clamp(16px,1.9vw,20px);max-width:48em;color:#455149}
+.work{display:grid;grid-template-columns:54fr 46fr;grid-template-rows:auto 1fr;align-items:start;gap:0 clamp(20px,3vw,42px)}
+.work>*{min-width:0}#art{background:var(--paper);border-radius:18px;overflow:hidden;text-align:center;padding:16px}
+#visual>svg{width:100%;height:auto;display:block}
+#caption,.hint{font-size:14px;line-height:1.4;color:#4b514b}
+#caption:not(:empty){margin-top:10px}a.jump{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:12px}
+#controls{grid-column:2;grid-row:1/3}
+#controls,#detail,.group,.field{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#detail{margin-top:18px}
+.field{gap:5px;font-size:15px;font-weight:620;align-self:end}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+input,select,textarea{display:block;max-width:100%;width:100%;padding:10px 11px;font-size:16px;min-height:46px;border-radius:9px;border:1px solid #b8bcb1;background:#fff;line-height:1.3;font-weight:450}
+input[type=time]{appearance:none;height:46px}
+input:invalid{border-color:#a3431b;background:#fff2e6}
+fieldset{min-width:0;padding:0;border:none}legend{padding:0;line-height:1.3}
+.group{padding-top:10px;margin-top:6px;border-top:1px solid var(--edge)}
+.group>legend{padding-right:12px}
+.choose legend{font-weight:620;font-size:15px;margin-bottom:6px}
+.choose>div{display:flex;gap:6px;flex-wrap:wrap}
+.choose button{flex:auto;padding:8px 10px}
+[aria-pressed="true"],button.primary,#follow{background:var(--accent);color:white;border-color:transparent}
+.check{display:flex;gap:10px;align-items:center;font-size:16px;min-height:42px;font-weight:600}
+input[type=checkbox]{width:21px;height:21px;min-height:0;flex:none;margin:0}
+.box,#prior,.arrival{padding:16px;background:var(--paper);border-radius:12px}.box p{margin-top:6px}
+.warn,#warning,#alert{color:#963510}.good{color:var(--accent)}#warning,#alert{font-weight:600;padding:12px;background:#ffebd8}
+.meal-list>div:not(.tag){border-left:4px solid;margin:10px 0;padding:3px 12px}
+.arrival{font-size:15px;padding:11px}
+#reply{margin:28px 0 18px;border-top:2px solid var(--accent);padding-top:22px}
+textarea{margin:14px 0;resize:vertical;line-height:1.5;min-height:130px}
+#prior{margin-bottom:15px}blockquote{margin:10px 0;white-space:pre-wrap}
+.line{justify-content:flex-start}
+#next,footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--edge)}
+footer button{border:none;background:none}
+dialog{width:min(460px,96%);border:0;padding:22px;color:inherit;border-radius:18px}dialog::backdrop{background:#10271f65}
+dialog>*,dialog .field{margin-top:18px}dialog form{margin:0}#destinations{display:grid;gap:6px}
+#follow{position:fixed;z-index:5;top:7px;left:50%;transform:translateX(-50%);width:min(92%,650px);box-shadow:0 3px 18px #121d201c;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:760px){
+ .work{display:flex;flex-direction:column;gap:16px}.work>*{width:100%}
+ header{padding:8px 0;gap:5px}#menu{font-size:16px;gap:5px}#menu svg{width:24px}
+ #intro{padding:14px 0}#art{padding:10px}#detail{margin-top:2px}#keep{padding:9px}
+ .pair{gap:9px}.field{font-size:14px}input,select{padding:9px 7px}#caption,.hint{font-size:13px}
+ #next a{width:100%}
+}
+@media print{body{padding:0}button,nav,dialog,footer,a.jump,#follow,#keep,#copied,#prior,.choose button[aria-pressed=false]{display:none!important}#menu,.choose button[aria-pressed=true]{display:block!important;color:#111}#art,#reply,.group,.box,.pair{break-inside:avoid}#note{border:0}*{print-color-adjust:exact}}
+.park-choices{display:flex;gap:8px}.park-choices button{flex:auto}
+@media(min-width:761px){#detail{position:sticky;top:60px}}
+button:disabled{opacity:.55;cursor:default}#warning{margin-top:14px}
+.rack-times{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rack-times button{padding:7px 9px;flex:auto;font-size:14px}
+@media(max-width:420px){.rack-times button{padding-inline:5px}.park-choices button{padding-inline:7px}}
+</style>
+<style>
+.inv-art{display:block;width:100%;height:auto;border-radius:14px;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.inv-note{border-block-start:1px solid color-mix(in srgb,var(--accent) 32%,transparent);padding:13px 0;overflow-wrap:anywhere}
+.inv-note strong,.inv-label strong{font-size:1.07rem;color:var(--accent)}
+.inv-note p,.inv-label p{margin:5px 0 0}
+.inv-label{background:#fffdf5;border:2px dashed #a17b60;padding:14px 20px;border-radius:12px;overflow-wrap:anywhere}
+.inv-label strong{font:italic 1.45rem Georgia,serif}
+.inv-label p+p{font-size:.93rem;font-weight:600}
+@media print{.inv-note,.inv-label{break-inside:avoid}}
+.inv-art [role=button]{cursor:pointer;outline:none}
+.inv-art [role=button]:is(:hover,:focus-visible)>rect{stroke:var(--ink);stroke-width:3;fill:#fff3b57d}
+</style>
+<style>
+:is([data-job="host"],[data-job="xmas"]) #art{padding:0 0 14px;background:var(--paper);border:1px solid var(--edge)}
+.ga-art{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:is([data-job="host"],[data-job="xmas"]) #art :is(#caption,.jump){width:calc(100% - 28px);margin-inline:auto}
+:is([data-job="host"],[data-job="xmas"]) .group{gap:10px}
+.ga-section{padding:17px 0 8px;border-top:1px solid var(--edge)}
+.ga-section h2{font-size:clamp(23px,2.8vw,29px);margin-bottom:12px;color:var(--accent)}
+.ga-lines{margin:0;font-size:15px}
+.ga-lines div{display:grid;align-items:baseline;grid-template-columns:minmax(0,28%) minmax(0,1fr);gap:12px;padding:8px 0}
+.ga-lines div+div{border-top:1px solid var(--edge)}
+.ga-lines dd{margin:0}
+.ga-lines dt{font-weight:620;font-variant-numeric:tabular-nums}
+[data-job="xmas"] .ga-lines div{grid-template-columns:minmax(0,42%) minmax(0,1fr)}
+[data-job="xmas"] .ga-lines dt{color:var(--accent)}
+.ga-stock{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}
+.ga-stock th,.ga-stock td{padding:6px 3px;text-align:center;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
+.ga-stock th:first-child{text-align:left}
+.ga-stock tbody th{font-weight:480}
+.ga-stock td.warn{background:#ffe8cf;font-weight:700}
+.ga-counters{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ga-menu{display:grid;gap:7px 10px;padding:8px 0;border-top:1px dashed #babdb2;min-width:0;grid-template-columns:minmax(0,1fr)}
+.ga-menu .field{font-size:14px;gap:3px}
+.ga-menu .pair{gap:10px}
+[data-job="xmas"] .ga-menu .pair{grid-template-columns:minmax(0,1fr) minmax(78px,28%)}
+[data-job="xmas"] .ga-menu{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+[data-job="xmas"] .ga-menu>:first-child{grid-column:1/-1}
+.ga-fix{display:flex;flex-wrap:wrap;gap:8px;background:#e0ede6;padding:12px;border-radius:12px}
+.ga-fix button{flex:auto;font-size:14px;padding:9px 10px}
+@media(min-width:470px) and (max-width:760px),(min-width:990px){
+ .ga-counters{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:400px){
+ .ga-lines{font-size:14px}.ga-stock{font-size:14px}
+ .ga-menu .pair{gap:7px}
+}
+@media print{
+ :is([data-job="host"],[data-job="xmas"]) #controls{display:none}
+ :is([data-job="host"],[data-job="xmas"]) .work{display:block}
+ :is([data-job="host"],[data-job="xmas"]) #art{max-width:390px}
+ .ga-section,.ga-lines div,.ga-stock tr{break-inside:avoid}
+}
+.ga-loans{margin-top:14px;background:var(--paper);border-radius:12px;padding:14px;display:flex;gap:8px;flex-wrap:wrap}
+.ga-loans h3,.ga-loans p{width:100%}
+.ga-loans button{flex:auto;font-size:14px}
+@media print{.ga-loans{display:none}}
+</style>
+<style>
+[data-job=store] #art{background:var(--paper);padding-top:20px;position:relative}
+[data-job=store] #art:before{content:"";position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(90deg,#1d614d 0 23px,#fffdf5 23px 46px)}
+.market-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 1px;container-type:inline-size}
+.market-item{position:relative;display:grid;grid-template-columns:40% 1fr;align-items:center;gap:7px;border:2px solid transparent;color:#2f392f;background:#fffef8;box-shadow:0 3px 0 #4a392623;min-height:135px;text-align:left;padding:12px 7px 10px;font-variant-numeric:tabular-nums}
+.market-item[aria-pressed=true]{background:#fffef8;border-color:var(--accent);color:var(--accent);box-shadow:0 3px 0 var(--accent)}
+.market-item svg{width:100%;height:auto;display:block;background:radial-gradient(ellipse at center,var(--swatch) 65%,transparent 66%)}
+.market-chips{--swatch:#f8e1bd}.market-fruit{--swatch:#fdebb1}.market-water{--swatch:#d4eae6}.market-cookies{--swatch:#f9dfcd}
+.market-item i{position:absolute;display:grid;place-items:center;left:-5px;top:-5px;width:26px;height:26px;font-style:normal;border-radius:50%;color:white;background:var(--accent);font-size:17px}
+.market-item b,.market-item small,.market-item strong{display:block}
+.market-item b{font-size:15px}.market-item strong{font-family:var(--serif);font-size:clamp(21px,5.6cqw,30px);letter-spacing:-.05em;font-weight:500;margin:2px 0}
+.market-item small{font-size:13px;line-height:1.3;border-top:1px dashed #ccc4ad;padding-top:5px}
+@container (width < 463px){
+  .market-item{grid-template-columns:1fr;text-align:center;gap:2px;padding:5px 4px 7px;align-content:start}
+  .market-item svg{width:74px;margin:auto}
+  .market-item b{font-size:14px}.market-item small{font-size:12px;max-width:90%;margin:auto}
+}
+.market-fix{margin-top:12px;padding:10px;background:#ffebd8;border-radius:8px;color:#773715;font-size:15px}.market-fix b{display:block}.market-fix button{margin:8px 4px 0}
+.market-slip{background:#fffef8;padding:25px clamp(16px,4vw,30px);display:grid;gap:14px;font-variant-numeric:tabular-nums;box-shadow:0 2px 5px #44321e12;border-block:1px solid #d5cdb9}
+.market-slip h3{font-family:var(--serif);font-size:24px;font-weight:500;text-align:center;border-block:3px double #798674;padding:8px 0}
+.market-slip>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.market-slip strong{font-family:ui-monospace,monospace}
+.market-slip small{grid-column:1/-1;color:#4a5749;line-height:1.5;font-size:14px}
+.market-due{border-top:1px dashed currentColor;padding-top:12px;font-size:20px;color:var(--accent)}
+.spread-art{border-radius:10px}
+.spread-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:14px 0 0;text-align:left}
+.spread-key>div,.spread-plan{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.28}
+.spread-key span,.spread-plan>span{background:var(--accent);color:white;font-family:var(--serif);font-size:16px;display:grid;place-items:center;border-radius:50%;width:25px;height:25px;flex:none}
+.spread-key small,.spread-plan small{display:block;color:#504738;margin-top:3px;font-size:13px}
+.spread-count{padding:9px 12px;background:var(--paper);font-size:14px;border-radius:10px}
+.spread-count .line,.spread-count p{margin-top:8px}
+.spread-plan{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;margin-top:14px;border-top:1px solid #d3c5b4;padding-top:14px}
+.spread-plan b:nth-child(3){font-variant-numeric:tabular-nums;text-align:right}
+.spread-plan>div:last-child{font-variant-numeric:tabular-nums;text-align:right;min-width:60px}
+@media (max-width:480px){
+ .spread-key{gap:10px 5px}.spread-key>div{align-items:flex-start;gap:5px;font-size:14px}
+ .spread-key small{font-size:12px}.spread-key span{width:21px;height:21px;font-size:14px}
+ .spread-plan{font-size:14px;gap:5px;grid-template-columns:auto minmax(0,1fr) auto}
+ .spread-plan>div:nth-child(2){grid-column:2;grid-row:1/3}
+ .spread-plan>span{grid-row:1/3}
+ .spread-plan>div:last-child{grid-column:3;font-size:13px}
+ [data-job=board] #menu{font-size:15px}
+}
+@media print{.market-item[aria-pressed=true]{display:grid!important}.market-shelf{grid-template-columns:1fr}.market-slip,.spread-plan{break-inside:avoid}}
+.market-fix.market-ok{background:#d8e7d4;color:#154e3e}
+.spread-party{margin-top:12px}.spread-party button{min-width:70%;border-color:var(--accent);background:var(--accent);color:#fff}
+</style>
+<body><main>
+<header><button id="menu" aria-haspopup="dialog"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M2 22h26M4 19a11 11 0 0122 0ZM15 7V4m-2 0h4M7 25h16"/></svg><span id="name"></span>⌄</button><button id="keep">Save plan</button></header>
+<div id="alert" role="alert" hidden></div>
+<div id="intro"><div class="tag" id="state"></div><div aria-live="polite"><h1 id="headline"></h1><p id="sub"></p></div></div>
+<button id="follow" hidden></button>
+<section class="work">
+<div id="art"><div id="visual"></div><p id="caption"></p><a class="jump" href="#reply">Review message ↓</a></div>
+<div id="controls"></div><div id="detail"></div>
+</section>
+<div id="warning" role="alert" hidden></div>
+<section id="reply" tabindex="-1">
+<div class="line"><h2 id="recipient"></h2><span class="tag" id="draftLabel"></span></div>
+<textarea id="note" aria-labelledby="recipient" maxlength="6000"></textarea>
+<div id="prior" hidden><b>Your wording before the change</b><blockquote></blockquote><button id="dismiss">Dismiss</button></div>
+<div class="line"><button class="primary" id="copy">Copy message</button><button id="resetText" hidden>Use suggested text</button><button id="save">Save plan</button><span id="copied" role="status"></span></div>
+</section>
+<nav id="next"></nav>
+<footer><button id="reset">Start over</button><button id="top">Back to top ↑</button></footer>
+</main>
+<dialog id="plans"><form method="dialog"><h2>At the table</h2><button>Close</button></form><nav id="destinations"></nav></dialog>
+<dialog id="file"><form method="dialog"><h2>Keep your plan</h2><button>Close</button></form>
+<p>Download a working copy with your entries and wording. Open the HTML file in a browser to make changes, even offline.</p>
+<div class="line"><button class="primary" id="download">Download plan ↓</button> <button id="print">Print</button></div>
+<label class="field"><span>Bookmark on this device</span><input id="link" readonly></label>
+<p class="hint">The link and download include your entries and drafts from connected plans. A local link needs this page in the same place.</p><button id="copyLink">Copy plan link</button><p id="saved" role="status"></p></dialog>
+<noscript>Turn on JavaScript to open your dinner plans.</noscript>
+<script type="application/json" id="kept">""</script>
+<script>
+(function(){
+const jobs = Object.create(null)
+function register(id,job){ jobs[id]=job }
+function esc(str){return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")}
+const pad=n=>String(n).padStart(2,'0')
+function clock(m){
+ const t=((m%1440)+1440)%1440
+ return (Math.floor(t/60)%12||12)+':'+pad(t%60)+(t<720?' am':' pm')
+}
+function input(s,k,label,type,options,value=s[k]){
+ return `<label class="field"><span>${esc(label)}</span><input id="f-${k}" data-key="${k}" type="${type}" value="${esc(value)}" ${options}></label>`
+}
+function num(s,k,label,min=0,max=9999,step=1){
+ return input(s,k,label,'number',`required min="${min}" max="${max}" step="${step}" inputmode="${step==1?'numeric':'decimal'}"`)
+}
+function field(s,k,label,max=40,required=true){
+ return input(s,k,label,'text',`maxlength="${max}" ${required?'required pattern=".*\\S.*"':''}`)
+}
+function time(s,k,label){
+ return input(s,k,label,'time','required',pad(Math.floor(s[k]/60))+':'+pad(s[k]%60))
+}
+function select(s,k,label,options){
+ return `<label class="field"><span>${esc(label)}</span><select id="f-${k}" data-key="${k}">${options.map(([v,name])=>`<option value="${esc(v)}" ${s[k]===v?'selected':''}>${esc(name)}</option>`).join('')}</select></label>`
+}
+function choices(s,k,label,options){
+ return `<fieldset class="choose"><legend>${esc(label)}</legend><div>${options.map(([v,name],i)=>`<button id="b-${k}-${i}" data-pick="${k}" value="${esc(v)}" aria-pressed="${s[k]===v}">${esc(name)}</button>`).join('')}</div></fieldset>`
+}
+function check(s,k,label){
+ return `<label class="check"><input id="f-${k}" type="checkbox" data-key="${k}" ${s[k]?'checked':''}><span>${esc(label)}</span></label>`
+}
+function group(label,html){return `<fieldset class="group"><legend>${esc(label)}</legend>${html}</fieldset>`}
+function make(id,values={}){
+ const base=jobs[id].defaults
+ const result={...base}
+ for(const [k,v] of Object.entries(values)){
+  if(!Object.hasOwn(base,k)||typeof v!==typeof base[k]||typeof v==='number'&&(!Number.isFinite(v)||Math.abs(v)>100000)||typeof v==='string'&&v.length>300)throw Error('Bad field '+k)
+  result[k]=v
+ }
+ return result
+}
+function encode(data){return encodeURIComponent(JSON.stringify(data))}
+function snapshot(id,values={},extra={}){
+ const delta=Object.fromEntries(Object.entries(values).filter(([k,v])=>jobs[id].defaults[k]!==v))
+ return {values:delta,...extra}
+}
+function path(id,values={},extra={}){
+ const info=snapshot(id,values,extra)
+ return '#'+id+(Object.keys(info.values).length||Object.values(extra).some(v=>v!=null)?'?'+encode(info):'')
+}
+function decode(hash){
+ const [id,params]=hash.slice(1).split('?')
+ if(!jobs[id])throw Error('Unknown plan')
+ const data=params?JSON.parse(decodeURIComponent(params)):{}
+ for(const prop of ['draft','prior'])if(data[prop]!=null&&(typeof data[prop]!=='string'||data[prop].length>6000))throw Error('Bad draft')
+ const related={}
+ for(const [key,plan] of Object.entries(data.related||{})){
+  if(!jobs[key]||key===id)throw Error('Bad related plan')
+  make(key,plan.values)
+  for(const prop of ['draft','prior'])if(plan[prop]!=null&&(typeof plan[prop]!=='string'||plan[prop].length>6000))throw Error('Bad related draft')
+  related[key]=snapshot(key,plan.values,{draft:plan.draft,prior:plan.prior})
+ }
+ return {id,s:make(id,data.values),draft:data.draft,prior:data.prior,related}
+}
+function onward(current,to,changes={}){
+ const {id,s,draft,prior,related}=current
+ const saved=related[to]
+ const rest={...related,[id]:snapshot(id,s,{draft,prior})}
+ delete rest[to]
+ const old=make(to,saved?.values)
+ const input={...changes}
+ if(to==='host'&&saved&&old.arrival<=(input.dinner??old.dinner))delete input.arrival
+ const values=make(to,{...old,...input})
+ const edited=saved?.draft!=null&&jobs[to].render(old).message!==jobs[to].render(values).message
+ return path(to,values,{related:rest,draft:edited?undefined:saved?.draft,prior:edited?saved.draft:saved?.prior})
+}
+globalThis.Dinner={jobs,register,esc,num,field,select,choices,check,group,time,clock,make,path,decode,onward}
+if(typeof module!=='undefined')module.exports=globalThis.Dinner
+})();
+</script>
+<script>
+;(function(){
+  'use strict'
+  const {register,esc,num,field,select,choices,group,time,clock} = Dinner
+  const repeat = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('')
+  const pair = (a,b) => '<div class="pair">'+a+b+'</div>'
+  const action = (change,text) => '<button type="button" data-set="'+esc(JSON.stringify(change))+'">'+esc(text)+'</button>'
+  const hint = text => '<p class="hint">'+text+'</p>'
+  const count = (n,singular,plural=singular+'s') => n+' '+(n===1?singular:plural)
+  const people = n => count(n,'person','people')
+  const heads = s => num(s,'heads','People eating, including you',1,500)
+  const note = (title,text) => '<div class="inv-note"><strong>'+esc(title)+'</strong><p>'+esc(text)+'</p></div>'
+  const place = (x,y,content,scale=1,turn=0) => '<g transform="translate('+x+' '+y+') rotate('+turn+') scale('+scale+')">'+content+'</g>'
+  const label = (x,y,text,fill='#28312b',size=22) =>
+    '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="650" fill="'+fill+'" text-anchor="middle">'+esc(text)+'</text>'
+  const circle = (x,y,r,color) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>'
+  const drawing = (alt,body,role="img") => `<svg class="inv-art" viewBox="0 0 480 264" role="${role}" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="invCloth" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+        <rect width="28" height="28" fill="#efdabc"/>
+        <path d="M0 7H28M7 0V28" stroke="#c97043" stroke-width="14" opacity=".38"/>
+        <path d="M0 7H28M7 0V28" stroke="#fff6e5" stroke-width=".9" opacity=".7"/>
+      </pattern>
+      <pattern id="invLinen" width="5" height="6" patternUnits="userSpaceOnUse">
+        <path stroke="#fff" opacity=".2" d="M0 1H5M1 0V6"/>
+      </pattern>
+      <radialGradient id="invAmber" cx="34%" cy="24%" r="75%">
+        <stop stop-color="#ffda7c"/><stop offset=".6" stop-color="#e6872b"/><stop offset="1" stop-color="#ab421b"/>
+      </radialGradient>
+      <linearGradient id="invSteel" x1="0" x2="1" y1="0" y2=".3">
+        <stop stop-color="#9ba5a5"/><stop offset=".26" stop-color="#fffbe8"/><stop offset=".55" stop-color="#a3a9a5"/><stop offset="1" stop-color="#faf5d5"/>
+      </linearGradient>
+    </defs>${body}</svg>`
+  const leaf = `<path fill="#466742" d="M0 0Q-8-19 22-19Q20 3 0 0"/><path d="M0 0L16-14" stroke="#b8bb65" fill="none"/>`
+  const orange = circle(1,3,17,'#7f382e44')+circle(0,0,17,'url(#invAmber)')+
+    `<path d="M-14-5Q-11-14-3-14" fill="none" stroke="#ffdd83" stroke-linecap="round" stroke-width="2"/>
+    <path d="M-4-4l7-1 3 6-9 2" fill="#91511d"/>${place(1,-2,leaf,.7)}
+    <path d="M6 12h1M9 9h1M13 4h1M-4 11h1" stroke="#ffa953" stroke-width="1.6"/>`
+  const bun = circle(0,2,17,'#693316')+circle(0,0,17,'url(#invAmber)')+
+    `<path d="M-12-3Q-8-13 3-13M-8 4Q-4-5 8-7" fill="none" stroke="#ffecb4" stroke-linecap="round" stroke-width="3.5"/>
+    <path d="M-7 8l2-1M5 4l1-2M8 8l2-1M11 1l1-2" stroke="#ffe197" stroke-width="2"/>`
+  const can = `<rect x="-17" y="-25" width="34" height="53" rx="7" fill="#4c3427" opacity=".35"/>
+    <rect x="-17" y="-26" width="32" height="50" rx="6" fill="url(#invSteel)"/>
+    <rect x="-17" y="-21" width="32" height="39" rx="3" fill="#247571"/>
+    <path d="M-13-21V17" stroke="#7fcab9" stroke-width="3"/>${circle(0,1,9,'#f3cb58')}
+    <path fill="none" d="M-5 4Q-5-5 4-5M-4-24h9" stroke="#fcf1d2" stroke-width="2"/>
+    ${place(0,-3,leaf,.38)}`
+  const pie = circle(0,0,42,'#aa551f')+
+    repeat(26,i=>place(0,0,circle(40,0,5,'#e89c43'),1,i*360/26))+
+    circle(0,0,37,'#944226')+circle(0,0,35,'#bd4f29')+
+    repeat(2,i=>place(0,0,repeat(5,j=>{
+      const x=13*(j-2), y=Math.round(Math.sqrt(1250-x*x))
+      return `<path d="M${x} -${y}v${2*y}" stroke="#853e20" stroke-width="10"/>
+        <path d="M${x} -${y}v${2*y}" stroke="#f7c576" stroke-width="7"/>`
+    }),1,45+i*90))
+  const cluster = food => place(0,0,food,.85)+repeat(6,i=>place(0,0,place(0,-29,food,.86),1,i*60+12))
+  const menu = [
+    {key:'bread',name:'Rolls',food:cluster(bun),item:'dinner roll',unit:'bag',pack:8,kit:'Line a basket with a napkin. Bring tongs and serve the rolls as they come.'},
+    {key:'fizz',name:'Drinks',food:repeat(4,i=>place(i%2?17:-17,i<2?-24:24,can,.91)),item:'can of seltzer',plural:'cans of seltzer',unit:'pack',pack:6,kit:'Use a handled tote. Set out the cans with a small bin for empties.'},
+    {key:'fruit',name:'Fruit',food:cluster(orange),item:'clementine',unit:'bag',pack:10,kit:'Take a bowl for the fruit and a smaller one for peels.'},
+    {key:'pie',name:'Dessert',food:pie,item:'slice of apple pie',plural:'slices of apple pie',unit:'pie',pack:8,kit:'Keep the box flat. Pack a knife, a pie server and small plates.'}
+  ]
+  function spread(s,offer){
+    const slots=menu.map(({key,name,food},i)=>{
+      const mine=offer===key, gap=s.heads-s[key]
+      const status=mine?'You · '+gap:gap<=0?'Covered':gap===s.heads?'Open':gap+' short'
+      const plate=circle(3,5,55,'#632c2044')+circle(0,0,55,'#faf7dc')+circle(0,0,51,mine?'#2c5b46':'#a84b30')+
+        circle(0,0,48,'#fdf5db')+circle(0,0,43,'#e7cfad')+food
+      const tag=`<rect x="-58" y="-34" width="116" height="76" rx="3" fill="#622619" opacity=".22"/>
+        <rect x="-58" y="-38" width="116" height="76" rx="3" fill="${mine?'#23523f':'#fff8e4'}"/>
+        <path d="M-49 0H49" stroke="${mine?'#a6be99':'#dbc098'}"/>`+
+        label(0,-9,name,mine?'white':'#3a3628')+label(0,26,status,mine?'#fce699':gap<=0?'#255740':'#993919',20)
+      const alt=name+' · '+status
+      const control='<g role="button" tabindex="0" aria-label="'+alt+'" aria-pressed="'+mine+'" data-pick="pick" value="'+key+'">'+
+        '<rect x="-57" y="-58" width="230" height="116" rx="14" fill="transparent"/>'+
+        place(0,0,plate,1,i%2?-10:11)+place(113,0,tag,1,i%2?2:-3)+'</g>'
+      return {alt,art:place(i%2*234+63,Math.floor(i/2)*130+66,control)}
+    })
+    return drawing(slots.map(x=>x.alt).join(', '),'<rect width="480" height="264" fill="url(#invCloth)"/><rect width="480" height="264" fill="url(#invLinen)"/>'+slots.map(x=>x.art).join(''),'group')
+  }
+  register('friends',{
+    title:'Friendsgiving',color:'#8c381e',paper:'#fff7ec',
+    defaults:{heads:12,bread:0,fizz:6,fruit:0,pie:12,pick:'auto',own:'green salad',ownPack:6,extra:0,each:1,
+      ...Object.fromEntries(menu.map(x=>[x.key+'Pack',x.pack]))},
+    render(s){
+      const salad=s.own.trim().toLowerCase()==='green salad'
+      const custom={key:'own',name:'Another dish',unit:salad?'kit':'batch',item:'serving of '+s.own.trim(),plural:'servings of '+s.own.trim(),kit:salad?'Buy salad kits. Check the serving count on the bag. Pack a bowl and tongs with dressing on the side.':'Bring a serving dish and utensil. Check kitchen space before promising the dish.'}
+      const all=[...menu,custom]
+      const gap=x=>x===custom?s.heads:Math.max(0,s.heads-s[x.key])
+      const best=menu.slice().sort((a,b)=>gap(b)-gap(a))[0]
+      const pick=s.pick==='auto'?best:all.find(x=>s.pick===x.key)
+      const need=gap(pick), mine=need?pick.key:'', unit=pick.unit, size=s[mine+'Pack']
+      const options=all.map(x=>[x.key,x.name+(x===custom?'':gap(x)?' · '+gap(x)+' open':' · covered')])
+      const controls=heads(s)+
+        '<div class="line">'+action({pick:'own',own:'green salad',ownPack:6},'Offer a green salad')+action({pick:'own',own:'rosemary snack mix',ownPack:8},'Offer snack mix')+'</div>'+group('How many people are covered?',
+        hint('Use the group chat. Enter 0 for an open spot, or the full headcount if someone has it all.')+
+        [0,2].map(i=>pair(...menu.slice(i,i+2).map(x=>num(s,x.key,x.name,0,500)))).join(''))+
+        select(s,'pick','My offer',[['auto','Largest gap first'],...options])+
+        (pick===custom?field(s,'own','My dish',42):'')
+      const art=spread(s,mine)+(pick===custom?'<div class="inv-label"><strong>'+esc(s.own)+'</strong><p>'+people(need)+' · '+(salad?'Bring a bowl, tongs and dressing on the side.':'Confirm with the group first.')+'</p></div>':'')
+      const next=[['store','Shop without cooking',{heads:need||s.heads}],['guest','Ask about kitchen space',
+        pick===custom?{dish:s.own.trim(),heads:s.heads,invitation:'offer',heat:'ready',yieldPack:s.ownPack}:{heads:need||s.heads,invitation:'offer',heat:'ready',
+          dish:({bread:'dinner rolls',fizz:'seltzer',fruit:'clementines',pie:'apple pie'})[pick.key]}]]
+      const base={controls,art,recipient:'Text the group',next,caption:'Pick a dish on the table. Each number counts people.'}
+      if(!need){
+        const other=gap(best)>0
+        return {...base,headline:other?pick.name+' already covered':'Offer to handle cleanup',
+          sub:other?'We still need '+best.name.toLowerCase()+' for '+people(gap(best))+'. Pick that spot instead.':'All four spots cover the group. Check before adding more food.',
+          detail:note('Before you shop','Check the main dish and any dietary requests with the host. These counts cover only the four extras on the table.'),
+          message:other?'Looks like someone has '+pick.name.toLowerCase()+' covered. Do we still need '+best.name.toLowerCase()+' for '+people(gap(best))+'? I can take that.':'Looks like we’ve got rolls, drinks, fruit and dessert for all '+s.heads+'. Can I take care of dishes and cleanup?'}
+      }
+      const total=need*s.each+s.extra, packs=Math.ceil(total/size), spare=packs*size-total
+      const covered=pick===custom?0:s[pick.key]
+      const qty=count(total,pick.item,pick.plural), buy=count(packs,unit,unit==='batch'?'batches':undefined), reason=covered?
+        people(s.heads)+' − '+covered+' covered = '+need+' left.':pick===custom?'Check the group chat for duplicates.':'No one has claimed '+pick.name.toLowerCase()+' on this list.'
+      return {...base,headline:'Offer '+qty,sub:reason+' '+buy+' will cover '+people(need)+' at '+s.each+' each.',
+        caption:'Pick a dish on the table. Each number counts people.'+(s.pick==='auto'?' Ties go to the first open spot.':''),
+        controls:controls+pair(num(s,'each',({bread:'Rolls',fizz:'Cans',fruit:'Clementines',pie:'Slices',own:'Servings'})[mine]+' per person',1,20),
+          num(s,mine+'Pack',({bread:'Rolls per bag',fizz:'Cans per pack',fruit:'Fruit per bag',pie:'Slices per pie',own:salad?'Servings per kit':'Servings per batch'})[mine],1,500))+
+          num(s,'extra','Extra pieces or servings to bring',0,500)+hint('Check the package or recipe. Use 1 for a single item.'),
+        detail:note(buy+' × '+size+' = '+packs*size,need+' × '+s.each+(s.extra?' + '+s.extra+' extra':'')+' = '+qty+' to share. '+(spare?spare+' extra. ':'')+pick.kit),
+        message:'I can bring '+qty+(covered?' to cover the remaining '+people(need):' for '+people(s.heads))+'. '+(pick===custom&&salad?'I’ll bring a bowl, tongs and dressing on the side. Does anyone have this covered?':pick===custom?'Does anyone have this covered? I can bring the serving utensils.':'I won’t need the oven. Any dietary requests before I shop?')}
+    }
+  })
+
+  const car = `<g stroke="#32352b" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M-64 17l3-31 14-26h62l24 28 23 4q7 4 7 21l-4 5h-129Z" fill="#bd4826"/>
+    <path d="M-53-15l10-20h20v20zm37 0v-20H11l19 20Z" fill="#fff1c8"/>
+    <path d="M-56-40h75m-62-6v6m46-6v6" fill="none" stroke-width="4"/>
+    <path d="M-52-46l5-14h56l5 14Z" fill="#c7944c"/>
+    <path d="M-35-60v14M-4-60v14M-19-12v23M28-12l4 22" fill="none"/>
+    <path d="M-60-6h115" stroke="#e5a346" stroke-width="4"/>
+    <path d="M-13-2h10M-34-2h10M58 1h11" stroke="#fff3c5" stroke-width="5"/>
+    ${[-41,43].map(x=>circle(x,17,14,'#303830')+circle(x,17,7,'url(#invSteel)')).join('')}
+    </g>`
+  const oven = `<g stroke="#27372d" stroke-width="2.6">
+    <path d="M-51-60h102v115H-51z" fill="#dee0c8"/><rect x="-42" y="-29" width="84" height="73" rx="5" fill="#365249"/>
+    <rect x="-34" y="-11" width="68" height="45" rx="4" fill="#d87637"/>
+    <path d="M-34 5h68M-34 24h68" stroke-width="3"/><path d="M-40-21h80" stroke="#fdf6d9" stroke-width="5"/>
+    ${[-35,-15,15,35].map(x=>circle(x,-45,6,'#b88551')).join('')}
+    <path d="M-46 55v6m92 0v-6M-23-54V-65H-40M42-65H23v10" fill="none" stroke-width="5"/>
+    </g>`
+  const table = `<path d="M-50 10l-6 42m104 0-6-42" stroke="#693c26" stroke-width="7"/>
+    <path d="M-64 30l7-32h114l8 32Z" fill="url(#invCloth)" stroke="#8f562f" stroke-width="2"/>
+    <ellipse cy="-1" rx="58" ry="7" fill="#fffdeb"/><ellipse cy="-4" rx="38" ry="5" fill="#6b4930"/>
+    <path d="M-38-5Q-34-51 0-51T38-5Z" fill="url(#invSteel)" stroke="#485b50" stroke-width="2"/>
+    <path d="M-26-21Q-19-37-10-39" stroke="#fffcdb" stroke-width="4" fill="none"/>
+    ${circle(0,-55,6,'#c58b38')}`
+  const pan = `<path d="M-59-10h118l-15 43H-44Z" fill="#b35424" stroke="#56382c" stroke-width="3"/>
+    <path d="M-44-26h88L60-9H-60Z" fill="#455532" stroke="#fff1cb" stroke-width="4"/>
+    ${repeat(22,i=>`<path d="M${i*17%80-45} ${-25+i*11%16}q10-6 19 0" fill="none" stroke="${['#82432a','#e5a854','#809044','#ffc573'][i%4]}" stroke-width="4"/>`)}
+    <path d="M-64-8H64M-52 3H52" stroke="#fff7df" stroke-width="5"/>`
+  const bouquet = repeat(7,i=>place(0,0,leaf,2.5,i*50))+
+    repeat(7,i=>place(23*Math.sin(i),23*Math.cos(i),circle(0,0,13,i%2?'#ffcf53':'#b64725')+circle(0,0,5,'#713b25')))+circle(0,0,15,'#e47732')
+  function route(stops,bad=false){
+    const shade=bad?'#8d3828':'#274d44'
+    return drawing(stops.map(x=>x[0]+' '+x[1]).join(', '),`
+      <rect width="480" height="264" fill="#fbdfaf"/>${circle(56,39,28,'#fff4bf')}
+      <path d="M0 67Q142-12 236 68T480 39V164H0Z" fill="#d8a961"/>
+      <path d="M0 105Q56 48 162 88T303 87 480 67V164H0Z" fill="#a96939"/>
+      ${repeat(12,i=>place(4+i*44,133,'<path d="M-12-35L0-76 12-35H7L22 0H-22L-7-35Z" fill="#6a6540"/>',.5+(i*3%7)/10))}
+      <rect y="136" width="480" height="128" fill="#fff5dd"/>
+      <path d="M0 165H480" stroke="${shade}" stroke-width="3" stroke-dasharray="7 6"/>
+      ${stops.map(([title,value,object],i)=>{
+        const x=480*(i+.5)/stops.length
+        return place(x,0,`<ellipse cx="0" cy="140" rx="61" ry="8" fill="#61351544"/>
+        ${place(0,object===car?111:object===pan?105:object===bouquet?80:86,object,.94)}
+        ${circle(0,165,10,shade)}${circle(0,165,4,'#fff6df')}${label(0,204,title,shade,20)}${label(0,239,value,shade,24)}`)
+      }).join('')}`)
+  }
+  const stamp = m => clock(m)+(m>=1440?' next day':m<0?' day before':'')
+  register('guest',{
+    title:'Thanksgiving guest',color:'#285047',paper:'#f6f7ee',
+    defaults:{heads:12,invitation:'offer',dish:'bakery rolls',heat:'ready',point:'leave',
+      arrival:840,drive:25,unload:5,dinner:1080,duration:30,rest:0,temp:350,pan:'9 × 13 in',host:'',backup:'dinner rolls',per:1,waterPack:6,rollPack:8,piePack:8,hold:'fridge space',yieldPack:6,fluid:8,container:64,format:'food'},
+    render(s){
+      const assigned=s.invitation==='assigned', nothing=s.invitation==='nothing', usesOven=s.heat==='oven'
+      const host=s.host.trim(), hello=host?'Hi '+host+'! ':''
+      const intro=choices(s,'invitation','What did the host say?',[
+        ['assigned','Specific dish'],['offer','Up to me'],['nothing','Just come']])
+      const name=field(s,'host','Host’s name (optional)',28,false)
+      const base={recipient:'Text the host'}
+      if(nothing) return {...base,headline:'Take them at their word',sub:'They have the menu covered. Send your yes and offer a hand when you get there.',
+        art:route([['Today','RSVP',bouquet],['At dinner','Say thanks',table]]),
+        controls:intro+name,detail:note('At the door','Greet the host. If a hand would help, offer to clear plates. If they decline, sit down and enjoy dinner.'),
+        message:hello+'Thank you for inviting me! Count me in for Thanksgiving. I’m looking forward to seeing you.'}
+      const dish=s.dish.trim(), backup=s.backup.trim(), forWho=' for '+people(s.heads)
+      const ideas=group(assigned?'Quick picks':'Offers that can arrive ready to serve',
+        '<div class="line">'+action({dish:'bakery rolls',heat:'ready'},'Bakery rolls')+
+          action({dish:'apple pie',heat:'ready'},'Apple pie')+action({dish:'sparkling water',heat:'ready'},'Sparkling water')+action({dish:'apple cider',format:'drink',heat:'ready'},'Apple cider')+'</div>')
+      const readyItem={'sparkling water':['can','cans','pack','waterPack','Bring the cans in a tote with a bag for empties.',can],'bakery rolls':['roll','rolls','bag','rollPack','Pack a basket, napkin and tongs.',cluster(bun)],'apple pie':['slice','slices','pie','piePack','Pack a knife, pie server and plates.',pie]}[dish.toLowerCase()]
+      const controls=intro+ideas+(assigned?action({dish:'green bean casserole',heat:'oven'},'Try a casserole that needs the oven'):'')+field(s,'dish',assigned?'They asked me for':'I could offer',50)+heads(s)+
+        choices(s,'heat','At their house',[
+          ['oven','Need oven'],['ready','Ready to serve'],['full','Oven full']])
+      const alt=field(s,'backup','A no-oven swap I can offer',45)
+      const next=[['store','Find a no-cook alternative',{heads:s.heads}],['friends','See what’s missing',{heads:s.heads}]]
+      const offer=assigned?'I’ve got the '+dish+forWho+'.':'Could I bring '+dish+forWho+'?'
+      if(!usesOven){
+        const full=s.heat==='full'
+        if(!full&&Array.isArray(readyItem)){
+          const [unit,plural,pack,key,kit,icon]=readyItem
+          const total=s.heads*s.per,n=Math.ceil(total/s[key]),portions=count(total,unit,plural),buy=count(n,pack)
+          return {...base,headline:(assigned?'Bring ':'Offer ')+dish,sub:portions+' for '+people(s.heads)+'. '+buy+' × '+s[key]+' = '+n*s[key]+'. '+kit,
+           art:route([['Pack',buy,place(0,0,icon,1.2)],['Share',portions,table]]),controls:controls+pair(num(s,'per',plural+' each',1,20),num(s,key,plural+' per '+pack,1,200))+name,
+           detail:note('Before shopping','Check your package size, dietary requests and whether this is already covered.'),
+           message:hello+'Thanks for hosting! '+offer+' I can cover '+portions+' and bring everything ready to serve. Any dietary requests?',next}
+        }
+        if(!full){
+          const drink=s.format==='drink'||/\b(cider|juice|tea|lemonade|soda|punch|milk|water|coffee)\b/i.test(dish)&&s.format!=='servings'
+          const total=s.heads*(drink?s.fluid:s.per),size=drink?s.container:s.yieldPack
+          const buy=count(Math.ceil(total/size),drink?'bottle':'pack')
+          const amount=drink?total+' fl oz':count(total,'serving')
+          return {...base,headline:(assigned?'Bring ':'Offer ')+dish,sub:amount+' for '+people(s.heads)+' · '+buy+' at '+size+(drink?' fl oz':' servings')+' each.',
+            controls:controls+choices({...s,format:drink?'drink':'servings'},'format','Measure by',[['servings','Servings'],['drink','Fluid ounces']])+
+              (drink?pair(num(s,'fluid','Fluid ounces each',1,100),num(s,'container','Fluid ounces per bottle',1,1000)):pair(num(s,'per','Servings each',1,20),num(s,'yieldPack','Servings per pack',1,500)))+name,
+            art:route([['Pack',buy,drink?can:pan],['For',people(s.heads),table]]),
+            detail:note('Before you leave',drink?'Bring cups and check if they have ice.':'Use the yield on the package. Pack a serving dish and utensil.'),
+            message:hello+'Thanks for hosting! '+offer+' I can bring '+amount+' ready to serve'+(drink?' and cups. Do you have ice?':'. Any dietary requests?'),next}
+        }
+        return {...base,headline:'Clear the swap before shopping',
+          sub:'Ask about '+backup+' for '+people(s.heads)+' while keeping the oven free.',
+          controls:controls+alt+name,
+          art:route([['Pack for',people(s.heads),pan],['At dinner','No oven',table]]),
+          detail:note('Check the menu','Ask about dietary requests before shopping. Keep the package or ingredient list with the dish.'),
+          message:hello+'Thanks for having me! '+'Since the oven’s full, could I bring '+backup+forWho+' instead of '+dish+'? I won’t need any kitchen space.',next}
+      }
+      const unload=s.point==='ready'?0:s.unload
+      const arrival=s.arrival+(s.point==='leave'?s.drive:0)
+      const ready=arrival+unload, start=s.dinner-s.duration-s.rest, end=s.dinner-s.rest
+      const slack=start-ready, late=slack<0, parking=start-unload, cross=start<0||ready>=1440
+      const window=clock(start)+' to '+clock(end), slot=count(s.duration,'minute')+' at '+s.temp+'°F'
+      const arrivalLine=(s.point==='leave'?'Leave at '+clock(s.arrival)+' · '+s.drive+' min drive. ':'')+
+        (s.point==='ready'?'Pan ready at '+clock(ready):'Park at '+stamp(arrival)+' + '+unload+' min setup = pan ready at '+stamp(ready))+'.'
+      const deadline=s.point==='leave'?'Leave by '+stamp(parking-s.drive):s.point==='park'?'Park by '+stamp(parking):'Pan ready by '+stamp(start)
+      const schedule=group('Your trip',choices(s,'point','The time I know is when I',[
+        ['leave','Leave home'],['park','Park'],['ready','Have pan ready']])+
+        pair(time(s,'arrival',({leave:'Leaving',park:'Parking',ready:'Pan ready'})[s.point]),time(s,'dinner','Dinner'))+
+        (s.point==='leave'?pair(num(s,'drive','Drive (min)',0,720),num(s,'unload','Unload & prep (min)',0,180)):
+          s.point==='park'?num(s,'unload','Unload & prep (min)',0,180):'')+hint('Use times on the same day.'))
+      const recipe=group('From the recipe',pair(num(s,'duration','Rack time (min)',1,300),num(s,'rest','Rest (min)',0,180))+
+        pair(num(s,'temp','Oven (°F)',100,550),field(s,'pan','Pan size',24)))
+      const timetable=clock(s.dinner)+' dinner − '+s.rest+' min rest − '+s.duration+' min on the rack = '+stamp(start)+' start.'
+      const ask=hello+'Thanks for hosting! '+offer+' My '+s.pan.trim()+' pan needs '+slot+'.'
+      const lateText=hello+'I checked the timing for '+dish+'. My pan won’t be ready until '+stamp(ready)+', and I still need '+slot+(s.rest?' plus '+count(s.rest,'minute')+' to rest':'')+'. That takes us to '+stamp(ready+s.duration+s.rest)+', past '+clock(s.dinner)+' dinner. Could I bring '+backup+forWho+' instead?'
+      if(!cross&&s.heads<=100)next.unshift(['oven','Try it on example racks',{sampleHost:true,arrival,unload,dinner:s.dinner,duration:s.duration,dish,pan:s.pan.trim(),heads:s.heads,
+        rest:s.rest,tempStatus:'known',guestTemp:s.temp}])
+      return {...base,headline:cross?'Check the day and times':late?'Misses dinner by '+count(-slack,'minute'):'Ask for the rack at '+clock(start),
+        sub:cross?'Keep the trip, bake and dinner on one day.':late?deadline+' or agree on a swap. Even an empty oven finishes too late.':(slack?count(slack,'minute')+' between pan ready and bake time.':'No time to spare after setup.')+' Confirm '+slot+' first.',
+        art:route([[s.point==='ready'?'Pan ready':'Parking',clock(arrival),s.point==='ready'?pan:car],
+          [late?'Too late':'Rack starts',cross?'Check day':clock(start),oven],['Dinner',clock(s.dinner),table]],late),
+        caption:arrivalLine,controls:controls+schedule+recipe+(late?alt:slack?field(s,'hold','Space to ask for until baking',50):'')+name,
+        issues:cross?['Use times on the same day. Check dinner, arrival and the recipe.']:[],
+        detail:note(cross?'Timing conflict':deadline,timetable)+(late&&!cross&&s.arrival+slack>=0?
+          action({arrival:s.arrival+slack},'Try '+clock(s.arrival+slack)+' instead'):'')+(late?'':note(slack?'Before you leave':'Keep a backup',slack?
+          'Confirm where the dish can wait and follow your recipe’s storage instructions. The host still needs to check pan size, heat and rack space.':'A small delay would miss dinner. Ask about an oven-free backup before you set out.')),
+        message:cross?hello+'Can we double-check dinner time before I plan the '+dish+'? I’d need '+slot+'.':late?lateText:
+        ask+' Could you spare a rack from '+window+'? '+(s.rest?'That leaves '+count(s.rest,'minute')+' to rest before '+clock(s.dinner)+' dinner. ':'')+
+        (s.point==='ready'?'I can have the pan ready by '+clock(ready)+'.':'I’ll park at '+clock(arrival)+' and have it ready by '+clock(ready)+'.')+
+        (slack?' Is there a place to keep it from '+clock(ready)+' to '+clock(start)+'? I’d need '+s.hold.trim()+' for the pan.':' If that’s too tight, I can bring a no-oven side instead.'),next}
+    }
+  })
+
+  const biscuit = `<path d="M0-22L7-8 22-6 11 5 14 21 0 13-14 21-11 5-22-6-7-8Z" fill="#8d4120" stroke="#63291e" stroke-width="2"/>
+    <path d="M0-23L7-10 22-8 10 3 14 18 0 10-14 18-10 3-22-8-7-10Z" fill="#cb7639"/>
+    <path d="M0-16L5-7 15-5 7 2 9 12 0 7-9 12-7 2-15-5-5-7Z" fill="none" stroke="#fff9e5" stroke-width="2.4" stroke-linejoin="round"/>
+    ${circle(0,0,3.5,'#98281d')}${circle(0,-1,2.5,'#ef513f')}`
+  const bark = `<path d="M-22-17L15-19 20-9 17 0 23 16-10 20-22 8Z" fill="#5c2d22"/>
+    <path d="M-22-20L15-22 20-12 17-3 23 13-10 17-22 5Z" fill="#fff8de" stroke="#c3985c"/>
+    ${repeat(12,i=>place(i*13%31-16,i*17%28-14,'<path d="M-4-2l7-1 1 6-6-1Z" fill="#bc3528"/>',.9,i*39))}`
+  const sprig = `<path d="M0 0H100" stroke="#9a764d" stroke-width="3"/>
+    ${repeat(17,i=>place(5*i,0,`<path d="M0 0l21-${9+i%4*3}M3 0l19 ${13+i%3*4}" stroke="${i%2?'#60825b':'#9baa62'}" stroke-width="3" stroke-linecap="round"/>`))}
+    ${repeat(3,i=>circle(36+i*10,7-i%2*9,6,'#c0432c')+circle(35+i*10,5-i%2*9,2,'#ffad78'))}`
+  const sweets=[
+    {id:'stars',name:'Ginger stars',piece:'ginger star',draw:biscuit,pack:12,capacity:16,tip:'Line each tin with parchment. Separate layers with another sheet and fill gaps with folded paper.',kit:'tongs and napkins'},
+    {id:'bark',name:'Peppermint bark',piece:'piece of peppermint bark',plural:'pieces of peppermint bark',draw:bark,pack:16,capacity:20,tip:'Break the bark into pieces at home. Separate layers with parchment and keep the tins flat.',kit:'tongs and paper cups'},
+    {id:'mix',name:'Savory snack mix',piece:'packet of savory snack mix',plural:'packets of savory snack mix',draw:'<path d="M-17 -20h34v40h-34Z" fill="#244e39" stroke="#faf1d9" stroke-width="2"/><path d="M-17 -15h34M-17 15h34" stroke="#eeb855"/>'+circle(0,0,10,'#ebcc86')+'<path d="M-6 6L6 -6M-6 0h6V-6M1 2h5" stroke="#224d36" stroke-width="2"/>',pack:10,capacity:20,tip:'Count the sealed snack packets that fit in your tin.',kit:'napkins and a bag for wrappers'},
+    {id:'citrus',name:'Clementines',piece:'clementine',draw:place(0,0,orange,1.2),pack:10,capacity:8,tip:'Choose a deep tin. Leave enough headroom for the lid and keep other bags off the fruit.',kit:'a bowl for peels and napkins'}
+  ]
+  function tin(item,capacity,last,numTins){
+    const cols=Math.round(Math.sqrt(capacity*1.19)), rows=Math.ceil(capacity/cols)
+    const step=Math.min(236/cols,188/rows), scale=Math.min(step/53,1.6)
+    const grid=repeat(capacity,i=>place(152+(i%cols-(cols-1)/2)*step,130+(Math.floor(i/cols)-(rows-1)/2)*step,
+      i<last?item.draw:'<circle r="19" fill="none" stroke="#ac906b" stroke-width="2" stroke-dasharray="5 4"/>',scale,i%2?9:-8))
+    return drawing('Last tin of '+numTins+' · '+last+' of '+capacity+' spots filled with '+item.name.toLowerCase(),`
+      <rect width="480" height="264" fill="#254b41"/><rect width="480" height="264" fill="url(#invLinen)"/>
+      <path d="M349 0V264M0 122H480" stroke="#a73328" stroke-width="39"/>
+      <path d="M334 0V264M364 0V264M0 107H480M0 137H480" fill="none" stroke="#e79f62" stroke-width="2"/>
+      ${place(311,7,sprig,1.2,13)}${place(388,4,sprig,1.15,43)}
+      ${place(365,265,sprig,1.26,-28)}${place(461,253,sprig,1.25,-161)}
+      <g transform="rotate(-2 152 130)">
+        <rect x="18" y="19" width="274" height="234" rx="27" fill="#162e24"/>
+        <rect x="14" y="13" width="274" height="234" rx="27" fill="#ac312a" stroke="#daa567" stroke-width="3"/>
+        <rect x="21" y="21" width="260" height="218" rx="20" fill="url(#invSteel)"/>
+        <rect x="28" y="28" width="246" height="204" rx="17" fill="#e2c396"/>
+        <path d="M32 48L63 30 135 35 247 29 272 58 268 201 252 229 152 225 51 231 31 211Z" fill="#f7e5bc"/>
+        <path d="M35 47L61 66 57 35M271 189L252 200 251 227M31 211L47 197 51 228" fill="#e8cfa0"/>
+        ${grid}</g>
+      <g transform="translate(386 133) rotate(4)">
+        <path d="M-73-65L-45-90H73V85H-73Z" fill="#102920" opacity=".4" transform="translate(4 6)"/>
+        <path d="M-73-65L-45-90H73V85H-73Z" fill="#fff8e6"/>
+        ${circle(-45,-62,8,'#c4a365')}${circle(-45,-62,5,'#27473c')}
+        <path d="M-45-62Q-94-143-177-115" fill="none" stroke="#f6dc99" stroke-width="3"/>
+        ${label(0,-28,numTins===1?'One tin':'Last tin','#87342b',23)}
+        <path d="M-58-14H58" stroke="#b67b59"/>
+        ${label(0,26,last+' of '+capacity,'#244539',24)}
+        ${label(0,58,'spots used','#244539',20)}
+      </g>`)
+  }
+  register('christmas',{
+    title:'Christmas potluck',color:'#862f2a',paper:'#fff9ef',
+    defaults:{heads:20,food:'stars',each:2,tins:3,mode:'buy',plan:'share',where:'work',from:'',
+      ...Object.fromEntries(sweets.flatMap(x=>[[x.id+'Pack',x.pack],[x.id+'Capacity',x.capacity],[x.id+'Ingredients','']]))},
+    render(s){
+      const item=sweets.find(x=>x.id===s.food), buy=s.mode==='buy', office=s.where==='work'
+      const capacity=s[s.food+'Capacity'], pack=s[s.food+'Pack'], wanted=s.heads*s.each
+      if(!Number.isInteger(capacity)||capacity<1||capacity>100)throw Error('Check how many pieces fit in a tin.')
+      const ingredients=s[s.food+'Ingredients'].trim()
+      const needTins=Math.ceil(wanted/capacity), room=capacity*s.tins, short=room<wanted, perHead=Math.floor(room/s.heads)
+      const adjust=short&&s.plan==='less'&&perHead>0
+      const quantity=adjust?perHead*s.heads:Math.min(room,wanted), each=adjust?perHead:s.each
+      const packs=Math.ceil(quantity/pack), extra=packs*pack-quantity, tins=Math.ceil(quantity/capacity), last=quantity-(tins-1)*capacity
+      const ask=short&&!adjust, deficit=wanted-quantity, where=office?'to work':'to the family dinner'
+      const description=n=>count(n,item.piece,item.plural)
+      const packed=description(quantity)
+      const source=buy?count(packs,s.food==='citrus'?'bag':'pack'):count(packs,'batch','batches')
+      const shopping=(buy?'Buy ':'Make ')+source+' × '+pack+' = '+packs*pack
+      const piecewise=s.food==='citrus'&&!buy
+      const detail=note(piecewise?'Pick out '+packed:shopping,!piecewise&&extra?'Pack '+quantity+' and leave '+extra+' at home.':'Pack all '+quantity+'.')+
+        note(tins===1?'One tin with '+quantity:last===capacity?tins+' full tins × '+capacity:count(tins-1,'full tin')+' × '+capacity+' + '+last+' in the last',item.tip+' Bring '+item.kit+'. Serve from the open tin.')+
+        '<div class="inv-label"><strong>'+esc(item.name)+'</strong><p>'+esc(ingredients||'Put the package or recipe alongside the tin.')+'</p>'+
+        (s.from.trim()?'<p>Return to '+esc(s.from.trim())+'</p>':'')+'</div>'
+      const solo=s.food!=='mix'&&short&&s.tins*s.mixCapacity>=s.heads?action({food:'mix',each:1},'Fit one savory packet each · '+s.heads+' total'):''
+      const controls=solo+choices(s,'food','What travels with me?',sweets.map(x=>[x.id,x.name]))+
+        pair(heads(s),num(s,'each','Pieces per person',1,20))+
+        group('What fits in my bag?',pair(num(s,s.food+'Capacity','Pieces per tin',1,100),num(s,'tins','Tins I can carry',1,500))+
+        hint('Try a row in your own tin. Count all layers that fit with the lid closed.')+
+        (short?(perHead?choices(s,'plan','I’m short on room',[['share','Split with someone'],['less','Bring '+perHead+' each']]):'')+
+          hint('For '+s.each+' each, take '+count(needTins,'tin')+' or split the load.')+(needTins<=500?action({tins:needTins},'I can take '+count(needTins,'tin')):''):'') )+
+        pair(select(s,'mode','Source',[['buy',s.food==='citrus'?'Bag':'Store'],['make',s.food==='citrus'?'Loose':'Homemade']]),
+          piecewise?'':num(s,s.food+'Pack',s.food==='citrus'?'Fruit per bag':buy?'Pieces per pack':'Pieces per batch',1,500))+
+        (piecewise?'':hint('Use the yield from your package or recipe.'))+
+        choices(s,'where','Who’s coming?',[['work','Coworkers'],['family','Family']])+
+        group('A label for the table',field(s,s.food+'Ingredients','Ingredients from the package or recipe (optional)',250,false)+field(s,'from','Return tins to (optional)',42,false))
+      return {headline:'Pack '+packed,sub:ask?count(s.tins,'tin')+' can hold '+room+'. Ask someone to bring '+deficit+' more to reach '+s.each+' each.':
+        people(s.heads)+' × '+each+' each'+(adjust?' to fit your bag':'')+'. '+'Take '+count(tins,'tin')+' '+where+'.',
+        controls,detail,art:tin(item,capacity,last,tins),
+        caption:s.heads+' × '+s.each+' = '+wanted+' planned. '+s.tins+' × '+capacity+' = '+room+' spots in your bag.',
+        recipient:office?'Post in the work chat':'Text the family',
+        message:(office?'For the Christmas potluck, I can bring ':'I’ll bring ')+packed+' in '+count(tins,'tin')+' with '+item.kit+'. '+
+          (ask?'Can someone else bring '+description(deficit)+(s.food==='stars'?' or other cookies':'')+' so all '+s.heads+' of us get '+each+' each?':
+            'That’s '+each+' each for '+people(s.heads)+'. Is anyone else bringing '+item.name.toLowerCase()+'?')+
+          (ingredients?' Ingredients include '+ingredients.replace(/[.]$/,'')+'.':''),
+        next:[['store','Check a no-cook shopping list',{heads:s.heads}],['friends','Compare the group’s offers',{heads:s.heads}]]}
+    }
+  })
+})()
+</script>
+<script>
+(function(){
+  'use strict'
+  const {register,esc,num,field,select,choices,check,group,time,clock}=Dinner
+  const pair=(a,b)=>`<div class="pair">${a}${b}</div>`
+  const hint=text=>`<p class="hint">${esc(text)}</p>`
+  const action=(values,label)=>`<button type="button" data-set="${esc(JSON.stringify(values))}">${esc(label)}</button>`
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+  const list=(values,joiner='and')=>values.length>1?values.slice(0,-1).join(', ')+' '+joiner+' '+values.at(-1):values.join('')
+  const qty=(n,label)=>n+' '+label+(n===1?'':'s')
+  const people=n=>n===1?'1 person':n+' people'
+  const greeting=name=>name.trim()?`Hi ${name.trim()}! `:'Hi! '
+  const section=(title,content)=>`<section class="ga-section"><h2>${esc(title)}</h2>${content}</section>`
+  const lines=rows=>`<dl class="ga-lines">${rows.map(([left,right])=>`<div><dt>${esc(left)}</dt><dd>${esc(right)}</dd></div>`).join('')}</dl>`
+
+  const tableware=[
+    ['places','table space','Table spaces'],['chairs','chair','Chairs'],
+    ['plates','plate','Plates'],['cups','glass','Glasses or cups'],
+    ['forks','fork','Forks'],['knives','knife','Knives'],['napkins','napkin','Napkins']
+  ]
+  const serving=[['platters','platter','Platters'],['tongs','pair of tongs','Pairs of tongs'],
+    ['bowls','serving bowl','Bowls'],['spoons','serving spoon','Serving spoons']]
+  const gear=[
+    ['platter','Platter + tongs'],['bowl','Bowl + spoon'],['tong','Just tongs'],
+    ['spoon','Just a spoon'],['none','Comes equipped']
+  ]
+  const menu=[
+    ['Turkey','me','platter',''],['Stuffing','me','spoon',''],
+    ['Mashed potatoes','me','bowl',''],['Green beans','open','bowl',''],
+    ['Rolls','yes','tong','Sam'],['Pie','open','none',''],['Cider','me','none',''],
+    ['','me','none',''],['','me','none','']
+  ]
+  const loanSlots=Array.from({length:24},(_,i)=>'loan'+i)
+  const emptyLoan=key=>({[key]:'',[key+'Qty']:0,[key+'From']:'',[key+'When']:'',[key+'Collected']:false})
+  const equipment=[...tableware,...serving]
+  function gearCount(id,n){
+    const unit=equipment.find(([key])=>key===id)[1]
+    return id==='places'?`table space for ${n}`:n===1?qty(1,unit):
+      id==='cups'?`${n} glasses`:id==='knives'?`${n} knives`:id==='tongs'?`${n} pairs of tongs`:qty(n,unit)
+  }
+  function loansFor(s){
+    const totals={...s},loans=[]
+    for(const key of loanSlots){
+      const id=s[key]
+      if(!id)continue
+      const n=s[key+'Qty']
+      if(!equipment.some(([item])=>item===id)||!Number.isInteger(n)||n<1||n>100)throw Error('Invalid loan')
+      totals[id]+=n
+      const from=s[key+'From']||'Confirm lender',when=s[key+'When']||'Arrange pickup'
+      const item=gearCount(id,n),label=item+' · '+from
+      loans.push({key,item,label,lender:s[key+'From'],text:label+' · '+when,collected:s[key+'Collected']})
+    }
+    return {totals,loans,free:loanSlots.find(k=>!s[k])}
+  }
+  function ovenLink(s,dishes){
+    const names=dishes.slice(0,3)
+    if(!names.length)return []
+    const main=names.length>1,include=names.length===3
+    return [['thanksgiving','Check oven needs and times for '+list(names),{
+      heads:s.heads,dinner:s.dinner,main,include,
+      ...(main?{mainName:names[0]}:{}),first:names[main?1:0],...(include?{last:names[2]}:{})
+    }]]
+  }
+  const hostDefaults={
+    loanLimit:0,...Object.assign({},...loanSlots.map(emptyLoan)),
+    heads:10,arrival:900,dinner:960,chairs:8,places:8,plates:12,cups:10,forks:12,knives:12,napkins:16,
+    platters:1,tongs:2,bowls:2,spoons:2,helper:'',request:'gear',focus:'all',
+    place:'our place',pickup:'Wednesday evening',invitees:false,
+    supplies:'Ice, drinks, foil, containers for leftovers',
+    ...Object.assign({},...menu.map(([dish,who,kit,name],i)=>({['dish'+i]:dish,['who'+i]:who,['kit'+i]:kit,['name'+i]:name})))
+  }
+  function stock(s){
+    const items=menu.map((_,i)=>({
+      dish:s['dish'+i].trim(),owner:s['who'+i],kit:s['kit'+i],name:s['name'+i].trim(),i
+    })).filter(m=>m.dish)
+    const counts={platters:0,tongs:0,bowls:0,spoons:0}
+    for(const {kit} of items){
+      if(kit==='platter')counts.platters++
+      if(kit==='platter'||kit==='tong')counts.tongs++
+      if(kit==='bowl')counts.bowls++
+      if(kit==='bowl'||kit==='spoon')counts.spoons++
+    }
+    const inventory=equipment.map(([id,,label])=>{
+      const need=counts[id]??s.heads, short=Math.max(0,need-s[id])
+      const missing=gearCount(id,short)+(id==='places'?' more':'')
+      return {id,label,need,short,missing,have:s[id]}
+    })
+    const gaps=inventory.filter(g=>g.short)
+    const full=Math.min(s.heads,...tableware.map(([key])=>s[key]))
+    return {items,gaps,inventory,full}
+  }
+
+  function feast(s,full){
+    const n=Math.min(s.heads,14),cols=Math.ceil(n/2),pitch=Math.min(103,454/cols)
+    const scale=Math.min(1,pitch/87),start=s.heads-n
+    const leaf=`<g id="gaLeaf"><path d="M0 0Q-5-12 16-15Q14-1 0 0" fill="#6b7f49"/>
+      <path d="M-3 3L12-11" stroke="#394b37" fill="none"/></g>`
+    const pumpkin=`<g id="gaGourd"><ellipse cx="2" cy="3" rx="16" ry="14" fill="#9e5522" opacity=".24"/>
+      ${repeat(8,i=>`<ellipse rx="7" ry="14" transform="rotate(${45*i}) translate(0 -2)" fill="${i%2?'#d9682e':'#eb8a3d'}" stroke="#b05225"/>`)}
+      <path d="M-5-5L0-3 3-7 3-2 7 1 2 1 0 6 -3 2 -6 3 -3 0Z" fill="#815131"/>
+      <path d="M0 0Q-1-7 5-6" stroke="#4d542d" stroke-width="3" fill="none"/></g>`
+    const sprig=`<g id="gaSprig"><path d="M-36 2Q-7-8 35 1" stroke="#65502b" fill="none"/>
+      ${repeat(6,i=>`<use href="#gaLeaf" transform="translate(${i*10-31} -2) scale(1 ${i%2?1:-1})"/>`)}
+      <circle cx="-12" cy="-6" r="4" fill="#ae3b32"/><circle cx="-6" cy="-9" r="3" fill="#972834"/>
+      <circle cx="11" cy="5" r="4" fill="#bd3828"/></g>`
+    const setting=i=>{
+      const k=start+i, bottom=i%2, row=Math.floor(i/2)
+      const x=250+(row-(cols-1)/2)*pitch+(bottom&&n%2?pitch/2:0)
+      const chair=k<s.chairs, space=k<s.places
+      return `<g transform="translate(${x} ${bottom?214:86}) rotate(${bottom?0:180}) scale(${scale})">
+        <g transform="translate(0 ${42/scale-42})">
+        ${chair?`<rect x="-31" y="42" width="62" height="26" rx="10" fill="#654332"/>
+          <rect x="-27" y="43" width="54" height="17" rx="8" fill="#6e8b73"/>
+          <path d="M-30 60Q0 69 30 60" fill="none" stroke="#ad7651" stroke-width="5"/>`:
+          '<rect x="-29" y="42" width="58" height="26" rx="9" fill="#ffe6ce" stroke="#a74526" stroke-dasharray="5 4" stroke-width="3"/>'}
+        </g>
+        ${space?'':'<rect x="-42" y="-40" width="84" height="77" rx="9" fill="#ffe9ca" stroke="#ac4629" stroke-width="2" stroke-dasharray="4 5"/>'}
+        <circle cy="2" r="29" fill="#8a4d33" opacity=".15"/>
+        <circle r="28" ${k<s.plates?'fill="#fffcf3" stroke="#779584"':'fill="#ffead8" stroke="#ab3a20" stroke-dasharray="4 4"'} stroke-width="2"/>
+        ${k<s.plates?'<circle r="21" fill="none" stroke="#bfcabe"/><circle r="25" fill="none" stroke="#d6ac5b"/>':''}
+        <g stroke="${k<s.forks?'#565d4c':'#af3927'}" stroke-width="2" stroke-linecap="round" fill="none" ${k<s.forks?'':'stroke-dasharray="4 4"'}>
+          <path d="M-34-21V20M-37-21V-10Q-34-3-31-10V-21"/></g>
+        <path d="M34 21V-22Q28-18 31-4H34" stroke="${k<s.knives?'#495849':'#ad3324'}" stroke-width="2.8" stroke-linecap="round" fill="#c4bc97" ${k<s.knives?'':'stroke-dasharray="4 4"'}/>
+        <circle cx="28" cy="-31" r="8" fill="#fffdfa" fill-opacity=".7" stroke="${k<s.cups?'#76867c':'#ac3929'}" stroke-width="2" ${k<s.cups?'':'stroke-dasharray="3 3"'}/>
+        ${k<s.napkins?`<g transform="rotate(-16)"><rect x="-9" y="-19" width="18" height="38" rx="2" fill="#ad4a37"/>
+          <path d="M-6-19V19M-9-15H9M-9 15H9" stroke="#f7ba76" stroke-width="1.3"/>
+          <path d="M-10 0H10" stroke="#f0c16b" stroke-width="6"/><use href="#gaLeaf" transform="scale(.56)"/></g>`:
+          '<rect x="-8" y="-15" width="16" height="30" fill="none" stroke="#ac3929" stroke-width="2" stroke-dasharray="4 3"/>'}
+        ${k>=full?`<g transform="translate(0 ${42/scale+13}) rotate(${bottom?0:180})"><circle r="12" fill="#a03924"/>
+         <path d="M-6 0H6M0-6V6" stroke="white" stroke-width="3.3" stroke-linecap="round"/></g>`:''}</g>`
+    }
+    return `<svg class="ga-art" role="img" aria-label="${full} of ${s.heads} complete settings. Plus signs mark places with something missing." viewBox="0 0 500 300">
+      <defs><pattern id="gaWood" width="58" height="300" patternUnits="userSpaceOnUse">
+        <rect width="58" height="300" fill="#efdabc"/><path d="M0 0V300M8-10Q20 40 9 135T12 300M41 0Q55 44 42 97T39 300" fill="none" stroke="#d8b686" opacity=".52"/>
+      </pattern><pattern id="gaCloth" width="18" height="18" patternUnits="userSpaceOnUse">
+        <rect width="18" height="18" fill="#fff0d5"/><path d="M4 0V18M0 4H18" stroke="#edb98c" stroke-width="8" opacity=".28"/>
+      </pattern>${leaf}${pumpkin}${sprig}</defs>
+      <rect width="500" height="300" fill="url(#gaWood)"/>
+      <rect x="10" y="51" width="480" height="211" rx="22" fill="#744933" opacity=".33"/>
+      <rect x="9" y="45" width="482" height="210" rx="20" fill="url(#gaCloth)" stroke="#c08a53" stroke-width="2"/>
+      <path d="M10 150H490" stroke="#f9d790" stroke-width="42"/><path d="M10 133H490M10 167H490" stroke="#bf813b" stroke-width="2" stroke-dasharray="4 2"/>
+      ${repeat(6,i=>`<use href="#gaSprig" transform="translate(${55+i*78} 150) scale(${i%2?-1:1} 1)"/>`)}
+      ${repeat(3,i=>`<use href="#gaGourd" transform="translate(${95+i*155} 150) rotate(${i*26})"/>`)}
+      ${repeat(2,i=>`<g transform="translate(${173+i*154} 150)"><circle r="14" fill="#b66932"/><circle r="11" fill="#fffcdf"/><circle r="5" fill="#f9d783"/><path d="M1 1L-1-3" stroke="#5f4737" stroke-width="2"/></g>`)}
+      ${repeat(n,setting)}</svg>`
+  }
+
+  function hostRender(s){
+    const {totals,loans,free}=loansFor(s)
+    const {items,gaps,inventory,full}=stock(totals)
+    const open=items.filter(m=>m.owner==='open'),mine=items.filter(m=>m.owner==='me'),others=items.filter(m=>m.owner==='yes')
+    const early=s.arrival<=s.dinner
+    const missing=gaps.map(g=>g.missing)
+    const short=missing.length>0
+    const focus=open.length===1?open[0]:open.find(m=>String(m.i)===s.focus)
+    const target=s.helper.trim()
+    const at=s.place.trim()?' at '+s.place.trim():''
+    const timing=`Join us${at} from ${clock(s.arrival)}. We’ll eat at ${clock(s.dinner)}.`
+    const outstanding=open.map(m=>m.dish)
+    const needs=short?list(missing):'No equipment gaps'
+    const hostJobs=mine.map(m=>m.dish)
+    const commitments=others.map(m=>(m.name||'Name needed')+' · '+m.dish)
+    const count=people(s.heads)
+    const todo=[
+      ['This week',s.invitees?`Count confirmed for ${count}.`:'Confirm the headcount and food restrictions before shopping.'],
+      ...(short?[['Borrow',needs+'.']]:[]),
+      ...loans.map(l=>[l.collected?'Collected':'Pick up',l.text]),
+      ...(open.length?[['Still open',list(outstanding)+'. Ask who can cover each and what kitchen space they need.']]:[]),
+      ...(others.length?[['Guests',commitments.join(' • ')]]:[]),
+      ...(mine.length?[['My menu',hostJobs.join(' • ')+'. Check each recipe against the oven schedule.']]:[]),
+      ['Shopping',s.supplies.trim()||'Check drinks, ice and cleanup supplies.'],
+      ['Day before',`Lay out ${s.heads} settings. Match each dish to its serving gear. Clear counter and fridge space.`],
+      [clock(s.arrival),'Meet guests. Show them where to set down dishes, coats and drinks.'],
+      [clock(s.dinner),'Sit down together.'],
+      ...loans.map(l=>['Return',l.label])
+    ]
+    const options=[...(short?[['gear','Borrow gear']]:[]),['invite','Invite'],...(open.length?[['help','Ask for a dish']]:[]),['plan','My checklist']]
+    const request=options.some(([v])=>v===s.request)?s.request:'plan'
+    const issues=early?[]:['Choose an arrival time no later than dinner.']
+    if(!items.every(m=>gear.some(([key])=>key===m.kit)&&['me','open','yes'].includes(m.owner)))issues.push('Choose serving gear and a host or guest for every dish.')
+    const role={gear:'Ask to borrow',invite:'Invite a guest',help:'Ask for a dish',plan:'Thanksgiving checklist'}
+    let message
+    if(request==='gear'){
+      const when=s.pickup.trim()?' '+s.pickup.trim():' before Thanksgiving'
+      const need=missing.map((word,i)=>gaps[i].id==='places'?'folding table space for '+gaps[i].short:word)
+      const lent=loans.filter(l=>target&&l.lender.toLowerCase()===target.toLowerCase()).map(l=>l.item)
+      const intro=lent.length?'Thanks for lending me '+list(lent)+' for Thanksgiving. I still need ':
+        'I’m hosting '+count+' for Thanksgiving and could use '
+      message=`${greeting(target)}${intro}${list(need)}. Could I borrow any of that${lent.length?' too':''}? I can pick up${when} and arrange a return time. Let me know which items and how many so I can cover the rest.`
+    }else if(request==='invite'){
+      message=`${greeting(target)}Would you join us for Thanksgiving${at}? Come over from ${clock(s.arrival)}. Dinner is at ${clock(s.dinner)}. Will you let me know how many are coming and any foods to avoid?${open.length?' If you’d like to bring something, we still need '+list(outstanding)+'. Check with me first about oven space.':''}`
+    }else if(request==='help'){
+      message=`${greeting(target)}Could you bring ${focus?focus.dish:list(outstanding,'or')} for Thanksgiving? We’re planning for ${count}. ${timing} Please tell me ${focus?'if that works':'which one you’d like'} and if you need oven time here, including when your dish can go in and how long it needs.`
+    }else message=`Thanksgiving${at} · ${count}\n`+todo.map(([title,text])=>`${title==='Collected'?'✓':'□'} ${title} — ${text}`).join('\n')
+    const headline=!early?'Set arrival before dinner':full<s.heads?`${full} complete settings for ${s.heads}`:
+      short?'The table is set. Check serving gear.':open.length?`${qty(open.length,'menu item')} still open`:'A place for everyone'
+    const sub=!early?'Guests would arrive after dinner. Check the two times.':short?`You still need ${list(missing.slice(0,3))}${missing.length>3?' and '+(missing.length-3)+(missing.length===4?' more item':' more kinds of supplies'):''}.`:
+      open.length?`Still to cover — ${list(outstanding)}.`:`You have gear for ${count} and ${qty(items.length,'menu item')}.`
+    const promised=g=>{
+      const n=Math.min(s.loanLimit||g.short,g.short)
+      return action({[free]:g.id,[free+'Qty']:n,[free+'From']:target,[free+'When']:s.pickup.trim(),loanLimit:0},
+        g.id==='places'?'Add room for '+n+' more':'Add '+gearCount(g.id,n))
+    }
+    const recorded=loans.map(l=>'<div class="ga-loans">'+
+      '<p><strong>'+esc(l.collected?'Collected':'Pick up')+'</strong> · '+esc(l.text)+'</p>'+
+      action({[l.key+'Collected']:!l.collected},l.collected?'Needs pickup':'Mark collected')+
+      action(emptyLoan(l.key),'Undo loan')+'</div>').join('')
+    const borrow=short?'<div class="ga-loans"><h3>What did they promise?</h3>'+
+      (!free?hint('All 24 loan entries are in use.'):request==='gear'?
+        hint((target||'Lender to confirm')+' · '+(s.pickup.trim()||'Arrange pickup'))+gaps.map(promised).join(''):
+        action({request:'gear'},'Record a loan'))+'</div>':''
+    const row=g=>`<tr><th scope="row">${g.label}</th><td>${g.need}</td><td>${g.have}</td><td class="${g.short?'warn':'good'}">${g.short||'✓'}</td></tr>`
+    const detail=section('Count before you shop',
+      '<table class="ga-stock"><thead><tr><th>Equipment</th><th>Need</th><th>Covered</th><th>Short</th></tr></thead><tbody>'+
+      inventory.map(row).join('')+'</tbody></table>'+
+      hint('One of each at every place. Shared bowls, platters and utensils come from your menu.')+
+      borrow+recorded)+
+      section('Who’s bringing what',items.length?lines(items.map(m=>[m.owner==='me'?'You':m.owner==='open'?'Still open':m.name||'Guest',m.dish+' · '+gear.find(([id])=>id===m.kit)?.[1]])):hint('Add a main dish, sides, drinks or dessert to plan the meal.'))+
+      (early?section('Through dinner',lines(todo.filter(([k])=>!['My menu','Guests','Still open'].includes(k)))):'')
+    const counters=items=>`<div class="ga-counters">${items.map(([key,,label])=>num(s,key,label,0,500,1)).join('')}</div>`
+    const showRows=Math.min(menu.length,Math.max(...items.map(m=>m.i),-1)+2)
+    const controls=group('Around the table',
+      pair(num(s,'heads','People, including you',1,100,1),num(s,'places','Table spaces',0,500,1))+
+      pair(num(s,'chairs','Chairs',0,500,1),num(s,'plates','Plates',0,500,1))+
+      hint('Count your own places and chairs. Promised loans are added separately.')+
+      pair(time(s,'arrival','Guests arrive'),time(s,'dinner','Dinner'))+
+      field(s,'place','Where to meet',65,false)+
+      check(s,'invitees','Headcount and food restrictions confirmed'))+
+      group('Write to someone',choices({...s,request},'request','What do you need?',options)+
+        (request!=='plan'?field(s,'helper','Who’s this for? (optional)',32,false):'')+
+        (request==='gear'?field(s,'pickup','When can you collect it?',55,false)+
+          num(s,'loanLimit','Next loan quantity (0 covers the whole gap)',0,100,1)+
+          hint('Use Add under the equipment count to record each promised item.'):'')+
+        (request==='help'&&open.length>1?select({...s,focus:focus?String(focus.i):'all'},'focus','Ask for', [['all','Let them choose'],...open.map(m=>[String(m.i),m.dish])]):''))+
+      group('What you have',counters(tableware.slice(3))+counters(serving)+
+      hint('Enter your own supply here. The equipment count includes recorded loans.'))+
+      group('Dishes & drinks',hint('Clear a name to remove the item. Pick the gear you’ll supply with it.')+
+        repeat(showRows,i=>`<div class="ga-menu">${pair(field(s,'dish'+i,i===showRows-1&&!s['dish'+i]?'Add a dish':'Item '+(i+1),45,false),
+          select(s,'who'+i,'Who’s covering it?',[['me','I am'],['open','Still open'],['yes','Guest confirmed']]))}
+          ${s['dish'+i].trim()?'<div class="'+(s['who'+i]==='yes'?'pair':'')+'">'+select(s,'kit'+i,'Serving gear',gear)+
+            (s['who'+i]==='yes'?field(s,'name'+i,'Guest name',32,false):'')+'</div>':''}</div>`))+
+      group('Before guests arrive',field(s,'supplies','Drinks, cleanup & extras to buy',200,false))
+    return {headline,sub,art:feast(totals,full),caption:(s.heads>14?'Last 14 places shown. ':'')+(full<s.heads?'A + marks a place missing at least one item.':'Every place has a seat and a full setting.')+(open.length?` ${qty(open.length,'menu item')} still open.`:''),
+      controls,detail,recipient:role[request],message,issues,
+      next:early?ovenLink(s,hostJobs):[]}
+  }
+  register('host',{title:'Hosting Thanksgiving',color:'#923823',paper:'#fff8ed',defaults:hostDefaults,render:hostRender})
+
+  const tasks=[
+    ['Set the table','early',25,'Candles, napkins'],
+    ['Set up drinks','early',15,'Cider, sparkling water'],
+    ['Main dish','late',95,'Ham, glaze'],
+    ['Sides','late',25,'Green beans, potatoes'],
+    ['Dessert','eve',35,'Pie, cream'],
+    ['','late',15,''],['','late',15,'']
+  ]
+  const stamp=(slot,task,mins,extra)=>[slot,mins,extra,task].join('|')
+  const christmasDefaults={
+    arrival:990,
+    heads:8,dinner:1020,trip:true,start:555,leave:690,home:900,finish:15,
+    helper:'Alex',offer:'3',request:'family',extra:'Ice, gift bags, foil',
+    ...Object.assign({},...tasks.map(([task,slot,mins,buy],i)=>({['task'+i]:task,['slot'+i]:slot,['mins'+i]:mins,['buy'+i]:buy,
+      ['extra'+i]:0,['confirmed'+i]:stamp(slot,task,mins,0)})))
+  }
+  const duration=jobs=>jobs.reduce((sum,job)=>sum+job.mins,0)
+  function calculate(s){
+    const jobs=tasks.map((_,i)=>({
+      task:s['task'+i].trim(),mins:s['mins'+i],slot:s['slot'+i],buy:s['buy'+i].trim(),extra:s['extra'+i],i
+    })).filter(j=>j.task)
+    const stage=k=>jobs.filter(j=>j.slot===k)
+    const early=stage('early'),eve=stage('eve'),guest=stage('guest')
+    const ahead=[...early,...eve].map(j=>({...j,stamp:stamp(j.slot,j.task,j.mins,j.extra)}))
+    const pending=ahead.filter(j=>s['confirmed'+j.i]!==j.stamp)
+    const late=stage('late').concat(ahead.filter(j=>j.extra>0).map(j=>({
+      task:'Finish '+j.task,mins:j.extra
+    })))
+    const earlyMin=duration(early),lateMin=duration(late)+s.finish
+    const earlyEnd=s.start+earlyMin
+    const before=s.trip?Math.max(0,earlyEnd-s.leave):0
+    const anchor=s.trip?s.home:earlyEnd
+    const available=Math.max(0,s.dinner-anchor)
+    const soonest=anchor+lateMin, after=Math.max(0,soonest-s.dinner)
+    const lateStart=Math.max(anchor,s.dinner-lateMin)
+    const target=lateStart+lateMin
+    const remaining=jobs.filter(j=>j.slot!=='guest')
+    const fixes=remaining.filter(j=>s.trip?(before&&!after&&j.slot==='early'&&j.mins>=before||
+      after&&!before&&j.slot==='late'&&j.mins>=after):j.slot!=='eve'&&j.mins>=after).sort((a,b)=>a.mins-b.mins)
+    const offer=remaining.find(j=>String(j.i)===s.offer)||fixes[0]||remaining[0]
+    const issues=[]
+    if(s.trip&&s.home<=s.leave)issues.push('Set the return later than the departure on Christmas Day.')
+    if(s.trip&&s.start>s.leave)issues.push('Choose a morning start no later than departure.')
+    if(duration(eve)>1440)issues.push('These tasks need more than a full day on Christmas Eve. Move some to another day.')
+    if(!jobs.every(j=>['early','late','guest','eve'].includes(j.slot)))issues.push('Choose a time for each task.')
+    return {jobs,early,late,eve,ahead,pending,guest,earlyMin,lateMin,earlyEnd,before,after,anchor,available,soonest,lateStart,target,remaining,fixes,offer,issues}
+  }
+
+  function winter(s,plan){
+    const {available,lateMin,after,before,issues}=plan
+    const mark=456*Math.min(1,available/Math.max(1,lateMin))
+    const sunset=`<linearGradient id="gaSky" x2="0" y2="1">
+        <stop stop-color="#123440"/><stop offset=".52" stop-color="#426b7d"/><stop offset="1" stop-color="#efa98c"/></linearGradient>
+      <g id="gaPine">
+        <path d="M-3 0V-19H3V0Z" fill="#462d29"/>
+        ${repeat(4,i=>`<path d="M0 ${-70+12*i}l${12+i*3} ${22+i*3}q-${12+i*3} 6 -${24+i*6} 0Z" fill="${i%2?'#14403d':'#265651'}"/>
+          <path d="M0 ${-70+12*i}l${10+i*3} ${19+i*3}l-${6+i*2} -4 -4 3 -3 -5 -${7+i*4} 6Z" fill="#e6f2fa"/>`)}
+      </g>
+      <g id="gaHouse">
+        <rect x="-32" y="-45" width="64" height="45" fill="#ae4433"/><path d="M-32-45L0-69 32-45Z" fill="#9b3c31"/>
+        <path d="M14-55V-69H23V-50" fill="#733433"/><path d="M12-69H25" stroke="#e9f2f4" stroke-width="4"/>
+        <path d="M-40-41L0-72 40-41" fill="none" stroke="#412f32" stroke-width="9"/>
+        <path d="M-41-45L0-76 41-45" fill="none" stroke="#edfbfc" stroke-width="8" stroke-linecap="round"/>
+        ${[-20,20].map(x=>`<g transform="translate(${x} -22)"><rect x="-7" y="-9" width="14" height="18" fill="#ffdc84" stroke="#84392d" stroke-width="3"/>
+          <path d="M-7 0H7M0-9V9" stroke="#ac6b3d" stroke-width="2"/><path d="M-9 10H9" stroke="white" stroke-width="3"/></g>`).join('')}
+        <rect x="-7" y="-27" width="14" height="27" fill="#183c36"/>
+        <circle cy="-18" r="5" fill="none" stroke="#93ae6a" stroke-width="4"/>
+        <circle cy="-42" r="6" fill="#ffd590"/>
+        <path d="M-36 0H34" stroke="#e8f5f3" stroke-width="5" stroke-linecap="round"/>
+      </g>`
+    const car=`<g transform="translate(248 147)">
+        <ellipse cy="4" rx="54" ry="6" fill="#4e7587" opacity=".4"/>
+        <path d="M-46-5V-18Q-46-23-35-24L-24-43H12L30-24Q49-24 48-11V-5Z" fill="#bb362a" stroke="#7e2921" stroke-width="2"/>
+        <path d="M-31-25L-21-39H-9V-25ZM-5-39H10L23-25H-5Z" fill="#d2edea"/>
+        <path d="M-37-20H41" stroke="#e9975c" stroke-width="2"/>
+        <path d="M-5-18H2M-48-7H-41M39-7H50" stroke="#f7cab2" stroke-width="3"/>
+        <circle cx="44" cy="-17" r="4" fill="#ffd982"/>
+        ${[-28,28].map(x=>`<circle cx="${x}" cy="-6" r="10" fill="#21363f"/><circle cx="${x}" cy="-6" r="4" fill="#e9f2ec"/>`).join('')}
+        <path d="M-29-45H15" stroke="#183443" stroke-width="4"/>
+        <rect x="-23" y="-61" width="21" height="15" fill="#edac49"/><path d="M-13-61V-46" stroke="#a3382e" stroke-width="4"/>
+        <rect x="-1" y="-57" width="13" height="11" fill="#245641"/><path d="M6-57V-46" stroke="#fcdd88" stroke-width="2"/>
+      </g>`
+    const heading=s.trip?`Away ${clock(s.leave)} – ${clock(s.home)}`:'Christmas Day at home'
+    const left=before?`${before} min short before leaving`:`${available} min free`
+    const right=before?'':`${lateMin} min needed`
+    return `<svg class="ga-art" viewBox="0 0 500 264" role="img" aria-label="${esc(issues[0]||heading+'. '+left+'. '+right)}">
+      <defs>${sunset}</defs>
+      <rect width="500" height="170" fill="url(#gaSky)"/>
+      ${repeat(57,i=>`<circle cx="${i*271%499}" cy="${42+i*79%82}" r="${i%3*.52+.65}" fill="#fff" opacity=".86"/>`)}
+      <circle cx="383" cy="65" r="20" fill="#fff3c8"/><circle cx="383" cy="65" r="25" fill="#ffebbe" opacity=".18"/>
+      <path d="M0 116Q116 47 240 100T500 83V184H0Z" fill="#abc3d1"/>
+      ${repeat(24,i=>`<use href="#gaPine" transform="translate(${i*23} ${117+i*13%22}) scale(${.34+i*19%7*.046})"/>`)}
+      <path d="M0 123Q171 96 290 122T500 102V192H0Z" fill="#dceef0"/>
+      <use href="#gaHouse" transform="translate(94 147) scale(1.17)"/>
+      <use href="#gaHouse" transform="translate(415 129) scale(.75)"/>
+      ${[9,33,151,177,343,364,465,497].map((x,i)=>`<use href="#gaPine" transform="translate(${x} ${154-i%3*7}) scale(${.85+i*13%4*.18})"/>`).join('')}
+      <path d="M0 153Q140 122 245 151T500 138V195H0Z" fill="#fffdf3"/>
+      <path d="M0 176Q185 121 328 152T510 148" stroke="#b1ced8" stroke-width="25" fill="none"/>
+      <path d="M0 176Q185 121 328 152T510 148" stroke="#fffef7" stroke-width="2" stroke-dasharray="12 8" fill="none"/>
+      ${s.trip?car:''}
+      <text x="250" y="30" text-anchor="middle" font-size="21" font-weight="600" fill="#fffbef">${esc(heading)}</text>
+      <path d="M0 173Q110 161 248 180T500 164V264H0Z" fill="#103f40"/>
+      ${issues.length?'':`<g fill="#fff7df" font-size="20" font-weight="600">
+        <text x="22" y="217">${left}</text><text x="478" y="217" text-anchor="end">${right}</text>
+        ${before?'':`<rect x="22" y="232" width="456" height="12" rx="5" fill="#47716a"/>
+          <rect x="22" y="232" width="${after?456:456*lateMin/Math.max(1,available)}" height="12" rx="5" fill="#e5ce89"/>
+          ${after?`<rect x="${22+mark}" y="232" width="${456-mark}" height="12" rx="4" fill="#ef825e"/><path d="M${22+mark} 227v22" stroke="#fffdf3" stroke-width="3"/>`:''}`}
+      </g>`}
+    </svg>`
+  }
+
+  function christmasRender(s){
+    const p=calculate(s)
+    const {jobs,early,late,eve,ahead,pending,guest,earlyMin,lateMin,before,after,anchor,lateStart,target,remaining,fixes,offer,issues}=p
+    const helper=s.helper.trim()||'A guest'
+    const count=people(s.heads)
+    const isValid=!issues.length
+    const nextDay=target>=1440
+    const blocked=before||after
+    const dinner=clock(s.dinner)
+    const when=clock(target)
+    const labelDay=s.trip?'after you get home':'after morning jobs'
+    const arrivals=Math.min(target,Math.max(s.arrival,s.trip?s.home:0))
+    const arrivalLine='Please come at '+clock(arrivals)+'.'
+    const unchecked=list(pending.map(j=>j.task))
+    const provisional=pending.length>0
+    const recipientName=s.helper.trim()
+    const returnLine=s.trip?`We’re away from ${clock(s.leave)} until ${clock(s.home)}.`:''
+    const minDiff=lateStart-anchor
+    const earliest=nextDay?'The work spills into tomorrow.':`The earliest dinner is ${when}.`
+    const headline=!isValid?'Check Christmas Day times':before?`${before} min short before the visit`:after?`${after} min short for ${dinner}`:provisional?'Check the remaining work':`Dinner fits at ${dinner}`
+    const sub=!isValid?issues[0]:before?`Morning jobs need ${earlyMin} min. You have ${s.leave-s.start} before leaving.`:after?
+      `${earliest} You need ${lateMin} min ${labelDay}.`:
+      provisional?`${dinner} leaves ${pending.reduce((a,j)=>a+j.extra,0)+minDiff} min ${labelDay} for ${unchecked}. Confirm the time needed below.`:
+      `Start the last ${lateMin} min at ${clock(lateStart)}. ${minDiff?`You have ${minDiff} min free ${labelDay}.`:'There’s no spare time.'}`
+    const canStartSooner=before&&s.start-before>=0
+    const firstLate=fixes.find(j=>j.slot==='late')
+    const canUseMorning=s.trip&&after&&!before&&firstLate&&firstLate.mins<=s.leave-p.earlyEnd
+    const change=before?(canStartSooner?action({start:s.start-before},'Start at '+clock(s.start-before)):''):
+      after&&!nextDay?action({dinner:target},'Move dinner to '+when):''
+    const relief=canUseMorning?action({['slot'+firstLate.i]:'early'},'Move '+firstLate.task+' to morning'):''
+    const earlier=fixes[0]
+    const suggestions=blocked&&isValid?`<div class="ga-fix">${change}${relief}${!relief&&earlier?action({['slot'+earlier.i]:'eve'},'Move '+earlier.task+' to Dec 24'):''}
+      ${hint(earlier?'Move a task only if it can be done earlier. You can also ask a guest below.':'Move work to an earlier day or ask for help below.')}</div>`:''
+    const shopping=remaining.filter(j=>j.buy).map(j=>[j.task,j.buy])
+    if(s.extra.trim())shopping.push(['Extras',s.extra.trim()])
+    const shoppingText=shopping.map(([what,buy])=>'□ '+what+' — '+buy).join('\n')||'Check your menu for anything to buy.'
+    const setup=[['Dec 23',`Check labels, quantities for ${count} and store hours. Pick up the shopping list.`],
+      ...eve.map(j=>['Dec 24',j.task+' · '+j.mins+' min']),
+      ['Dec 24','Confirm guest plans and clear the work surfaces.']]
+    function intervals(at,block){
+      const rows=[]
+      for(const j of block){
+        const until=at+j.mins
+        rows.push([clock(at)+' – '+clock(until),j.task])
+        at=until
+      }
+      return rows
+    }
+    const timeline=[]
+    if(isValid&&!before&&!nextDay){
+      timeline.push(...intervals(s.start,early))
+      if(s.trip)timeline.push([clock(s.leave)+' – '+clock(s.home),'Away · include travel time'])
+      if(minDiff)timeline.push([clock(anchor)+' – '+clock(lateStart),'Free · '+minDiff+' min'])
+      timeline.push(...intervals(lateStart,late))
+      for(const j of guest)timeline.push(['By '+clock(target-s.finish),helper+' · '+j.task+' ready'])
+      timeline.push([clock(target-s.finish)+' – '+when,'Set out dishes and serve'],[when,'Dinner for '+count])
+    }
+    const caution=provisional?'Tentative. Confirm time before serving for '+unchecked+'.':''
+    const detail=(caution?'<p class="warn">'+esc(caution)+'</p>':timeline.length?hint('Guests arrive at '+clock(arrivals)+'.'):'')+section(timeline.length?(after?'If you eat at ':'Christmas Day · ')+when:'Christmas Day',
+        timeline.length?lines(timeline):hint(!isValid?issues[0]:before?'Make room for morning jobs before setting the rest of the clock.':'Move work off Christmas Day to finish before midnight.'))+
+      section('Shopping · Dec 23',shopping.length?lines(shopping):hint(shoppingText))+
+      section('Christmas Eve'+(eve.length?' · '+duration(eve)+' min of tasks':''),lines(setup.slice(1)))
+    const selected=offer?String(offer.i):''
+    const canAsk=offer&&isValid
+    const afterAsk=offer?calculate({...s,['slot'+offer.i]:'guest'}):null
+    const askSaves=canAsk&&!afterAsk.after&&!afterAsk.before&&!afterAsk.pending.length
+    const deadline=canAsk&&!afterAsk.pending.length&&!afterAsk.before&&afterAsk.target<1440?clock(afterAsk.target-s.finish):null
+    const menuOptions=[['family','Tell family'],...(deadline?[['help','Ask for help']]:[]),['shopping','Shopping'],['plan','My schedule']]
+    const request=menuOptions.some(([key])=>key===s.request)?s.request:'plan'
+    const guestControls=group('One guest can help',field(s,'helper','Guest name',32,false)+
+      (canAsk?select({...s,offer:selected},'offer','Ask them to cover',remaining.map(j=>[String(j.i),j.task]))+
+        hint(`If they cover ${offer.task}, you save ${offer.mins+(offer.slot==='late'?0:offer.extra)} min overall. ${afterAsk.pending.length?'Confirm remaining work before asking.':askSaves?'Dinner fits at '+dinner+'.':'You’ll still need to change the schedule.'}`)+
+        (deadline?action({['slot'+offer.i]:'guest',request:'family'},'They confirmed '+offer.task):''):hint(remaining.length?'Check the times before asking for help.':'You’ve handed off every listed task.'))+
+      choices({...s,request},'request','Take this with you',menuOptions))
+    const finishControls=ahead.length?group(s.trip?'Minutes still needed after returning':'Minutes still needed before dinner',
+      hint('These blocks follow the other dinner tasks. Include all remaining work. Confirm zero only if nothing is left to do.')+
+      [...pending,...ahead.filter(j=>s['confirmed'+j.i]===j.stamp)].map(j=>
+        pair(num(s,'extra'+j.i,j.task+' (min)',0,720,1),s['confirmed'+j.i]===j.stamp?
+          hint(j.extra+' min counted'):action({['confirmed'+j.i]:j.stamp},'Confirm '+j.extra+' min for '+j.task))).join('')):''
+    const controls=group('Christmas Day',pair(time(s,'dinner','Dinner at'),num(s,'heads','People, including you',1,100,1))+
+      time(s,'arrival','Guests arrive')+
+      (s.arrival!==arrivals&&!before&&!nextDay?hint('Suggesting '+clock(arrivals)+' so guests arrive while you’re home and by dinner.'):'')+
+      check(s,'trip','We’ll be out for a family visit')+
+      (s.trip?pair(time(s,'leave','Leave home'),time(s,'home','Back home'))+hint('Include both drives. No work at home during the visit.'):'')+
+      pair(time(s,'start','Morning start'),num(s,'finish','Set out food (min)',1,180,1))+
+      suggestions)+(provisional?finishControls:'')+guestControls+
+      group('Your tasks, in order',hint('One cook, one block at a time. Replace examples with your full times, including setup and waits. If jobs overlap in your kitchen, enter them together as one block. Clear a task to drop it.')+
+      repeat(Math.min(tasks.length,Math.max(...jobs.map(j=>j.i),-1)+2),i=>{
+        const named=s['task'+i].trim()
+        return `<div class="ga-menu">${pair(field(s,'task'+i,named?'Task '+(i+1):'Add a task',48,false),num(s,'mins'+i,'Minutes',1,720,1))}
+          ${named?select(s,'slot'+i,'When', [['early',s.trip?'Before the visit':'Morning'],['late',s.trip?'After the visit':'Before dinner'],['eve','Christmas Eve'],['guest','Guest confirmed']])+
+          (s['slot'+i]!=='guest'?field(s,'buy'+i,'What to buy',120,false):hint(helper+' handles this away from your kitchen.')):''}</div>`
+      })+field(s,'extra','Other shopping',150,false))+(provisional?'':finishControls)
+    let message
+    const recipient={family:'Text the family',help:'Ask '+(recipientName||'a guest')+' for help',shopping:'Shopping list',plan:'My Christmas schedule'}[request]
+    const guests=guest.length?` ${helper} is covering ${list(guest.map(j=>j.task))}.`:''
+    if(request==='family'){
+      message=provisional?`I’m checking how much work is left for ${unchecked}. Please hold off on setting an arrival time for Christmas dinner. I’ll confirm when to come and when we’ll eat.`:before||nextDay?`I’m still working out Christmas dinner. ${returnLine} I can’t confirm ${dinner} yet. Please hold off on planning around it. Can anyone take on a task?`:
+        after?`Could we move Christmas dinner from ${dinner} to ${when}? ${returnLine} I need ${lateMin} minutes at home from ${clock(anchor)} to get everything on the table. ${arrivalLine}${guests} Would that work for everyone?`:
+        `Let’s eat at ${dinner} on Christmas Day. ${arrivalLine} ${returnLine} I’ll start the final stretch at ${clock(lateStart)}.${guests} Can you confirm how many are coming and any foods to avoid?`
+    }else if(request==='help'){
+      message=`${greeting(recipientName)}Could you take care of ${offer.task} for Christmas dinner for ${count}?${offer.buy?' Can you also pick up '+offer.buy+'?':''} We’d need everything ready by ${deadline} on Christmas Day without using our kitchen.${guest.length?' This would be in addition to '+list(guest.map(j=>j.task))+'.':''} ${askSaves?'That lets us eat at '+dinner+'.':'I’d still need to move dinner to '+clock(afterAsk.target)+'.'} Does that work?`
+    }else if(request==='shopping'){
+      message=`Christmas dinner · ${count} · Dec 23\n${shoppingText}${guest.length?'\n'+helper+' is covering '+list(guest.map(j=>j.task))+'.':''}`
+    }else message=`Christmas dinner · ${count}${caution?'\n'+caution:(!before&&!nextDay?'\nGuests arrive at '+clock(arrivals):'')}\n\nShopping · Dec 23\n${setup[0][1]}\n${shoppingText}\n\nChristmas Eve\n${setup.slice(1).map(([,v])=>'□ '+v).join('\n')}\n\nChristmas Day${after&&!before&&!nextDay?' · proposed later dinner':''}\n${timeline.length?timeline.map(([t,w])=>t+'  '+w).join('\n'):headline+'. '+sub}`
+    return {headline,sub,controls,detail,recipient,message:message.replace(/  +/g,' '),issues,
+      art:winter(s,p),caption:isValid?(provisional?caution:before?'Morning tasks run into the visit.':after?'Coral marks work that won’t fit before dinner.':'Gold shows time reserved for the final stretch.'):'',
+      next:[['christmas','Plan a Christmas potluck contribution',{heads:s.heads}]]}
+  }
+  register('xmas',{title:'Christmas dinner',color:'#164d50',paper:'#f3f7f4',defaults:christmasDefaults,render:christmasRender})
+})();
+</script>
+<script>
+(function () {
+  const {register, esc, num, field, select, choices, check, group} = Dinner
+  const repeat = (count, draw) => Array.from({length:count}, (_,i) => draw(i)).join('')
+  const pair = (first, second) => '<div class="pair">'+first+second+'</div>'
+  const plural = (n, one, many=one+'s') => n+' '+(n===1 ? one : many)
+  const people = n => plural(n, 'person', 'people')
+  const money = cents => '$'+(cents/100).toFixed(2)
+  const cost = dollars => Math.round(dollars*100)
+  const list = xs => xs.length<3 ? xs.join(' and ') : xs.slice(0,-1).join(', ')+', and '+xs.at(-1)
+  const button = (data, text) => '<button type="button" data-set="'+esc(JSON.stringify(data))+'">'+text+'</button>'
+
+  // Shelf illustrations share a baseline so a different price never shifts the goods.
+  const packet = {
+    chips: `<g transform="rotate(-9 59 75)">
+      <path fill="#ad3c2d" d="M20 14H99L93 36Q104 64 93 104L99 120H20L24 105Q11 66 24 28Z"/>
+      <path fill="#df5436" d="M20 14H99L90 36Q97 78 86 104L93 116H26L30 106Q14 70 24 28Z"/>
+      <path d="M21 20H97M22 114H95" stroke="#78311f" stroke-width="3" stroke-dasharray="2 2"/>
+      <path fill="#ffbf51" d="M24 28Q57 38 91 28L90 37Q54 50 21 40ZM23 92Q64 110 89 92L90 101Q58 116 24 103Z"/>
+      <circle fill="#fef4ca" cx="56" cy="68" r="27"/>
+      <path d="M32 72L52 47L65 76Z" fill="#f6aa28" stroke="#d28419" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M46 62L76 58L59 88Z" fill="#ffd96b" stroke="#d28419" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M44 65l2 1m4-11l1 2m9 18l2-1m2-9l-1 1m-9 1l2 1" stroke="#895019" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(74 64)">
+        <rect x="2" y="5" width="50" height="52" rx="9" fill="#883022"/>
+        <rect x="5" y="10" width="42" height="44" rx="5" fill="#c84426"/>
+        <path d="M2 18H52V45H2Z" fill="#ffebaf"/>
+        <path d="M4 13V48" stroke="#fff" opacity=".6" stroke-width="3"/>
+        <rect width="54" height="10" rx="3" fill="#23493a"/>
+        <circle cx="27" cy="33" r="10" fill="#e74125"/>
+        <path fill="#2d7646" d="M27 27L17 23L26 23L30 16L29 23L36 22Z"/>
+      </g>`,
+    cookies: `<g transform="rotate(6 66 72)">
+      <rect x="9" y="25" width="116" height="96" rx="5" fill="#9d5939"/>
+      <rect x="9" y="19" width="116" height="95" rx="5" fill="#d89152"/>
+      <rect x="16" y="25" width="102" height="80" rx="8" fill="#66351d" stroke="#fcefcb" stroke-width="3"/>
+      ${repeat(6,i=>`<g transform="translate(${35+i%3*31} ${47+Math.floor(i/3)*34}) rotate(${i*37})">
+        <circle r="18" fill="#af532a"/>
+        <circle cx="-1" cy="-1" r="16" fill="#ffbf63"/>
+        <path d="M-10 -10a14 14 0 0 1 15 -3" fill="none" stroke="#ffe09a" stroke-width="2"/>
+        <path fill="#773016" d="M-4 -8l5 1 -2 5 -4 -2ZM6 -2h5v5H7ZM-11 2l6 2 -3 5 -4 -2ZM1 8l2 -3 4 3 -3 4Z"/>
+      </g>`)}
+      <path d="M9 57H125V77H9Z" fill="#ae3e43"/>
+      <path d="M10 60H124M10 74H124" stroke="#ffd88d" stroke-dasharray="3 3"/>
+      <circle cx="67" cy="67" r="19" fill="#fff4c9" stroke="#ae3e43" stroke-width="3"/>
+      <path d="M67 54l4 8 9 2 -7 6 2 8 -8 -4 -8 4 2 -8 -7 -6 9 -2Z" fill="#cf4e3d"/>
+    </g>`,
+    fruit: `<defs><pattern id="fruit-net" width="12" height="15" patternUnits="userSpaceOnUse"><path d="M0 8L6 0L12 8L6 15Z" stroke="#ad4a21" stroke-width="1" fill="none"/></pattern></defs>
+      <path d="M53 26L40 6L60 12L76 6L84 13L69 26L117 74Q136 117 99 120H34Q0 111 19 72Z" fill="#cd6328"/>
+      ${[[59,49],[87,65],[38,75],[68,81],[99,99],[39,101],[71,104]].map(([x,y],i)=>`<g transform="translate(${x} ${y})">
+        <ellipse rx="22" ry="20" fill="#cc5112"/>
+        <ellipse cx="-2" cy="-3" rx="20" ry="17" fill="${i%2?'#ff9b24':'#ffb02b'}"/>
+        <path d="M-16 -8q5 -8 12 -7" fill="none" stroke="#ffdb75" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 -13Q-6 -29 -17 -22Q-10 -13 0 -13Z" fill="#327445"/>
+      </g>`).join('')}
+      <path d="M53 26L40 6L60 12L76 6L84 13L69 26L117 74Q136 117 99 120H34Q0 111 19 72Z" fill="url(#fruit-net)" opacity=".7"/>
+      <path d="M49 26H73" stroke="#154b3c" stroke-width="8"/>
+      <g transform="rotate(-12 60 65)"><rect x="24" y="47" width="80" height="36" rx="6" fill="#204e3c"/><path fill="#ffecac" d="M45 59H85V63H45ZM52 68H78V71H52Z"/></g>`,
+    water: repeat(2,i=>`<g transform="translate(${15+i*48} ${10+18*i})">
+      <path d="M6 3H49L55 13V81L49 91H6L0 81V13Z" fill="#2e7294"/>
+      <path d="M8 5H40L46 12V83L41 88H8L3 80V13Z" fill="${i?'#58bfd1':'#85c4b5'}"/>
+      <path d="M4 3H51M5 90H50" stroke="#5c6669" stroke-width="5" stroke-linecap="round"/>
+      <path d="M5 2H49M6 89H47" stroke="#f9fff3" stroke-width="2"/>
+      <path d="M1 58Q13 48 25 58T54 58V68Q40 78 25 68T1 68Z" fill="#fffdf2"/>
+      <path d="M7 15V77" stroke="#fff" stroke-width="4" opacity=".32"/>
+      <circle cx="27" cy="37" r="14" fill="#ffcf5b"/>
+      <path fill="#1c6245" d="M25 25Q29 9 43 14Q39 27 25 25"/>
+      <g fill="#fff"><circle cx="42" cy="73" r="3"/><circle cx="37" cy="80" r="2"/><circle cx="45" cy="35" r="2"/></g>
+    </g>`)
+  }
+  const shelf = [
+    {id:'chips', title:'Chips & salsa', name:'tortilla chips and salsa', aisle:'Snack aisle',
+      kitLabel:'two bowls, a spoon and napkins', extras:4,
+      setup:'Pour out a little at a time. Keep the spoon in the salsa bowl and the spare bags under the table.',
+      rows:[['chips','Tortilla chips','bag','oz',12,1,3.49], ['salsa','Salsa','jar','oz',16,1,3.29]]},
+    {id:'fruit', title:'Clementines', name:'clementines', aisle:'Produce',
+      kitLabel:'a basket and a bag for peels', extras:3,
+      setup:'Count the fruit through the net. Tip the whole clementines into the basket and tuck the open peel bag beside it.',
+      rows:[['fruit','Clementines','bag','fruit',8,1,4.5]]},
+    {id:'cookies', title:'Cookies', name:'bakery cookies', aisle:'Bakery',
+      kitLabel:'tongs and napkins', extras:3,
+      setup:'Choose a box with a flat base. Carry it level and fold the lid under the box to serve.',
+      rows:[['cookies','Cookies','box','cookies',18,2,5.99]]},
+    {id:'water', title:'Seltzer', name:'cans of sparkling water', aisle:'Drinks',
+      kitLabel:'a tub and a bag for empties', extras:5,
+      setup:'Choose pull tabs. Stand the cans in the tub, leave the flavor labels facing out and hang the empties bag on the side.',
+      rows:[['water','Sparkling water','case','cans',12,1,5.49]]}
+  ]
+  const defaults = {heads:12, budget:12, item:'chips', kit:'home', fees:0, send:'auto',helper:'',dish:'green bean casserole'}
+  for (const item of shelf) {
+    defaults[item.id+'Kit'] = item.extras
+    for (const [key,,,,size,portion,price] of item.rows) {
+      defaults[key+'Size'] = size
+      defaults[key+'Portion'] = portion
+      defaults[key+'Price'] = price
+      defaults[key+'Home'] = 0
+    }
+  }
+  function basket(s, item, heads=s.heads) {
+    const rows = item.rows.map(([key,title,pack,unit]) => {
+      const size = s[key+'Size'], portion = s[key+'Portion'], price = cost(s[key+'Price'])
+      const need = heads*portion, packs = Math.ceil(need/size), home = Math.min(packs,s[key+'Home']), buy = packs-home
+      return {key,title,pack,unit,size,portion,price,need,packs,home,buy,extra:packs*size-need,subtotal:buy*price}
+    })
+    const kit = s.kit==='buy' ? cost(s[item.id+'Kit']) : 0
+    const fees = s.kit==='buy' || rows.some(row=>row.buy) ? cost(s.fees) : 0
+    const total = rows.reduce((sum,r)=>sum+r.subtotal,kit+fees)
+    return {...item, rows, kit, fees, total, left:cost(s.budget)-total}
+  }
+  const packCount = (r,n) => plural(n,r.pack,r.pack==='box'?'boxes':r.pack+'s')
+  const units = (r,n) => n+' '+(n===1 && r.unit.endsWith('s') ? r.unit.slice(0,-1) : r.unit)
+  const sizeLabel = r => r.size+' '+(r.unit==='oz'?'oz':'ct')
+  function shelfButton(s,item) {
+    const active = item.id===s.item
+    return `<button type="button" id="basket-${item.id}" class="market-item market-${item.id}" data-pick="item" value="${item.id}" aria-pressed="${active}">
+      <svg aria-hidden="true" viewBox="0 0 134 136"><ellipse cx="68" cy="121" rx="60" ry="9" fill="#502918" opacity=".14"/>${packet[item.id]}</svg>
+      <span><b>${item.title}</b><strong>${money(item.total)}</strong>
+      <small class="${item.left<0?'warn':''}">${item.left<0?money(-item.left)+' over':item.left?money(item.left)+' left':'Right on budget'}</small></span>
+      ${active?'<i aria-hidden="true">✓</i>':''}</button>`
+  }
+  function priceControls(s,r) {
+    return group(r.title, pair(num(s,r.key+'Size',r.unit==='oz'?'Ounces per '+r.pack:'Count per '+r.pack,1,999,r.unit==='oz'?.5:1),
+      num(s,r.key+'Portion',r.unit==='oz'?'Ounces each':'Pieces each',r.unit==='oz'?.5:1,100,r.unit==='oz'?.5:1)) +
+      pair(num(s,r.key+'Price','USD per '+r.pack,0,999,.01),num(s,r.key+'Home','Full '+(r.pack==='box'?'boxes':r.pack+'s')+' at home',0,999,1)))
+  }
+  function receipt(s,item) {
+    const line = (title,amount,detail) => `<div><b>${title}</b><strong>${money(amount)}</strong><small>${detail}</small></div>`
+    return `<section class="market-slip"><h3>${item.aisle} · ${people(s.heads)}</h3>
+      ${item.rows.map(r=>line(r.title+' × '+r.buy,r.subtotal,
+        `${s.heads} × ${units(r,r.portion)} = ${units(r,r.need)}. ${packCount(r,r.packs)} × ${sizeLabel(r)} · ${r.extra?units(r,r.extra)+' extra':'exact fit'}.<br>
+        ${r.help?'Helper brings '+packCount(r,r.help)+'. ':''}${r.home?'Pack '+packCount(r,r.home)+' from home. ':''}${r.buy?'Buy '+r.buy+' × '+money(r.price)+'.':'Already covered.'}`)).join('')}
+      ${line(s.kit==='buy'?'Serving supplies':'From home',item.kit,s.kit==='home'?'Pack '+item.kitLabel+'.':'Pick up '+item.kitLabel+'.')}
+      ${item.fees ? line('Other costs',item.fees,'Per shopping trip.') : ''}
+      <div class="market-due"><b>To spend</b><strong>${money(item.total)}</strong><small>${money(cost(s.budget))} budget · ${item.left<0?money(-item.left)+' over':money(item.left)+' left'}</small></div>
+      </section>`
+  }
+  function shoppingList(s,item,split) {
+    const shop = [], home = []
+    for(const r of item.rows) {
+      if(r.buy) shop.push(r.title+' · '+packCount(r,r.buy)+' × '+sizeLabel(r)+' at '+money(r.price)+' each')
+      if(r.home) home.push(r.title+' · '+packCount(r,r.home)+' × '+sizeLabel(r))
+    }
+    if(s.kit==='buy') shop.push(item.kitLabel+' · '+money(item.kit))
+    else home.push(item.kitLabel)
+    return [item.title+' for '+people(s.heads)+' · '+item.aisle,
+      split ? (split.confirmed?'Helper confirmed · ':'Before shopping, confirm someone will bring ')+split.missing+
+        (split.confirmed?'':'. Without help the full order is '+money(split.full.total)+', '+money(-split.full.left)+' over.') : '',
+      shop.length?'Buy\n'+shop.map(item=>'□ '+item).join('\n'):'Nothing to buy.',
+      home.length?'Pack from home\n'+home.map(item=>'□ '+item).join('\n'):'',
+      (item.fees?'Other costs '+money(item.fees)+' · ':'')+'Estimated '+money(item.total)+' / '+money(cost(s.budget))+
+        (item.left<0?' · '+money(-item.left)+' over':''),
+      item.setup].filter(Boolean).join('\n\n')
+  }
+  function order(rows,quantity) {
+    return list(rows.flatMap(row=>{
+      const n=quantity(row)
+      return n ? [packCount(row,n)+' of '+row.title.toLowerCase()+' ('+sizeLabel(row)+(n===1?'':' each')+')'] : []
+    }))
+  }
+  function splitOrder(s,full,share) {
+    const rows=full.rows.map((row,i)=>{
+      const {buy,subtotal}=share.rows[i]
+      return {...row,buy,subtotal,help:row.buy-buy}
+    })
+    const missing=order(rows,r=>r.help)
+    const signature=JSON.stringify([s.item,s.heads,s.kit,s.budget,full.kit,full.fees,
+      ...rows.map(r=>[r.key,r.size,r.portion,r.price,r.home,r.help])])
+    const complete=rows.filter(r=>!r.help).map(r=>r.title.toLowerCase())
+    const enough=complete.length?'I have enough '+list(complete)+' for all '+s.heads+'. ':''
+    return {full,personal:{...share,rows},signature,confirmed:s.helper===signature,missing,
+      mine:order(rows,r=>r.buy+r.home),enough}
+  }
+  function hostRequest(s,item,alternate,split) {
+    const start='Could we swap out the '+s.dish.trim()+' to keep the oven free? '
+    if (split) {
+      const extra=split.confirmed?'Someone else is bringing ':'I’ll ask someone else to bring '
+      return start+'Would you bring '+split.mine+' instead, along with '+item.kitLabel+'? '+extra+split.missing+' so we have enough for all '+s.heads+'.'
+    }
+    if(item.left<0&&!alternate) return start+'Could you help me set up instead? No need to bring food.'
+    const pick=alternate||item
+    return start+'Would you bring '+order(pick.rows,r=>r.packs)+' for '+people(s.heads)+' instead, along with '+pick.kitLabel+'? We can serve it right at the table.'
+  }
+  function affordablePeople(s, item) {
+    let low=0, high=Math.floor(s.heads)
+    while(low<high) {
+      const mid=Math.ceil((low+high)/2)
+      if(basket(s,item,mid).left>=0) low=mid
+      else high=mid-1
+    }
+    return low
+  }
+  register('store', {
+    title:'No-cook potluck', color:'#155541', paper:'#f3eed9', defaults,
+    render(s) {
+      const baskets = shelf.map(i=>basket(s,i)), item = baskets.find(i=>i.id===s.item)
+      const cheapest = baskets.slice().sort((a,b)=>a.total-b.total)[0]
+      const over = item.left<0
+      const chosen = shelf.find(i=>i.id===s.item)
+      const covered = over ? affordablePeople(s,chosen) : s.heads
+      const alternate = cheapest.left>=0 && over
+      const partial = over && !covered && !alternate && shelf.map(i=>({item:i,n:affordablePeople(s,i)}))
+        .filter(i=>i.n>0).sort((a,b)=>b.n-a.n)[0]
+      const split = over && covered ? splitOrder(s,item,basket(s,chosen,covered)) : null
+      const confirmed = split?.confirmed
+      const selected = confirmed ? split.personal : item
+      const send = s.send==='auto' ? (split?'helper':'host') : s.send==='helper'&&!split ? 'host' : s.send
+      const hostMode = send==='request', listMode = send==='list'
+      const intro = send==='swap' ? 'Could we skip the '+s.dish.trim()+' so I can stay out of the kitchen? ' : ''
+      const offer = !over ? `Could I bring ${item.name} for ${people(s.heads)}? I’ll bring ${item.kitLabel} too, so I won’t need kitchen space. Has anyone called that yet?`
+        : confirmed ? `We’ve got ${item.name} covered for all ${s.heads}. I’ll bring ${split.mine}, plus ${item.kitLabel}. Another guest confirmed ${split.missing}. We can set everything out at the table.`
+        : split ? `I can bring ${split.mine}, plus ${item.kitLabel}. ${split.enough}I still need a volunteer for ${split.missing}. I’ll let you know when that’s covered.`
+        : alternate ? `Would ${cheapest.name} for ${people(s.heads)} work instead of ${item.name}? I can bring ${cheapest.kitLabel} too.`
+        : 'Could I help set up or clean up instead of bringing food to the potluck? What would be most useful?'
+      const helperText = !split ? '' : confirmed ?
+        `Thanks for taking ${split.missing}! I’ll bring ${split.mine}, plus ${item.kitLabel}. That covers all ${s.heads} of us.` :
+        `I can bring ${split.mine}. I’ll pack ${item.kitLabel} too. ${split.enough}Could you pick up ${split.missing}${split.enough?'':' so we have enough for all '+s.heads}?`
+      const hostLabel = split ? 'Update the host' : !over ? 'Text the host'
+        : alternate ? 'Offer '+cheapest.title.toLowerCase()+' to the host' : 'Offer the host setup or cleanup'
+      const recipients = [
+        ...(split ? [['helper',confirmed?'Thank the helper':'Ask a friend to help']] : []),
+        ['host',hostLabel],['swap','Ask the host to replace my dish'],['request','Ask a guest to swap dishes'],['list','Shopping list']
+      ]
+      const outcome = split ? (confirmed?'Helper confirmed · ':'Ask a helper for ')+split.missing+'. '+(hostMode?'Guest’s share ':'Your share ')+money(split.personal.total)+'.'
+        : listMode ? 'Your list is over budget.'
+        : hostMode ? (alternate?'Ask the guest to bring '+cheapest.title.toLowerCase()+' instead.':'Ask the guest to help set up instead.')
+        : alternate ? 'The draft offers '+cheapest.title.toLowerCase()+' instead.'
+        : 'The draft offers setup or cleanup instead of food.'
+      const change = alternate ? button({item:cheapest.id},'Switch to '+cheapest.title.toLowerCase()+' · '+money(cheapest.total))
+        : partial ? button({item:partial.item.id},'Split '+partial.item.title.toLowerCase()+' · cover '+partial.n+' of '+s.heads)
+        : ''
+      const confirmation = !split ? '' : confirmed ? button({helper:''},'Undo split') : button({helper:split.signature},'Helper confirmed')
+      const expired = s.helper && !confirmed ? '<p>The order changed. The previous split no longer applies.</p>'+button({helper:''},'Clear old split') : ''
+      const action = over ? `<div class="market-fix${confirmed?' market-ok':''}">${expired}<b>${outcome}</b>
+        ${confirmation}${confirmed?'':change}</div>`:expired
+      const advice = confirmed ? 'Full basket '+money(item.total)+' before splitting.' : !over ? 'Pick a shelf tag to see what to buy.'
+        : alternate ? cheapest.title+' for '+money(cheapest.total)+' would work.'
+        : covered ? 'You can cover '+people(covered)+' at these portions.'
+        : 'No full basket fits at these prices.'
+      return {
+        headline:item.title+' · '+money(selected.total),
+        sub:(selected.left<0?money(-selected.left)+' over':money(selected.left)+' left')+' for '+people(s.heads)+'. '+advice,
+        art:'<div class="market-shelf">'+baskets.map(i=>shelfButton(s,i===item?selected:i)).join('')+'</div>'+action,
+        caption:'Basket totals in USD. Starting prices, pack sizes and portions are examples. Check the shelf and edit below.',
+        controls:pair(num(s,'heads','People to cover',1,500),num(s,'budget','Budget · USD',0,99999,.01))+
+          item.rows.map(r=>priceControls(s,r)).join('')+
+          choices(s,'kit','Serving supplies',[['home',hostMode?'Guest has them':'Bring my own'],['buy','Buy them']])+
+          '<p class="hint">Allow for '+item.kitLabel+'.</p>'+
+          (s.kit==='buy'?pair(num(s,item.id+'Kit','Supplies · USD',0,999,.01),num(s,'fees','Tax, deposits · USD',0,999,.01)):num(s,'fees','Tax, deposits per trip · USD',0,999,.01))+
+          choices({...s,send},'send','What do you need?',recipients)+
+          (hostMode||s.send==='swap'?field(s,'dish',hostMode?'What was the guest bringing?':'What did you promise?',60):''),
+        detail:receipt(s,selected)+'<div class="box"><h3>At the table</h3><p>'+item.setup+'</p></div>',
+        recipient:recipients.find(([key])=>key===send)[1],
+        message:send==='helper'?helperText:listMode?shoppingList(s,split?.personal||item,split):hostMode?hostRequest(s,item,alternate&&cheapest,split):intro+offer,
+        next:[['board','Split a snack board with friends',{heads:s.heads}]]
+      }
+    }
+  })
+
+  const put = (x,y,contents,scale=1,angle=0) => `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})">${contents}</g>`
+  const snacks = {
+    cracker:`<circle r="16" cy="3" fill="#502619" opacity=".42"/>
+      <circle r="15.5" fill="#bd722f"/>
+      <circle r="15" cy="-1" fill="#f5be61"/>
+      <circle r="14" cy="-1" fill="none" stroke="#ffe695" stroke-width="3" stroke-dasharray="2.6 2"/>
+      <path d="M-9 -8Q-4 -14 5 -11" stroke="#fff1a1" stroke-width="1.4" fill="none"/>
+      ${repeat(6,i=>put(0,0,'<circle cx="7" r="1.4" fill="#9f5427"/>',1,i*60))}
+      <circle r="1.8" fill="#af642e"/>`,
+    pretzel:`<g fill="none" stroke-linecap="round">
+      ${['#673016','#b9511a','#ffaf3d'].map((fill,i)=>`<path d="M-8 10C10 0 1 -18 14 -11S11 12 0 12S-26 -5 -14 -11S-11 1 8 10" stroke="${fill}" stroke-width="${[7,5,2][i]}" transform="translate(0 ${2-i*1.3})"/>`).join('')}
+      <path d="M-16 -7l1 1m4 11l-1 1m5-11l1 1M12 7l1 -1M14 -8h1M2 11l-1 -1" stroke="#fff5d1" stroke-width="2"/></g>`,
+    cheddar:`<path d="M-13 -11L10 -14L17 12L-4 18L-14 14Z" fill="#5b271a" opacity=".42"/>
+      <path d="M-14 -10L7 -15L14 -8L14 12L-7 16L-14 11Z" fill="#da7417"/>
+      <path d="M-7 -3L14 -8V12L-7 16Z" fill="#ffac22"/>
+      <path d="M-14 -10L7 -15L14 -8L-7 -3Z" fill="#ffda69"/>
+      <path d="M-10 -9L6 -13M-6 -2L12 -6" stroke="#fff69c" stroke-width="1.5"/>
+      <path d="M3 3a2 2 0 1 1 4 -1a2 2 0 1 1 -4 1M-3 8h2v2h-2Z" fill="#ec8b20"/>`,
+    chip:`<path d="M-14 -9L15 -12L0 17Z" fill="#733d18" stroke="#723615" stroke-width="6" stroke-linejoin="round" opacity=".6"/>
+      <path d="M-14 -12L15 -14L0 14Z" fill="#fcd185" stroke="#d98738" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-11 -10Q-3 -8 9 -12M-9 -7L0 10" fill="none" stroke="#ffe5af" stroke-width="2"/>
+      <path d="M-6 -7l2 1M5 -5h1M0 -1l1 2" stroke="#995324" stroke-width="2"/>`,
+    apricot:`<path d="M-13 -4C-11 -18 8 -19 13 -8S10 18 -3 16S-16 7 -13 -4Z" fill="#732f16"/>
+      <path d="M-13 -7C-11 -18 8 -19 13 -9S9 16 -3 14S-16 6 -13 -7Z" fill="#ec6d20"/>
+      <path d="M-10 3Q-14 -15 4 -13M6 -10Q14 -7 9 4" fill="none" stroke="#ffb83c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-1 11Q6 4 1 -8Q0 4 -5 8Z" fill="#b73d14"/>`,
+    date:`<rect x="-11" y="-16" width="24" height="35" rx="11" fill="#381818"/>
+      <rect x="-11" y="-16" width="22" height="33" rx="10" fill="#773326"/>
+      <path d="M-8 -3Q-10 -11 -2 -13M-7 9Q-4 1 -5 -4M5 -12Q9 -8 6 4" stroke="#b6552b" fill="none" stroke-width="3"/>
+      <path d="M1 -10Q-2 -7 0 5L-4 11M6 7L2 14" fill="none" stroke="#501f1e" stroke-width="2"/>`,
+    chocolate:`<rect x="-16" y="-13" width="32" height="31" rx="3" fill="#30161a"/>
+      <rect x="-16" y="-16" width="32" height="31" rx="3" fill="#612b23"/>
+      <path d="M-14 -14H14L9 -9H-9Z" fill="#b86739"/>
+      <path d="M-14 14V-14L-9 -9V9Z" fill="#904525"/>
+      <path d="M-14 14H14V-14L9 -9V9H-9Z" fill="#3f1e1d"/>
+      <rect x="-8" y="-8" width="16" height="16" fill="#753526"/>
+      <path d="M-4 5Q-7 -5 5 -5Q6 5 -4 5M-4 5L2 -2" stroke="#a95939" fill="none"/>`,
+    cookie:`<circle cy="4" r="16" fill="#37181a"/>
+      <circle cy="2" r="15" fill="#fff3d9"/>
+      <circle r="16" cy="-1.5" fill="#4a2523"/>
+      <circle r="13" cy="-1.5" fill="none" stroke="#83503a" stroke-width="3" stroke-dasharray="2 2.1"/>
+      <path d="M0 -11L3 -5L9 -2L3 1L0 7L-3 1L-9 -2L-3 -5Z" fill="none" stroke="#88543c" stroke-width="2"/>`
+  }
+  const foods = {
+    cracker:['Round crackers',3,24], pretzel:['Mini pretzels',3,36],
+    cheddar:['Cheddar cubes',2,20], chip:['Pita chips',3,24],
+    apricot:['Dried apricots',1,16], date:['Pitted dates',1,8],
+    chocolate:['Chocolate squares',1,12], cookie:['Sandwich cookies',1,12]
+  }
+  const regions = [
+    ['Top left','cracker','pretzel'],['Top right','cheddar','chip'],
+    ['Bottom right','apricot','date'],['Bottom left','chocolate','cookie']
+  ]
+  const boardDefaults = {heads:12,surface:'tray',batch:6,send:'list',solo:true,chipWeight:''}
+  regions.forEach(([,food],i)=>{
+    const n=i+1
+    boardDefaults['food'+n]=food
+    boardDefaults['who'+n]=['Me','','Me',''][i]
+    boardDefaults['agreed'+n]=''
+  })
+  for(const [key,[,per,size]] of Object.entries(foods)) {
+    boardDefaults[key+'Each']=per
+    boardDefaults[key+'Size']=size
+    boardDefaults[key+'ByLabel']=false
+    boardDefaults[key+'Servings']=4
+    boardDefaults[key+'Pieces']=size/4
+  }
+
+  function zone(s,[position],i) {
+    const n=i+1, food=s['food'+n], name=s.solo?'Me':s['who'+n].trim()
+    if(food==='skip') return {n,position,food}
+    if(!regions[i].slice(1).includes(food)) throw Error('Unknown snack')
+    const title=foods[food][0], per=s[food+'Each']
+    const byLabel=s[food+'ByLabel']
+    const size=byLabel ? Math.floor(s[food+'Servings']*s[food+'Pieces']) : s[food+'Size']
+    const need=s.heads*per, packs=Math.ceil(need/size), first=Math.min(s.batch,s.heads)*per
+    const me=/^(me|myself|i)$/i.test(name)
+    const weight = food==='chip' ? s.chipWeight.trim() : ''
+    const yes = JSON.stringify([name.toLowerCase(),food,size,packs,...(weight?[weight]:[])])
+    const agreed=!!name && s['agreed'+n]===yes
+    return {n,position,food,title,name,per,size,byLabel,need,packs,first,me,yes,agreed,
+      status:me?'Me':agreed?name+' ✓':name?'Ask '+name:'Open',
+      order:weight ? plural(packs,'bag')+' of pita chips ('+weight+' each, about '+size+' chips per bag)' :
+        plural(packs,'pack')+' of '+title.toLowerCase()+' ('+size+' per pack)'}
+  }
+
+  // One drawn piece per piece in the first pass. Compress the rows for large spreads.
+  function layOut(z,x,y) {
+    if(z.food==='skip'||z.first<1||z.first>72) return ''
+    const count=z.first, cols=Math.min(count,Math.ceil(Math.sqrt(count*1.75))), rows=Math.ceil(count/cols)
+    const dx=Math.min(37,145/cols), dy=Math.min(37,86/rows)
+    const scale=Math.min(1.12,dx/32,dy/32)
+    return repeat(count,i=>{
+      const row=Math.floor(i/cols), rowWidth=Math.min(cols,count-row*cols)
+      const u=(i%cols-(rowWidth-1)/2)*dx, v=(row-(rows-1)/2)*dy
+      const angle=z.food==='chocolate'?-8+row*12:(i*89+z.n*13)%66-33
+      return put(x+u+Math.cos(i*12.25)*2,y+v+Math.sin(i*2.5)*3,snacks[z.food],scale,angle)
+    })
+  }
+  const tray = `<rect x="22" y="24" width="394" height="244" rx="39" fill="#251613" opacity=".35"/>
+    <path d="M395 113L458 116A25 25 0 0 1 458 166L395 169Z" fill="#753d28"/>
+    <path d="M396 110L452 110A25 25 0 0 1 452 160L396 160Z" fill="#c87b44"/>
+    <circle cx="454" cy="135" r="11" fill="#603320"/>
+    <circle cx="455" cy="137" r="9" fill="#254437"/>
+    <rect x="17" y="17" width="397" height="249" rx="40" fill="#764124"/>
+    <rect x="17" y="13" width="397" height="246" rx="40" fill="#d18b50" stroke="#feb96f" stroke-width="2"/>
+    <clipPath id="tray-surface"><rect x="17" y="13" width="397" height="246" rx="40"/></clipPath>
+    <g clip-path="url(#tray-surface)">
+      ${repeat(6,i=>`<path d="M16 ${i*43+12}H416V${i*43+55}H16Z" fill="${i%2?'#a2542b':'#fbca87'}" opacity=".26"/>`)}
+      ${repeat(50,i=>`<path d="M12 ${i*5+12}q80 ${i%7-4} 139 0t138 0t140 0" fill="none" stroke="#904321" opacity=".27"/>`)}
+      ${repeat(4,i=>put(i%2?293:69,40+i*66,'<path d="M-51 0Q-12 -14 50 0Q15 11 -51 0Z M-8 0Q-2 -6 9 0Q-1 6 -8 0Z" fill="none" stroke="#89411f" opacity=".4"/>'))}
+    </g>
+    <rect x="30" y="26" width="371" height="220" rx="31" stroke="#95502c" stroke-width="3" fill="none"/>
+    <rect x="31" y="28" width="369" height="218" rx="30" stroke="#ffd59d" stroke-width="1.5" fill="none"/>
+    <path d="M457 133q27 -24 30 -3t-30 5" stroke="#c89a5d" fill="none" stroke-width="3"/>`
+  const plate = `<rect x="-100" y="-121" width="205" height="250" rx="65" fill="#2a170e" opacity=".37"/>
+    <rect x="-102" y="-125" width="204" height="248" rx="65" fill="#fae7bf" stroke="#e8cb96" stroke-width="3"/>
+    <rect x="-95" y="-118" width="190" height="234" rx="59" fill="none" stroke="#7b302b" stroke-width="3" stroke-dasharray="3 5"/>
+    <rect x="-88" y="-111" width="176" height="220" rx="53" fill="#fff7dc" stroke="#bc703e" stroke-width="2"/>`
+  function spread(s,zones) {
+    const split=s.surface==='plates'
+    const alt=zones.filter(z=>z.title).map(z=>z.position+', '+z.first+' pieces of '+z.title.toLowerCase()).join('. ')
+    const contents=zones.map((z,i)=>{
+      const right=i===1||i===2, top=i<2
+      const x=split?(right?355:125):(right?300:131)
+      const labelX=split?(right?449:31):(right?400:32)
+      const piece=layOut(z,x,top?83:190)
+      return piece+put(labelX,top?57:217,`<circle r="19" fill="${z.title?'#782f30':'#795c47'}" stroke="#fff1d2" stroke-width="2"/>
+        <text y="7" fill="#fff6e5" font-family="Georgia, serif" font-weight="bold" font-size="22" text-anchor="middle">${z.n}</text>`)
+    }).join('')
+    return `<svg role="img" aria-label="${esc(alt||'Empty serving space')}" class="spread-art" viewBox="0 0 480 276">
+      <defs><pattern id="board-linen" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(-11)">
+      <rect width="36" height="36" fill="#285348"/>
+      <path d="M9 0V36M0 9H36" stroke="#132f2d" opacity=".35" stroke-width="18"/>
+      <path d="M3 0V36M0 3H36" stroke="#f0d19c" opacity=".26" stroke-width="1.8"/>
+      </pattern></defs><rect width="480" height="276" fill="url(#board-linen)"/>
+      ${split?put(125,138,plate)+put(355,138,plate):tray}
+      ${contents}</svg>`
+  }
+  function contribution(s,z) {
+    const options=regions[z.n-1].slice(1).map(k=>[k,foods[k][0]]).concat([['skip','Leave empty']])
+    const chooseFood=select(s,'food'+z.n,'Snack',options)
+    if(!z.title) return group(z.n+' · '+z.position,chooseFood)
+    const owner=field(s,'who'+z.n,'Who brings it?',28,false)
+    const reply=z.me?'':(z.name?button({['agreed'+z.n]:z.agreed?'':z.yes},z.agreed?'Undo confirmation':'Mark confirmed'):'')+button({['who'+z.n]:'Me'},'I’ll bring it')
+    const reminder=!z.me && z.name && !z.agreed && s['agreed'+z.n] ? '<p class="warn">This ask changed. Check with '+esc(z.name)+' again.</p>' : ''
+    const bag = z.food==='chip' ? field(s,'chipWeight','Bag weight, optional (8 oz or 227 g)',24,false) : ''
+    const portion = num(s,z.food+'Each','Pieces per person',1,6)
+    const byLabel = check(s,z.food+'ByLabel','Calculate pieces from the serving label')
+    const pack = z.byLabel ?
+      portion+byLabel+pair(num(s,z.food+'Servings','Servings per pack',1,999,.1),num(s,z.food+'Pieces','Pieces per serving',1,999))+
+      `<p class="hint">${s[z.food+'Servings']} × ${s[z.food+'Pieces']} gives about ${z.size} whole pieces per pack. Uncheck to use your count of ${s[z.food+'Size']}.</p>` :
+      pair(portion,num(s,z.food+'Size',z.food==='chip'?'Chips in a bag':'Pieces in a pack',1,999))+byLabel
+    return group(z.n+' · '+z.position,(s.solo?chooseFood:pair(chooseFood,owner))+pack+bag+
+      `<div class="spread-count"><b>${plural(z.packs,'pack')}</b> · ${s.heads} × ${z.per} = ${z.need} pieces${z.packs*z.size>z.need?' · '+(z.packs*z.size-z.need)+' extra':''}
+      ${reply?'<div class="line">'+reply+'</div>':''}${reminder}</div>`)
+  }
+  function zoneCard(z) {
+    return `<div><span aria-hidden="true">${z.n}</span><div><b>${z.title||'Leave empty'}</b>${z.title?'<small>'+esc(z.status)+' · '+plural(z.packs,'pack')+'</small>':''}</div></div>`
+  }
+  function boardChat(s,zones,kit) {
+    if(!zones.length) return 'Are we all set for Friendsgiving snacks? I can bring '+kit+' if that helps.'
+    const confirmed=new Map(), asks=new Map(), mine=[]
+    for(const z of zones) {
+      if(z.me) { mine.push(z.order); continue }
+      const group=z.agreed?confirmed:asks, key=z.name.toLowerCase()
+      if(!group.has(key)) group.set(key,{name:z.name,items:[]})
+      group.get(key).items.push(z.order)
+    }
+    return [
+      `How about a snack spread for ${people(s.heads)} at Friendsgiving? I’ll bring ${kit} and set it up at the table.`,
+      mine.length?'I’ve got '+list(mine)+'.':'',
+      ...Array.from(confirmed.values(),({name,items})=>'Thanks, '+name+', for taking '+list(items)+'!'),
+      ...Array.from(asks.values(),({name,items})=>(name?name+', could you':'Could someone')+' bring '+list(items)+'?'),
+      asks.size?'Let me know what you can take so we don’t double up.':'Does that work for everyone?'
+    ].filter(Boolean).join('\n')
+  }
+  function boardList(s,zones,kit) {
+    const mine=zones.filter(z=>z.me), pending=zones.filter(z=>!z.me&&!z.agreed)
+    return ['Friendsgiving · '+people(s.heads),'Pack '+kit+'.',
+      ...mine.map(z=>'□ '+z.order),
+      ...pending.map(z=>'□ Check '+(z.name?'with '+z.name:'the group chat')+' about '+z.order),
+      zones.length?'First round for '+people(Math.min(s.batch,s.heads))+'.':'',
+      ...zones.map(z=>z.position+' · '+z.title+' × '+z.first+(z.need>z.first?' · hold '+(z.need-z.first)+' to refill':''))].filter(Boolean).join('\n')
+  }
+  register('board',{
+    title:'Friendsgiving snack board',color:'#772e36',paper:'#f1e4d5',defaults:boardDefaults,
+    render(s) {
+      const zones=regions.map((r,i)=>zone(s,r,i)), active=zones.filter(z=>z.title)
+      const pending=active.filter(z=>!z.me&&!z.agreed), me=active.filter(z=>z.me)
+      const kit=(s.surface==='tray'?'a tray':'two plates')+', tongs and napkins'
+      const batch=Math.min(s.heads,s.batch), refills=Math.ceil(s.heads/s.batch)-1
+      const shopping=s.send==='list'
+      const allMine=Object.fromEntries(pending.map(z=>['who'+z.n,'Me']))
+      const party=button({solo:!s.solo,send:s.solo?'chat':'list'},s.solo?'Split the shopping with friends':'Just me')
+      const setup=active.map(z=>`<div class="spread-plan"><span>${z.n}</span><div><b>${z.title}</b><small>${z.position} · ${esc(z.status)}</small></div>
+        <b>${z.first} now</b>${refills?'<div>Hold '+(z.need-z.first)+'</div>':''}</div>`).join('')
+      return {
+        headline:active.length?'Snacks for '+s.heads+' · '+(pending.length?plural(pending.length,'job')+' open':'all covered'):'Choose a snack for the table',
+        sub:active.length?'You bring '+(me.length?plural(me.reduce((n,z)=>n+z.packs,0),'pack')+' plus ':'')+kit+'. Set out '+batch+' '+(batch===1?'share':'shares')+' at a time.':'Pick a snack in any spot or offer to bring the serving pieces.',
+        art:spread(s,zones)+'<div class="spread-key">'+[0,1,3,2].map(i=>zoneCard(zones[i])).join('')+'</div><div class="spread-party">'+party+'</div>',
+        caption:active.length?'First round for '+people(batch)+'. Each piece shown goes on the table. '+(refills?'Plan '+plural(refills,'refill')+'.':'No refill needed.'):'',
+        controls:pair(num(s,'heads','People snacking',1,500),num(s,'batch','Shares per round',1,12))+
+          choices(s,'surface','I can bring',[['tray','One tray'],['plates','Two plates']])+
+          choices(s,'send','Take with you',[['chat','Group chat'],['list','My packing list']])+
+          '<p class="hint">'+(s.solo?'':'Enter Me, a friend’s name, or leave it blank to ask the group. ')+'Portions and pack counts are examples. Check the package and choose pieces that come ready to serve.</p>'+
+          zones.map(z=>contribution(s,z)).join(''),
+        detail:(pending.length?'<div class="line">'+button(allMine,'I’ll cover all open spots')+'</div>':'')+
+          '<section class="box"><h3>Set up at the table</h3><p>Bring '+kit+'. '+(active.length?'Open the packs there and keep the labels handy.':'Check who has the snacks.')+'</p>'+setup+
+          (refills&&active.length?'<p>Repeat for '+people(s.heads-batch)+' more in rounds of up to '+batch+'. Extra pieces stay in their packs.</p>':'')+'</section>',
+        recipient:shopping?'My packing list':'Friendsgiving group chat',
+        message:shopping?boardList(s,active,kit):boardChat(s,active,kit),
+        next:[['store','Pick up a whole contribution at the store',{heads:s.heads}]]
+      }
+    }
+  })
+})();
+</script>
+<script>
+(function(){
+const {register,esc,num,field,select,choices,check,group,time,clock}=Dinner
+const range=(a,b)=>clock(a)+' – '+clock(b)
+const defaults={dinner:960,arrival:925,unload:5,duration:30,rest:0,dish:'Green beans',guestTemp:350,tempStatus:'known',temp:350,
+ racks:2,space:45,first:'Stuffing',one:30,flex:15,last:'Rolls',two:15,early:0,include:true,bring:true,heads:10,pan:'9 × 13 in',main:false,mainName:'Roast',roast:180,prep:30,change:10,mainTemp:325,serves:10,sidesServe:10,rollServe:10,shopping:'',prepAhead:'',sampleHost:false,inspect:-1}
+function fit(s,guest){
+ const end=s.dinner,begin=end-s.space
+ if(begin<0)return null
+ const slot=(id,name,a,b,rack)=>({id,name,a,b,rack})
+ const firstMax=Math.min(s.flex,s.space-s.one),lastMax=s.include?Math.min(s.early,s.space-s.two):0
+ if(firstMax<0||lastMax<0)return null
+ // Minimize the combined change to the two host deadlines. A rack stays occupied for each whole interval.
+ for(let total=0;total<=firstMax+lastMax;total++){
+  for(let y=Math.max(0,total-firstMax); y<=Math.min(lastMax,total); y++){
+   const x=total-y
+   const first=slot('first',s.first,end-x-s.one,end-x,0)
+   for(let rack=0;rack<(s.include?s.racks:1);rack++){
+    const last=slot('last',s.last,end-y-s.two,end-y,rack)
+    if(s.include&&!rack&&last.a<first.b&&first.a<last.b)continue
+    const host=s.include?[first,last]:[first]
+    if(!guest)return host
+    const a=end-s.rest-s.duration,b=a+s.duration
+    if(a<begin||a<s.arrival+s.unload)return null
+    for(let r=0;r<s.racks;r++){
+     if(host.every(p=>p.rack!==r||p.a>=b||p.b<=a))return [...host,slot('guest',s.dish,a,b,r)]
+    }
+   }
+  }
+ }
+ return null
+}
+function resolve(s){
+ const ready=s.arrival+s.unload,start=s.dinner-s.rest-s.duration,park=start-s.unload,begin=s.dinner-s.space
+ const host=fit(s,false)
+ const ovenAsk=s.unload?`Can you park by ${clock(park)} so you have ${s.unload} min to unload?`:`Can the pan be ready at ${clock(start)}?`
+ const base={ready,start,park,begin,slots:host||[]}
+ const fail=(reason,headline,sub,message)=>({...base,reason,headline,sub,message})
+ const dinner=clock(s.dinner),deg=s.temp+'°F',ask=`Could you bring something that won’t need the oven here for our ${dinner} dinner?`
+ const fall=`I can’t promise oven space for ${s.dish}. ${ask}`
+ if(s.main&&begin-s.change-s.roast-s.prep<0)return fail('date','Prep would start yesterday','Check your main dish times and dinner. This plan covers a single day.','I’m working out when to start. Please hold off on using our oven.')
+ if(begin<0)return fail('date','The oven window starts yesterday','This plan covers one calendar day. Shorten the oven window or set a later dinner.', 'I’m checking the day and time. Please hold off on using our oven.')
+ if(!host)return fail('host','The host pans already clash',`${s.space} min on ${s.racks===1?'one rack':'two racks'}. Check the time available and how early each pan can finish.`,s.bring?fall:`My oven schedule doesn’t fit yet. Can you cover ${s.include?s.last:s.first} without using my oven for dinner at ${dinner}?`)
+ if(!s.bring)return {...base,reason:'alone',headline:'Start '+host.toSorted((a,b)=>a.a-b.a)[0].name+' at '+clock(Math.min(...host.map(t=>t.a))),sub:`Oven at ${deg} from ${clock(begin)}. Dinner for ${s.heads} at ${dinner}.`,message:`Dinner for ${s.heads} at ${dinner}. Can you help with the ${deg} oven? ${steps(host)}`}
+ if(start<begin)return fail('window','The oven opens too late',`The pan needs ${s.duration} min plus ${s.rest} min afterward. Only ${s.space} min are open.`,`Our oven opens at ${clock(begin)}, too late for ${s.dish}. ${ask}`)
+ if(park<0||ready>=1440)return fail('day','Check the arrival day','Parking and unloading must both fit on dinner day.',fall)
+ const slots=fit({...s,arrival:park},true)
+ if(!slots)return fail('rack','No free rack for the whole bake',`Rack needed for ${s.dish} from ${range(start,start+s.duration)}. Free a rack or move a host pan earlier if its recipe allows.`,`My racks are booked during the ${range(start,start+s.duration)} slot ${s.dish} needs. ${ask}`)
+ if(s.tempStatus!=='known'||s.temp!==s.guestTemp)return fail('temp','Check the oven setting first',`Both racks share ${deg}. ${s.tempStatus==='known'?'The guest asked for '+s.guestTemp+'°F.':'Ask what the guest needs.'}`,`Our oven will be at ${deg} for dinner at ${dinner}. ${s.tempStatus==='known'?'The setting requested for '+s.dish+' is '+s.guestTemp+'°F. '+ask:'Will that work for '+s.dish+'? I still need to confirm a rack.'}`)
+ if(ready>start)return fail('late',`${ready-start} min too late`,`Ready at ${clock(ready)}. ${s.unload?'Park by '+clock(park)+' to unload and get the pan in at':'The pan must go in at'} ${clock(start)}.`,`${s.unload?'Could you park by '+clock(park)+' instead for '+s.dish+'? Allow '+s.unload+' min to unload.':'Could you have '+s.dish+' ready earlier?'} The pan has to go in at ${clock(start)} sharp for ${s.duration} min at ${deg}${s.rest?' plus '+s.rest+' min out of the oven':''} for our ${dinner} dinner. If that’s too early, could you bring something that needs no oven?`)
+ const move=slots.filter(t=>t.id!=='guest'&&t.b<s.dinner).map(t=>t.name+' '+(s.dinner-t.b)+' min earlier')
+ const title=move.length?'Yes, move '+move.join(' and '):'Yes, the rack is free'
+ return {...base,reason:'yes',slots,headline:title,sub:`${s.dish} in at ${clock(start)}, out at ${clock(start+s.duration)}. ${ready===start?'No spare time after unloading.':(start-ready)+' min spare after unloading.'}`,
+ message:`Yes, I can make room for ${s.dish} (${s.pan} pan) at ${deg} from ${range(start,start+s.duration)}${s.rest?', then '+s.rest+' min out of the oven':''}. ${ovenAsk} It has to go in at ${clock(start)} sharp for dinner at ${dinner}. Let me know if you’ll be later.`}
+}
+function steps(slots){return [...slots].sort((a,b)=>a.a-b.a).map(t=>`${t.name}, rack ${t.rack+1} from ${range(t.a,t.b)}.`).join(' ')}
+const colors={first:'#ad5332',last:'#77512f',guest:'#186256'}
+function table(s,r){
+ return `<div class="meal-list"><div class="tag">${r.reason==='yes'?'Proposed times':'Host only'} · ${s.temp}°F</div>${[...r.slots].sort((a,b)=>a.a-b.a).map(t=>`<div style="border-color:${colors[t.id]}"><b>${esc(t.name)}</b> · Rack ${t.rack+1}<br>${range(t.a,t.b)}${s.dinner-t.b?' · '+(s.dinner-t.b)+' min before dinner':''}</div>`).join('')||'No schedule yet.'}</div>`
+}
+function short(text,n=14){return esc(text.length>n?text.slice(0,n-1)+'…':text)}
+function drawing(s,r){
+ const slot=r.slots.find(x=>x.id==='guest')||r.slots.at(-1)
+ const ticks=[...new Set(r.slots.flatMap(p=>[p.a,p.b]))].filter(m=>m<s.dinner).sort((a,b)=>a-b)
+ const point=ticks.includes(s.inspect)?s.inspect:slot?.a??s.dinner
+ const marker=42+(point-r.begin)/s.space*445
+ const buttons=ticks.length>1?`<div class="rack-times" aria-label="See the racks at each change">${ticks.map(m=>`<button id="tick-${m}" data-set='{"inspect":${m}}' aria-pressed="${point===m}">${clock(m)}</button>`).join('')}</div>`:''
+ const racks=Array.from({length:s.racks},(_,i)=>{
+  const t=r.slots.find(t=>t.rack===i&&t.a<=point&&t.b>point)
+  const y=s.racks===1?127:94+72*i
+  return `<g transform="translate(46 ${y})"><path stroke="#bba67f" stroke-width="4" d="M0 42H420"/><text x="4" y="33" fill="#f9dcaa">${i+1}</text>${t?`<path d="M51 10Q65 -8 88 1Q110 -11 144 0Q186 -15 220 -2Q247 -9 265 0Q307 -10 320 1Q352 -8 371 10" fill="${t.id==='guest'?'#bed174':'#edad57'}"/><path d="M35 6H390L367 42H57Z" fill="${colors[t.id]}"/><path stroke="#ffe1aa" stroke-width="5" stroke-linecap="round" d="M31 6H394"/><text text-anchor="middle" x="212" y="33" font-weight="700" fill="white">${short(t.name,23)}</text>`:'<text x="210" y="30" text-anchor="middle" fill="#ecd6b1">Free</text>'}</g>`
+ }).join('')
+ return `<svg role="img" aria-label="Oven at ${clock(point)}. ${esc(steps(r.slots))}" viewBox="0 0 510 314" font-family="system-ui" font-size="21">
+ <defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#726e60"/><stop offset=".4" stop-color="#ece6d4"/><stop offset="1" stop-color="#888477"/></linearGradient><radialGradient id="lamp"><stop stop-color="#9e5227"/><stop offset="1" stop-color="#342a23"/></radialGradient></defs>
+ <rect x="17" y="8" width="476" height="222" rx="22" fill="#292f2a"/><rect x="24" y="15" width="462" height="45" rx="12" fill="url(#steel)"/>
+ ${[57,107,402,452].map(x=>`<circle cx="${x}" cy="38" r="17" fill="#4b4a41" stroke="#e7dec7" stroke-width="2"/><path stroke="white" stroke-width="3" d="M${x} 22v9"/>`).join('')}
+ <rect x="142" y="20" width="226" height="35" rx="5" fill="#172a24"/><text x="255" y="45" text-anchor="middle" font-family="monospace" fill="#e3efac">${s.temp}°F · ${clock(point)}</text>
+ <rect x="32" y="66" width="446" height="151" rx="16" fill="url(#lamp)" stroke="#938568" stroke-width="3"/>${racks}
+ ${timeline(s,r,245)}${ticks.length?`<path stroke="#342616" stroke-width="5" d="M${marker} 240v${s.racks*33+4}"/><path stroke="#fff2ab" stroke-width="3" stroke-dasharray="5 3" d="M${marker} 240v${s.racks*33+4}"/>`:''}</svg>${buttons}`
+}
+function timeline(s,r,top){
+ return `<g transform="translate(0 ${top})" font-size="19" font-weight="600">
+ ${Array.from({length:s.racks},(_,i)=>`<text x="16" y="${i*33+22}">${i+1}</text><rect x="42" y="${i*33}" width="445" height="30" rx="6" fill="#e0d7c8"/>`).join('')}
+ ${r.slots.map(t=>{
+ const x=42+(t.a-r.begin)/s.space*445,w=(t.b-t.a)/s.space*445
+ return `<g transform="translate(${x} ${t.rack*33})"><rect width="${w}" height="30" rx="6" fill="${colors[t.id]}"/>${w>55?`<text x="${w/2}" y="22" fill="white" text-anchor="middle">${short(t.name,Math.floor(w/14))}</text>`:''}</g>`
+ }).join('')}</g>`
+}
+function schedule(s,r){
+ const events=[['Dinner',s.dinner,'Everyone to the table'],['Oven free',r.begin,'Set aside '+s.racks+' rack'+(s.racks===1?'':'s')]]
+ for(const t of r.slots)events.push([t.name,t.a,'In · rack '+(t.rack+1)],[t.name,t.b,'Out · rack '+(t.rack+1)])
+ if(s.main&&r.reason!=='date')events.push(['Prep '+s.mainName,r.begin-s.change-s.roast-s.prep,s.prep+' min'],[s.mainName,r.begin-s.change-s.roast,'In · '+s.mainTemp+'°F'],[s.mainName,r.begin-s.change,'Out · reset oven'])
+ if(r.reason==='yes')events.push([s.unload?'Guest parks':'Pan ready',s.arrival,s.unload?s.unload+' min to unload':s.dish])
+ return events.filter(e=>e[1]>=0).sort((a,b)=>a[1]-b[1]||Number(a[0]==='Dinner')-Number(b[0]==='Dinner')||Number(a[2].startsWith('In'))-Number(b[2].startsWith('In')))
+}
+function ticket(s,r){
+ const entries=schedule(s,r)
+ return `<svg viewBox="0 0 510 ${128+entries.length*32}" role="img" aria-label="Order of events at ${s.temp} degrees Fahrenheit" font-family="system-ui" font-size="20" fill="#412915">
+ <rect x="12" y="2" width="486" height="${48+entries.length*32}" rx="9" fill="#fffcf2" stroke="#d2b88a"/>
+ <text x="32" y="32" font-family="Georgia" font-size="24" font-style="italic">Thanksgiving · ${s.heads} at the table</text><text x="476" y="31" text-anchor="end" font-size="18" font-weight="700">Sides ${s.temp}°F</text>
+ ${entries.map(([name,m,task],i)=>`<g transform="translate(32 ${62+i*32})"><path stroke="#e8dbc2" d="M0 -22H446"/><text font-weight="700">${clock(m)}</text><text x="114">${short(name,13)}</text><text text-anchor="end" x="445" fill="#784022" font-size="18">${short(task,18)}</text></g>`).join('')}
+ ${timeline(s,r,57+entries.length*32)}</svg>`
+}
+function render(s,plan){
+ const r=resolve(s),yes=r.reason==='yes',late=r.reason==='late'
+ const pair=(a,b)=>'<div class="pair">'+a+b+'</div>'
+ const pans=group('Your oven',pair(num(s,'space','Minutes oven is free',1,720),num(s,'temp','Oven °F',100,550))+
+ choices(s,'racks','Usable racks',[[1,'One'],[2,'Two']])+
+ '<p class="hint">Count back from dinner to when the oven will be clear and at this setting. Allow one pan per rack.</p>')
+ const host=group('Host pans at '+s.temp+'°F',field(s,'first','First dish',50)+pair(num(s,'one','Bake minutes',1,360),num(s,'flex','Can finish early by (min)',0,180))+
+ check(s,'include','Another host pan')+(s.include?field(s,'last','Second dish',50)+pair(num(s,'two','Bake minutes',1,360),num(s,'early','Can finish early by (min)',0,180)):'')+
+ '<p class="hint">Use your recipe times. Zero keeps a dish in until dinner. Allow for turning pans and changing racks in those times.</p>')
+ const guest=group('Guest pan',check(s,'bring','Save a rack for a guest')+(s.bring?field(s,'dish','What are they bringing?',50)+field(s,'pan','Pan size',24)+
+ pair(num(s,'duration','Bake minutes',1,300),num(s,'rest','Minutes after baking',0,180))+
+ choices(s,'tempStatus','Guest’s oven setting',[['known','I know it'],['unknown','Need to ask']])+(s.tempStatus==='known'?num(s,'guestTemp','Guest °F',100,550):''):''))
+ const tryPark=s.bring&&!plan&&r.park>=0&&r.park<1435&&s.unload&&(late||yes)?
+ `<div class="park-choices"><button data-set='{"arrival":${r.park}}' aria-pressed="${s.arrival===r.park}">Park at ${clock(r.park)}</button><button data-set='{"arrival":${r.park+5}}' aria-pressed="${s.arrival===r.park+5}">5 min later</button></div>`:''
+ const park=s.bring?pair(time(s,'arrival',s.unload?'Guest parks':'Pan ready'),num(s,'unload','Minutes to unload',0,180))+
+ `<div class="arrival"><span>Pan ready · <b>${r.ready>=1440?'next day':clock(r.ready)}</b></span>${(late||yes)?`<span>${s.unload?'Park by':'In by'} <b>${clock(r.park)}</b></span>`:''}</div>`+
+ tryPark+(late&&!tryPark?`<button data-set='{"arrival":${r.park}}'>Try ${s.unload?'parking':'pan ready'} at ${clock(r.park)}</button>`:''):''
+ const dinner=pair(time(s,'dinner','Dinner today'),num(s,'heads','People',1,100))
+ const main=group('Before the sides',check(s,'main','A main dish uses the whole oven first')+(s.main?
+ field(s,'mainName','Main dish',45)+num(s,'mainTemp','Main oven °F',100,550)+pair(num(s,'prep','Prep minutes',0,360),num(s,'roast','In oven (min)',1,720))+num(s,'change','Minutes to reset oven for sides',0,120)+
+ `<p class="hint">${r.reason==='date'?'Check the start time.':'The main comes out '+(s.space+s.change)+' minutes before dinner. Check that gap against your recipe.'}</p>`:''))
+ const portions=[...(s.main?[[s.mainName,'serves']]:[]),[s.first,'sidesServe'],...(s.include?[[s.last,'rollServe']]:[])]
+ const more=portions.filter(([,k])=>s[k]<s.heads)
+ const quantities=portions.map(([name,k])=>`${name} · ${s[k]} servings${s[k]<s.heads?' · '+(s.heads-s[k])+' short':''}`).join('\n')
+ const shopping=group('Menu for '+s.heads,portions.map(([name,k])=>num(s,k,name+' · servings in this pan',1,200)).join('')+
+ '<p class="hint">Count what your recipes yield. Adding guests won’t resize a pan. Confirm any changes to your recipe times.</p>'+
+ field(s,'shopping','Grocery list',240,false)+field(s,'prepAhead','Do ahead',180,false))
+ const sample=s.sampleHost?`<div class="box">The guest supplied their times. The host’s dishes, racks and settings are examples. <button data-set='{"sampleHost":false}'>I’ve checked the host’s oven plan</button></div>`:''
+ const controls=plan?sample+dinner+pans+main+host+shopping+guest+park:sample+park+dinner+guest+pans+host+main
+ let detail=table(s,r)
+ if(s.bring)detail+=`<p class="hint">${esc(s.dish)} · ${s.duration} min in the oven${s.rest?' + '+s.rest+' min afterward':''}. ${yes?'Confirm the change before promising the rack.':'The guest pan has no reservation.'}</p>`
+ if(s.bring&&yes)detail+=`<p>Check that the ${esc(s.pan)} pan fits one rack and leaves room for the other dishes.</p>`
+ if(plan)detail+=`<div class="box"><b>Shopping & prep</b><p style="white-space:pre-line">${esc(quantities)}</p><p>${esc(s.shopping.trim()||'Check the pantry against the recipes before shopping.')}</p><p>${esc(s.prepAhead.trim()||'The day before, label the pans and set out serving gear.')}</p></div>`
+ if(plan)detail+=`<div class="box"><b>Before the oven opens</b><p>Count ${s.heads} seats and place settings. Confirm who brings each side and which pans you’ll need. ${r.begin>=0?'Have the oven ready at '+s.temp+'°F by '+clock(r.begin)+'.':''}</p></div>`
+ const next=[[plan?'oven':'thanksgiving',plan?'Check a guest’s arrival':'See the kitchen schedule',plan?{...s,bring:true}:s],['host','Count seats and supplies',{heads:s.heads,dinner:s.dinner,arrival:Math.max(0,s.dinner-60)}],['store',s.sampleHost?'Offer a no-oven swap':'Find a no-oven swap',s.sampleHost?{heads:s.heads,send:'swap',dish:s.dish}:s.bring?{heads:s.heads,send:'request',dish:s.dish}:{heads:s.heads}]]
+ const headline=!plan&&yes&&s.unload?`Yes, if they park by ${clock(r.park)}`:plan&&s.main&&(yes||r.reason==='alone')?`Start prep at ${clock(r.begin-s.change-s.roast-s.prep)}`:plan&&yes?`First pan in at ${clock(Math.min(...r.slots.map(t=>t.a)))}`:r.headline
+ const sub=!plan&&yes&&s.unload?`${r.headline.startsWith('Yes, move')?'Move '+r.headline.slice(10)+'. ':''}${r.sub}`:plan&&s.main&&r.reason==='alone'?`Dinner for ${s.heads} at ${clock(s.dinner)}. ${s.mainName} out at ${clock(r.begin-s.change)}. ${s.space} minutes for sides after resetting the oven.`:plan&&yes?`Dinner at ${clock(s.dinner)}. ${r.headline}. Rack for ${s.dish} at ${clock(r.start)}.`:r.sub
+ const gap=plan&&more.length?more.map(([name,k])=>name+' · '+(s.heads-s[k])+' more serving'+(s.heads-s[k]===1?'':'s')).join(', '):''
+ const ask=gap?`For ${s.heads} at ${clock(s.dinner)}, ${gap}. Could you cover the extra portions without using our oven? Let me know before I confirm the schedule.`:''
+ const review=s.sampleHost&&s.bring
+ return {headline:review?'Check the host’s oven first':gap?'Check portions for '+s.heads:headline,sub:review?'With the example racks and pans · '+r.headline:gap?gap+'. '+headline+'.':sub,controls,art:plan?ticket(s,r):drawing(s,r),detail,next,
+ caption:r.slots.length?`Racks from ${range(r.begin,s.dinner)} · ${yes?'Proposed with guest':'Host pans only'}`:'No pan times confirmed',
+ recipient:review?'Ask the host':gap?'Ask for extra portions':s.bring?'Text the guest':'Text a kitchen helper',message:review?`Can we check oven space for ${s.dish}? My ${s.pan} pan needs ${s.duration} minutes${s.tempStatus==='known'?' at '+s.guestTemp+'°F':''}${s.rest?' plus '+s.rest+' minutes afterward':''}. ${r.ready<1440?'I can have it ready by '+clock(r.ready)+'. ':''}Will that work for dinner at ${clock(s.dinner)}?`:ask||(!s.bring&&s.main&&r.reason==='alone'?`Could you help with the kitchen for ${s.heads}? Dinner at ${clock(s.dinner)}. Prep ${s.mainName} at ${clock(r.begin-s.change-s.roast-s.prep)}, oven at ${s.mainTemp}°F from ${range(r.begin-s.change-s.roast,r.begin-s.change)}. Reset to ${s.temp}°F by ${clock(r.begin)}. ${steps(r.slots)}`:r.message)}
+}
+register('oven',{title:'Can I offer a rack?',color:'#155f54',paper:'#f4e9d7',defaults,render:s=>render(s,false),resolve,fit})
+register('thanksgiving',{title:'Thanksgiving dinner',color:'#873c1c',paper:'#f7e9cf',defaults:{...defaults,bring:false,space:45,main:true},render:s=>render(s,true)})
+})();
+</script>
+<script>
+(function(){
+const {jobs,esc,make,path,decode}=Dinner
+const $=id=>document.getElementById(id)
+const initial=JSON.parse($('kept').textContent)
+$('kept').textContent='""'
+const original='<!doctype html>'+document.documentElement.outerHTML
+let id,s,result,draft,prior,changed,blocked,related={}
+const order=['friends','guest','christmas','thanksgiving','host','xmas','store','board','oven']
+function text(key,value){$(key).textContent=value||''}
+function adjust(){ $('note').style.height='auto';$('note').style.height=($('note').scrollHeight+6)+'px' }
+function hash(){return path(id,s,{draft,prior,related:Object.keys(related).length?related:undefined})}
+function onward(to,params){return Dinner.onward({id,s,draft,prior,related},to,params)}
+function warn(value){
+ blocked=!!value
+ $('keep').disabled=blocked
+ $('reply').hidden=$('next').hidden=blocked
+ $('warning').hidden=!blocked
+ text('warning',value)
+ $('follow').textContent=blocked?value:result.headline+' ↑'
+}
+function onscroll(){
+ $('follow').hidden=$('intro').getBoundingClientRect().bottom>0||$('reply').getBoundingClientRect().top<100
+}
+function paint(edit=false){
+ const job=jobs[id],old=result,focused=document.activeElement
+ const keepY=focused?.getBoundingClientRect().top
+ const before=($('controls').contains(focused)||$('visual').contains(focused))?focused.id:null
+ const cursor=focused?.selectionStart
+ result=job.render(s)
+ if(edit&&draft!=null&&old?.message!==result.message){prior=draft;draft=undefined}
+ const {headline,sub,art,caption,detail,controls,message,recipient,next=[]}=result
+ document.title=job.title+' · At the table'
+ $('name').textContent=job.title
+ $('state').textContent=changed?'Your plan · check example values':'Example · make it yours'
+ text('headline',headline);text('sub',sub)
+ $('visual').innerHTML=art;text('caption',caption)
+ $('detail').innerHTML=detail||''
+ const temp=document.createElement('template')
+ temp.innerHTML=controls
+ if(before&&focused.matches('input:not([type=checkbox])')){
+   const node=temp.content.getElementById(before)
+   if(node)node.replaceWith(focused)
+ }
+ $('controls').replaceChildren(temp.content)
+ document.querySelector('.jump').textContent=/list|label|plan|schedule/i.test(recipient)?'Review '+recipient.toLowerCase()+' ↓':'Review message ↓'
+ text('recipient',recipient);text('draftLabel',draft!=null?'Your wording':changed?'Draft':'Example draft')
+ $('note').value=draft??message??''
+ $('copy').disabled=!$('note').value.trim()
+ text('copied','')
+ text('copy',/list|label|plan|schedule/i.test(recipient)?'Copy text':'Copy message')
+ $('resetText').hidden=draft==null
+ $('prior').hidden=prior==null
+ $('prior').querySelector('blockquote').textContent=prior??''
+ $('next').innerHTML=next.filter(([to])=>jobs[to]).map(([to,label,params])=>`<a href="${esc(onward(to,params))}">${esc(label)} →</a>`).join('')
+ warn((result.issues||[]).join(' '))
+ if(before&&$(before)){
+  const el=$(before)
+  el.focus({preventScroll:true})
+  if(cursor!=null)el.setSelectionRange(cursor,cursor)
+  if(edit&&el.getBoundingClientRect().top!==keepY)window.scrollBy(0,el.getBoundingClientRect().top-keepY)
+ }
+ adjust()
+ onscroll()
+}
+function begin(target){
+ const data=decode(target)
+ related=data.related
+ id=data.id;s=data.s;draft=data.draft;prior=data.prior;changed=target.includes('?')
+ $('plans').close();$('file').close()
+ $('alert').hidden=true
+ document.querySelector('main').dataset.job=id
+ document.documentElement.style.setProperty('--accent',jobs[id].color)
+ document.documentElement.style.setProperty('--paper',jobs[id].paper)
+ paint()
+ window.scrollTo(0,0)
+}
+function open(){
+ try{begin(location.hash||initial||'#oven')}catch{
+  begin('#oven');$('alert').hidden=false;text('alert','This plan couldn’t open. Showing an example instead.')
+ }
+}
+function apply(values){
+ s=make(id,{...s,...values});changed=true;paint(true)
+}
+function invalid(){
+ const bad=document.querySelector('#controls input:invalid')
+ if(bad){
+   warn('Check '+bad.closest('label').querySelector('span').textContent+' · '+bad.validationMessage)
+   text('state','Last complete result · check the field below')
+   return true
+ }
+ return false
+}
+function read(e){
+ const el=e.target,key=el.dataset.key
+ if(!key||invalid())return
+ const values={}
+ for(const input of $('controls').querySelectorAll('[data-key]')){
+   const k=input.dataset.key
+   if(k!==key&&!blocked)continue
+   const value=input.type==='time'?input.valueAsNumber/60000:input.type==='checkbox'?input.checked:typeof s[k]==='number'?Number(input.value):input.value
+   if(value!==s[k])values[k]=value
+ }
+ if(Object.keys(values).length||blocked)apply(values)
+}
+$('controls').addEventListener('input',read)
+$('controls').addEventListener('change',read)
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-pick],[data-set]')
+ if(el){
+  if(invalid()){document.querySelector('input:invalid').reportValidity();return}
+  const key=el.dataset.pick,v=el.getAttribute('value')
+  apply(key?{[key]:typeof s[key]==='number'?Number(v):typeof s[key]==='boolean'?v==='true':v}:JSON.parse(el.dataset.set))
+ }else if(e.target.closest('a.jump')){
+  e.preventDefault()
+  const target=blocked?document.querySelector('input:invalid')||$('warning'):$('reply')
+  target.focus({preventScroll:true});target.scrollIntoView({block:'start'})
+ }else if(e.target.closest('#destinations a,#next a')){
+  if(invalid()){e.preventDefault();document.querySelector('input:invalid').reportValidity();return}
+  const link=e.target.closest('a')
+  const destination=decode(link.hash).id
+  const transfer=link.closest('#next')?result.next.find(([key])=>key===destination)?.[2]:undefined
+  link.setAttribute('href',onward(destination,transfer))
+  try{history.replaceState(null,'',hash())}catch{}
+  $('plans').close()
+ }
+})
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('svg [role=button]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+})
+$('note').oninput=()=>{
+ draft=$('note').value
+ $('copy').disabled=!draft.trim()
+ text('draftLabel','Your wording');$('resetText').hidden=false;text('copied','');adjust()
+}
+$('dismiss').onclick=()=>{prior=undefined;paint()}
+$('resetText').onclick=()=>{draft=undefined;paint()}
+async function copy(el,status){
+ try{await navigator.clipboard.writeText(el.value);text(status,'Copied')}
+ catch{el.focus();el.select();text(status,'Selected. Use Copy on your device.')}
+}
+$('copy').onclick=()=>copy($('note'),'copied')
+$('save').onclick=$('keep').onclick=()=>{
+ if(blocked)return
+ $('link').value=location.href.split('#')[0]+hash()
+ text('saved','');$('file').showModal()
+}
+$('copyLink').onclick=()=>copy($('link'),'saved')
+$('download').onclick=()=>{
+ const a=document.createElement('a')
+ const source=original.replace('id="kept">""',()=> 'id="kept">'+JSON.stringify(hash()).replaceAll('<','\\u003c'))
+ a.href=URL.createObjectURL(new Blob([source],{type:'text/html'}))
+ a.download='dinner-'+id+'.html';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ text('saved','Open dinner-'+id+'.html from your downloads to continue.')
+}
+$('print').onclick=()=>{$('file').close();adjust();window.print()}
+$('menu').onclick=()=>{
+ $('destinations').innerHTML=order.filter(k=>k!==id&&jobs[k]).map(k=>`<a href="${esc(onward(k))}">${related[k]?'Resume · ':''}${esc(jobs[k].title)} →</a>`).join('')
+ $('plans').showModal()
+}
+$('reset').onclick=()=>{
+ if(changed||draft!=null){if(!confirm('Start over with the example and discard these changes?'))return}
+ try{history.replaceState(null,'','#'+id)}catch{}
+ begin('#'+id)
+}
+$('top').onclick=$('follow').onclick=()=>{const bad=document.querySelector('input:invalid');if(bad)bad.reportValidity();else window.scrollTo(0,0)}
+window.addEventListener('scroll',onscroll,{passive:true})
+window.addEventListener('resize',adjust);window.addEventListener('hashchange',open)
+open()
+})();
+</script>
+</body></html>

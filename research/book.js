@@ -1,6 +1,12 @@
 'use strict';
 /* study pictures */
 /* curtain openings */
+/* dinner openings */
+const dinnerPaths=new Map(Object.entries(window.dinnerSearches).map(([key,q])=>[q,key]))
+function dinnerLink(q){
+ const key=dinnerPaths.get(q)
+ return key?'<a class="relatedCase" href="dinner/index.html#'+key+'">Try this dinner plan →</a>':''
+}
 const curtainPaths=new Map(Object.entries(window.curtainSearches).map(([key,q])=>[q,key]))
 function curtainLink(q){
  const key=curtainPaths.get(q)
@@ -184,7 +190,7 @@ for(const {id,study,title} of discoveries)if(study){
  for(const [,questions] of study.stages)addStudyLinks(questions,id,title)
  for(const [i,[heading,questions]] of (study.directions||[]).entries())addStudyLinks(questions,id+'/ideas/'+i,heading)
 }
-const studyLinks=q=>curtainLink(q)+[...(studiesByTerm.get(q)||[])].map(([id,title])=>'<a class="relatedCase" href="#discoveries/'+id+'">'+safe(title)+' →</a>').join('')
+const studyLinks=q=>curtainLink(q)+dinnerLink(q)+[...(studiesByTerm.get(q)||[])].map(([id,title])=>'<a class="relatedCase" href="#discoveries/'+id+'">'+safe(title)+' →</a>').join('')
 function evidence([q,group,band,id,i]){
  const source=sets[id]
  return [source.label,source.market,source.period,i==null?'':openings[families[i].o],group,band].filter(Boolean).join(' · ')
@@ -388,10 +394,10 @@ function drawStudy(report){
  $('roundLabelTop').textContent=s?'Opportunity study':'What we learned'
  if(!s)return
  const strand=([heading,phrases,detail])=>'<div><h3>'+safe(heading)+'</h3><p>'+safe(detail)+'</p>'+
-   phrases.map(q=>'<a href="#searches?'+new URLSearchParams({q})+'">'+safe(q)+' →</a>'+curtainLink(q)).join('')+
+   phrases.map(q=>'<a href="#searches?'+new URLSearchParams({q})+'">'+safe(q)+' →</a>'+curtainLink(q)+dinnerLink(q)).join('')+
    (s.related?.[heading]||[]).map(id=>'<a class="relatedCase" href="#job/'+id+'">Earlier case · '+safe(mapById.get(id).title)+' →</a>').join('')+'</div>'
  const notes=rows=>rows.map(([heading,body,url])=>'<div><h3>'+(url?link(url,heading):safe(heading))+'</h3><p>'+safe(body)+'</p></div>').join('')
- const trials=report.id==='2026-12-18-1948'?'<div class="trialLinks"><a href="curtains/review.html">Compare all 12 curtain tools →</a><a href="curtains/index.html#size">Find a size</a><a href="curtains/review.html#sew/case">Try a sewing quote</a></div>':''
+ const trials=report.id==='2026-12-18-2157'?'<div class="trialLinks"><a href="dinner/review.html">Compare all 9 dinner plans →</a><a href="dinner/index.html#oven">Check a guest’s oven request</a><a href="dinner/review.html#guest/case">Try the guest’s side</a></div>':report.id==='2026-12-18-1948'?'<div class="trialLinks"><a href="curtains/review.html">Compare all 12 curtain tools →</a><a href="curtains/index.html#size">Find a size</a><a href="curtains/review.html#sew/case">Try a sewing quote</a></div>':''
  host.innerHTML=trials+'<div id="picture"></div><div class="studyText">'+
    '<h2>'+safe(s.thread)+'</h2><p>'+safe(s.context)+'</p><div class="strands">'+s.stages.map(strand).join('')+'</div>'+
    '<h2>What people ran into</h2><div class="strands">'+notes(s.people)+'</div>'+

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Original oven study</title>
+<style>body{margin:12px;font:16px system-ui;color:#202524}</style>
+<div id="picture"></div>
+<script>
+const root=document.getElementById('picture').attachShadow({mode:'open'})
+function save(name,data){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+</script><script src="../pictures/2026-12-18-2157.js"></script></html>

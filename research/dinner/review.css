@@ -1,0 +1,15 @@
+:root{--ink:#31271f;--pine:#23574a;--fog:#645b50;--paper:#f8f6ef;--line:#d5cec0}
+.art{padding:8px 10px}.art svg{height:100%;max-width:100%}.caption{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.caption small{flex:1}
+.cards article{display:flex;flex-direction:column;background:#fffef9;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cards article a{border:none;border-radius:0;background:transparent}.cards .card{flex:1}.cards .actions{display:flex;border-top:1px solid var(--line);justify-content:space-between;align-items:center}
+.cards .actions a{font-size:14px;padding:12px 16px;color:var(--pine);font-weight:650}
+.cards a:hover{color:var(--clay)}
+#story .prompt{font-weight:650;margin:14px 0 0}
+#story .note{background:#f2e9d6;border-radius:12px;padding:18px}
+#story p{white-space:pre-line}
+#story .words{background:#fffef9;border-radius:12px;border:1px solid var(--line);padding:18px}
+#story .words p{font-size:1.06rem;line-height:1.5}
+#story .words a{display:inline-block;margin:5px 0}
+#story .screens{align-items:start}
+#story .kicker{line-height:1.55}

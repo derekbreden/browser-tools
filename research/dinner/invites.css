@@ -1,0 +1,10 @@
+.inv-art{display:block;width:100%;height:auto;border-radius:14px;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.inv-note{border-block-start:1px solid color-mix(in srgb,var(--accent) 32%,transparent);padding:13px 0;overflow-wrap:anywhere}
+.inv-note strong,.inv-label strong{font-size:1.07rem;color:var(--accent)}
+.inv-note p,.inv-label p{margin:5px 0 0}
+.inv-label{background:#fffdf5;border:2px dashed #a17b60;padding:14px 20px;border-radius:12px;overflow-wrap:anywhere}
+.inv-label strong{font:italic 1.45rem Georgia,serif}
+.inv-label p+p{font-size:.93rem;font-weight:600}
+@media print{.inv-note,.inv-label{break-inside:avoid}}
+.inv-art [role=button]{cursor:pointer;outline:none}
+.inv-art [role=button]:is(:hover,:focus-visible)>rect{stroke:var(--ink);stroke-width:3;fill:#fff3b57d}

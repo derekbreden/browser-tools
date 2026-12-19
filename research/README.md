@@ -10,6 +10,8 @@ Open [Discovery](index.html#discoveries) for the newest study. Follow the [indep
 
 The curtain planner is built separately from the notebook. From `research/curtains`, run `python3 bundle.py` to assemble the offline file and `node --test *.test.cjs` to check the calculations, saved cases and transfers. Changing the search mapping also needs `python3 ../build.py` for the notebook.
 
+[Compare the nine dinner plans](dinner/review.html) for the [dinner study](index.html#discoveries/2026-12-18-2157). Eight start with recorded searches. The ninth opens with the [guest’s oven request](dinner/index.html#oven). The comparisons show the original sketch, a changed situation, what each person reads and what happens when they reopen a plan. From `research/dinner`, run `python3 bundle.py` to assemble the offline planner and `node --test *.test.cjs` to check the examples, scheduling, shopping and saved plans. Run `python3 ../build.py` after changing the search mapping.
+
 The [research guide](index.html#method) offers six independent questions at a time. Download a single assignment or a whole round. The sample rounds illustrate the approaches. A new investigation can start with any good source. [Searches](index.html#searches) also turns unassigned wording into a brief.
 
 Choose opportunities independently of the product builders. Review work in parallel. The research cost should suit the question, so try a cheap example early if testing is faster than further speculation.

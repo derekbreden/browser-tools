@@ -1,0 +1,65 @@
+globalThis.dinnerReadings={
+ oven:[
+  'The parking deadline looked firm. Five minutes later should cost the slot.',
+  'Changing the temperature blocked the offer as expected. Following the fallback then put the host in the guest’s shoes, offering to bring food to their own dinner.',
+  'The no-oven option carries the original promise and opens a request to the guest. The guest’s own rack check keeps host assumptions separate until verified.',
+  'I can’t arrive before 3:40. Could I bring a cold green bean salad?',
+  'With a 30-minute bake and dinner at four, that arrival misses even an empty oven. Agree on the ready-to-serve swap or choose a specific replacement together.',
+  'Parking at 3:25 moved stuffing to 3:15–3:45. Green beans get the second rack at 3:30, with no spare minutes.'],
+ guest:[
+  'The answer depended on what the host actually said. A simple RSVP settled a first family visit.',
+  'Choosing sparkling water still called for serving utensils and gave no shopping quantity. A second reader got three six-packs for 17, then lost the count when switching to cider.',
+  'A drink gets a can count or editable bottle volume and cups. Other ready-to-serve dishes have a yield. An oven request includes setup, the wait before baking and a question about space.',
+  'Do I need to clear fridge space for this pan from 2:30 to 5:30?',
+  'Yes for this example. The guest can change the kind of space and the times come from the trip and the recipe. If there is no rack, ask about a swap first.',
+  'Sam and the count of twelve stayed in the plan. The new text offers rolls in place of the casserole without asking for a rack.'],
+ thanksgiving:[
+  'The cook saw a day-of schedule and expected adding four people to help size the meal.',
+  'Entering a 225-minute turkey worked. Four more people still produced the same pans. The reader wanted quantities and a make-ahead plan before promising the meal.',
+  'Each host dish has its own serving yield. A shortfall becomes a request for extra portions. Keep a shopping list and advance prep with the timeline. Recipe times and yields still come from the cook.',
+  'What temperature do I set for the roast? The text only gave me the setting afterward.',
+  'The schedule now gives both settings and the time to reset the oven. The example uses the cook’s editable 325°F and 350°F. These are illustrative inputs.',
+  'The main still starts at 12:50. With one rack, stuffing runs from 4:30 to 5:00 and rolls follow from 5:00 to 5:15.'],
+ host:[
+  'The two missing seats were obvious. The reader wanted a borrowing list.',
+  'Accepting chairs from Jess cleared the shortage and lost the pickup. The oven link also scheduled a guest’s rolls as the host’s responsibility.',
+  'Record each loan with a name, pickup details and quantity. Going to the kitchen schedule and back keeps those loans. The checklist keeps them until collection and reminds you about returns. Only the host’s own dishes go to the schedule for confirmation.',
+  'I have four chairs and three glasses. Can you pick up Tuesday at six?',
+  'Set the pickup and record each offer separately. Four chairs still leave one chair missing. The table is a separate request.',
+  'Five chairs brought the count to thirteen. Only eight places were usable. The reader wanted Jill acknowledged in the follow-up, so her recorded loan now appears there too.'],
+ xmas:[
+  'The reader recognized a family visit and wanted to keep dinner at five.',
+  'Moving the main dish to the morning appeared to settle everything, even when it finished at departure. The reader still needed to check what had to be done after returning.',
+  'The cook must account for remaining work, including an explicit zero. The plan uses one cook working in sequence. A cook who can overlap two jobs can enter the combined time.',
+  '5:30 works. Should we still arrive at five?',
+  'Arrival is its own time. Set it to five if the family should come then. A later meal does not have to move the visit.',
+  'Getting home at 2:30 leaves fifteen minutes before a 2:45 start. The family gets a five o’clock dinner again.'],
+ friends:[
+  'The open spots on the table looked useful for figuring out what friends had already claimed.',
+  'Once bread was covered, the alternate dish was still cornbread. The reader went looking for a green side. A second reader wanted salad kit counts and packing gear.',
+  'Choose a green salad directly. The kit yield, extras, serving bowl, tongs and dressing travel with that offer. Package sizes are editable.',
+  'Can you bring a couple extra for the kids?',
+  'Add two pieces without changing the number at dinner. At ten per bag, fourteen clementines still take two bags.',
+  'With fruit and rolls covered, the offer changes to six cans of seltzer for the six people whose drinks are still open.'],
+ christmas:[
+  'The tin made sense for cookies. The reader wanted a savory option that could travel on the train.',
+  'With only one tin and dessert already taken, fruit meant asking coworkers to carry most of the contribution. A second reader could bring savory packets but the draft assumed a particular flavor.',
+  'The tin now offers a savory choice when the whole group fits. Enter packet and package counts. The offer names the snack without prescribing a flavor.',
+  'Do I need to find those exact ginger stars, or would other cookies work?',
+  'The split request allows other cookies. If everyone agrees to one each, choose that quantity and drop the request entirely.',
+  'Sixteen people still take the same two tins. The request for eight extra cookies disappears and Jo’s return label stays.'],
+ store:[
+  'The reader expected buying supplies to push the chips past the limit and reveal a cheaper choice.',
+  'Clementines fit the $12 budget. Staying with chips and asking for help still put both bags on the personal shopping list.',
+  'Confirming the exact helper order removes their items from the personal list. Changed quantities can reopen the request. The helper gets a specific shopping request or a thank-you. The host gets a separate update.',
+  'I’ll grab one 12-ounce bag. Will the salsa stretch to thirteen?',
+  'One 16-ounce jar covers thirteen at one ounce each. A different portion may change the request. The receipt shows both lines.',
+  'An unopened bag at home brings the purchase down to $6.78. That leaves $1.22. The offer covers all thirteen.'],
+ board:[
+  'The drawing suggested how to arrange the snacks. A solo guest expected to take all the work in one tap.',
+  'The solo action was buried. The text asked an invented friend for cheese, and the reader needed a weight to find pita chips on the shelf.',
+  'Take the board solo from the first screen or name each helper. Package weight is available for pita chips. Only a recorded yes counts as a commitment.',
+  'Maya and you have it covered. Does anyone else need to bring anything?',
+  'At twelve, no. At twenty-one, check with Maya before counting on the extra pack. The private packing list separates those requests from what you buy.',
+  'The two plates stayed. Maya’s earlier commitment reopened when two packs became three. The host of the board has seven packs to bring.']
+};

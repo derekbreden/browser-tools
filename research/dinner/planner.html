@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dinner plans</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="invites.css">
+<link rel="stylesheet" href="gather.css">
+<link rel="stylesheet" href="shopping.css">
+<body><main>
+<header><button id="menu" aria-haspopup="dialog"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M2 22h26M4 19a11 11 0 0122 0ZM15 7V4m-2 0h4M7 25h16"/></svg><span id="name"></span>⌄</button><button id="keep">Save plan</button></header>
+<div id="alert" role="alert" hidden></div>
+<div id="intro"><div class="tag" id="state"></div><div aria-live="polite"><h1 id="headline"></h1><p id="sub"></p></div></div>
+<button id="follow" hidden></button>
+<section class="work">
+<div id="art"><div id="visual"></div><p id="caption"></p><a class="jump" href="#reply">Review message ↓</a></div>
+<div id="controls"></div><div id="detail"></div>
+</section>
+<div id="warning" role="alert" hidden></div>
+<section id="reply" tabindex="-1">
+<div class="line"><h2 id="recipient"></h2><span class="tag" id="draftLabel"></span></div>
+<textarea id="note" aria-labelledby="recipient" maxlength="6000"></textarea>
+<div id="prior" hidden><b>Your wording before the change</b><blockquote></blockquote><button id="dismiss">Dismiss</button></div>
+<div class="line"><button class="primary" id="copy">Copy message</button><button id="resetText" hidden>Use suggested text</button><button id="save">Save plan</button><span id="copied" role="status"></span></div>
+</section>
+<nav id="next"></nav>
+<footer><button id="reset">Start over</button><button id="top">Back to top ↑</button></footer>
+</main>
+<dialog id="plans"><form method="dialog"><h2>At the table</h2><button>Close</button></form><nav id="destinations"></nav></dialog>
+<dialog id="file"><form method="dialog"><h2>Keep your plan</h2><button>Close</button></form>
+<p>Download a working copy with your entries and wording. Open the HTML file in a browser to make changes, even offline.</p>
+<div class="line"><button class="primary" id="download">Download plan ↓</button> <button id="print">Print</button></div>
+<label class="field"><span>Bookmark on this device</span><input id="link" readonly></label>
+<p class="hint">The link and download include your entries and drafts from connected plans. A local link needs this page in the same place.</p><button id="copyLink">Copy plan link</button><p id="saved" role="status"></p></dialog>
+<noscript>Turn on JavaScript to open your dinner plans.</noscript>
+<script type="application/json" id="kept">""</script>
+<script src="core.js"></script>
+<script src="invites.js"></script>
+<script src="gather.js"></script>
+<script src="shopping.js"></script>
+<script src="oven.js"></script>
+<script src="studio.js"></script>
+</body></html>
