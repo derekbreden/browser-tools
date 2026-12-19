@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Label a group photo</title>
+<style>
+*{box-sizing:border-box}
+:root{--cloth:#164342;--paper:#fff8e8;--gold:#ffd282;--ink:#1e3340;--red:#aa3d27}
+body{margin:0;background:repeating-linear-gradient(95deg,transparent 0 2px,#0002 3px),repeating-linear-gradient(4deg,#ffe9da0a 0 1px,transparent 2px 4px),radial-gradient(ellipse at 33% 33%,#285856,var(--cloth) 60%,#103739);color:var(--paper);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100svh;display:grid;place-items:center}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;padding:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid #ec9150;outline-offset:3px}
+[hidden]{display:none!important}
+main{width:min(100%,960px);padding:32px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(278px,1fr);column-gap:clamp(36px,5vw,68px);grid-template-areas:"sheet intro" "sheet controls";grid-template-rows:auto auto;align-items:end}
+header{grid-area:intro}
+h1{margin:0;font:normal clamp(40px,4.8vw,58px)/.98 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h1 em{color:var(--gold)}
+.kicker,legend{font:700 12px/1.4 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+.kicker{display:flex;align-items:center;gap:10px;color:#d6e0ce;margin:30px 0 12px}
+.kicker:after{content:"";height:1px;background:#fff6;flex:1}
+.scans{display:flex;gap:18px}
+.scans button{flex:1;display:flex;align-items:center;gap:10px;padding:3px 0 10px;color:#e8e8db;border-bottom:2px solid transparent}
+.scans img{width:54px;border:3px solid var(--paper);box-shadow:0 2px 4px #0006;transform:rotate(-5deg)}
+.scans button+button img{transform:rotate(5deg)}
+.scans button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:650}
+.scans button:hover img{transform:none}
+.scans span{text-align:left}
+.scans small{display:block;font-size:12px;color:var(--gold);font-weight:500}
+.tip{margin:18px 0 0;color:#ecede1;text-wrap:pretty}
+#sheet{grid-area:sheet;align-self:center;position:relative;background:var(--paper);color:var(--ink);box-shadow:0 1px #d9cdb4,0 3px #fbf4df,0 4px #c8b89b,0 4px 5px #03151b55,0 20px 48px #0215196b;isolation:isolate}
+canvas{width:100%;height:auto;display:block}
+#surface{position:relative}
+.hit{position:absolute;display:flex;align-items:center;justify-content:flex-end;gap:6px;color:var(--red);font-size:clamp(13px,1.6vw,16px);font-weight:650}
+.hit.line{padding-right:2%;border-radius:4px}
+.hit.line:hover,.hit.line:focus-visible{background:#b6442114}
+.hit.spot{transform:translate(-50%,-50%);min-width:44px;min-height:44px;border-radius:50%}
+.hit.spot:hover,.hit.spot:focus-visible{outline:3px solid var(--gold)}
+.hit svg{width:1em;min-width:13px;height:auto}
+aside{grid-area:controls;align-self:start;margin-top:24px}
+.modes{display:flex;border-bottom:1px solid #fff7;gap:18px}
+.modes button{color:#e0e6de;line-height:1.3;padding:10px 0;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:600}
+.modes button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#askFor{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#askFor button{padding:7px 9px;border:1px solid #fff8;border-radius:3px;font-size:14px}
+#askFor button[aria-pressed=true]{color:var(--paper);background:#081e22;border-color:var(--gold)}
+#save{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);border-radius:4px;font-weight:700;color:#122e33;width:100%;padding:14px 8px;margin:20px 0 0;box-shadow:0 2px 1px #0003}
+#save:hover{background:#ffdf9e}
+#save:disabled{opacity:.65;cursor:wait}
+#hint,#message{font-size:14px;line-height:1.4;color:#e0e6de;margin:10px 0;text-wrap:pretty}
+#message{color:var(--gold);margin:8px 0 0}
+#message:empty{display:none}
+.files{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid #fff4;font-size:14px}
+.files button{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#fff7;padding:4px 0}
+aside button:hover,.files button:hover{color:var(--gold)}
+form{padding:0 4.5% 5%;font-size:14px}
+form h2{font:normal 25px Georgia,serif;margin:0 0 8px}
+form h2 strong{color:var(--red);font-weight:normal}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #b4ab95;padding:12px 0;align-items:center}
+.answer label{font-size:13px;font-weight:600;min-width:0}
+.answer input:not([type=checkbox]){display:block;border:0;border-bottom:2px solid #a29780;padding:7px 4px;border-radius:0;font-size:16px;width:100%;background:#f3ead7}
+.answer input[type=checkbox]{accent-color:var(--red);width:16px;height:16px;vertical-align:middle;margin:3px 4px 3px 0}
+.remove{justify-self:end;color:var(--red)}
+.finish{display:flex;align-items:center;gap:16px}
+#extra{color:var(--red);font-weight:600;margin-right:auto}
+#done{padding:9px 20px;background:var(--ink);color:var(--paper);border-radius:3px}
+@media(max-width:735px){
+body{display:block}
+main{margin:auto;padding:20px 16px 32px;grid-template-columns:1fr;grid-template-areas:"intro" "sheet" "controls";max-width:510px;gap:16px}
+h1{font-size:clamp(28px,8.4vw,40px);line-height:1.1}
+header{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+h1,.tip{grid-column:1/-1}
+.kicker{margin:0;font-size:10px;letter-spacing:.08em;max-width:54px}
+.scans{gap:12px}
+.scans img{width:38px}
+.scans button{gap:7px;padding:0 0 4px;font-size:15px}
+.tip{font-size:14px;margin:0}
+aside{margin:0}
+.modes{justify-content:space-around}
+#save{margin-top:14px}
+.files{margin-top:18px;padding-top:10px}
+}
+</style>
+<main>
+<header>
+  <h1></h1>
+  <div class="kicker">Sample scans</div>
+  <nav class="scans" aria-label="Choose a sample scan">
+    <button data-page="pier"><img alt=""><span>Pier<small></small></span></button>
+    <button data-page="garden"><img alt=""><span>Garden<small></small></span></button>
+  </nav>
+  <p class="tip"></p>
+</header>
+<section id="sheet" aria-label="Print preview">
+  <div id="surface">
+    <canvas width="1560" height="1890"></canvas>
+    <div id="targets"></div>
+  </div>
+  <form hidden id="editor">
+    <h2></h2>
+    <div id="answers"></div>
+    <div class="finish">
+      <button type="button" id="extra">+ Another answer</button>
+      <button type="button" id="cancel">Cancel</button>
+      <button id="done">Done</button>
+    </div>
+  </form>
+</section>
+<aside>
+  <div class="modes" aria-label="Choose a print">
+    <button id="key">Labeled copy</button>
+    <button id="question">Ask family</button>
+  </div>
+  <div id="askFor" hidden></div>
+  <button id="save" disabled>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>
+    <span>Save labeled PNG</span>
+  </button>
+  <p id="hint"></p>
+  <div class="files">
+    <button id="keep">Save editable pair</button>
+    <button id="open">Open saved pair</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <p role="status" id="message"></p>
+</aside>
+</main>
+<script src="prints.js"></script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const pageInfo = {
+  pier: {title:'At the pier', code:'P', people:['In stripes','Straw hat']},
+  garden: {title:'In the garden', code:'G', people:['Glasses','Flower']}
+};
+const scans = [...document.querySelectorAll('[data-page]')];
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+const editor = $('#editor'), answers = $('#answers'), message = $('#message');
+const points = [[151,265],[311,249]];
+const images = {};
+const test = new URLSearchParams(location.search).get('case');
+let page, pair, selected, asking, editing, loaded=false;
+function start(){
+  const search = {photos:'in photos',pictures:'in pictures'}[location.hash.slice(1)];
+  $('h1').innerHTML = search ? 'Label people <em>'+search+'</em>' : 'Label a <em>group photo</em>';
+  document.title = $('h1').textContent;
+  pair = {pier:[[],[]], garden:[[],[]]};
+  if(test==='conflict' || test==='move'){
+    pair[test==='move'?'garden':'pier'][0] = [
+      {name:'Jo', source:'Lee', unsure:true},
+      {name:'Nell', source:'Pat', unsure:false}
+    ];
+  }
+  page=test==='move'?'garden':'pier'; selected=0; editing=false; asking=false;
+  message.textContent='';
+  render();
+}
+function selectPage(id){
+  if(!closeEditor()) return;
+  selected=0;
+  page=id;
+  message.textContent='';
+  render();
+}
+for(const button of scans){
+  const id=button.dataset.page;
+  const img=button.querySelector('img');
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(window.prints[id]);
+  button.onclick=()=>selectPage(id);
+  images[id]=img;
+}
+start();
+window.addEventListener('hashchange',start);
+Promise.all(Object.values(images).map(img=>img.decode())).then(()=>{
+  loaded=true;
+  $('#save').disabled=false;
+  render();
+}).catch(()=>message.textContent='The sample scans could not be opened.');
+
+const ink='#203843', rust='#a7402f', stock='#fff8e8';
+function letter(text,x,y,font,color=ink,align='left'){
+  ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align;
+  ctx.fillText(text,x,y);
+}
+function rule(y,x=20,end=500){
+  ctx.fillStyle='#b7af9c';
+  ctx.fillRect(x,y,end-x,1);
+}
+function roundel(index,x,y,photo){
+  const radius=photo ? 25 : 17;
+  ctx.fillStyle=photo?stock:ink;
+  ctx.beginPath();
+  ctx.arc(x,y,radius,0,2*Math.PI);
+  ctx.fill();
+  if(photo){ctx.lineWidth=2;ctx.strokeStyle=ink;ctx.stroke()}
+  letter(pageInfo[page].code+(index+1),x,y+(photo?7:5.5),
+    'bold '+(photo?20:15)+'px Arial',photo?ink:stock,'center');
+}
+function lines(text,font,width){
+  ctx.font=font;
+  let result=[], line='';
+  for(const ch of text){
+    if(ctx.measureText(line+ch).width>width){
+      const split=line.lastIndexOf(' ')+1 || line.length;
+      result.push(line.slice(0,split).trimEnd());
+      line=line.slice(split);
+    }
+    line+=ch;
+  }
+  if(line)result.push(line);
+  return result;
+}
+function disputedNames(accounts){
+  return new Set(accounts.map(a=>a.name.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase())).size>1;
+}
+function caption(accounts,index,top){
+  const disputed = disputedNames(accounts);
+  let y=top+10, parts=[];
+  if(disputed){parts.push(['Names differ · still open',69,y+17,'bold 18px Arial',rust]); y+=25;}
+  for(const answer of accounts){
+    const label=answer.name+(answer.unsure&&!answer.name.endsWith('?')?' ?':'');
+    for(const line of lines(label,'26px Georgia',390)){
+      parts.push([line,69,y+24,'26px Georgia',disputed||answer.unsure?rust:ink]);
+      y+=31;
+    }
+    const note=[answer.source && 'From '+answer.source,answer.unsure && 'unsure'].filter(Boolean).join('  ·  ');
+    for(const line of lines(note,'18px Arial',395)){
+      parts.push([line,69,y+17,'18px Arial','#505d59']);
+      y+=22;
+    }
+    y+=5;
+  }
+  if(!accounts.length) parts.push([pageInfo[page].people[index],69,top+40,'italic 24px Georgia','#5f6763']);
+  const height=Math.max(64,y+6-top);
+  return {index,top,height,parts};
+}
+function addTarget(label,x,y,w,h,kind,click,inner=''){
+  const button=document.createElement('button');
+  button.className='hit '+kind;
+  button.style.cssText='left:'+x/520*100+'%;top:'+y/(canvas.height/3)*100+'%;width:'+w/520*100+'%;height:'+h/(canvas.height/3)*100+'%';
+  button.setAttribute('aria-label',label);
+  button.innerHTML=inner;
+  button.onclick=click;
+  $('#targets').append(button);
+}
+function render(){
+  const info=pageInfo[page], code=info.code+(selected+1);
+  for(const b of scans){
+    const id=b.dataset.page;
+    b.setAttribute('aria-pressed',id===page);
+    b.title=pageInfo[id].title+' · 0001.png';
+    const disputed=pair[id].flatMap((list,i)=>disputedNames(list)?[pageInfo[id].code+(i+1)]:[]);
+    b.querySelector('small').textContent=!asking&&disputed.length?disputed.join(', ')+' disputed':'';
+  }
+  editor.hidden=!editing;
+  $('#key').setAttribute('aria-pressed',!asking);
+  $('#question').setAttribute('aria-pressed',asking);
+  $('#askFor').hidden=!asking;
+  $('#askFor').replaceChildren();
+  if(asking)info.people.forEach((who,i)=>{
+    const button=document.createElement('button');
+    button.textContent=info.code+(i+1)+' · '+who;
+    button.setAttribute('aria-pressed',i===selected);
+    button.onclick=()=>{selected=i;message.textContent='';render()};
+    $('#askFor').append(button);
+  });
+  $('.tip').textContent=asking?'Choose a number below the print.':editing?'Keep each answer with the person or record it came from.':'Tap a number to write a name on the print.';
+  $('#save span').textContent=asking?'Save question PNG':pair[page].some(list=>list.length)?'Save labeled PNG':'Save numbered PNG';
+  $('#hint').textContent=asking?'Only the question and one number go on this copy.':'Includes names, sources and doubts. Your original stays untouched.';
+  if(!loaded)return;
+  const rows=[];
+  let bottom=456;
+  if(!asking&&!editing) pair[page].forEach((accounts,index)=>{
+    const row=caption(accounts,index,bottom);
+    rows.push(row); bottom+=row.height;
+  });
+  const height=editing?400:asking?522:bottom+20;
+  canvas.height=height*3;
+  ctx.scale(3,3);
+  ctx.fillStyle=stock; ctx.fillRect(0,0,520,height);
+  ctx.drawImage(images[page],20,20,480,360);
+  $('#targets').replaceChildren();
+  const alt=[info.title];
+  points.forEach(([px,py],i)=>{
+    if(asking&&i!==selected)return;
+    const x=px+20,y=py+20;
+    roundel(i,x,y,true);
+    const id=info.code+(i+1);
+    alt.push(id+' '+info.people[i]);
+    if(!asking)addTarget('Label '+id+', '+info.people[i],x,y,50,50,'spot',()=>edit(i));
+  });
+  if(asking){
+    letter('Who is '+code+'?',21,439,'italic 44px Georgia');
+    letter(info.title,498,436,'italic 24px Georgia',rust,'right');
+    rule(459);
+    letter('What helped you recognize them?',22,496,'24px Georgia');
+    alt.push('Who is '+code+'? What helped you recognize them?');
+  }else if(!editing){
+    letter(info.title,20,433,'italic 40px Georgia');
+    letter('0001.png',498,432,'18px Courier New','#62655e','right');
+    for(const {index:i,top,height,parts} of rows){
+      rule(top);
+      roundel(i,39,top+32,false);
+      for(const part of parts)letter(...part);
+      const label=info.code+(i+1)+' '+parts.map(p=>p[0]).join(' ');
+      alt.push(label);
+      addTarget('Edit '+label,20,top,480,height,'line',()=>edit(i),
+        (pair[page][i].length?'':'Add name')+
+        '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13 14 2l4 4L7 17l-5 1zM11 5l4 4"/></svg>');
+    }
+    rule(bottom);
+  }
+  canvas.setAttribute('aria-label',alt.join('. '));
+}
+function addAnswer(value={},focus=false){
+  const row=document.createElement('div');
+  row.className='answer';
+  row.innerHTML='<label>Name<input autocomplete="off" maxlength="48" name="person"></label>'+
+    '<label>Source (optional)<input maxlength="48" name="source" placeholder="e.g. scrapbook" autocomplete="off"></label>'+
+    '<label><input type="checkbox" name="unsure"> Unsure</label>'+
+    '<button type="button" class="remove">Remove</button>';
+  const name=row.querySelector('[name=person]');
+  name.value=value.name||'';
+  row.querySelector('[name=source]').value=value.source||'';
+  row.querySelector('[name=unsure]').checked=!!value.unsure;
+  row.querySelector('.remove').onclick=()=>{
+    row.remove();
+    if(!answers.childElementCount)addAnswer({},true);
+    $('#extra').hidden=false;
+  };
+  answers.append(row);
+  $('#extra').hidden=answers.childElementCount>=4;
+  if(focus)focusLine(name);
+}
+function focusLine(field){
+  field.focus({preventScroll:true});
+  field.select();
+  editor.scrollIntoView({block:'nearest'});
+}
+function edit(i){
+  if(!closeEditor())return;
+  selected=i; editing=true; asking=false;
+  const info=pageInfo[page], list=pair[page][i];
+  $('form h2').innerHTML='<strong>'+info.code+(i+1)+'</strong> &nbsp;'+info.people[i];
+  answers.replaceChildren();
+  (list.length?list:[{}]).forEach(item=>addAnswer(item));
+  message.textContent='';
+  render();
+  focusLine(answers.querySelector('input'));
+}
+function closeEditor(){
+  if(!editing)return true;
+  const list=[];
+  for(const row of answers.children){
+    const field=row.querySelector('[name=person]');
+    const name=field.value.trim(),source=row.querySelector('[name=source]').value.trim();
+    const unsure=row.querySelector('[name=unsure]').checked;
+    if(!name&&source){
+      field.setCustomValidity('Add a name for this source or remove the answer.');
+      field.oninput=()=>field.setCustomValidity('');
+      field.reportValidity();
+      return false;
+    }
+    if(name)list.push({name,source,unsure});
+  }
+  pair[page][selected]=list;
+  editing=false;
+  render();
+  return true;
+}
+$('#extra').onclick=()=>addAnswer({},true);
+$('#cancel').onclick=()=>{editing=false;render()};
+editor.onsubmit=event=>{event.preventDefault();closeEditor()};
+function showMode(mode){
+  if(!closeEditor())return;
+  if(mode&&!asking){
+    const unnamed=pair[page].map((list,i)=>list.length?-1:i).filter(i=>i>=0);
+    if(unnamed.length===1)selected=unnamed[0];
+  }
+  asking=mode;message.textContent='';render();
+}
+$('#key').onclick=()=>showMode(false);
+$('#question').onclick=()=>showMode(true);
+function download(blob,name){
+  if(!blob){message.textContent='The browser could not make this file.';return}
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download=name;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  message.textContent='Look for '+name+' in your downloads.';
+}
+$('#save').onclick=()=>{
+  if(!closeEditor())return;
+  const filename=page+'-'+(asking?'ask-'+pageInfo[page].code+(selected+1):'key')+'.png';
+  canvas.toBlob(blob=>download(blob,filename),'image/png');
+};
+$('#keep').onclick=()=>{
+  if(!closeEditor())return;
+  const work={format:'album-pair-v1',page,selected,pair};
+  download(new Blob([JSON.stringify(work)],{type:'application/json'}),'editable-pair.json');
+};
+function validWork(work){
+  const validAnswer=a=>typeof a?.name==='string' && a.name.trim() && a.name.length<=48 &&
+    typeof a.source==='string' && a.source.length<=48 && typeof a.unsure==='boolean';
+  return work?.format==='album-pair-v1'&&['pier','garden'].includes(work.page)&&[0,1].includes(work.selected)&&
+    Object.keys(pageInfo).every(id=>{
+      const entries=work.pair?.[id];
+      return Array.isArray(entries)&&entries.length===2&&entries.every(people=>
+        Array.isArray(people)&&people.length<=4&&people.every(validAnswer));
+    });
+}
+$('#open').onclick=()=>$('#file').click();
+$('#file').onchange=async event=>{
+  const file=event.target.files[0];if(!file)return;
+  event.target.value='';
+  try{
+    if(file.size>20000)throw Error();
+    const work=JSON.parse(await file.text());
+    if(!validWork(work))throw Error();
+    if(!closeEditor())return;
+    if(Object.values(pair).flat(2).length&&JSON.stringify(pair)!==JSON.stringify(work.pair)&&
+       !confirm('Replace both prints and all their labels? Cancel to save the current pair first.'))return;
+    page=work.page;selected=work.selected;pair=work.pair;
+    editing=false;asking=false;
+    render();
+    message.textContent='Both prints are open. Tap a number to change it.';
+  }catch{
+    message.textContent='Choose the JSON file from “Save editable pair”.';
+  }
+};
+</script>
+</html>

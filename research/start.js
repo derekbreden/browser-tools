@@ -2,7 +2,8 @@
 const $=id=>document.getElementById(id)
 const families={
  dinner:{terms:dinnerSearches,ads:dinnerAds,name:'Dinner',brand:'At the Table',study:'2026-12-18-2157'},
- curtains:{terms:curtainSearches,ads:curtainAds,name:'Curtains',brand:'At the Window',study:'2026-12-18-1948'}
+ curtains:{terms:curtainSearches,ads:curtainAds,name:'Curtains',brand:'At the Window',study:'2026-12-18-1948'},
+ album:{terms:albumSearches,ads:albumAds,name:'Family photos',brand:'At the Album',study:'2026-12-19-0158'}
 }
 const glass='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>'
 const close='<form method="dialog"><button>Close</button></form>'
@@ -27,19 +28,19 @@ function show(){
    page.innerHTML=`<h1>Start with a search</h1><p>Pick the words you’d type. Read the proposed ad and click its headline to try the page.</p>
     <nav>${Object.entries(families).map(([k,v])=>`<a href="#${k}" aria-current="${k===type}">${v.name} <small>${Object.keys(v.terms).length}</small></a>`).join('')}</nav>
     <div class="queries">${ids.map(k=>`<a class="query" href="#${type}/${k}">${glass}<span>${terms[k]}</span><span>↗</span></a>`).join('')}</div>
-    <footer><a href="${type}/review.html#comparisons">Compare ${type==='dinner'?'dinner plans':'curtain tools'} →</a>
-    ${type==='dinner'?'<a href="dinner/review.html#oven">Guest request · Can I use your oven? →</a>':'<a href="atelier/index.html">Try three measuring designs →</a>'}</footer>`
+    <footer><a href="${type}/review.html#comparisons">Compare ${type==='dinner'?'dinner plans':type==='album'?'three photo tools':'curtain tools'} →</a>
+    ${type==='dinner'?'<a href="dinner/review.html#oven">Guest request · Can I use your oven? →</a>':type==='album'?'<a href="index.html#job/album-replies">Try the two-album case →</a>':'<a href="atelier/index.html">Try three measuring designs →</a>'}</footer>`
    $('info').onclick=()=>{
     $('audit').innerHTML=`${close}<h2 id="audit-title">How to try it</h2><p>These phrases come from the search archive. The sponsored results are our proposed copy, shown locally on placeholder domains. No ads are running.</p><p>Read the promise. Before scrolling, see if you can point to what you came for. Try one change. Open “Review” afterward to see what we checked.</p><a href="index.html#discoveries/${study}">See the underlying study →</a>`
     $('audit').showModal()
    }
  }else if(!landing){
    const [headline,description,url]=ads[id]
-   const host=type==='dinner'?'atthetable.example':'atthewindow.example'
+   const host=brand.replaceAll(' ','').toLowerCase()+'.example'
    bar.innerHTML=`${crumb}<span>Ad preview · ${i+1} of ${ids.length}</span>${end}`
    page.innerHTML=`<div class="search">${glass}<h1>${terms[id]}</h1></div>
    <article class="ad"><strong>Sponsored</strong>
-    <div class="advertiser"><div class="icon" aria-hidden="true">${type==='dinner'?'T':'W'}</div><div>${brand}<small>${host} › ${url.replaceAll('/',' › ')}</small></div></div>
+    <div class="advertiser"><div class="icon" aria-hidden="true">${brand.split(' ').at(-1)[0]}</div><div>${brand}<small>${host} › ${url.replaceAll('/',' › ')}</small></div></div>
     <a class="headline" href="${path}/page">${headline}</a><p>${description}</p>
    </article>
    <div class="devices"><span>Open the ad in</span><button data-view="full" aria-pressed="true">This window</button><button data-view="phone" aria-pressed="false">Phone</button></div>

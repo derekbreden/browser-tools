@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo letters</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff7df;--ink:#112f41;--red:#b73920;--gold:#ffcb74;--dim:#bfd0d3;--line:#ffffff38;color-scheme:dark}
+body{margin:0;background:#16394b radial-gradient(ellipse at 30% 38%,#215269,transparent 72%);min-height:100vh;color:var(--paper);font:16px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1140px;margin:auto;padding:clamp(18px,4vw,52px)}
+button,input{font:inherit;border:0;color:inherit;min-width:0}
+button,.load{cursor:pointer;background:none;padding:0;font-weight:620;min-height:40px;transition:background .16s,color .16s}
+button:hover,.load:hover{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(33px,4.3vw,56px)/1.1 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h1 em{color:var(--gold)}
+h2{font-size:30px}
+header,footer,nav,.bar,.actions,.choices,.title{display:flex;align-items:center;gap:12px}
+header,footer,.title{justify-content:space-between}
+header{margin-bottom:30px}
+.eyebrow{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+nav{gap:10px}
+nav button{font-size:14px;border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:6px}
+nav img{width:46px;display:block;border:2px solid var(--paper)}
+nav button[aria-pressed=true],.choices [aria-pressed=true]{color:var(--gold);border-color:currentColor;background:#ffcf7314}
+.workspace{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+figure{margin:0;position:sticky;top:16px}
+.bar{gap:0}
+.bar button{font-size:16px;line-height:1;min-height:44px;padding:0 21px;border-radius:10px 10px 0 0;background:#0e2e40;color:var(--dim);display:flex;align-items:center;gap:8px}
+.bar [aria-pressed=true]{color:var(--ink);background:var(--paper)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.card{position:relative;background:var(--paper);filter:drop-shadow(0 10px 12px #04192752)}
+canvas{display:block;width:100%;height:auto}
+#faces{position:absolute;left:3.846%;right:3.846%;top:0;display:flex}
+#faces button{position:absolute;height:100%;width:50%;border-radius:4px}
+#faces button:hover{background:#fff4c812;outline:2px dashed #ffefac;outline-offset:-6px}
+.actions{margin:15px 0 0}
+.actions button{min-height:49px;border-radius:6px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:9px;}
+.primary{background:var(--gold);color:var(--ink);flex:1}
+.primary:hover{background:var(--paper);color:var(--ink)}
+.secondary{border:1px solid var(--line)}
+.secondary:hover{border-color:var(--gold)}
+#receipt{color:var(--gold);line-height:1.3;margin-top:8px;font-size:14px}
+aside{padding-top:45px}
+#picker{padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.choices{gap:7px;margin-top:15px;flex-wrap:wrap}
+.choices button{padding:0 13px;min-height:40px;border:1px solid var(--line);border-radius:22px;font-size:15px}
+p{color:var(--dim);font-size:15px;margin-top:9px}
+.title button,.textlink,.load{color:var(--gold);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.person{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;margin-top:20px}
+.portrait{width:72px;height:84px;align-self:start;transform:rotate(-4deg);margin-top:6px;padding:6px;background:radial-gradient(circle at 4px 4px,var(--paper) 4px,transparent 4.5px) 0 0 / 8px 8px;position:relative}
+.person+.person .portrait{transform:rotate(4deg)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;border:2px solid var(--paper);background:var(--paper)}
+.portrait b{position:absolute;right:-5px;bottom:-8px;width:27px;height:27px;border-radius:100%;background:var(--red);color:#fff;border:2px solid var(--paper);line-height:23px}
+.portrait:hover b{background:var(--ink)}
+.info{min-width:0}
+.info>.title{min-height:25px;font-size:16px}
+small{color:var(--gold);font-weight:600;font-size:14px}
+.reply{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px 9px;align-items:center;margin-top:8px}
+.reply+.reply{border-top:1px dashed var(--line);padding-top:12px}
+input[type=text]{color:var(--paper);background:transparent;border-bottom:1px solid var(--line);border-radius:0;min-height:38px;width:100%;padding:4px 0}
+input::placeholder{color:#b5cbd3;opacity:1}
+.reply input.name{grid-column:1/3;background:var(--paper);color:var(--ink);border-radius:5px;font:21px/1.2 Georgia,serif;min-height:44px;padding:7px 11px}
+.name::placeholder{color:#6e7473}
+.reply:only-child .name{grid-column:1/-1}
+.guess{display:flex;gap:6px;align-items:center;cursor:pointer;font-size:15px;grid-column:2/4}
+.guess input{accent-color:var(--gold);height:18px;width:18px;margin:0}
+.add,summary{font-weight:500;font-size:14px;color:var(--gold);min-height:40px;cursor:pointer}
+.add{display:block;position:relative;margin-left:auto}
+details{grid-column:1/-1}
+summary{line-height:40px;width:max-content;color:var(--dim)}
+.list:has(.reply:last-child details:not([open]))+.add{margin-top:-40px}
+@media(max-width:365px){.add,summary{font-size:12px}}
+.remove{width:32px;font-size:23px}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;flex-wrap:wrap;gap:0 14px}
+.load{display:inline-flex;align-items:center}
+#saved{margin-right:auto}
+#file{display:none}
+[hidden]{display:none!important}
+@media(max-width:930px){
+ main{padding:24px}.person{grid-template-columns:54px minmax(0,1fr);gap:12px}.portrait{width:54px;height:67px}
+ .bar button{padding:0 12px}.actions button{font-size:15px;gap:6px;padding:0 10px}.choices button{padding:0 10px}.choices{gap:5px}
+ h2{font-size:26px}nav img{width:38px}nav{gap:5px}
+}
+@media(max-width:780px){
+ main{max-width:558px;padding:20px 16px 26px}
+ .workspace{display:block}header{display:block;margin-bottom:15px}nav{margin-top:12px;gap:8px}nav button{padding:3px 9px 3px 4px;gap:6px;min-height:36px}
+ nav img{width:32px}.eyebrow{font-size:11px;letter-spacing:.08em}
+ figure{position:static}.bar button{font-size:15px;justify-content:center;flex:1;min-height:42px}
+ aside{padding:16px 0 0}#picker{padding-bottom:18px;margin-bottom:18px}
+ .choices{margin-top:12px}.choices button{font-size:14px}.person{margin-top:14px}
+ footer{justify-content:start}#saved{width:100%}h1{font-size:clamp(30px,8.4vw,41px)}
+ .actions{gap:8px;margin-top:12px}.actions button{min-height:45px}
+}
+@media(max-width:370px){
+ .actions svg,.bar svg{display:none}.title{gap:6px}.title button{font-size:13px}h2{font-size:23px}
+ .eyebrow{font-size:10px}.bar button{padding:0 6px}.portrait{width:43px;height:56px}.person{grid-template-columns:43px minmax(0,1fr)}
+}
+</style>
+<main>
+ <header>
+  <h1></h1>
+  <nav aria-label="Sample scans">
+   <span class="eyebrow">Sample scans</span>
+   <button id="pier" title="Pier · 0001.png"><img alt=""> Pier</button>
+   <button id="garden" title="Garden · 0001.png"><img alt=""> Garden</button>
+  </nav>
+ </header>
+ <div class="workspace">
+  <figure>
+   <div class="bar">
+    <button id="ask"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Ask family</button>
+    <button id="label"><svg viewBox="0 0 24 24"><path d="M4 5H2v16h20V5h-2M7 15l1-4L18 1l3 3-10 10zM15 4l3 3"/></svg>Add names</button>
+   </div>
+   <div class="card">
+    <canvas width="1560" height="1512" role="img"></canvas>
+    <div id="faces"><button></button><button></button></div>
+   </div>
+   <div class="actions">
+    <button id="save" class="primary"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg><span></span></button>
+    <button class="secondary" id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg>Copy image</button>
+   </div>
+   <div role="status" id="receipt"></div>
+  </figure>
+  <aside>
+   <section id="picker">
+    <h2>Who do you want to ask about?</h2>
+    <div class="choices">
+     <button>Both</button><button></button><button></button>
+    </div>
+    <p>Tap a face for a close-up. Text the card to a relative. They’ll see the question without any names or guesses.</p>
+   </section>
+   <section>
+    <div class="title"><h2 id="notes">Names &amp; replies</h2><button id="preview" class="textlink">Preview labels</button></div>
+    <p id="tip"></p>
+    <div id="people"></div>
+   </section>
+  </aside>
+ </div>
+ <footer>
+  <span id="saved"></span>
+  <button class="textlink" id="backup">Save private notes</button>
+  <button class="load" id="load">Open notes</button>
+  <input id="file" type="file" accept="application/json,.json" aria-label="Private notes">
+ </footer>
+ <div id="fileStatus" role="status"></div>
+</main>
+<template id="person">
+ <div class="person">
+  <button class="portrait"><img alt=""><b></b></button>
+  <div class="info"><div class="title"><strong></strong><small></small></div><div class="list"></div><button class="add">+ Another reply</button></div>
+ </div>
+</template>
+<template id="reply">
+ <div class="reply">
+  <input class="name" type="text" maxlength="48" placeholder="Add a name" autocomplete="off">
+  <button class="remove" title="Remove this reply" aria-label="Remove this reply">×</button>
+  <input class="source" type="text" maxlength="48" placeholder="From (optional)" autocomplete="off">
+  <label class="guess"><input type="checkbox">Just a guess</label>
+  <details><summary>Clue or date</summary><input type="text" class="clue" maxlength="250" placeholder="Private note" aria-label="Private clue or date"></details>
+ </div>
+</template>
+<script src="prints.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const scans={
+ pier:{title:'Pier',people:['Stripes','Straw hat'],faces:[[150,145],[305,104]],description:'Two people at the pier, stripes on the left and a straw hat on the right.'},
+ garden:{title:'Garden',people:['Glasses','Flower'],faces:[[149,124],[309,97]],description:'Two people in the garden, glasses on the left and a flower on the right.'}
+};
+const scenario=new URLSearchParams(location.search).get('case');
+const seed=['conflict','move'].includes(scenario)?scenario:'empty';
+
+const canvas=$('canvas'),ctx=canvas.getContext('2d');
+const paper='#fff7df',ink='#132e40',red='#b3341e',blue='#1f5f71';
+const images={};
+function empty(){return {name:'',source:'',guess:false}}
+function start(){
+ const scans={pier:[[empty()],[empty()]],garden:[[empty()],[empty()]]};
+ const active=seed==='move'?'garden':'pier';
+ if(seed!=='empty')scans[active][0]=[{name:'Jo',source:'Lee',guess:true},{name:'Nell',source:'Pat',guess:false}];
+ return {version:1,active,scans};
+}
+function read(data){
+ const v=JSON.parse(data);
+ if(v?.version!==1||!['pier','garden'].includes(v.active))throw Error();
+ const out=start();out.active=v.active;
+ for(const id of ['pier','garden']){
+  if(!Array.isArray(v.scans[id])||v.scans[id].length!==2)throw Error();
+  out.scans[id]=v.scans[id].map(list=>{
+   if(!Array.isArray(list)||!list.length)throw Error();
+   return list.map(({name,source,guess,clue=''})=>{
+    if(typeof name!=='string'||name.length>48||typeof source!=='string'||source.length>48||typeof guess!=='boolean')throw Error();
+    if(typeof clue!=='string'||clue.length>250)throw Error();
+    return {name,source,guess,...clue&&{clue}};
+   });
+  });
+ }
+ return out;
+}
+let book=start(),asking,who=0;
+function changed(){
+ $('#saved').textContent='Save private notes to reopen your changes.';
+}
+function scan(){return scans[book.active]}
+function people(){return book.scans[book.active]}
+function code(n){return scan().title+' '+n}
+function url(svg){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+function portrait(i){
+ const [x,y]=scan().faces[i];
+ return url(prints[book.active].replace('viewBox="0 0 480 360" width="480" height="360"',`viewBox="${x-74} ${y-89} 148 178" width="296" height="356"`));
+}
+function labelFor(list){
+ const names=new Map();
+ for(const {name,guess} of list){
+  const text=name.trim().replace(/\s+/g,' ');
+  if(!text)continue;
+  const id=text.normalize('NFC').toLowerCase();
+  if(!names.has(id))names.set(id,{text,maybe:false,sure:false});
+  names.get(id)[guess?'maybe':'sure']=true;
+ }
+ const entries=[...names.values()];
+ if(!entries.length)return {text:'Unknown',kind:'No name yet'};
+ if(entries.length>1)return {text:entries.map(n=>n.text+(n.maybe?'?':'')).join(' or '),kind:'Names differ'};
+ const [{text,maybe,sure}]=entries;
+ return {text,kind:maybe?(sure?'Mixed certainty':'Possibly'):''};
+}
+function circle(x,y,r,color){
+ ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+}
+function write(text,x,y,font,color=ink,align='left'){
+ ctx.fillStyle=color;ctx.font=font;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(text,x,y);
+}
+function marker(n,x,y,r=20){
+ circle(x+1,y+2,r+3,'#10273583');circle(x,y,r+3,paper);circle(x,y,r,red);
+ write(n,x,y+1,'bold '+Math.round(r*1.35)+'px Georgia',paper,'center');
+}
+function waves(x,y){
+ ctx.lineWidth=1.4;ctx.strokeStyle=blue;
+ for(let i=0;i<3;i++){
+  ctx.beginPath();ctx.moveTo(x,y+i*5);ctx.bezierCurveTo(x+9,y-7+i*5,x+21,y+7+i*5,x+33,y+i*5);ctx.stroke();
+ }
+}
+function closeup(img){
+ const [x,y]=scan().faces[who-1];
+ const left=x-92,top=Math.max(y-116,0);
+ ctx.drawImage(img,left,top,184,246,20,16,269,360);
+ for(let x=25;x<289;x+=13){
+  circle(x,16,3.5,paper);circle(x,376,3.5,paper);
+ }
+ for(let y=21;y<376;y+=13){
+  circle(20,y,3.5,paper);circle(289,y,3.5,paper);
+ }
+ ctx.save();
+ ctx.translate(403,90);ctx.rotate(-.13);
+ circle(0,0,58,blue);circle(0,0,56,paper);circle(0,0,52,blue);circle(0,0,51,paper);
+ write(scan().title.toUpperCase(),0,-22,'bold 20px monospace',blue,'center');
+ marker(who,0,15,21);
+ waves(-87,-7);waves(55,-7);
+ ctx.restore();
+ ctx.fillStyle=blue;ctx.fillRect(305,171,196,148);
+ ctx.drawImage(img,307,173,192,144);
+ const [mx,my]=who===1?[151,265]:[311,249];
+ marker(who,307+mx*.4,173+my*.4,11);
+ const feature={pier:['In stripes','Straw hat'],garden:['In glasses','Flower in hair']};
+ write(feature[book.active][who-1],403,347,'italic 23px Georgia',ink,'center');
+}
+function stamp(){
+ ctx.save();ctx.translate(74,439);ctx.rotate(-.09);
+ circle(0,0,39,blue);circle(0,0,37,paper);circle(0,0,34,blue);
+ ctx.fillStyle=paper;ctx.fillRect(-18,-12,36,24);
+ ctx.strokeStyle=blue;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-18,-12);ctx.lineTo(0,2);ctx.lineTo(18,-12);ctx.stroke();
+ ctx.restore();waves(16,457);
+}
+function wrap(text,max){
+ const lines=[];let line='';
+ for(const part of text.split(' ')){
+  if(line&&ctx.measureText(line+' '+part).width>max){lines.push(line);line=''}
+  if(line)line+=' ';
+  for(const char of part){
+   if(ctx.measureText(line+char).width>max){lines.push(line);line=''}
+   line+=char;
+  }
+ }
+ lines.push(line);return lines;
+}
+function stripes(h){
+ for(let x=-10;x<530;x+=50){
+  for(const [offset,color] of [[0,red],[25,blue]]){
+   const a=x+offset;
+   ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(a,h);ctx.lineTo(a+14,h);ctx.lineTo(a+21,h-7);ctx.lineTo(a+7,h-7);ctx.fill();
+  }
+ }
+}
+function draw(){
+ const img=images[book.active];if(!img?.naturalWidth)return;
+ const labels=asking?[]:people().map(labelFor);
+ ctx.font='bold 22px Georgia';
+ const lines=labels.map(l=>wrap(l.text,192));
+ const h=asking?506:460+Math.max(...lines.map(l=>l.length))*27;
+ canvas.height=h*3;
+ ctx.scale(3,3);ctx.fillStyle=paper;ctx.fillRect(0,0,520,h);
+ if(asking&&who)closeup(img);
+ else{
+  ctx.drawImage(img,20,16,480,360);
+  marker(1,171,281);marker(2,331,265);
+ }
+ let caption;
+ if(asking){
+  stamp();
+  const title=who?'Do you know this face?':'Who do you recognize?';
+  const prompt='Text me '+(who?code(who):code(1)+' or '+code(2))+' with a name';
+  write(title,135,413,'italic 32px Georgia');
+  write(prompt,136,448,'19px Arial');
+  write('or a clue. Guesses welcome!',136,473,'19px Arial');
+  caption=title+' '+prompt+' or a clue. Guesses welcome!';
+ }else{
+  ctx.fillStyle='#d9cbac';ctx.fillRect(259,397,1,h-426);
+  labels.forEach((l,i)=>{
+   const x=42+i*238;
+   write(code(i+1).toUpperCase(),x,409,'bold 15px monospace',blue);
+   if(l.kind&&l.kind!=='No name yet')write(l.kind,x+193,409,'bold 15px Arial',red,'right');
+   lines[i].forEach((text,j)=>write(text,x,442+j*27,'bold 22px Georgia'));
+  });
+  caption=labels.map((l,i)=>[code(i+1),l.kind,l.text].join(' ')).join('. ');
+ }
+ stripes(h);
+ canvas.setAttribute('aria-label',scan().description+' '+caption);
+ $('#faces').style.top=100*16/h+'%';
+ $('#faces').style.height=100*(asking?360:h-16)/h+'%';
+ document.querySelectorAll('#faces button').forEach((b,i)=>{
+  const [x,y,w,d]=!asking||!who?[i*240,0,240,360]:who===i+1?[0,0,269,360]:[287+i*96,157,96,144];
+  b.style.cssText='left:'+100*x/480+'%;top:'+100*y/360+'%;width:'+100*w/480+'%;height:'+100*d/360+'%';
+ });
+ $('#save span').textContent=asking?'Save question':labels.every(l=>l.kind==='No name yet')?'Save numbered copy':'Save labeled copy';
+}
+function info(){
+ document.querySelectorAll('.info small').forEach((el,i)=>{
+  const l=labelFor(people()[i]);
+  el.textContent=l.kind==='Names differ'?'Names differ':l.kind==='Possibly'?'Guess':l.kind==='Mixed certainty'?'Mixed certainty':'';
+ });
+}
+function activate(i){
+ if(asking){
+  who=who===i+1?0:i+1;
+  paint();
+ }else{
+  document.querySelectorAll('.person')[i].querySelector('.name').focus();
+ }
+}
+function makeNotes(){
+ const container=$('#people');container.replaceChildren();
+ people().forEach((entries,i)=>{
+  const person=$('#person').content.firstElementChild.cloneNode(true);
+  const portraitButton=person.querySelector('.portrait');
+  portraitButton.querySelector('img').src=portrait(i);
+  portraitButton.querySelector('b').textContent=i+1;
+  portraitButton.onclick=()=>activate(i);
+  person.querySelector('strong').textContent=code(i+1)+' · '+scan().people[i];
+  const list=person.querySelector('.list');
+  function append(entry){
+   const row=$('#reply').content.firstElementChild.cloneNode(true);
+   const name=row.querySelector('.name');
+   const from=row.querySelector('.source');
+   const clue=row.querySelector('.clue');
+   clue.value=entry.clue||'';
+   row.querySelector('details').open=!!entry.clue;
+   const guess=row.querySelector('input[type=checkbox]');
+   name.setAttribute('aria-label','Name for '+code(i+1));
+   from.setAttribute('aria-label','Who suggested this name for '+code(i+1)+'?');
+   name.value=entry.name;from.value=entry.source;guess.checked=entry.guess;
+   function update(){
+    if(clue.value)entry.clue=clue.value;else delete entry.clue;
+    entry.name=name.value;entry.source=from.value;entry.guess=guess.checked;
+    $('#receipt').textContent='';changed();info();draw();
+   }
+   name.oninput=from.oninput=clue.oninput=guess.onchange=update;
+   const remove=row.querySelector('.remove');
+   remove.hidden=entries.length===1;
+   remove.onclick=()=>{
+    entries.splice(entries.indexOf(entry),1);
+    row.remove();list.querySelector('.remove').hidden=entries.length===1;
+    changed();info();draw();
+   };
+   list.append(row);
+   return name;
+  }
+  entries.forEach(append);
+  person.querySelector('.add').onclick=()=>{
+   const entry=empty();entries.push(entry);list.querySelector('.remove').hidden=false;
+   append(entry).focus();changed();
+  };
+  container.append(person);
+ });
+ info();
+}
+function paint(){
+ $('#receipt').textContent='';
+ $('#picker').hidden=!asking;
+ $('#preview').hidden=!asking;
+ $('#ask').setAttribute('aria-pressed',asking);
+ $('#label').setAttribute('aria-pressed',!asking);
+ $('#notes').textContent=asking?'Private replies':'Add names';
+ $('#tip').textContent=asking?'Keep each person’s answer here. Only the labeled copy shows suggested names.':'Tap a face or type below. The copy shows guesses and disagreements. Who told you stays private.';
+ document.querySelectorAll('.choices button').forEach((b,i)=>{
+  b.setAttribute('aria-pressed',i===who);
+  if(i)b.textContent=i+' · '+scan().people[i-1];
+ });
+ for(const id of Object.keys(scans))$('#'+id).setAttribute('aria-pressed',book.active===id);
+ for(const selector of ['#faces button','.portrait'])document.querySelectorAll(selector).forEach((b,i)=>{
+  b.setAttribute('aria-label',(asking?(who===i+1?'Ask about both instead of ':'Ask about '):'Label ')+code(i+1)+' · '+scan().people[i]);
+ });
+ draw();
+}
+function mode(ask){
+ if(ask&&!asking){
+  const unnamed=people().map((list,i)=>list.some(n=>n.name.trim())?0:i+1).filter(Boolean);
+  who=unnamed.length===1?unnamed[0]:0;
+ }
+ asking=ask;paint();
+ if($('figure').getBoundingClientRect().top<0)$('figure').scrollIntoView({block:'start'});
+}
+function entry(){
+ const direct=['#pictures','#photos'].includes(location.hash);
+ const title=direct?'Label people in <em>'+location.hash.slice(1)+'</em>':'Label a <em>group photo</em>';
+ $('h1').innerHTML=title;document.title=$('h1').textContent+' · Photo letters';
+ who=0;mode(false);
+}
+function download(blob,name){
+ const a=document.createElement('a');
+ const href=URL.createObjectURL(blob);
+ a.href=href;a.download=name;
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(href),30000);
+}
+function filename(){
+ const labels=people().every(list=>labelFor(list).kind==='No name yet')?'numbered':'names';
+ return book.active+'-'+(asking?(who||'both')+'-question':labels)+'.png';
+}
+function png(){
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(),'image/png'));
+}
+$('#save').onclick=async()=>{
+ const file=filename();
+ try{
+  download(await png(),file);
+  $('#receipt').textContent=file+' · '+(file.endsWith('question.png')?'Attach it to a text. Save their reply below.':'Ready to keep or share.');
+ }catch{$('#receipt').textContent='Couldn’t save this image. Try copying it instead.'}
+};
+$('#copy').onclick=async()=>{
+ const note=asking?'Question copied. Paste it into a message.':'Labeled copy on your clipboard.';
+ try{
+  await navigator.clipboard.write([new ClipboardItem({'image/png':png()})]);
+  $('#receipt').textContent=note;
+ }catch{$('#receipt').textContent='Copy unavailable here. Save the image instead.'}
+};
+$('#backup').onclick=()=>{
+ download(new Blob([JSON.stringify(book)],{type:'application/json'}),'private-photo-notes.json');
+ $('#saved').textContent='Private notes downloaded';
+ $('#fileStatus').textContent='Private notes include both sample scans’ names, guesses, clues and sources. Use Open notes here to continue.';
+};
+$('#load').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ e.target.value='';
+ try{
+  if(file.size>2000000)throw Error();
+  const incoming=read(await file.text());
+  if(JSON.stringify(book.scans)!==JSON.stringify(start().scans)&&JSON.stringify(book.scans)!==JSON.stringify(incoming.scans)&&!confirm('Replace both sets of sample notes with this file?'))return;
+  book=incoming;who=0;makeNotes();mode(false);$('#saved').textContent='Opened from file';
+  $('#fileStatus').textContent='Opened private notes for both sample scans.';
+ }catch{$('#fileStatus').textContent='Choose a private photo notes file saved here.'}
+};
+document.querySelectorAll('#faces button').forEach((button,i)=>button.onclick=()=>activate(i));
+document.querySelectorAll('.choices button').forEach((button,i)=>button.onclick=()=>{who=i;paint()});
+$('#ask').onclick=()=>mode(true);
+$('#label').onclick=$('#preview').onclick=()=>mode(false);
+for(const id of Object.keys(scans)){
+ const img=new Image();images[id]=img;
+ img.onload=()=>{if(id===book.active)draw()};
+ img.src=url(prints[id]);
+ $('#'+id+' img').src=img.src;
+ $('#'+id).onclick=()=>{
+  if(book.active===id)return;
+  book.active=id;who=0;
+  makeNotes();paint();
+ };
+}
+window.addEventListener('hashchange',entry);
+makeNotes();entry();
+$('#saved').textContent='Save private notes to edit another day.';
+</script>
+</html>

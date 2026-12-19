@@ -1,7 +1,7 @@
 {
   "at": "2026-12-19T01:58:33-06:00",
   "title": "“Maybe Jo, on the left.” Which photo?",
-  "lesson": "Two albums start at 0001.png. Open the sample ad, swap the prints and ask Lee which one. Then compare what a relative sees with what the family keeps.",
+  "lesson": "Choose a search, read the proposed ad and label a face. What happens if two relatives give you different names? Compare the picture you keep with the question you send.",
   "study": {
     "subjects": [
       "photos",
@@ -10,7 +10,7 @@
       "group photo"
     ],
     "thread": "The other half of a family photo is the conversation.",
-    "context": "Someone has the box. Someone else recognizes the people. A number penciled beside a face is enough for a shared print at a kitchen table. A reply that arrives a week later, separated from the picture, can leave two plausible places for one name. Make the question easy to answer in an ordinary text. Let the keeper put both accounts on the back without changing the scan. The illustrations, people, album collision and messages here are invented. The two prints have fixed markers. Only the labels and notes are editable.",
+    "context": "Someone has the box. Someone else recognizes the people. A number penciled beside a face is enough for a shared print at a kitchen table. A reply that arrives a week later, separated from the picture, can leave two plausible places for one name. Make the question easy to answer in an ordinary text. Let the keeper put both accounts on the back without changing the scan. The illustrations, people, album collision and messages here are invented. The print and postcard experiments use two fixed examples. The first design also lets you mark a photo of your own.",
     "stages": [
       [
         "Opening the box",
@@ -24,9 +24,10 @@
         "Pointing to one face",
         [
           "how to label people in a group photo",
+          "how to label people in photos",
           "how to label people in pictures"
         ],
-        "The group photo wording gives the clearest starting point. Offer an ordinary labeled copy immediately. If a name is missing, keep the other people in view and ask about one person. The search and proposed ad above are a simulation. Google returned the wording once. We have no volume or click evidence for it."
+        "Eight suggestions start with “how to label people”. Five mention a device or library. A separate labeled picture could disappoint those searchers. The other three lead to proposed ads. Try the numbered key, preview and private question in turn. We have no evidence yet that “pictures” and “photos” imply different needs."
       ],
       [
         "Getting a name back",
@@ -83,6 +84,10 @@
       [
         "What two independent readers saw",
         "An AI reader given just the question picture and two possible names began the reply with P1, identified the striped shirt and kept the uncertainty. Another AI reader correctly interpreted the keeper’s picture but flagged a dash between names as ambiguous. The copy now reads “Lee suggests Jo (maybe)” and “Pat says Nell.” These were simulated readings of illustrations. They cannot test recognition or predict a relative’s actual reply."
+      ],
+      [
+        "Whose reply belongs here?",
+        "An independent AI reader saw just the Garden question, answered “Garden 1” and kept a guess tentative. Shown the pier key next, they left P1 alone despite one name in common. The two pictures have obvious visual differences. Try a pair from the same event next."
       ]
     ],
     "experiment": "Give one person two same-named pictures. Let them use a pen or phone markup and a short note, the specialist’s labeled sheet and review file, or this pair of cards. Give a second person only what would arrive in the conversation. Ask about someone they might know. Separate their reply from the image and change the order next day. Introduce a conflicting name. Can the keeper find the right person, preserve the uncertainty and ask someone else without giving away the guesses? Count wrong assignments, lost doubts and extra exchanges. Rotate methods on a different pair. If ordinary descriptions work as well, share the wording. If the family already returns a file, favor the specialist.",
@@ -189,6 +194,8 @@
       "cost": "Two 480 × 360 illustrations and four fixed markers. Each sampled 1080-pixel-wide question PNG reached Chrome’s download event in under a second including the automatic click. The comparison renders two canvases locally. No network step. Full-size scans, large groups and time spent identifying people remain unmeasured.",
       "phrases": [
         "how to label people in a group photo",
+        "how to label people in photos",
+        "how to label people in pictures",
         "how to organize old photos",
         "photo contact sheet"
       ],

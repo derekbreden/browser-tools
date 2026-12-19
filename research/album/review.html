@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who gets which picture? · Family photo study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1470px;padding:0 clamp(15px,4vw,58px) 80px;background:#f6f3e9;color:#21352f;font:16px/1.48 system-ui,sans-serif}
+nav,.actions,header{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+nav{border-bottom:1px solid #a5ab9b;padding:18px 0;justify-content:space-between;margin-bottom:30px}
+a{color:#145c53;text-underline-offset:4px;font-weight:650}
+h1,h2,h3{font:normal clamp(36px,5vw,68px)/1.04 Georgia,serif;letter-spacing:-.036em;margin:10px 0 18px;text-wrap:balance}
+h2{font-size:clamp(30px,3vw,43px)}
+h3{font-size:26px;margin:5px 0}
+p{max-width:74ch;margin:7px 0 15px}
+small,label{color:#87452a;letter-spacing:.1em;font-size:12px;font-weight:750;text-transform:uppercase}
+section{margin-top:40px;border-top:1px solid #a5ab9b;padding-top:26px;scroll-margin-top:12px}
+button,select,header a{font:600 16px/1.3 system-ui;color:#143e36;background:#fffef8;border:1px solid #a9b7ab;border-radius:6px;min-height:44px;max-width:100%;padding:10px;cursor:pointer}
+button[aria-pressed=true],header a{color:#fffdf7;background:#174d43}
+header a{text-decoration:none}
+.intro,.board,.evidence{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.board{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.board>article{display:grid;grid-template-rows:auto auto 1fr;gap:7px}
+figure{margin:0}
+img{width:100%;height:auto;display:block;box-shadow:0 8px 18px #3c301a1f}
+figcaption{margin-top:14px}
+iframe{display:block;width:100%;height:790px;background:white;border:1px solid #acb2a9;border-radius:8px}
+#result{background:white;border:1px solid #c7c7b7;border-radius:10px;padding:18px 22px;color:#273031}
+#result a{font-size:21px;line-height:1.24;display:block;font-weight:500;color:#1639a4;margin:8px 0 0}
+#result p{margin:4px 0;font-size:15px}
+#result small{text-transform:none;letter-spacing:0;color:#53675e;font-weight:500;font-size:14px}
+#query{margin:9px 0 14px;width:100%;font-weight:500}
+#lesson{font:23px/1.32 Georgia,serif;max-width:42ch}
+#try[hidden]{display:none}
+.actions{margin:14px 0}
+[role=status]{color:#39544b}
+table{border-collapse:collapse;margin:12px 0;width:100%;text-align:left}
+th,td{border-bottom:1px solid #bec6bb;padding:9px}
+blockquote{border-left:3px solid #b54c29;padding-left:14px;margin:20px 0;font:24px/1.25 Georgia,serif}
+@media(max-width:840px){.intro,.evidence,.board{grid-template-columns:1fr}.board{gap:30px}iframe{height:710px}#query{font-size:14px}figure{max-width:500px}}
+</style>
+<nav><a href="../index.html#discoveries/2026-12-19-0158">← Family photo study</a><a href="../start.html#album">Try a search without notes →</a><a href="#handoff">See the exported pictures ↓</a></nav>
+<main>
+<div class="intro">
+<div>
+<small>Design review · Family photos</small>
+<h1>Who gets which picture?</h1>
+<p id="lesson"></p>
+<p>Choose the words the visitor typed. Open the proposed result to put all three working designs on that same search. Only the checkpoint accepts a new photo. Both experiments use the same two illustrated scans.</p>
+</div>
+<div>
+<label for="query">Search</label>
+<select id="query"></select>
+<div id="result"><b>Sponsored</b><p>At the Album<br><small id="path"></small></p>
+<a id="headline" href="#"></a><p id="body"></p></div>
+<p>Local preview · No live ad</p>
+</div>
+</div>
+<section id="try" hidden>
+<small>Same search · Three approaches</small>
+<h2>Try the same change in each</h2>
+<div id="cases" class="actions"><button>Start with no names</button><button>Two names for P1</button><button>Same replies for G1</button></div>
+<p id="task" role="status"></p>
+<div id="tools" class="board"></div>
+</section>
+<section id="handoff">
+<small>Images from the downloads · Reduced for comparison</small>
+<h2>Two relatives disagree. What should the next one see?</h2>
+<div class="board">
+<figure><img src="outputs/pier-key.jpg" alt="P1. Lee is unsure about Jo. Pat says Nell. The name remains open."><figcaption><b>Keep with the print.</b> Who said what matters, even if the family still calls the person P1. This image would give away both guesses.</figcaption></figure>
+<figure><img src="outputs/pier-ask-P1.jpg" alt="Pier group photo with only the striped shirt marked P1 and a question"><figcaption><b>Ask someone else.</b> The same scan and person, with no supplied names. The question asks what helped them recognize the person. Would their answer include P1?</figcaption></figure>
+<figure><img src="outputs/garden-1-question.jpg" alt="Garden 1, a portrait of the person in glasses beside a small picture of both people."><figcaption><b>Move the same guesses to another scan.</b> The postcard has to change the face, setting and reply code together. Even the same suggested name belongs to a different record.</figcaption></figure>
+</div>
+</section>
+<section class="evidence">
+<article><small>The decision</small><h2>Start with a writable print.</h2>
+<p>For the group search I’d give someone the numbered print first. Its name rows sit on the picture they will keep. For a person who only wants a quick caption, the checkpoint can already open their own file. Retain that capability and its editable record. The two sample designs cannot replace it yet.</p>
+<p>Bring in the postcard when the keeper needs help. A close-up makes the face easy to see and the inset keeps the group in sight. Asking first made a reader hunt for a way to add a name. Keep the close-up off the opening.</p>
+<p><b>When the simple option wins.</b> Phone markup and “Maybe Jo, in stripes” are enough for this pier picture. Make Contact Sheet recovered both scans when we reversed the order of two files called 0001.png and returned its feedback file. Prefer it when the reviewer will use that file. A detached text is the harder case. <a href="../index.html#job/album-replies">See the comparison and test inputs →</a></p>
+<p><b>What would change my mind.</b> Give a keeper two photos from the same event with the same clothes. If a message with a plain description is as easy to place the next day, keep the simple caption. A reference helps only if the relative returns it. Test a crowded print against a paper outline before relying on pins.</p>
+</article>
+<article><small>The recipient · AI simulation</small>
+<blockquote>“Garden 1 — I think that might be Nell, but I’m not sure.”</blockquote>
+<p>An independent reader had the Garden question and a tentative name. Shown the pier key afterward, they left P1 unchanged. That tests the distinction between scenes. It tells us nothing about actual recognition.</p>
+<h3>What I missed on my first pass</h3>
+<p>I saw a numbered key, picked the striped shirt and checked that asking hid my guess. I noticed the first tap seemed inert and an unfinished entry could disappear from a download. A cold reader found the larger mistake. Typing two names with Return put both on P1. Another expected to reopen the picture to edit it.</p>
+<p>The checkpoint advances to the next blank person, separates PNG from editable work and checks for unfinished names. A fresh reader entered Betty and George correctly, then had to hunt for the question. Selecting a named person now puts a preview beside the key.</p>
+<p>A visual critic preferred the print. Another reader found that both experiments could ask about the person just named. They now choose the sole unnamed face first. A challenger found false disputes between two encodings of José, accidental replacement of recent answers and a second tab overwriting the first. Matching now recognizes equivalent spellings. The postcard keeps notes in an explicit file and the print checks before replacing answers.</p>
+<p>These were AI readings, local Chrome visits and synthetic examples. A real phone keyboard, recognition by relatives, repeated visits and preference remain untested.</p>
+</article>
+</section>
+<section class="evidence">
+<article><small>Try the lesson elsewhere</small><h2>Six shirts either way.</h2>
+<p>Trade one youth medium for an adult medium between two orders. Who needs a new slip? In the album, a private guess should leave an outgoing question alone. Here a customer change should leave the supplier’s order alone.</p>
+<button id="swap">Trade the two shirts</button> <a href="../index.html#job/shirt-tally">Try the original orders →</a></article>
+<article><small>Pickup slips</small>
+<table><thead><tr><th>Order</th><th>Adult M</th><th>Youth M</th></tr></thead><tbody id="orders"></tbody></table>
+<p id="supplier" role="status"></p>
+<p>The supplier receives quantities only. The two pickup slips have to change, even though the order numbers look alike. Removing the leading zeroes would merge the families.</p></article>
+</section>
+</main>
+<script src="searches.js"></script><script src="ads.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+const decisions={
+ group:'Start with a number on each person and a place to write beneath it. Ask family when a face is still unknown.',
+ photos:'Let me save a picture with names and keep a separate file for corrections. Test a preview before the form.',
+ pictures:'Can I name one person and ask about another? Test an early shortcut to the question. “Pictures” alone gives little reason to expect that need.'
+}
+const names=['Checkpoint','The print','Postcard']
+const files=['index','proof','letter']
+const scenarios=['','conflict','move']
+const tasks=['Name the person in stripes, then ask about the one in the hat. Save the editable file. Reopen it and add a suggestion for the hat.','Lee thinks P1 might be Jo. Pat says Nell. Save the labeled picture, then ask about P1. Check that the question omits both names.','The same replies belong to the person in glasses. Ask about Garden 1. Check that the question has the right face and no guesses.']
+const tabs=Array.from($('cases').children)
+for(const [id,words] of Object.entries(albumSearches))$('query').add(new Option(words,id))
+function draw(){
+ const [id,mode]=location.hash.slice(1).split('/')
+ const route=Object.hasOwn(albumSearches,id)?id:'group'
+ const [headline,description,path]=albumAds[route]
+ $('query').value=route
+ $('path').textContent='atthealbum.example › '+path.replaceAll('/',' › ')
+ $('headline').textContent=headline
+ $('headline').href='#'+route+'/open'
+ $('body').textContent=description
+ $('lesson').textContent=decisions[route]
+ const active=['open','conflict','move'].indexOf(mode)
+ $('try').hidden=active<0
+ $('tools').replaceChildren()
+ if(active>=0){
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
+  $('task').textContent=tasks[active]
+  names.forEach((name,i)=>{
+   const src=files[i]+'.html'+(active?'?case='+scenarios[active]:'')+'#'+route
+   const panel=document.createElement('article')
+   panel.innerHTML='<small>'+name+'</small><a href="'+src+'" target="_blank" rel="noopener">Open full size ↗</a><iframe title="'+name+'" src="'+src+'"></iframe>'
+   $('tools').append(panel)
+  })
+  $('try').scrollIntoView()
+ }else if(id==='handoff')$('handoff').scrollIntoView()
+ else scrollTo(0,0)
+}
+tabs.forEach((button,i)=>button.onclick=()=>{location.hash=$('query').value+'/'+(scenarios[i]||'open')})
+$('headline').onclick=()=>{if(location.hash===$('headline').hash)$('try').scrollIntoView()}
+$('query').onchange=()=>location.hash=$('query').value
+window.onhashchange=draw
+draw()
+let traded=false
+function updateOrders(){
+ const a=traded?[[4,0],[1,1]]:[[3,1],[2,0]]
+ $('orders').innerHTML=a.map(([adult,youth],i)=>'<tr><td>'+['0012','12'][i]+'</td><td>'+adult+'</td><td>'+youth+'</td></tr>').join('')
+ $('supplier').textContent='Supplier · Navy shirts · '+(a[0][0]+a[1][0])+' adult M and '+(a[0][1]+a[1][1])+' youth M'
+ $('swap').textContent=traded?'Restore original orders':'Trade the two shirts'
+}
+$('swap').onclick=()=>{traded=!traded;updateOrders()}
+updateOrders()
+</script></html>

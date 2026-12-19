@@ -2,6 +2,8 @@
 /* study pictures */
 /* curtain openings */
 /* dinner openings */
+/* album openings */
+const albumPaths=new Map(Object.entries(window.albumSearches).map(([key,q])=>[q,key]))
 const dinnerPaths=new Map(Object.entries(window.dinnerSearches).map(([key,q])=>[q,key]))
 const curtainPaths=new Map(Object.entries(window.curtainSearches).map(([key,q])=>[q,key]))
 const $=id=>document.getElementById(id)
@@ -171,6 +173,7 @@ const firstTotal=[...byOpening.values()].reduce((n,o)=>n+o.total,0)
 $('summary').innerHTML='<a href="#searches?set=plain">First batch · '+fmt(firstTotal)+'</a> &nbsp; / &nbsp; <a href="#searches">All collections · '+fmt(queries.size)+'</a>'
 $('opening').innerHTML=options(Object.fromEntries([...byOpening.values()].sort((a,b)=>a.text.localeCompare(b.text)).map(o=>[o.id,o.text+' … ('+o.total+')'])),'Browse '+byOpening.size+' openings')
 function searchExample(q){
+ if(albumPaths.has(q))return 'start.html#album/'+albumPaths.get(q)
  if(dinnerPaths.has(q))return 'start.html#dinner/'+dinnerPaths.get(q)
  if(curtainPaths.has(q))return 'start.html#curtains/'+curtainPaths.get(q)
 }
@@ -393,7 +396,7 @@ function drawStudy(report){
    phrases.map(q=>searchExample(q)?google(q)+'<a class="relatedCase" href="#searches?'+new URLSearchParams({q})+'">Archive & sources →</a>':'<a href="#searches?'+new URLSearchParams({q})+'">'+safe(q)+' →</a>').join('')+
    (s.related?.[heading]||[]).map(id=>'<a class="relatedCase" href="#job/'+id+'">Earlier case · '+safe(mapById.get(id).title)+' →</a>').join('')+'</div>'
  const notes=rows=>rows.map(([heading,body,url])=>'<div><h3>'+(url?link(url,heading):safe(heading))+'</h3><p>'+safe(body)+'</p></div>').join('')
- const trials=report.id==='2026-12-18-2157'?'<div class="trialLinks"><a href="start.html#dinner">Start with the 8 dinner searches →</a><a href="dinner/review.html#comparisons">Compare all 9 plans</a><a href="dinner/index.html#oven">Check a guest’s oven request</a><a href="dinner/review.html#guest/case">Try the guest’s side</a></div>':report.id==='2026-12-18-1948'?'<div class="trialLinks"><a href="start.html#curtains">Start with the 20 curtain searches →</a><a href="curtains/review.html#comparisons">Compare all 12 tools</a><a href="curtains/review.html#sew/case">Try a sewing quote</a></div>':''
+ const trials=report.id==='2026-12-19-0158'?'<div class="trialLinks"><a href="start.html#album">Start with the 3 photo searches →</a><a href="album/review.html#comparisons">Compare three designs</a><a href="album/review.html#handoff">See what a relative gets</a></div>':report.id==='2026-12-18-2157'?'<div class="trialLinks"><a href="start.html#dinner">Start with the 8 dinner searches →</a><a href="dinner/review.html#comparisons">Compare all 9 plans</a><a href="dinner/index.html#oven">Check a guest’s oven request</a><a href="dinner/review.html#guest/case">Try the guest’s side</a></div>':report.id==='2026-12-18-1948'?'<div class="trialLinks"><a href="start.html#curtains">Start with the 20 curtain searches →</a><a href="curtains/review.html#comparisons">Compare all 12 tools</a><a href="curtains/review.html#sew/case">Try a sewing quote</a></div>':''
  const paths=[...new Set(s.stages.flatMap(([,qs])=>qs).filter(searchExample))]
  const start=paths.length?'<div class="startQueries">'+paths.map(google).join('')+'</div>':''
  const sketch='<div id="picture"></div>'
