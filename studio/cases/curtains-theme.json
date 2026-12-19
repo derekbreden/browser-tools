@@ -1,0 +1,21 @@
+{
+  "title": "Fit curtains to a real window",
+  "scope": "Every archived phrase containing curtain or drape. Include shops, homes and paid work so the same measurements can follow the order.",
+  "pattern": "curtain|drape",
+  "shared": "The trim, rod, flat fabric, folds and finished length describe one window. Keep the origin of each measurement and who supplied it.",
+  "split": "Use different openings when the first object changes. Keep overlapping width questions together until a reader can explain whether they need a rule, a span or a packet. The proposed ads test interpretations.",
+  "rival": "Compare a tape, sketch and listing with the specialist pack calculator. It already handles packs. The unresolved job is what survives the handoff to a hemmer.",
+  "groups": {
+    "Measure the space": "Put the tape in the right place before recommending a size.",
+    "Try a room": "Judge what you will see when the fabric is open, closed or just touching.",
+    "Read the package": "Translate a flat label into what will cover this particular window.",
+    "Ask for help": "The person doing the work needs a defensible scope and price."
+  },
+  "outside": {
+    "air curtain preventive maintenance checklist": [
+      "Pass",
+      "Same word, different equipment. An air barrier has no fabric or hem."
+    ]
+  },
+  "terms": "curtains.json"
+}

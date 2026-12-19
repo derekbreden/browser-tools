@@ -1,0 +1,36 @@
+{
+  "title": "Put names to faces in a photo",
+  "pattern": "how to label people",
+  "scope": "Eight phrases from one set of Google suggestions. Five name a library or device. The other three let us test a visible copy. The suggestions tell us neither how often people search nor which result they want.",
+  "shared": "Keep each name with the right face, who suggested it and how sure they were. The family accounts in the study suggest a second job. Ask someone else about that face without giving away the first guess.",
+  "split": "A group photo gives us a reason to try a numbered key. “Photos” and “pictures” could mean the same thing. Try a preview under one and a question under the other before deciding whether either needs a separate opening.",
+  "rival": "For one print, try a pen and a reply like “Maybe Jo in stripes”. Make Contact Sheet kept two same-named scans straight when the review file came back. Try this tool when the only thing coming back is a text.",
+  "groups": {
+    "A group portrait": "Can someone match each name to a face, even when one name is still a guess?",
+    "A labeled copy": "Will a picture with names do the job, or does the person want to find those faces inside a photo library?"
+  },
+  "outside": {
+    "how to label people in amazon photos": [
+      "Redirect",
+      "Start with Amazon Photos help. Saving a numbered picture here leaves the people in that library unchanged."
+    ],
+    "how to label people in apple photos": [
+      "Redirect",
+      "Use Apple’s Photos guide for the device in hand. A name below one print won’t make a person searchable in Photos."
+    ],
+    "how to label people in google photos": [
+      "Pass",
+      "The study sends this question to Google Photos help. Reconsider if the person needs names visible on a copy outside the library."
+    ],
+    "how to label people in iphone photos": [
+      "Redirect",
+      "Start with the iPhone guide to naming people in Photos. A separate editor can’t show where to tap in that app."
+    ],
+    "how to label people in pictures on iphone": [
+      "Redirect",
+      "Check the iPhone guides for marking up a picture or naming people in Photos. Ask whether the name should appear in the picture or help find it later."
+    ]
+  },
+  "terms": "album-terms.json",
+  "archiveRevision": "61aec15c5322fdaf06c50b54ec8191f87e65f919"
+}

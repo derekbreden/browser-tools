@@ -11,6 +11,11 @@ import sys
 import tarfile
 import tempfile
 
+if __package__:
+    from . import intake
+else:
+    import intake
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 
@@ -22,11 +27,19 @@ def load(path):
 def packs(working=False):
     for ref in load(HERE / "catalog.json"):
         repo = (ROOT / ref["repo"]).resolve()
-        if ref.get("revision") and not working:
-            saved = ref["revision"] + ":" + ref["file"]
-            yield repo, json.loads(subprocess.check_output(["git", "-C", repo, "show", saved]))
-        else:
-            yield repo, load(repo / ref["file"])
+        def read(relative):
+            if ref.get("revision") and not working:
+                saved = ref["revision"] + ":" + str(relative)
+                return json.loads(subprocess.check_output(["git", "-C", repo, "show", saved]))
+            return load(repo / relative)
+        pack = read(ref["file"])
+        for family in pack.get("families", [pack]):
+            if name := family.get("theme"):
+                path = Path(ref["file"]).parent / name
+                plan = read(path)
+                plan["terms"] = read(path.parent / plan["terms"])
+                family["theme"] = plan
+        yield repo, pack
 
 
 def extract(repo, target, rev, paths):
@@ -98,7 +111,8 @@ def families(base, pack):
 
         for row in rows:
             if row["kind"] == "search":
-                if not (f.get("brand") and f.get("host") and len(row.get("ad", [])) == 3):
+                if not (f.get("brand") and f.get("host") and len(row.get("ad", [])) == 3
+                        and all(isinstance(v, str) and v.strip() for v in row["ad"])):
                     raise ValueError(f"Missing ad for {row['id']}")
             elif not all(row.get(field) for field in ("context", "action", "label")):
                 raise ValueError(f"Missing situation, action or evidence label for {row['id']}")
@@ -110,6 +124,9 @@ def families(base, pack):
             if trial:
                 row["trial"] = {**trial,"evidence":route_url(trial["evidence"])}
                 row["views"].update({label:route_url(path) for label,path in row["trial"].pop("views").items()})
+            if row["kind"] == "search":
+                entry = (trial or {}).get("entry", next(iter(row["views"])))
+                row["entry"] = list(row["views"]).index(entry)
             row["related"] = {name:route_url(path) for name,path in f.get("related", {}).get(row["id"], {}).items()}
             row["replays"] = []
             replays = f.get("replays", {})
@@ -124,7 +141,7 @@ def families(base, pack):
         if not rows or len({row["id"] for row in rows}) != len(rows):
             raise ValueError(f"Check routes in {f['id']}")
         yield dict(id=f["id"], title=f["title"], rows=rows, source=url(f["source"]), first=f.get("first"),
-                   brand=f.get("brand"),host=f.get("host"),checkpoint=pack["checkpoint"])
+                   brand=f.get("brand"),host=f.get("host"),checkpoint=pack["checkpoint"],revision=pack.get("revision",pack["checkpoint"]))
 
 
 def build(out, working=False):
@@ -141,9 +158,34 @@ def build(out, working=False):
                     shutil.copy2(repo / item, base / item)
         elif pack.get("studies"):
             extract(repo, base, pack["revision"], pack["studies"])
+        for target, src in pack.get("copies", {}).items():
+            dest = base / target
+            if dest.exists() or not dest.resolve().is_relative_to(base.resolve()):
+                raise ValueError(f"Keep the checkpoint intact: {target}")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            revision = pack["revision"]
+            if isinstance(src, dict):
+                revision, src = src["revision"], src["path"]
+            content = (repo / src).read_bytes() if working else subprocess.check_output(
+                ["git", "-C", repo, "show", revision + ":" + src])
+            dest.write_bytes(content)
         if pack["id"] == "pricing":
             local_assets(base)
-        groups.extend(families(base, pack))
+        for f, group in zip(pack.get("families", [pack]), families(base, pack), strict=True):
+            if plan := f.get("theme"):
+                intake.attach(group, plan, intake.observations(out, plan))
+            for row in group["rows"]:
+                if row["kind"] == "search":
+                    intake.entrances(out, group, row)
+                    row["revisions"] = []
+                    for i, view in enumerate(row["views"].values()):
+                        path = re.split(r"[?#]", view[len(pack["id"])+1:])[0]
+                        copy = pack.get("copies", {}).get(path)
+                        version = pack["checkpoint"] if not i else group["revision"]
+                        if isinstance(copy,dict):
+                            version = copy["revision"]
+                        row["revisions"].append(version if not (working and i) else "working")
+            groups.append(group)
     if len({f["id"] for f in groups}) != len(groups):
         raise ValueError("Family ids must be unique across projects")
     lessons = load(HERE / "lessons.json")
@@ -166,7 +208,12 @@ def build(out, working=False):
             if f'"{lead["job"]}"' not in notebook:
                 raise ValueError(f"Missing notebook case {lead['job']}")
     shutil.copytree(HERE / "web", out, dirs_exist_ok=True)
-    data = dict(families=groups,lessons=lessons)
+    method = []
+    for section in (HERE / "search.md").read_text().split("\n## ")[1:]:
+        title, body = section.strip().split("\n", 1)
+        owner, do, decide = body.split("\n\n")
+        method.append([title, owner, do, decide])
+    data = dict(families=groups, lessons=lessons, method=method)
     (out / "round.js").write_text("const round = " + json.dumps(data,ensure_ascii=False,indent=2) + ";\n")
     return data
 
@@ -222,8 +269,19 @@ def main():
     reset = commands.add_parser("fresh",help="Extract an independent copy of a checkpoint without any later studies")
     reset.add_argument("pack")
     reset.add_argument("out",type=Path)
+    research = commands.add_parser("research", help="Pull exact phrases and provenance from the indexed notebook")
+    research.add_argument("pattern")
+    research.add_argument("out",type=Path)
+    report = commands.add_parser("report",help="Review every search disposition in a built directory")
+    report.add_argument("out",type=Path)
     args = p.parse_args()
-    if args.action == "start":
+    if args.action == "research":
+        count = intake.seed(args.pattern, args.out)
+        print(count, "distinct phrases in", args.out)
+    elif args.action == "report":
+        data = (args.out / "round.js").read_text()
+        intake.report(json.loads(data.removeprefix("const round = ").strip().removesuffix(";"))["families"])
+    elif args.action == "start":
         start(args.case,args.out)
         print(args.out / "brief.md")
     elif args.action == "fresh":

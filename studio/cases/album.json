@@ -29,7 +29,8 @@
     "research/dinner",
     "research/atelier",
     "research/charge/first-screens/designed",
-    "bars/top-of-the-pole"
+    "bars/top-of-the-pole",
+    "research/pictures/2026-12-18-2157.js"
   ],
   "source": "research/index.html#discoveries/2026-12-19-0158",
   "experiments": {
@@ -131,5 +132,6 @@
         }
       ]
     ]
-  }
+  },
+  "theme": "album-theme.json"
 }

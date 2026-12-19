@@ -12,6 +12,34 @@ Open the local address it prints. **The work** starts with the person's words. P
 
 Open the [Christmas study](cases/meal.html) for an example of the decision itself. The viewer and its examples run from disk. Source links may need the network. The proposed ads are local previews. The assignments are briefs for agents working on the project, with the lead responsible for commissioning and judging the work. The viewer neither sends tasks nor buys ads.
 
+## Search-led families
+
+Use [From the search to the next visit](search.md) for each round. The viewer reads the same steps. Open **Search to landing**. Select the family and click the actual search. The new tab shows the result alone. Follow the visible headline. A clean reader gets this visit before seeing the team’s reasoning. **Trace the decision** shows sources, alternate intent, the ad, opening observations, the changed case and return, an attempted swap with a neighboring ad and what to refine. Open **Record a visit** to download a separate record for each version and reader. Retain de-identified evidence in the owning study. A completed form grants no approval.
+
+### Start from the research
+
+Run discovery across collections and real situations first. Select an explicit slice broad enough to include plausible misses. Exact phrases can have multiple sources. For example, to include host and guest searches around one holiday:
+
+```sh
+python3 research/discovery.py friendsgiving thanksgiving
+python3 studio/round.py research 'friendsgiving|thanksgiving' /tmp/holiday-research
+```
+
+The second command takes the last committed notebook and creates a new folder with source observations, a proposed theme and a row per distinct phrase. Commit new evidence to the notebook before using it. Keep the saved archive revision so a later sample can be compared even when the family’s checkpoint predates this research. Record external evidence and unfamiliar cases in the linked family study. A pattern describes a sample, never the entire market.
+
+1. **Consolidate.** Fill in the theme’s scope, shared facts, split, rival and groups. Try to disprove it with the people on either side of the handoff. See the [dinner map](cases/dinner-theme.json).
+2. **Separate.** Keep one row per selected wording with a group and the exact arrival id. Move remaining phrases to the theme's outside list with a Hold, Redirect or Pass and a reason. Give each retained row a need, alternative reading, promise, ordered scan of visible elements, change, handoff and return, neighboring swap and next experiment. See the [dinner cases](cases/dinner.json). Keep observed reactions distinct from the team's predictions.
+3. **Pair.** In the family manifest, set `theme` to the relative theme file and keep the terms path relative to that file. Use the arrival format below or the existing ad inventory. Preserve the exact display path, visible advertiser, headline, description and landing. Set an experiment's optional `entry` to the named version to try from the map. The original checkpoint stays first in comparisons. Keep an alternate standalone build alongside it using `copies` with a new destination mapped to its source path or a saved path and revision. The [browser examples](cases/browser.json) include both.
+4. **Try the result.** Use the working export while developing. Build again with the saved revisions for judgment. Review any wording missing from the sample or destination. The report lists each decision, proposed headline, destination and unresolved trial. Use **Follow all 14 steps** for the selected wording. Use **Run a round** for team briefs, including different readers for the ad and search alone. Give the phone reader a clean session and the selected page or result only. A directory link exposes team material.
+5. **Finish and transfer.** After improving a candidate, revisit it with fresh readers. Preserve the decision and reversal condition in the family study, plus an actionable question for another family. Run the neighboring terms that could be affected by a shared change. Use the actual changed work to improve the next commission.
+
+```sh
+python3 studio/round.py build /tmp/holiday-review
+python3 studio/round.py report /tmp/holiday-review
+```
+
+**Worked split.** “How to plan xmas dinner” can start with a menu for eight, a shopping list and a schedule. “What to bring to a christmas potluck” needs a contribution that travels. A host’s plan is a poor answer for the guest. Keep “what do i need for xmas dinner” open until groceries and equipment have been tested against each other. An invitation about an oven can be the next chapter of that same meal with no search ad at all.
+
 ## Where decisions live
 
 | Scope | Decision and owner | What the next team receives |

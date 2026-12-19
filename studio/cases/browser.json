@@ -33,14 +33,16 @@
           "views": {
             "The room": "research/atelier/room.html#{id}",
             "Tape deck": "research/atelier/hand.html#{id}",
-            "Field guide": "research/atelier/fold.html#{id}"
+            "Field guide": "research/atelier/fold.html#{id}",
+            "Tape note": "research/curtains/refined.html#{id}"
           },
           "question": "Two windows need an 89″ curtain. Which side touches the floor?",
           "preserve": "Measure from fabric top to floor at three points. The shortest drop controls the length. A missing measurement must stay missing in the note.",
           "risk": "A correct number next to a level floor can teach the wrong thing. Without a rod the first decision may be where the fabric even starts.",
           "decision": "Lead with the room for tape placement, the keypad for repeated entry and the guide for a bare wall. Keep the full planner for sill lengths and pooling. Try each choice with a real window before inferring preference.",
-          "retry": "Swap 90 / 91 / 89 to 89 / 91 / 90. Then switch from planned marks to installed rings. A 68″ span can survive even when every drop needs remeasuring.",
-          "evidence": "research/atelier/review.html?term={id}"
+          "retry": "Swap 90 / 91 / 89 to 89 / 91 / 90. Then switch from planned marks to installed rings. A 68″ span can survive even when every drop needs remeasuring. In Tape note, enter only the left drop. Check that the message asks for the missing readings, then finish measuring.",
+          "evidence": "research/atelier/review.html?term={id}",
+          "entry": "Tape note"
         }
       },
       "first": "measure",
@@ -51,7 +53,8 @@
             "90″ / 91″ / 89″ · Where does the hem touch?",
             {
               "*": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=89&gap=0",
-              "Checkpoint": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=89&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap"
+              "Checkpoint": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=89&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap",
+              "Tape note": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=89&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap"
             }
           ],
           [
@@ -59,7 +62,8 @@
             "89″ / 91″ / 90″ · Where does the hem touch?",
             {
               "*": "?fromRod=false&width=60&extra=4&leftDrop=89&drop=91&rightDrop=90&gap=0",
-              "Checkpoint": "?fromRod=false&width=60&extra=4&leftDrop=89&drop=91&rightDrop=90&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap"
+              "Checkpoint": "?fromRod=false&width=60&extra=4&leftDrop=89&drop=91&rightDrop=90&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap",
+              "Tape note": "?fromRod=false&width=60&extra=4&leftDrop=89&drop=91&rightDrop=90&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap"
             }
           ],
           [
@@ -67,7 +71,8 @@
             "90″ / 91″ / 88.5″ · Where does the hem touch?",
             {
               "*": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=88.5&gap=0",
-              "Checkpoint": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=88.5&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap"
+              "Checkpoint": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=88.5&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap",
+              "Tape note": "?fromRod=false&width=60&extra=4&leftDrop=90&drop=91&rightDrop=88.5&gap=0&checkEnds=true&_=width,extra,leftDrop,drop,rightDrop,gap"
             }
           ]
         ],
@@ -77,7 +82,8 @@
             "90″ / 91″ / 89″ · Where does the hem touch?",
             {
               "*": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=89&gap=0",
-              "Checkpoint": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=89&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap"
+              "Checkpoint": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=89&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap",
+              "Tape note": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=89&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap"
             }
           ],
           [
@@ -85,7 +91,8 @@
             "89″ / 91″ / 90″ · Where does the hem touch?",
             {
               "*": "?fromRod=true&span=68&leftDrop=89&drop=91&rightDrop=90&gap=0",
-              "Checkpoint": "?fromRod=true&span=68&leftDrop=89&drop=91&rightDrop=90&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap"
+              "Checkpoint": "?fromRod=true&span=68&leftDrop=89&drop=91&rightDrop=90&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap",
+              "Tape note": "?fromRod=true&span=68&leftDrop=89&drop=91&rightDrop=90&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap"
             }
           ],
           [
@@ -93,11 +100,13 @@
             "90″ / 91″ / 88.5″ · Where does the hem touch?",
             {
               "*": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=88.5&gap=0",
-              "Checkpoint": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=88.5&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap"
+              "Checkpoint": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=88.5&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap",
+              "Tape note": "?fromRod=true&span=68&leftDrop=90&drop=91&rightDrop=88.5&gap=0&checkEnds=true&_=span,leftDrop,drop,rightDrop,gap"
             }
           ]
         ]
-      }
+      },
+      "theme": "curtains-theme.json"
     },
     {
       "id": "dinner",
@@ -127,7 +136,8 @@
             "Roast beef for 13 · Check the schedule and the list",
             {
               "Checkpoint": "?%7B%22values%22%3A%7B%22task2%22%3A%22Roast%20beef%22%2C%22mins2%22%3A75%2C%22heads%22%3A13%2C%22request%22%3A%22shopping%22%2C%22view%22%3A%22list%22%2C%22buy2%22%3A%22Roast%20beef%22%7D%7D",
-              "Menu card": "#beef"
+              "Menu card": "#beef",
+              "Revised planner": "?%7B%22values%22%3A%7B%22task2%22%3A%22Roast%20beef%22%2C%22mins2%22%3A75%2C%22heads%22%3A13%2C%22request%22%3A%22shopping%22%2C%22view%22%3A%22list%22%2C%22buy2%22%3A%22Roast%20beef%22%7D%7D"
             }
           ],
           [
@@ -135,7 +145,8 @@
             "Back at 3:15 · Dinner for 13 at five · 95 + 25 + 15 min",
             {
               "Checkpoint": "?%7B%22values%22%3A%7B%22trip%22%3Atrue%2C%22home%22%3A915%2C%22request%22%3A%22family%22%2C%22heads%22%3A13%2C%22task3%22%3A%22Potatoes%22%2C%22buy3%22%3A%22Potatoes%22%7D%7D",
-              "Menu card": "#family-visit"
+              "Menu card": "#family-visit",
+              "Revised planner": "?%7B%22values%22%3A%7B%22trip%22%3Atrue%2C%22home%22%3A915%2C%22request%22%3A%22family%22%2C%22heads%22%3A13%2C%22task3%22%3A%22Potatoes%22%2C%22buy3%22%3A%22Potatoes%22%7D%7D"
             }
           ]
         ],
@@ -159,16 +170,43 @@
       "experiments": {
         "xmas": {
           "views": {
-            "Menu card": "studio/christmas/index.html"
+            "Menu card": "studio/christmas/index.html",
+            "Revised planner": "research/dinner/refined.html#xmas"
           },
           "question": "Do you start with dishes or with a deadline?",
           "preserve": "The Christmas meal comes first. Swap ham for roast beef for 13. Follow the change into shopping and the day plan. A visit is optional.",
           "risk": "A beautiful fixed menu can quietly exclude your meal. A believable schedule can depend on somebody else doing two jobs at once.",
           "decision": "Try the menu card with undecided hosts who want a starting menu and quantities. Keep the checkpoint for custom dishes, family messages and saving a changing plan. Borrow the explicit choice about overlapping tasks for the next planning trial.",
-          "retry": "With 135 minutes of work and 105 left, change only whether dishes can overlap. Check when dinner can start. Then change a dish after marking the shopping done.",
-          "evidence": "studio/cases/meal.html"
+          "retry": "With 135 minutes of work and 105 left, change only whether dishes can overlap. Check when dinner can start. Then change a dish after marking the shopping done. Try the revised planner with roast beef, then remove the main entirely. Do the picture, schedule and shopping list still agree?",
+          "evidence": "studio/cases/meal.html",
+          "entry": "Revised planner"
+        },
+        "host": {
+          "views": {
+            "Inventory": "research/dinner/refined.html#host"
+          },
+          "question": "What have I actually counted?",
+          "preserve": "Keep all the people visible before the host checks the cupboards.",
+          "risk": "A furnished table can make an unchecked supply look confirmed.",
+          "decision": "Use place cards until someone counts. Check the picture with a host who is still looking for chairs.",
+          "retry": "Count fewer chairs than guests. Do the gaps and borrowing request agree?",
+          "evidence": "research/dinner/review.html#host",
+          "entry": "Inventory"
+        },
+        "thanksgiving": {
+          "views": {
+            "Revised planner": "research/dinner/refined.html#thanksgiving"
+          },
+          "question": "Does the menu still belong to me when I swap the turkey?",
+          "preserve": "Keep the menu, shopping list and calendar editable.",
+          "risk": "A fixed centerpiece can contradict a personal menu.",
+          "decision": "Carry a recognizable main into the table drawing. Keep unknown dishes covered.",
+          "retry": "Swap turkey for ham and then a custom main. Remove dessert and compare what you see to the list.",
+          "evidence": "research/dinner/review.html#thanksgiving",
+          "entry": "Revised planner"
         }
-      }
+      },
+      "theme": "dinner-theme.json"
     },
     {
       "id": "coaching",
@@ -192,5 +230,9 @@
       "first": "late"
     }
   ],
-  "revision": "8a43d07388592296a7c90fa480e43faeffa56498"
+  "revision": "a52a558c30d35a4471e557883d4724df55479261",
+  "copies": {
+    "research/dinner/refined.html": "research/dinner/index.html",
+    "research/curtains/refined.html": "research/curtains/index.html"
+  }
 }

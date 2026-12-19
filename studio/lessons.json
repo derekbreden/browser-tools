@@ -155,5 +155,33 @@
       "pricing/brownies": "page/2",
       "dinner/xmas": "page/1"
     }
+  },
+  {
+    "title": "A starting example can turn into a promise.",
+    "question": "What will someone take as settled when the page is still guessing?",
+    "limit": "Keep the example useful. Ask for confirmation only where another person would rely on the answer.",
+    "cases": [
+      [
+        "curtains/measure-b",
+        "One real reading",
+        "Type only the left drop. The hemmer needs the other readings marked as missing, even when the on-screen example helps you see the slope."
+      ],
+      [
+        "dinner/host",
+        "Ten expected guests",
+        "A numbered place card means someone is coming. A place setting suggests you have the plate. Check the cupboards before asking to borrow anything."
+      ],
+      [
+        "album/group",
+        "An uncertain name",
+        "Mark a guess as Maybe. The private record needs that qualification. A second relative needs to see the right face without hearing the first guess."
+      ]
+    ],
+    "next": "Follow the outgoing note without the interface. Does the recipient know what is known, what remains a question and what to do next? Bring the first confident mistake back to the design.",
+    "try": {
+      "curtains/measure-b": "page/4",
+      "dinner/host": "page/1",
+      "album/group": "page/0"
+    }
   }
 ]

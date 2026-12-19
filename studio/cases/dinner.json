@@ -1,0 +1,160 @@
+[
+  {
+    "id": "friends",
+    "words": "what to bring to friendsgiving",
+    "group": "The invitation",
+    "need": "What could I bring that my friends haven’t already claimed?",
+    "alternative": "I might just want ideas before anyone starts a group chat. Let me browse without filling in a signup sheet.",
+    "promise": "Compare six ideas, size an offer and rule out dishes friends already have covered.",
+    "scan": [
+      "The Friendsgiving heading and editable count put 12 people at the table. “Mark what’s taken” can wait.",
+      "Six illustrated dishes on gingham show portions and packages. The check on rolls could look like someone claimed them.",
+      "“Dinner rolls for 12 people” and “Plan my offer” make the selection mine.",
+      "The second table labels my offer “You” and the other spots “Open”. Its numbers count people."
+    ],
+    "change": "Choose “Mark what’s taken”, tap Dinner rolls and finish marking. Rolls read “Already taken”. The offer moves to 12 cans of seltzer in two packs.",
+    "leave": "Copy the offer for the group. Reopen the saved plan, enter 6 under Drinks and pick Citrus seltzer. The text should offer six cans for the six people left.",
+    "swap": "Try the no-cook Friendsgiving ad here. Marking a whole category taken won’t tell me how to assemble a board or refill it.",
+    "next": "Ask who is bringing the checked rolls. Mark rolls taken and ask again. If the same check suggests the same owner, give claimed dishes a distinct mark."
+  },
+  {
+    "id": "guest",
+    "words": "what to bring to thanksgiving dinner as a guest",
+    "group": "The invitation",
+    "need": "Should I bring something, and how do I ask without giving my host more work?",
+    "alternative": "My host may have assigned a casserole. Then I need to check space and timing before I promise it.",
+    "promise": "Match the reply to the invitation, with ready-to-serve ideas and a way to accept “Just come”.",
+    "scan": [
+      "The Thanksgiving guest heading leads to “What did your host say?” The three answers include “Just come”.",
+      "“Your choice” opens four illustrated offers for 12. The pie needs a server and the cider needs cups.",
+      "“Ask before buying” leads to a draft for the host. The selected rolls are still a question.",
+      "The packing picture separates two bags to buy from 12 rolls to share."
+    ],
+    "change": "Choose “Just come”. A bouquet and “Skip the extra dish” replace the food choices. “See my RSVP” opens a thank-you that accepts the invitation.",
+    "leave": "Copy the RSVP for the host. Reopen the plan and choose “Specific dish”. Leave the dish blank. The draft should ask what to bring and how many to serve.",
+    "swap": "Put the Friendsgiving ideas ad here. A guest can ask one host about a pie, but can’t track what six friends have claimed.",
+    "next": "Give someone an invitation that says “Just come”. Ask what they would take. If the bouquet reads as a request for flowers, try a thank-you note in its place."
+  },
+  {
+    "id": "christmas",
+    "words": "what to bring to a christmas potluck",
+    "group": "The invitation",
+    "need": "What feels festive, travels well and gives everyone a share?",
+    "alternative": "I may want to bake from scratch. The homemade option counts batches and assumes I have a recipe.",
+    "promise": "Choose sweet or savory, size the dish for the group and take a packing list.",
+    "scan": [
+      "The Christmas potluck heading, 20 people and Store-bought or Homemade set up one contribution.",
+      "Six illustrated choices include ginger stars and Parmesan twists. Pack counts let me compare them.",
+      "“20 × 2 each” gives 40 stars. The packing list explains why buying 48 leaves eight at home.",
+      "The platter shows a serving idea. Counting the stars in the drawing would give the wrong total."
+    ],
+    "change": "For ginger stars, open “Adjust amounts”, choose “Tins with lids” and set two tins of 16. Only 32 fit. The draft asks the group for eight more cookies.",
+    "leave": "Copy the packing list for the carrier and the request for the group. Reopen for 16 people. Both tins stay full and the request disappears.",
+    "swap": "Try the Christmas dinner planner ad here. A list for a single platter leaves the host without a menu or a Christmas week schedule.",
+    "next": "Tell a guest dessert is covered and they can carry one tin. Can they find the savory packets and check that all 20 fit before offering them?"
+  },
+  {
+    "id": "thanksgiving",
+    "words": "how to plan thanksgiving dinner",
+    "group": "The host’s plan",
+    "need": "Will I have enough food, and when do I need to start to get it all on the table together?",
+    "alternative": "I might need a turkey recipe first. The timeline depends on the cooking times and yields I supply.",
+    "promise": "Choose a Thanksgiving menu, check each dish against the guest count and work back from dinner.",
+    "scan": [
+      "“Plan Thanksgiving dinner” starts with 10 people and a 4 pm meal. The recipe times are mine to check.",
+      "Below the roast turkey illustration, Turkey, Stuffing and Rolls each say “Serves 10”. The pencil opens each dish.",
+      "“Your countdown” runs from confirming guests to Thursday’s 11:35 am prep start.",
+      "The oven timeline puts stuffing and rolls on separate racks. Overlapping bars depend on having both."
+    ],
+    "change": "Raise the count to 11. All three dishes show “1 short” and suggest 1.1× ingredients. The sample prep start stays at 11:35 am.",
+    "leave": "The draft asks a guest for one extra serving of each dish without using the oven. Reopen and set Turkey to serve 11. Only stuffing and rolls should remain in the request.",
+    "swap": "Try the hosting checklist ad here. A complete oven schedule still leaves me counting chairs, place settings and serving spoons.",
+    "next": "Give a cook one usable rack and keep dinner at four. Can they find the setting and explain why stuffing must finish at 3:45 before the rolls go in?"
+  },
+  {
+    "id": "host",
+    "words": "what do i need to host thanksgiving",
+    "group": "The host’s plan",
+    "need": "What do I need to buy, set out or borrow so everyone has a place to eat?",
+    "alternative": "I might already have the table covered and need a cooking schedule. Assign dishes before taking the host’s pans into the oven plan.",
+    "promise": "Turn a headcount and menu into a checklist for food, drinks, place settings and serving gear.",
+    "scan": [
+      "The hosting heading starts with 10 people and dinner at four.",
+      "Four checklist rows cover guests, food, serving gear and cleanup. “Count what I have” opens the inventory.",
+      "“Set a table for 10” calls for ten chairs and three serving spoons. These are the quantities needed.",
+      "The drawn table looks complete before I check my stock. The sample inventory has only eight chairs."
+    ],
+    "change": "Open “Count what I have” and confirm the sample counts. Two places get plus signs. The host needs two chairs, table space for two and a serving spoon.",
+    "leave": "Enter Jill and Tuesday, choose “Add 2 chairs” and save the full checklist. Reopen it. The host still needs pickup and return reminders. Only table space and a spoon remain to borrow.",
+    "swap": "Use the Thanksgiving menu and timeline ad. The checklist knows which dishes need spoons, but can’t say when the turkey goes in.",
+    "next": "Try numbered place cards in place of the fully set table. Ask how many seats are ready before and after checking inventory. Can someone using a screen reader also tell when the answer becomes eight?",
+    "observations": [
+      [
+        "From the ad",
+        "A fresh AI reader expected food and drink quantities as well as places to set. They would change the guest count, then look for shortages. The inventory version showed dishes to assign."
+      ],
+      [
+        "With the query alone",
+        "A separate AI reader recognized a planner and also expected the amount of turkey and sides to follow the count. That expectation survived without the ad."
+      ],
+      [
+        "On a wide screen",
+        "A third AI reader saw the equipment totals, then wondered whether dishes missing from “Still open” were real commitments. The proposed menu needs to show who has actually said yes."
+      ]
+    ]
+  },
+  {
+    "id": "xmas",
+    "words": "how to plan xmas dinner",
+    "group": "The host’s plan",
+    "need": "What can I serve for Christmas, what should I buy and how much can I do the day before?",
+    "alternative": "I may want a ready-made menu to print. Try the menu card for that. The planner lets me enter family dishes and save changes.",
+    "promise": "Edit the Christmas menu and follow each change into the shopping list and daily schedule.",
+    "scan": [
+      "“Plan Christmas dinner” offers a starting meal for eight at five. A family visit is optional.",
+      "The ham illustration sits above Menu and Shopping list. The picture stays the same even if I replace the main.",
+      "Pencils beside cider, ham, vegetables and pie invite edits. The ham has 95 minutes beside it.",
+      "“Christmas week” puts shopping on Dec 23, pie on Dec 24 and the ham at 2:45 pm on Dec 25."
+    ],
+    "change": "Edit Glazed ham to Roast beef and enter 75 minutes. The start moves to 3:05 pm, the sides stay at 4:20 and the shopping list drops the glaze.",
+    "leave": "Save the cook’s full schedule. Reopen for 13 and review the shopper’s list. It should show 13 servings of beef and two eight-slice pies. The beef weight still needs a recipe.",
+    "swap": "Try the Christmas potluck ad. A whole dinner calendar leaves a guest guessing how many cookies will fit in a tin.",
+    "next": "After replacing ham with beef, compare the platter to the shopping list. Repeat with a family recipe and then remove it. Does the picture ever suggest buying the wrong main?"
+  },
+  {
+    "id": "store",
+    "words": "what to bring to a potluck without cooking",
+    "group": "The fallback",
+    "need": "What can I pick up on the way that will feed the group and fit my budget?",
+    "alternative": "I might also want zero assembly. Threading Caprese bites is still work. Cookies or canned drinks may fit better.",
+    "promise": "Compare six no-cook options at sample prices for my crowd and budget, then take a shopping list.",
+    "scan": [
+      "“6 no-cook potluck ideas” puts 12 people beside a $12 budget. The prices and portions are examples.",
+      "The illustrated shelf shows whole-order prices. The check marks the selected chips and salsa.",
+      "The order names a bag, a jar and serving supplies. Shopping list and host text have separate buttons.",
+      "The receipt breaks down $6.78. That total assumes I can bring the bowls, spoon and napkins."
+    ],
+    "change": "Set 13 people and $8. Chips need a second bag, salsa still needs one jar, and the order reaches $10.27. The draft asks a friend to take one bag.",
+    "leave": "Save the split shopping list with the helper request pending. Reopen and enter one full bag at home. The shopper should buy one bag and one jar for $6.78, with no request left.",
+    "swap": "Try the no-cook Friendsgiving ad. The shelf helps choose a purchase but gives no layout or refill plan for a shared board.",
+    "next": "Hand the split list to a shopper before the friend answers. Can they tell that $6.78 covers everyone only if the second bag is coming from somewhere else?"
+  },
+  {
+    "id": "board",
+    "words": "what to bring to friendsgiving without cooking",
+    "group": "The fallback",
+    "need": "What could I put together for friends that feels special without cooking?",
+    "alternative": "I may be walking into a store with a hard spending limit. The priced potluck shelf answers that question.",
+    "promise": "Choose a board, mix or dessert, get amounts for the group and draft a Friendsgiving text.",
+    "scan": [
+      "The no-cook Friendsgiving heading asks for a headcount. It starts at 12.",
+      "Three pictures show a board, four bowls and two plates. Each suggests a different way to serve.",
+      "“What to bring” totals 36 crackers and 24 cheese cubes for the board. Shopping with friends is optional.",
+      "The numbered drawing shows the first six portions. It takes one refill to feed all 12."
+    ],
+    "change": "Choose Cranberry party mix for 12. The tray becomes four bowls. The list calls for 36 pretzels, 6 oz each of popcorn and cranberries, and 12 chocolate squares.",
+    "leave": "Copy the group proposal and keep the packing list for setup. Reopen for 13. Pretzels and chocolate each need a second pack, while the first round still serves six.",
+    "swap": "Try the general Friendsgiving ideas ad. Splitting a snack order can’t tell me whether someone already claimed the salad or dessert.",
+    "next": "On the cheese board, have Maya confirm two packs for 20. Raise the count to 21. Can a friend reading only the group text tell that three packs need a new yes?"
+  }
+]

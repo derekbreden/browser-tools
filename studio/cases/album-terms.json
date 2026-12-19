@@ -1,0 +1,56 @@
+[
+  {
+    "id": "group",
+    "words": "how to label people in a group photo",
+    "group": "A group portrait",
+    "need": "How can my family tell which name goes with which face without covering anyone up?",
+    "alternative": "I might have a crowded reunion portrait and need a tracing. Try a paper outline if there’s no room for numbers.",
+    "promise": "Put numbers on the group, list names below and save a separate picture to ask about one face.",
+    "scan": [
+      "“Open editable file” sits above “Label a group photo” and “Choose a photo”.",
+      "On the pier, P1 marks the person in stripes and P2 the person in a straw hat. Both numbers say “Add name” below the picture.",
+      "Pier and Garden sit beside “Add a number”. The form starts at P1 with room for a source. “How sure?” starts at Sure.",
+      "Below “Add name for P1 · Next P2” sit “Numbered photo · PNG” and “Ask about P1”. The editable file comes last."
+    ],
+    "change": "Enter Jo for P1, give Lee as the source and choose Maybe. Adding the name puts “Maybe Jo” under P1 and switches the question to P2. Select P1 again to ask about the guess.",
+    "leave": "Download the P1 question for Pat. The picture singles out the stripes without mentioning Lee or Jo. Save the editable file. Reopen it and add Nell from Pat to P1. The labeled photo keeps both accounts under “Different names · still open”.",
+    "swap": "Try the photos ad here. The numbered key fits, but the first download gives me a flat image. I need the separate editable file to revise a guess.",
+    "next": "Ask someone to get a second opinion on Jo right after adding the guess. If they download the question about the hat, try keeping P1 selected."
+  },
+  {
+    "id": "photos",
+    "words": "how to label people in photos",
+    "group": "A labeled copy",
+    "need": "Can I put names on a copy, keep the original and fix one name later?",
+    "alternative": "I might want to find every photo of someone by typing their name. That calls for help with my photo library.",
+    "promise": "Save a picture with names and keep an editable file for corrections.",
+    "scan": [
+      "“Open editable file” comes before “Add names to photos” and “Choose a photo”.",
+      "Two numbers on the pier match two “Add name” entries. “Preview Pier with labels” offers a look before I type.",
+      "Pier, Garden and “Add a number” sit above a reminder that the original stays untouched. The form asks for the person in stripes.",
+      "The photo and the question sit together. “Save editable file · JSON” is a separate choice below them."
+    ],
+    "change": "Choose a photo of two people. Tap below the first face and add Mara. Choose “Add a number”, tap below the second face and add Tim as Maybe. The preview lists Mara and maybe Tim under the same photo code, ending in -1 and -2.",
+    "leave": "Keep the labeled PNG and save the editable file. Open that file, remove the guess for number 2 and add Tom. Download a fresh copy. Number 1 still says Mara and the earlier picture still says maybe Tim.",
+    "swap": "Try the pictures ad. The preview includes guesses and sources. A relative who should see just one question needs the separate “Ask about” button.",
+    "next": "Ask about number 1 in two different uploads. Does a relative reply with the full photo code or just “1 is Mara”? If the number comes back alone, try a scene name in the question."
+  },
+  {
+    "id": "pictures",
+    "words": "how to label people in pictures",
+    "group": "A labeled copy",
+    "need": "Can I name the person I know and ask about the other one?",
+    "alternative": "I may know every name and just want to write them directly on the picture. A pen or phone markup could finish the job.",
+    "promise": "Keep the names and guesses on one copy. Ask about one person on a separate picture.",
+    "scan": [
+      "“Open editable file” sits above “Label people in pictures” and “Choose a photo”.",
+      "The pier picture has P1 and P2 above a matching key. “Ask about P1 without names” appears before the name field.",
+      "Pier and Garden let me switch examples. The first form names P1 by the stripes and asks how sure I am.",
+      "“Numbered photo · PNG” and “Ask about P1” sit above the editable file. The note says which picture includes sources and guesses."
+    ],
+    "change": "Choose Garden and select G2, the person with a flower. Add Bea from Lee. The key keeps Bea under G2 and the question switches to G1, the person in glasses.",
+    "leave": "Download the G1 question for Pat. Both people stay in view, with only G1 marked and no mention of Lee or Bea. Save and reopen the editable file. Add Pat’s “Maybe Jo” at G1. G2 keeps Bea and P1 stays blank.",
+    "swap": "Try the group photo ad. The numbered key fits. The first shortcut previews a question about one face, so someone looking for the whole group needs the photo button below.",
+    "next": "Give a reader just the G1 question. Can someone else match their reply to the right picture? “On the left” fits both scenes. If “in glasses” is enough, try a plain caption."
+  }
+]

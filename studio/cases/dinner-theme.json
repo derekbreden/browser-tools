@@ -1,0 +1,52 @@
+{
+  "title": "Plan a holiday meal together",
+  "pattern": "friendsgiving|xmas dinner|what to bring to (?:a )?(?:christmas potluck|thanksgiving dinner|potluck without cooking)|how to plan thanksgiving dinner|what do i need to host thanksgiving",
+  "scope": "Look across hosting, bringing food and avoiding cooking. Include neighboring Friendsgiving and Christmas searches to test whether the same invitation is hiding different jobs.",
+  "shared": "The people, dishes, commitments and time at the table move between guest and host. A choice on one side changes what is possible on the other.",
+  "split": "Keep that shared meal backstage. Open on the decision the words support. A host can need a menu or a chair count. A guest can need ideas or a store trip. A guest’s actual oven request can start a separate journey without an ad.",
+  "rival": "Try a paper menu and a group text. Keep them when one answer settles the question. Test the planner when a changed promise has to reach another person.",
+  "groups": {
+    "The invitation": "The guest is deciding what to offer. Who is hosting and what have they said?",
+    "The host’s plan": "The host is responsible for a whole meal. Do they need food, timing or enough places?",
+    "The fallback": "Cooking is off the table. Distinguish picking a contribution from buying enough on a budget."
+  },
+  "outside": {
+    "how to plan friendsgiving": [
+      "Hold",
+      "Organizing invitations and assignments is a different job from bringing food. Look for a host’s actual plan."
+    ],
+    "what do i need for xmas dinner": [
+      "Hold",
+      "Test groceries against equipment before promising one checklist."
+    ],
+    "what should i bring to friendsgiving": [
+      "Hold",
+      "Test whether a recommendation beats browsing six ideas before sharing the same entry."
+    ],
+    "what to bring to a friendsgiving": [
+      "Hold",
+      "Likely the same as the general guest route. Reuse only after this wording passes its own visit."
+    ],
+    "what to bring to christmas potluck": [
+      "Hold",
+      "A likely wording variant. Try the same festive choices with a fresh reader before routing it."
+    ],
+    "what to bring to friendsgiving easy": [
+      "Hold",
+      "Easy can mean quick, cheap or transportable. No-cook is just one possibility."
+    ],
+    "what to bring to friendsgiving potluck": [
+      "Hold",
+      "Check whether coordinating with the signup sheet comes before ideas."
+    ],
+    "what to bring to thanksgiving dinner": [
+      "Hold",
+      "Host contribution and guest etiquette are both plausible. Test the invitation first."
+    ],
+    "what to bring to xmas dinner": [
+      "Hold",
+      "A host gift and food for a crowd call for different answers. Keep the potluck ad specific."
+    ]
+  },
+  "terms": "dinner.json"
+}

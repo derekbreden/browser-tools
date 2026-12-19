@@ -1,0 +1,362 @@
+[
+  {
+    "id": "measure",
+    "words": "how to measure for curtains",
+    "group": "Measure the space",
+    "need": "Where do I put the tape, and which two numbers should I bring back?",
+    "alternative": "A shopper with both readings may already need a size and pack count.",
+    "promise": "Show both tape paths and turn the readings into usable rod width and finished length.",
+    "scan": [
+      "The guide starts at the outer trim and the fabric top.",
+      "Trim or rod sets the horizontal tape. A floor gap changes the finished length.",
+      "72″ usable and 90″ drop can look like a panel size.",
+      "The yellow tapes show 64″ across and 90″ down. The extra 8″ belongs to the rod."
+    ],
+    "change": "Enter 94″ for “Fabric top to floor”. The vertical tape and drop change to 94″. The rod stays 72″.",
+    "leave": "A helper gets the center reading and a request to check both ends. Reopen and add a ½″ gap. Keep 94″ measured and ask for 93½″ finished.",
+    "swap": "The bare-window ad fits this same drawing. The size ad promises a panel width the tapes cannot supply.",
+    "next": "Hand someone rings and a tape. See whether they start at the cloth edge or copy the rod height in the picture."
+  },
+  {
+    "id": "rod-b",
+    "words": "how to measure for curtain rods",
+    "group": "Measure the space",
+    "need": "What do I measure before I buy a rod for this tight corner?",
+    "alternative": "A buyer with a rod in hand may need to know whether its listed length includes the ends.",
+    "promise": "Find both trim edges and measure available wall on each side at rod height.",
+    "scan": [
+      "The tape instructions name the nearest obstacle.",
+      "Trim and extension sit above separate left and right wall readings.",
+      "72″ usable becomes 74″ with the ends. The narrow side has only 1″ left.",
+      "The bare rod drawing marks both stops. The cards below show clearance at each end."
+    ],
+    "change": "Set “Wall left of trim” to 3″. The left end sticks out 2″ too far despite 5″ clear on the right.",
+    "leave": "The installer’s note flags the collision. Reopen and try the suggested 3½″ shift right. Both ends should show 1½″ clear.",
+    "swap": "The rod placement ad fits the drawing but its opening leaves both wall readings farther down.",
+    "next": "Give someone an actual rod and one obstruction. Check that they include both tips and leave room to fit the brackets."
+  },
+  {
+    "id": "measure-a",
+    "words": "how to measure a window for curtains",
+    "group": "Measure the space",
+    "need": "My window has no rod yet. Do I start at the glass or the frame?",
+    "alternative": "An inside mount needs the recess dimensions. This plan assumes an outside mount.",
+    "promise": "Start at the outside frame, add space on each side and mark where the fabric will begin.",
+    "scan": [
+      "The first instruction puts the hook on the outer frame edge.",
+      "Window trim is selected. Width and the 4″ extensions are separate.",
+      "72″ usable assumes those extensions will fit.",
+      "The yellow tape spans 64″ of trim. The vertical tape starts above the frame at an assumed rod height."
+    ],
+    "change": "Enter 44″ for “Outside trim width”. The drawing reads 44″ and the proposed span drops to 52″.",
+    "leave": "The helper gets 44″ plus 4″ per side. Reopen and try 6″ past each side. The note should keep 44″ measured and propose 56″ between stops.",
+    "swap": "The general measuring ad opens the same controls and tapes. This opening adds a more specific hook instruction.",
+    "next": "Try a bare wall with little space above the frame. Can someone choose a real top mark before entering the drop?"
+  },
+  {
+    "id": "measure-b",
+    "words": "how to measure for drapes",
+    "group": "Measure the space",
+    "need": "If my floor slopes, how long can I make one straight hem?",
+    "alternative": "Drapes can simply mean curtains. The search alone says nothing about an uneven floor.",
+    "promise": "Measure between stops and compare three drops to find the shortest one.",
+    "scan": [
+      "The guide calls for left, center and right from the fabric top.",
+      "A rod span and three 90″ examples are ready to edit.",
+      "The shortest drop sets one finished length.",
+      "The drawing labels the right tape. Three readings below show where the hem touches or clears."
+    ],
+    "change": "Set “Left drop” to 89″. The hem touches on the left and clears center and right by 1″.",
+    "leave": "Enter 72″ between stops and 90″ at center and right for the helper’s note. Reopen and swap left and right. The contact point should move while the length stays 89″.",
+    "swap": "The general curtain ad could serve the same search. Its single center reading misses the three-point check this ad promises.",
+    "next": "The original checkpoint copied two untouched 90″ examples as measurements. Enter only 89″ on the left. Can the helper tell what still needs measuring after reopening?"
+  },
+  {
+    "id": "kitchen",
+    "words": "how to measure for kitchen curtains",
+    "group": "Measure the space",
+    "need": "How far down can my kitchen curtain hang without catching the faucet?",
+    "alternative": "A dry sill or a café rod changes the tape path. A sink is only one possibility.",
+    "promise": "Choose the obstacle and the fabric top, then see what length clears the sill or tap.",
+    "scan": [
+      "The guide starts at the fabric edge, even for a lower café rod.",
+      "Choose a sink or sill, then a full-height or lower café curtain.",
+      "31″ or 41″ depends on a paper strip test with the tap moving.",
+      "The sink drawing shows the shorter panel. The 10″ mark is the obstacle height."
+    ],
+    "change": "Choose “Sill only”. The tap disappears. A 42″ drop with a 1″ gap gives a single 41″ length.",
+    "leave": "The seller request specifies 41″ including the pocket. Reopen and choose Café. For 21″ to the sill, the draft should request 20″ tiers.",
+    "swap": "A floor-length measuring ad would miss the sill, lower rod and moving handle.",
+    "next": "Try a 36″ panel with the tap crossing the fabric, then clear of it. Can the buyer explain why it goes from 5″ too long to 5″ short?"
+  },
+  {
+    "id": "measure-c",
+    "words": "how to measure for window curtains",
+    "group": "Measure the space",
+    "need": "I already have a rod. Do I still use the width of the window?",
+    "alternative": "The words also fit a bare frame. Keep both starting points available.",
+    "promise": "Switch between frame and installed rod and move the tape to match.",
+    "scan": [
+      "“No rod yet?” starts with the bare frame.",
+      "“Window trim” and “Rod between stops” offer the choice.",
+      "72″ usable can stay the same through the switch.",
+      "The yellow tape and its label show whether the number came from the frame or the stops."
+    ],
+    "change": "Choose “Rod between stops”. The tape moves from 64″ across trim to 72″ along the rod. The extension field disappears.",
+    "leave": "A helper should get only the chosen width method. Reopen and enter 68″ between stops. The note should use 68″ directly and omit extensions.",
+    "swap": "The other window-measuring phrase opens this same switch. A stricter test is whether switching changes what gets copied.",
+    "next": "Give someone an installed rod with decorative ends and a narrower frame. Watch which endpoints they use without a hint."
+  },
+  {
+    "id": "living",
+    "words": "how to choose curtains for living room",
+    "group": "Try a room",
+    "need": "Can I keep the view in daylight and still have privacy after dark?",
+    "alternative": "The search could mean choosing a color or length. This ad narrows it to fabric and light.",
+    "promise": "Try different layers in an open daytime room and a closed, lit room at night.",
+    "scan": [
+      "The opening asks which matters more, daylight or privacy.",
+      "“My priority” and “Fabric to test” separate the goal from the material.",
+      "The unlined example leaves 52″ of 60″ visible.",
+      "Preview sits above the room. The scale shows 4″ covered on each edge. The night drawing cannot prove privacy."
+    ],
+    "change": "Choose “Privacy after dark”. The curtains close and the advice changes to testing a backlit sample.",
+    "leave": "The shop inquiry asks about silhouettes and bundle width. Reopen, choose “Two layers” and preview “Open by day”. The sheer stays drawn and the request still asks for privacy.",
+    "swap": "A color comparison can use the same room but cannot answer what someone outside sees at night.",
+    "next": "Show a sheer with the lamps on. Does the buyer ask someone outside to check the center and edges before trusting it?"
+  },
+  {
+    "id": "color",
+    "words": "how to choose curtain color",
+    "group": "Try a room",
+    "need": "Which two colors should I try beside my wall and sofa?",
+    "alternative": "Someone with a paint sample may want an exact match. The illustration only compares screen colors.",
+    "promise": "Hold the room constant while comparing two fabrics against a chosen wall in two lights.",
+    "scan": [
+      "The tip suggests blending or contrasting and says swatches change the left room.",
+      "Choose a goal and wall color. Sand is the example.",
+      "Oat is closer in brightness. That judgment depends on the goal.",
+      "Moss and Oat hang in paired rooms. Pin one fabric on the right and switch both rooms to lamplight."
+    ],
+    "change": "Choose “Stand out”. Moss replaces Oat in the verdict while the rooms keep the same fabrics.",
+    "leave": "The shop gets both swatch names and the requested lining. Reopen and tap Ink. The request should change to Ink and Oat with the same backing.",
+    "swap": "The living room ad leads to a single window. That loses the side-by-side color test.",
+    "next": "Give the shopper two lined swatches under their own bulbs. Does the choice survive folding the samples against the actual wall?"
+  },
+  {
+    "id": "rod",
+    "words": "how wide to hang curtain rods",
+    "group": "Try a room",
+    "need": "How far past each edge can I put the rod and still fit the ends?",
+    "alternative": "A shopper may need a rod length to buy. Check whether the box includes the decorative ends.",
+    "promise": "Try an extension on both sides and check usable span, total length and leftover wall.",
+    "scan": [
+      "The guide offers 4″ past each side as a starting point.",
+      "Start with a window or a rod. The example uses trim width and extension.",
+      "72″ of travel needs 74″ with tips. The two sides have different clearance.",
+      "The bare rod shows the stops against dashed trim edges. Each end gets its own clearance."
+    ],
+    "change": "Set “Rod past each side” to 3″. The span drops to 70″, or 72″ tip to tip. The ends have 2″ left and 6″ right clear.",
+    "leave": "The installer’s note gives both lengths and asks about brackets. Reopen and set “Wall left of trim” to 4″. Expect a warning about installation space.",
+    "swap": "The open-folds ad needs fabric visible immediately. This drawing starts with the rod alone.",
+    "next": "Try an asymmetric layout. Can the installer spot an end that just touches the obstacle before treating the rod as a fit?"
+  },
+  {
+    "id": "rod-a",
+    "words": "how wide to hang curtains",
+    "group": "Try a room",
+    "need": "How far out should I hang the curtains so they clear my view when open?",
+    "alternative": "“How wide” might mean fabric to buy. The ad chooses the open view over shopping width.",
+    "promise": "Show the open bundles and how far they reach past the trim as the rod moves.",
+    "scan": [
+      "The guide asks for one bundle pushed open.",
+      "“Gathered width per side” follows trim width and extension.",
+      "The headline gives 4″ of extension. Below it, each 6″ bundle reaches 2″ inside the trim.",
+      "Both bundles appear on the drawing. The dashed marks locate trim, while the glass edge still needs measuring."
+    ],
+    "change": "Set “Gathered width per side” to 5″. Both bundles reach 1″ inside the trim while the extension stays 4″.",
+    "leave": "The installer’s note asks how much glass stays clear. Reopen and choose “One side”, then “Right”. The note should mention only the right bundle.",
+    "swap": "The rod-only ad explains the hardware but hides the open bundles that answer this click.",
+    "next": "Compare a narrow and a broad frame. Can someone tell when 1″ over the trim still leaves all the glass clear?"
+  },
+  {
+    "id": "gap",
+    "words": "how far off the ground should curtains be",
+    "group": "Try a room",
+    "need": "How close to the floor should my curtains come if I want to sweep underneath?",
+    "alternative": "If the panels are already bought, the decision may be mounting height or alterations.",
+    "promise": "Compare three hems against the floor and convert the chosen gap to a finished length.",
+    "scan": [
+      "The guide calls out the highest spot, including rugs.",
+      "Three small drawings show Sweep, Touch and Pool above the height field.",
+      "The 90″ example just touches.",
+      "A close-up enlarges the hem. Read the gap marker for scale."
+    ],
+    "change": "Tap Sweep. A ½″ gap appears under the hem and a 90″ fabric top calls for 89½″ panels.",
+    "leave": "The seller gets the finished length and a question about the heading. Reopen and choose Pool. The draft should request 92″ and 2″ on the floor.",
+    "swap": "A size ad could promise the same dimensions. This one needs to show each hem against the floor.",
+    "next": "Try a 96″ panel at a 94″ height. Can the owner distinguish the 2″ already pooled from the 2½″ to take up for sweeping?"
+  },
+  {
+    "id": "size",
+    "words": "what size curtains do i need",
+    "group": "Read the package",
+    "need": "What width and length should I look for on a packet?",
+    "alternative": "Someone who already has a listing or a delivery needs to check what the seller actually supplied.",
+    "promise": "Get a finished size for each side and compare it with a size on sale.",
+    "scan": [
+      "The guide gives two directions, across and down.",
+      "Trim or rod sets the width. Fabric top and gap set the length.",
+      "72″ × 90″ is a target per side. Four 52″ panels are one way to exceed the width.",
+      "A button offers one 72″ panel per side. Below the listing choices, the drawing shows four. That count could look compulsory."
+    ],
+    "change": "Enter 84″ for “Fabric top to floor”. The target becomes 72″ × 84″ per side.",
+    "leave": "The shopping list offers four 52″ panels or two 72″ panels. Reopen and try one 72″ panel on each side. Only one two-panel pack at 84″ long should remain.",
+    "swap": "The pair-width ad would still fit the drawing. A missing finished length would break this promise.",
+    "next": "Try four delivered lengths of 90, 96, 84 and 90 inches against a 90″ target. Does the shopper check returns before altering the long panel?"
+  },
+  {
+    "id": "eye",
+    "words": "what size curtains do i need eyelet",
+    "group": "Read the package",
+    "need": "Does the listed length include the fabric above the ring?",
+    "alternative": "Eyelet size may mean the hole diameter. That needs a separate check against the pole and its joints.",
+    "promise": "Connect a pole measurement to both seller conventions and check flat panel width.",
+    "scan": [
+      "The tip starts at the pole top and adds the cloth above the opening.",
+      "Choose the pole or fabric top. Enter the strip height, usable span and flat panel width.",
+      "90″ overall and 89″ from the ring describe one curtain.",
+      "The end-on pole touches B inside the ring. A marks the cloth edge. The seller choice below repeats A and B."
+    ],
+    "change": "Enter 2″ for “Cloth above ring”. Overall length grows to 91″ while the measurement from the ring stays 89″.",
+    "leave": "The seller gets both lengths and a question about pole diameter. Reopen, try an 89″ label and choose B. The draft should say it fits from the inside edge.",
+    "swap": "The ordinary size ad would give one length and lose the choice between the two tape starts.",
+    "next": "Give a buyer the same 89″ label measured from A instead. Can they spot the 2″ shortfall without adding the strip twice?"
+  },
+  {
+    "id": "width-a",
+    "words": "how wide curtains do i need",
+    "group": "Read the package",
+    "need": "My rod is already up. How much flat curtain width will cover it with folds?",
+    "alternative": "A bare window fits these words too. The ad makes the installed rod the starting case.",
+    "promise": "Use the space between stops directly, or start with the window and try different folds.",
+    "scan": [
+      "The tip excludes the decorative ends.",
+      "“Rod between stops” is selected. One usable length comes before the fold choices.",
+      "72″ between stops gives 144″ before gathering.",
+      "Both drawings show full coverage. A check on two packs could make the smaller order look impossible."
+    ],
+    "change": "Set usable rod length to 56″. Full folds call for 112″ total. One 104″ pair still covers at 1.86×.",
+    "leave": "Pick one pack and save. Reopen and enter a 60″ rod. The seller question keeps the pair and changes the fullness to 1.73×.",
+    "swap": "The short width searches could be synonyms. The window comparison ad starts at the trim even for someone holding a rod measurement.",
+    "next": "Hand over a rod with long tips. Check whether the shopper uses the stops and can explain why one pack might be enough."
+  },
+  {
+    "id": "width-b",
+    "words": "how wide of curtains do i need",
+    "group": "Read the package",
+    "need": "If I buy a pair, how wide does each side need to be?",
+    "alternative": "Adding “of” to the search gives little evidence of a pair. The ad chooses that interpretation.",
+    "promise": "Split flat width between two sides and compare each half with a panel sold in a pack.",
+    "scan": [
+      "The tip says to multiply rod width by fullness, then halve the result.",
+      "Trim and extension lead into “From the middle” or “To one side”.",
+      "72″ per side adds up to 144″ flat.",
+      "The drawings compare two and four panels. One side may need more than one panel."
+    ],
+    "change": "Set “Outside trim width” to 56″. The target drops to 64″ on each side, 128″ total.",
+    "leave": "The seller question asks what 52″ covers. Reopen and choose “The whole pack”. Each panel becomes 26″ and the draft asks about three packs, three panels per side.",
+    "swap": "The rod-first ad fits nearly identical words but leads with the total. Look for the per-side answer promised here.",
+    "next": "Try a pack labeled 104″ per pair. Can the shopper tell the seller the width per panel and the number needed on each side?"
+  },
+  {
+    "id": "width-c",
+    "words": "how wide should curtains be",
+    "group": "Read the package",
+    "need": "How much more fabric would it take to get deeper folds?",
+    "alternative": "This broad wording could also be asking for a minimum width that simply closes.",
+    "promise": "Compare 1½×, 2× and 2½× against one rod and see the total each takes.",
+    "scan": [
+      "The opening suggests 2× as a starting preference.",
+      "Light, Full and Deep come first, before the window measurements.",
+      "144″ flat is the example target.",
+      "Two pictures compare packs at fixed widths. Their folds can stay the same when the chosen target changes."
+    ],
+    "change": "Choose Light at 1½×. The 72″ rod now calls for 108″ flat. The 104″ pack is only 4″ under.",
+    "leave": "The seller question describes two packs totaling 208″. Reopen and choose Deep at 2½×. The target rises to 180″ and the seller question stays the same.",
+    "swap": "The per-side ad suits the broad search too. It would put the split ahead of the promised comparison.",
+    "next": "Try a third sketch at the chosen fullness. Can a shopper distinguish the look they want from the two packs they can buy?"
+  },
+  {
+    "id": "width",
+    "words": "how wide should curtains be compared to window",
+    "group": "Read the package",
+    "need": "When people say double the width, do I double my window or the whole rod?",
+    "alternative": "Someone planning where to mount a rod may need clearance on each side before choosing fabric.",
+    "promise": "Relate the window to the usable rod, total flat fabric and each side of a pair.",
+    "scan": [
+      "The first instruction includes both rod extensions before doubling.",
+      "Outside trim, extension and fold depth are editable.",
+      "64″ of trim becomes 72″ of rod and 144″ flat. That is 2¼ times the window.",
+      "The pack drawings show 104″ and 208″. Both cover the rod even though only the larger reaches the target."
+    ],
+    "change": "Set “Outside trim width” to 56″. The rod becomes 64″ and the answer is 128″ total, 64″ per side.",
+    "leave": "Reopen and pick one pack. The seller question should confirm two 52″ panels giving 104″ total at 1.63× the rod.",
+    "swap": "The rod-first ad omits the window ratio. Here the search explicitly asks for that comparison.",
+    "next": "Give someone a 45″ frame with two 4″ extensions. Can they see that a 104″ pair misses their fold target by just 2″ and still closes?"
+  },
+  {
+    "id": "hang",
+    "words": "how much should i charge to hang curtains",
+    "group": "Ask for help",
+    "need": "What should I charge per window if the customer already has the rods?",
+    "alternative": "Rods in a box and rods already mounted mean different jobs. The query leaves that open.",
+    "promise": "Price the trip once and separate hanging panels from installing hardware.",
+    "scan": [
+      "The tip counts the visit once.",
+      "Windows and hourly pay sit above three choices for what goes up.",
+      "$110.50 covers three windows with rods and panels. $36.83 is the average per window.",
+      "The three windows show six brackets and six panels. The drawing should lose any work left out."
+    ],
+    "change": "Choose “Rods only”. The cloth disappears, the three rods remain and the example falls to $86.50.",
+    "leave": "The estimate says the customer supplies the kits. Reopen and choose “Panels only”. Check for $52 to hang six panels on existing rods in one visit.",
+    "swap": "A sewing quote also counts panels but misses brackets, access and the trip.",
+    "next": "Try rods and panels again. Add a third window to a $70 agreement for two. Can the customer tell the $27.50 addition from the $97.50 total?"
+  },
+  {
+    "id": "hem",
+    "words": "how much should i charge to hem curtains",
+    "group": "Ask for help",
+    "need": "How much should I ask for shortening each curtain if there’s a lining too?",
+    "alternative": "Someone who finished the work may need a price based on actual hours instead of an estimate.",
+    "promise": "Set pay, panel count and lining, then see labor, costs, price per panel and a reply.",
+    "scan": [
+      "The guide counts setup once and stitching and pressing per panel.",
+      "Individual panels, hourly goal and layers make the example editable.",
+      "$47 covers four pieces. $11.75 is the average per panel.",
+      "Pins mark a 6″ lift from 96″ to 90″. A fold still needs fabric below the pins."
+    ],
+    "change": "Set “Individual panels” to 2. The total falls to $27 while the average rises to $13.50 per panel.",
+    "leave": "The family text names the finished length and who presses. Reopen and choose “Fabric + lining”. The text should include both layers and $36. Keep the pay goal private.",
+    "swap": "The sewing ad also offers a panel price but would ask who buys fabric for curtains already made.",
+    "next": "Time one lined panel, then switch to hand stitching. Check that the estimate asks for a fresh time before reusing the old pace."
+  },
+  {
+    "id": "sew",
+    "words": "how much should i charge for sewing curtains",
+    "group": "Ask for help",
+    "need": "If I buy the fabric myself, what should I quote for making the whole set?",
+    "alternative": "A labor-only job needs the customer to supply enough cloth. A local market rate needs separate evidence.",
+    "promise": "Change who supplies cloth and compare labor, materials, total and per-panel price.",
+    "scan": [
+      "The guide separates sewing, thread and cloth.",
+      "Panel count and pay goal come before the choice of who supplies fabric.",
+      "$178 assumes the customer supplies the cloth. $30 per hour is an example.",
+      "The roll drawing shows four 102″ cuts. Each includes 12″ for the top and hem beyond the 90″ finish."
+    ],
+    "change": "Choose “I do” under “Who supplies the cloth?” At $16 per yard the quote rises to $362, with $170 labor and $192 costs.",
+    "leave": "The customer estimate includes about 11½ yards for four panels. Reopen and set “Face per yard” to $18. The total becomes $385 with the same yardage and labor.",
+    "swap": "The hemming ad prices an existing edge. It would miss the roll width, joins and fabric purchase.",
+    "next": "Try 53″ finished on a 54″ roll with 2″ for side turns. Can the maker explain the join and check coverage before offering 52″ instead?"
+  }
+]

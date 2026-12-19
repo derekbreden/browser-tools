@@ -31,6 +31,16 @@ function art(id){
       <g transform="rotate(-25 138 95)"><ellipse cx="138" cy="95" rx="57" ry="39" fill="#773318"/><ellipse cx="137" cy="89" rx="53" ry="37" fill="#ce7133"/><path d="M104 65l13 39m5-47 16 46m3-42 15 45m4-37 9 31" stroke="#f3a755" stroke-width="5" fill="none"/></g>
       <g transform="translate(197 30) rotate(8 45 60)"><rect width="92" height="130" rx="2" fill="#fff9e6"/><text x="46" y="29" font-family="Georgia" font-size="19" fill="#983e26" font-style="italic" text-anchor="middle">Menu</text>
       ${repeat(4,i=>'<path d="M17 '+(48+i*21)+'h55m-55 5h35" stroke="#486356" stroke-width="2"/>')}</g>`,
+    album:`<rect width="320" height="188" fill="#b59774"/><g transform="rotate(-6,160,94)">
+      <rect x="47" y="14" width="228" height="167" fill="#876f57"/><rect x="43" y="10" width="228" height="167" fill="#fff4da"/>
+      <rect x="51" y="18" width="212" height="122" fill="#a4b7ad"/><circle cx="233" cy="46" r="20" fill="#f7e4bb"/>
+      <path d="M51 88L105 60L180 92L263 69V140H51Z" fill="#607d72"/><path d="M51 107H263V140H51Z" fill="#395761"/>
+      ${[110,193].map((x,i)=>`<g transform="translate(${x},80)"><path d="M-34 60Q-34 9 0 12Q34 9 34 60Z" fill="${i?'#b66543':'#fff2d4'}"/>
+      <ellipse cy="-3" rx="21" ry="25" fill="#76452e"/><ellipse cy="1" rx="18" ry="22" fill="${i?'#995741':'#e4ac78'}"/>
+      ${i?'<path d="M-23-14L-15-33H14L22-14Z" fill="#f8da95"/><ellipse cy="-14" rx="35" ry="6" fill="#edbd65"/>':'<path d="M-20-3Q-28-35 1-31Q20-31 20-10Q1-8-5-19Z" fill="#533424"/><path d="M-25 36h50M-30 45h60M-32 54h64" stroke="#264c52" stroke-width="5"/>'}
+      <path d="M-7 5Q0 12 7 5" fill="none" stroke="#563024" stroke-width="2"/><circle cx="-8" cy="-3" r="2"/><circle cx="8" cy="-3" r="2"/>
+      <circle cx="23" cy="38" r="12" fill="#17392f"/><text x="23" y="43" fill="white" font-size="14" text-anchor="middle">${i+1}</text>
+      <path d="M-29 75h58" stroke="#9a7a62" stroke-width="2"/></g>`).join('')}</g>`,
     coaching:`<rect width="320" height="188" fill="#1b654e"/>${repeat(5,i=>'<rect x="'+i*71+'" width="33" height="188" fill="#247354"/>')}
       <g fill="none" stroke="#add2ad" stroke-width="2"><path d="M15 16h290v156H15ZM160 16v156M15 53h39v82H15M305 53h-39v82h39"/><circle cx="160" cy="94" r="34"/></g>
       ${[[96,60,2],[104,139,6],[221,97,10]].map(([x,y,n])=>'<circle cx="'+x+'" cy="'+y+'" r="20" fill="'+(n===10?'#ffe697':'#fffcdf')+'"/><text x="'+x+'" y="'+(y+7)+'" fill="#18322a" font-size="19" font-family="system-ui" font-weight="bold" text-anchor="middle">'+n+'</text>').join('')}
@@ -62,12 +72,16 @@ function arrival(f,r){
  main.innerHTML=`<div class="ad"><a href="#work/${f.id}">← ${esc(f.title)}</a>
  <h1>${search?'⌕ &nbsp; ':''}${esc(r.words)}</h1>
  ${search?`<article><b>Sponsored</b>${esc(f.brand)}<div class="host">${esc(f.host)} › ${esc(r.ad[2].replaceAll('/',' › '))}</div>
- <a id="enter" href="#${key}/page/0">${esc(r.ad[0])}</a><p>${esc(r.ad[1])}</p></article>`:
+ <a id="enter" href="#${key}/page/${r.entry}">${esc(r.ad[0])}</a><p>${esc(r.ad[1])}</p></article>`:
  `<p>${esc(r.context)}</p><br><a class="cta" id="enter" href="#${key}/page/0">${esc(r.action)} →</a>`}
  <div class="row"><span>${search?'Ad preview · No live campaign':esc(r.label)}</span>
- ${r.trial?'<label>Open <select id="version">'+Object.keys(r.views).map((v,i)=>opt(i,v,false)).join('')+opt('compare','All side by side',false)+'</select></label>':''}</div>
- <footer><a href="#round/${key}">Commission a new design</a>${link(f.source,'Research')}</footer></div>`
- if($('version')) $('version').onchange=()=>{const v=$('version').value;$('enter').href='#'+key+(v==='compare'?'/compare/0':'/page/'+v)}
+ ${r.trial?'<label>Open <select id="version">'+Object.keys(r.views).map((v,i)=>opt(i,v,i===(r.entry||0))).join('')+opt('compare','All side by side',false)+'</select></label>':''}</div>
+ <footer>${r.brief?'<a href="#flow/'+key+'/case">Trace this search</a>':''}${r.visits?'<span id="visit">'+link(r.visits[r.entry],'Clean ad visit')+'</span>':''}<a href="#round/${key}">Commission a new design</a>${link(f.source,'Research')}</footer></div>`
+ if($('version')) $('version').onchange=()=>{
+  const v=$('version').value
+  $('enter').href='#'+key+(v==='compare'?'/compare/0':'/page/'+v)
+  if($('visit'))$('visit').innerHTML=v==='compare'?'':link(r.visits[+v],'Clean ad visit')
+ }
 }
 
 function scenes(r){
@@ -78,6 +92,7 @@ function detail(f,r){
  const t=r.trial,key=f.id+'/'+r.id
  notes.querySelector('div').innerHTML=`<small>${esc(f.title)} · Review</small><h3>${esc(t?.question||r.words)}</h3><p>${esc(r.challenge)}</p>
  ${t?['preserve','risk','decision','retry'].map((item,i)=>'<p><b>'+['Hold fixed','Watch for','Design judgment','Try next'][i]+'</b><br>'+esc(t[item])+'</p>').join('')+link(t.evidence,'Study and comparisons'):''}
+ ${r.brief?'<b>Checkpoint · in sight order</b><ol>'+r.brief.scan.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p>'+esc(r.brief.next)+'</p><a href="#flow/'+key+'/case">Follow this search →</a>':''}
  ${link(r.evidence,'Original evidence')}${link(f.source,'Where the job came from')}
  ${Object.entries(r.related).map(([name,url])=>link(url,name)).join('')}
  <a href="#round/${key}">Run another round →</a><small>Offline study · AI reviews and examples</small>`
@@ -170,15 +185,15 @@ function commission(f,r,i){
   ['Decision owner',ask+'\n'+q+' Compare with the strongest alternative on the same facts, including a new case. Name a loss as well as a gain. Which direction would you keep for whom? Where does it break? Send one part back for a fresh attempt.'],
   ['Next family',q+' Test this on another job and try to break it. Show the before and after actions, who benefited, the exception and where the evidence lives. Feed a new need or changed decision back to discovery.']
  ]
- const reads=['First visit',...(r.ad?['Ad journey']:[]),'Visual critic','Challenge the revision']
+ const reads=[...(r.ad?['Ad journey']:[]),'First visit','Visual critic','Challenge the revision']
  const options=round.families.flatMap(g=>g.rows.map(x=>opt(g.id+'/'+x.id,g.title+' · '+x.words,g===f&&x===r))).join('')
  main.innerHTML=`<div class="wrap"><div class="heading"><h1>Run a round<span class="red">.</span></h1><p>The lead decides when a draft is ready to challenge. A fresh attempt can always start from the same saved work.</p></div>
- <div class="row"><select aria-label="Starting point" id="route">${options}</select><a href="#${path}">Try the entry ↗</a></div>
+ <div class="row"><select aria-label="Starting point" id="route">${options}</select>${r.brief?'<a href="#flow/'+path+'/method">Full search procedure →</a>':''}<a href="#${path}">Try the entry ↗</a></div>
  <div class="steps"><nav>${steps.map(([name],n)=>`<a href="#round/${path}/${n}" aria-current="${i===n}"><small>0${n+1}</small>${name}</a>`).join('')}</nav><section class="sheet">
  <small class="red">${esc(f.title)} · ${entry[0]}</small><h2>${entry[1]}</h2><p>${entry[2]}</p>
- <div class="brief"><div class="row"><small>Assignment · ${i===3?'Independent review':staff[i][0]}</small>${i===3?'<select id="reader" aria-label="Reader">'+reads.map(role=>opt(role,role,false)).join('')+'</select>':''}${i===3?'<select id="target" aria-label="Page to read">'+Object.keys(r.views).map((v,n)=>opt(n,v,false)).join('')+'</select>':''}</div>
+ <div class="brief"><div class="row"><small>Assignment · ${i===3?'Independent review':staff[i][0]}</small>${i===3?'<select id="reader" aria-label="Reader">'+reads.map(role=>opt(role,role,false)).join('')+'</select>':''}${i===3?'<select id="target" aria-label="Page to read">'+Object.keys(r.views).map((v,n)=>opt(n,v,n===(r.entry||0))).join('')+'</select>':''}</div>
  <p id="text"></p><button id="copy">Copy brief</button></div>
- ${i===3?'<p>Give a fresh reader only the brief. Save the reaction before asking for a prediction. Send the ad to a different reader. Keep the team’s notes out of both visits.</p>':''}
+ ${i===3?'<p>Use a different fresh reader for each visit. After the ad prediction, have them click and pause again for a first reaction. Ask what they expect their first move to do, then observe. Keep the team’s notes out of both visits.</p>':''}
  ${i===4?'<p>'+esc(r.trial?.decision||r.challenge)+'</p>':''}
  ${i===5?related.map(l=>'<p><a href="#lessons/'+round.lessons.indexOf(l)+'">'+esc(l.title)+' →</a></p>').join(''):''}
  <footer>${link(i===0?f.source:r.trial?.evidence||r.evidence,'Open the study')}<a href="#round/${path}/${(i+1)%steps.length}">${steps[(i+1)%steps.length][0]} →</a></footer></section></div></div>`
@@ -187,10 +202,11 @@ function commission(f,r,i){
   $('text').textContent=staff[i][1]+(i===3?'\n'+url.href+'\nBefore you tap or scroll, tell me your first reaction in your own words. Pause there.':'')
   if(i===3){
     const role=$('reader').value
-    if(role==='Ad journey') $('text').textContent='You searched Google for '+words+'. You see this sponsored result.\n'+f.brand+' · '+f.host+' › '+r.ad[2]+'\n'+r.ad[0]+'\n'+r.ad[1]+'\nBefore opening it, tell me what you expect. Pause. Then visit '+url.href+' and try to use the result. Where did it differ from your expectation?'
+    if(role==='Ad journey') $('text').textContent='Open this search on a phone. '+new URL(r.visits[+$('target').value],location.href).href+'\nBefore clicking, tell me whether you would click and what you expect. Pause there.'
     if(role==='Visual critic') $('text').textContent=words+'\n'+url.href+'\nRead the picture on a phone before scrolling. What does it suggest you can do? Predict the effect of your first gesture. Try it, then inspect the same work on a wide screen. Show the first misleading detail.'
     if(role==='Challenge the revision') $('text').textContent=ask+'\n'+url.href+'\nFind an assumption this team may have made about the person or the situation. Construct a different case that exposes it. Reopen a saved result after a change. Who would trust the wrong thing, and what actually happened?'
   }
+  $('text').textContent+='\nOnly the main agent spawns subagents. Report directly to the main agent.'
   $('copy').textContent='Copy brief'
  }
  brief()
@@ -210,8 +226,9 @@ function render(){
  const screen=!!row&&a!=='round'&&['page','compare'].includes(c)
  document.body.className=screen?'stage':''
  document.title=(row?.words||'Design rounds')+' · Product families'
- document.querySelectorAll('#top nav a').forEach(x=>x.setAttribute('aria-current',x.hash==='#'+(['lessons','round'].includes(a)?a:'work')))
- if(a==='lessons')lessons(Number(b))
+ document.querySelectorAll('#top nav a').forEach(x=>x.setAttribute('aria-current',x.hash==='#'+(['lessons','round','flow'].includes(a)?a:'work')))
+ if(a==='flow')flow(b,c,d,e)
+ else if(a==='lessons')lessons(Number(b))
  else if(a==='round'){
   const f=group||findFamily('pricing')||round.families[0]
   commission(f,row||f.rows[0],steps[Number(d)]?Number(d):0)

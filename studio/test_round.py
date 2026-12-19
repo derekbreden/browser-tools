@@ -1,4 +1,5 @@
 """Run on demand with python3 -B studio/test_round.py from browser-tools."""
+from copy import deepcopy
 import json
 import subprocess
 import sys
@@ -77,7 +78,7 @@ class RoundTests(TestCase):
                 with self.subTest(route=key):
                     page = unescape(pages[key])
                     self.assertIn(r["words"], page)
-                    self.assertIn(f'href="#{key}/page/0"', page)
+                    self.assertIn(f'href="#{key}/page/{r.get("entry",0)}"', page)
                     if r["kind"] == "search":
                         for text in r["ad"][:2]:
                             self.assertIn(text, page)
@@ -93,6 +94,74 @@ class RoundTests(TestCase):
                     for link in links:
                         self.assertNotIn("{id}", link)
                         self.assertTrue((self.out / urlsplit(link).path).is_file(), link)
+
+    def test_research_starter_preserves_distinct_observations(self):
+        dest = self.out / "proposal"
+        count = studio.intake.seed("how much should i charge for .*brownies$", dest)
+        theme = studio.load(dest / "theme.json")
+        observations = studio.load(dest / "sources.json")
+        self.assertEqual(count, len(observations))
+        self.assertEqual(studio.intake.observations(None,theme), observations)
+        self.assertGreater(len(observations["how much should i charge for brownies"]), 1)
+        self.assertEqual([row["words"] for row in studio.load(dest / "terms.json")], list(observations))
+        with self.assertRaises(FileExistsError):
+            studio.intake.seed("brownies$", dest)
+
+    def test_every_phrase_has_a_decision_and_each_click_has_one_target(self):
+        data = studio.build(self.out)
+        self.assertEqual(len(data["method"]), 14)
+        for f in data["families"]:
+            rows = [r for r in f["rows"] if r["kind"]=="search"]
+            if not rows:
+                continue
+            theme = f["theme"]
+            words = {r["words"] for r in rows}
+            self.assertFalse(words.intersection(theme["outside"]))
+            self.assertEqual(words.union(theme["outside"]), set(theme["sources"]))
+            for r in rows:
+                self.assertEqual(r["brief"]["words"], r["words"])
+                self.assertIn(r["entry"], range(len(r["views"])))
+                for visit, target in zip(r["visits"], r["views"].values(), strict=True):
+                    file = self.out / visit
+                    text = unescape(file.read_text())
+                    for phrase in (f["brand"], f["host"], r["words"], *r["ad"][:2]):
+                        self.assertIn(phrase, text)
+                    self.assertEqual(text.count("<a "), 1)
+                    self.assertIn(f'href="../../../{target}"', text)
+                    self.assertNotIn(r["challenge"], text)
+                    self.assertNotIn(r["brief"]["next"], text)
+                    self.assertNotIn("<script", text)
+        for repo, pack in studio.packs():
+            for target, src in pack.get("copies", {}).items():
+                rev = pack["revision"]
+                if isinstance(src, dict):
+                    rev, src = src["revision"], src["path"]
+                expected = subprocess.check_output(["git", "-C", repo, "show", rev+":"+src])
+                self.assertEqual((self.out / pack["id"] / target).read_bytes(), expected)
+
+    def test_dispositions_cannot_hide_a_gap_or_wrong_search(self):
+        data = studio.build(self.out)
+        family = next(f for f in data["families"] if f["id"]=="dinner")
+        plan = deepcopy(family["theme"])
+        sources = plan.pop("sources")
+        plan["terms"] = [r["brief"] for r in family["rows"] if "brief" in r]
+        for edit in ("missing", "duplicate", "mismatch", "omitted", "conflict", "blank"):
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                test = deepcopy(plan)
+                first = test["terms"][0]
+                if edit == "missing":
+                    test["terms"].pop()
+                elif edit == "duplicate":
+                    test["terms"].append(first)
+                elif edit == "mismatch":
+                    first["words"] = test["terms"][1]["words"]
+                elif edit == "omitted":
+                    test["outside"].popitem()
+                elif edit == "conflict":
+                    test["outside"][first["words"]] = ["Hold","Further evidence"]
+                else:
+                    first["scan"] = [" "]
+                studio.intake.attach(family, test, sources)
 
     def test_working_replay_isolated_from_the_normal_page(self):
         studio.build(self.out, working=True)

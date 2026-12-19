@@ -1,3 +1,5 @@
 # Building browser tools
 
 For discovery, follow the [research procedure](research/DISCOVERY.md). For a new product or a substantial redesign, the lead owns the [shared design round](studio/README.md). Use the [quality standard](bars/top-of-the-pole/README.md) and the family’s specialist review. When a draft earns a checkpoint, preserve it and commission genuinely different approaches. Personally try the result and decide whether any should replace it. Carry a finding to another job and bring the result back. Keep the evidence in research and the shared method in the studio. This is design work, separate from routine edits, commits and builds.
+
+For search-led work, use the [search procedure](studio/search.md) alongside the [working examples](studio/README.md#search-led-families). Start with original wording, consolidate around what people do together, then account for every phrase in that sample. Personally follow each proposed ad into the untouched page. Give an independent reader that same journey before comparing it to a separate search-only control. Decide and refine per search.

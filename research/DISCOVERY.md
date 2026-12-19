@@ -14,6 +14,8 @@ Use `python3 research/discovery.py curtain drape` or your own terms to inspect a
 
 ## Follow a decision back from design
 
+When a set of searches starts to look like a family, use [the first three steps](../studio/search.md) and [the sample tool](../studio/README.md#search-led-families). Record the sample boundary, shared work, distinct first decisions and reasons to hold, redirect or pass. Preserve a contradictory example and a fresh case. Give the product lead the exact language, the alternative interpretation and the strongest rival. Keep discovery free to recommend a better existing answer. The lead carries each selected phrase through its proposed ad, working landing and separate first visits.
+
 Use `python3 research/discovery.py --studio` for questions that came out of working experiences. Follow a lead to its notebook evidence, including an earlier decision to leave the job with an existing tool. When a situation deserves a working attempt, use [the family studio](../studio/README.md) to carry the recorded evidence and open questions into the commission. Keep discovery independent and return a new finding to the same job. An experiment alone gives no evidence that a search fits or that a person would come back.
 
 ## Go deep on a promising situation
