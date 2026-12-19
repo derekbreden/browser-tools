@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+body{margin:0;color:#1e332e;background:#f7f6f0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,p{margin:0}a{color:#175c4b;text-underline-offset:4px}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:none;padding:0}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #b95d22;outline-offset:2px}
+header{padding:0 clamp(12px,3vw,42px);background:#fffef9;border-bottom:1px solid #ced5ce;display:flex;align-items:center;gap:16px;height:52px;font-size:14px}
+header a,header button,nav a,footer a{display:flex;align-items:center;min-height:42px;font-weight:600;text-decoration:none;white-space:nowrap}
+header span,.label{margin-right:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400;color:#53645f}
+header a:hover,button:hover,footer a:hover{text-decoration:underline}
+header .label{display:block;min-height:auto}
+header button{color:#235d50}
+main{width:min(800px,92%);margin:clamp(24px,6vh,72px) auto 30px}
+.directory h1,dialog h2{font:400 clamp(36px,5vw,55px)/1.1 Georgia,serif;letter-spacing:-.045em}
+.directory p{color:#485d56;font-size:18px;margin:10px 0 24px}
+nav,footer,.devices{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+nav a{font-weight:500;min-height:44px;gap:6px}
+nav a[aria-current=true]{border-bottom:3px solid #126448;font-weight:700}
+.queries{background:white;border:1px solid #ced5ce;border-radius:12px;margin:10px 0 18px;overflow:hidden}
+.query{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 20px;color:#193a31;font-size:18px;text-decoration:none}
+.query+.query{border-top:1px solid #e6e9e3}.query:hover,.query:focus-visible{background:#e9f3eb;outline-offset:-4px}
+.query svg,.query span:last-child{color:#648477}
+footer{font-size:15px}
+.preview{background:white;color:#202124}
+.preview main{font:16px/1.55 Arial,sans-serif;width:min(690px,92%)}
+.search{display:flex;align-items:center;gap:14px;padding:12px 20px;box-shadow:0 2px 7px #28314327;border:1px solid #e4e6e9;border-radius:32px;min-height:53px}
+.search svg{flex:none;color:#60656f}
+.search h1{font:400 18px/1.4 Arial,sans-serif}
+.ad{margin:30px 12px 0;max-width:612px}
+.ad strong{font-size:15px}
+.advertiser{margin:18px 0 8px;display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.35}
+.advertiser small{display:block;color:#464b50}
+.icon{width:35px;height:35px;border-radius:50%;background:#174f42;color:#fff7c4;font:italic 23px/35px Georgia;text-align:center;flex:none}
+.headline{color:#1a0dab;font-size:22px;line-height:1.24;text-decoration:none;display:inline-block}
+.headline:hover{text-decoration:underline}.ad p{font-size:15px;color:#474c51;margin-top:4px}
+.devices{border-top:1px solid #e0e4e5;font-size:14px;margin:36px 8px 6px;padding-top:20px;gap:6px 10px;color:#535e5b}
+.devices button,dialog button{padding:9px 14px;border:1px solid #c9d0ca;border-radius:24px;font-weight:600}
+.devices button[aria-pressed=true]{background:#e4f2ed;border-color:#c1d4cd;color:#154a39}
+.fine{font-size:13px;margin:10px;color:#686f70}
+.landing main{width:100%;margin:0;display:flex;align-items:start;justify-content:center;height:calc(100dvh - 52px);background:#e0e4df}
+iframe{width:100%;height:100%;border:none;background:white}
+.phone iframe{max-width:390px;max-height:844px;box-shadow:0 6px 24px #34463824}
+dialog{width:min(520px,94%);border:1px solid #c9d0ca;border-radius:14px;color:inherit;padding:24px}
+dialog::backdrop{background:#142d2766}
+dialog h2{font-size:29px}
+dialog form{float:right;margin-left:12px}
+dialog p{margin:12px 0 18px}
+dialog a{display:block;margin:12px 0}
+.promise{background:#f3f4ed;border-radius:8px;padding:14px;margin-top:16px}
+.promise p{margin:5px 0 0}
+.eyebrow{font-weight:600;color:#415850;font-size:14px;margin-bottom:6px}
+@media(max-width:650px){
+ header{gap:12px;font-size:13px}header .label{font-size:12px}
+ .query{font-size:16px;gap:7px;padding:13px 11px}
+ .directory p{font-size:16px}
+ .ad{margin:28px 4px 0}.headline{font-size:20px}
+ .search{padding:10px 14px;gap:10px}.search h1{font-size:16px}
+ #device,.preview header span{display:none}
+ .preview .home,.directory .home{margin-right:auto}
+ .devices{margin-inline:2px;gap:6px;font-size:13px}.devices button{padding:10px}
+}
+@media(max-width:420px){.directory header span,.pop{display:none}}

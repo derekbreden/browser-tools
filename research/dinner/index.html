@@ -67,6 +67,54 @@ button:disabled{opacity:.55;cursor:default}#warning{margin-top:14px}
 .rack-times{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .rack-times button{padding:7px 9px;flex:auto;font-size:14px}
 @media(max-width:420px){.rack-times button{padding-inline:5px}.park-choices button{padding-inline:7px}}
+#opening{margin-top:clamp(14px,2.3vw,26px);padding-bottom:clamp(18px,3vw,35px);border-bottom:1px solid var(--edge)}
+#opening:empty{display:none}
+#intro:focus,#reply:focus{outline:none}
+#headline{font-size:clamp(30px,3.7vw,43px);margin:6px 0 8px;text-wrap:balance}
+#opening .field{min-width:0}
+#opening button{touch-action:manipulation}
+@media(max-width:760px){#opening h1{font-size:clamp(30px,8vw,40px)}}
+@media print{#opening{break-inside:avoid}}
+</style>
+<style>
+.occasion{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,31%);gap:24px;align-items:end;margin-bottom:24px}
+.occasion h1{color:var(--accent);margin-top:0;line-height:1.08}
+.occasion p{font-size:17px;color:#45534e;max-width:55ch}
+.holiday{display:grid;grid-template-columns:1.02fr 1fr;align-items:start;gap:clamp(24px,4vw,60px);--rule:#dbd1bd}
+.holiday>article,.days{min-width:0}
+.holiday>article{border:1px solid var(--rule);background:#fffef9;border-radius:16px;overflow:hidden;box-shadow:0 4px 0 -1px #ede7d9,0 7px 0 -2px #f7f1e7}
+.holiday .page{padding:clamp(14px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.holiday h2{margin:0 0 8px;line-height:1.1;color:var(--accent)}
+.holiday .days{padding-top:6px}
+.holiday .dishes{width:100%;display:block}
+.paper-tabs,.moves{display:flex;gap:7px;flex-wrap:wrap}
+.paper-tabs button,.moves button{flex:1;padding:9px 7px;font-size:15px}
+.moves{margin-top:10px}
+.paper-title{color:#665640;font-weight:600;font-size:14px;margin:6px 0 2px}
+.holiday .dish{display:grid;grid-template-columns:1fr auto 20px;gap:11px;align-items:center;border:none;border-top:1px solid var(--rule);border-radius:0;color:var(--ink);font:normal 22px/1.12 var(--serif);padding:9px 0;text-align:left;background:transparent}
+.holiday .dish:hover,.holiday .dish[aria-expanded=true]{background:var(--paper)}
+.dish small{font:600 14px/1.2 -apple-system,BlinkMacSystemFont,sans-serif}
+.dish b{color:var(--accent);font:normal 19px/1 system-ui}
+.holiday .write{padding:12px;display:grid;gap:9px;background:var(--paper);border-radius:8px}
+.holiday .when{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:16px 0;line-height:1.4;border-top:1px solid var(--rule)}
+.holiday .when> b{font-size:15px;color:var(--accent);padding-top:2px}
+.when strong{font-size:18px}
+.when p{color:#4e5349;margin-top:2px}
+.when button{padding:4px 0 0;background:none;border:none;text-decoration:underline;text-underline-offset:4px;min-height:36px;text-align:left}
+.gear-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;margin:16px 0}
+.gear-list span{border-bottom:1px solid var(--rule);padding:6px 0}
+[data-job=host] .page .when{grid-template-columns:32px minmax(0,1fr);padding-block:10px}
+.guest-check{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:10px}
+@media(max-width:760px){
+ .occasion,.holiday{grid-template-columns:minmax(0,1fr);gap:14px}
+ .occasion p{font-size:15px}.occasion{margin-bottom:16px}
+ .holiday .dish{font-size:20px}.holiday .when{padding:10px 0;grid-template-columns:68px minmax(0,1fr)}
+ .holiday .moves button,.holiday .paper-tabs button{font-size:14px}
+ .guest-check{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .holiday h2{font-size:27px}
+ .holiday .dishes{height:clamp(78px,26vw,132px);object-fit:cover}
+}
+@media print{.holiday .dish{display:grid}.holiday .dish b,.dishes{display:none}}
 </style>
 <style>
 .inv-art{display:block;width:100%;height:auto;border-radius:14px;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -79,6 +127,62 @@ button:disabled{opacity:.55;cursor:default}#warning{margin-top:14px}
 @media print{.inv-note,.inv-label{break-inside:avoid}}
 .inv-art [role=button]{cursor:pointer;outline:none}
 .inv-art [role=button]:is(:hover,:focus-visible)>rect{stroke:var(--ink);stroke-width:3;fill:#fff3b57d}
+.inv-first h1{font-size:clamp(31px,4.1vw,49px);margin:0 0 15px;line-height:1.03}
+.inv-first .inv-row,.inv-end,.inv-heads,.inv-thanks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inv-row{justify-content:space-between;margin-bottom:14px}
+.inv-heads{font-size:17px;gap:7px;font-weight:600}
+.inv-heads input{font-weight:650;color:var(--accent);text-align:center;width:4.4em;padding:6px;min-height:42px}
+.inv-spread,.inv-offers,.inv-party{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.inv-spread{padding:14px;border-radius:16px;background-color:#f7dbb0;background-image:linear-gradient(90deg,#b5593728 50%,transparent 50%),linear-gradient(#b5593728 50%,transparent 50%);background-size:23px 23px}
+.inv-offers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.inv-first :is(.inv-spread,.inv-offers,.inv-party) button{position:relative;display:flex;align-items:center;text-align:left;padding:10px;gap:12px;border:2px solid #0000;background:#fffdf5;line-height:1.24;color:var(--ink);box-shadow:0 1px 3px #44260530}
+.inv-first :is(.inv-spread,.inv-offers,.inv-party) button[aria-pressed=true]{background:var(--accent);color:white}
+.inv-first :is(.inv-spread,.inv-offers,.inv-party) button[aria-pressed=true]::after{content:'✓';position:absolute;left:6px;top:6px;display:grid;place-items:center;width:21px;height:21px;color:var(--accent);background:#fffde8;border-radius:50%}
+.inv-first svg{width:clamp(68px,8vw,94px);flex:none;display:block}
+.inv-first button>span{display:grid;gap:4px;min-width:0}
+.inv-first button>span b{font-size:clamp(16px,1.6vw,19px);letter-spacing:-.025em}
+.inv-first button>span span{font-size:14px;font-weight:420}
+.inv-first button>span strong{font-size:14px;color:var(--accent)}
+.inv-first button[aria-pressed=true]>span strong{color:#ffecb2}
+.inv-first .inv-offers button{flex-direction:column;align-items:center;text-align:center;border-color:#dcd4c2;background:#f2ecdd;padding-block:13px}
+.inv-offers svg{width:100px}
+.inv-end{padding-top:15px;justify-content:space-between;gap:8px;font-size:18px}
+.inv-end span{flex:1 1 9em}
+.inv-end button{flex:auto;max-width:210px}
+.inv-guest .choose,.inv-thanks{margin-bottom:16px}
+.inv-guest .choose>div{max-width:550px}
+.inv-thanks{flex-wrap:nowrap}.inv-thanks p{margin:10px 0}
+.inv-assigned{display:grid;grid-template-columns:2fr 1fr;align-items:end;gap:12px}.inv-assigned .choose{margin-bottom:0}
+.inv-assigned button.primary{justify-self:start}
+.inv-holiday .inv-row .choose legend{position:absolute;clip-path:inset(50%)}
+.inv-holiday .inv-party{padding:15px;border-radius:16px;background:repeating-linear-gradient(-45deg,#20493e,#20493e 14px,#1e433a 14px,#1e433a 28px)}
+.inv-holiday .inv-party button[aria-pressed=true]{border-color:#edc686}
+@media(max-width:900px){
+ .inv-spread,.inv-party,.inv-offers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .inv-first .inv-offers button{padding:8px;gap:5px}
+ .inv-offers svg{width:72px}
+ .inv-assigned{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .inv-spread,.inv-holiday .inv-party{gap:7px;padding:8px}
+ .inv-first .inv-row{gap:8px;margin-bottom:10px}
+ .inv-first .inv-row>button,.inv-holiday .choose button{font-size:14px;padding:7px}
+ .inv-heads{font-size:15px;gap:4px}.inv-heads input{width:3.75em;appearance:textfield}.inv-heads input::-webkit-inner-spin-button{appearance:none}
+ .inv-first :is(.inv-spread,.inv-party) button{flex-direction:column;align-items:center;justify-content:start;gap:2px;text-align:center;padding:5px 3px}
+ .inv-first button>span{gap:3px}.inv-first button>span span{font-size:13px}
+ .inv-first button>span strong{font-size:13px}
+ .inv-first svg{width:53px}
+ .inv-guest .inv-row p{font-size:15px;flex:1 1 160px}
+ .inv-guest .choose button{font-size:14px;padding-inline:5px}
+ .inv-end{font-size:16px;padding-top:11px}
+}
+@media print{.inv-first{display:none}}
+.inv-pack{margin-top:12px;padding:14px 18px;border:1px solid #dbccb2;background:#fffdf6;border-radius:10px}
+#inv-list{white-space:pre-line;line-height:1.55}
+#inv-list::first-line{font-weight:700;color:var(--accent)}
+#inv-status:not(:empty){font-weight:680;color:#1e4738;margin-bottom:5px}
+.inv-pack .line{margin-top:10px;gap:7px}
+.inv-pack .line button{padding:7px 9px;font-size:14px}
 </style>
 <style>
 :is([data-job="host"],[data-job="xmas"]) #art{padding:0 0 14px;background:var(--paper);border:1px solid var(--edge)}
@@ -128,20 +232,74 @@ button:disabled{opacity:.55;cursor:default}#warning{margin-top:14px}
 </style>
 <style>
 [data-job=store] #art{background:var(--paper);padding-top:20px;position:relative}
-[data-job=store] #art:before{content:"";position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(90deg,#1d614d 0 23px,#fffdf5 23px 46px)}
-.market-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 1px;container-type:inline-size}
-.market-item{position:relative;display:grid;grid-template-columns:40% 1fr;align-items:center;gap:7px;border:2px solid transparent;color:#2f392f;background:#fffef8;box-shadow:0 3px 0 #4a392623;min-height:135px;text-align:left;padding:12px 7px 10px;font-variant-numeric:tabular-nums}
-.market-item[aria-pressed=true]{background:#fffef8;border-color:var(--accent);color:var(--accent);box-shadow:0 3px 0 var(--accent)}
+.market-title{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.market-title .pair{flex:none;width:255px}
+.spread-front .market-title>.field{width:104px;flex:none}
+.market-front>.hint{margin:8px 0 12px}
+.market-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:#f0ebd9;padding:26px 16px 18px;position:relative;border-radius:14px}
+.market-shelf:before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(90deg,#1d614d 0 23px,#fffdf5 23px 46px);border-radius:12px 12px 0 0}
+.market-item,.spread-menu{position:relative;display:grid;align-items:center;border:2px solid transparent;color:#2f392f;background:#fffef8;box-shadow:0 3px 0 #4a392623;text-align:left;font-variant-numeric:tabular-nums}
+.market-item{grid-template-columns:35% 1fr;gap:8px;padding:10px}
+.market-item[aria-pressed=true],.spread-menu[aria-pressed=true]{background:#fffef8;border-color:var(--accent);color:var(--accent);box-shadow:0 3px 0 var(--accent)}
+.market-item.market-over[aria-pressed=true]{--accent:#963510;background:#fff2e6}
 .market-item svg{width:100%;height:auto;display:block;background:radial-gradient(ellipse at center,var(--swatch) 65%,transparent 66%)}
 .market-chips{--swatch:#f8e1bd}.market-fruit{--swatch:#fdebb1}.market-water{--swatch:#d4eae6}.market-cookies{--swatch:#f9dfcd}
-.market-item i{position:absolute;display:grid;place-items:center;left:-5px;top:-5px;width:26px;height:26px;font-style:normal;border-radius:50%;color:white;background:var(--accent);font-size:17px}
-.market-item b,.market-item small,.market-item strong{display:block}
-.market-item b{font-size:15px}.market-item strong{font-family:var(--serif);font-size:clamp(21px,5.6cqw,30px);letter-spacing:-.05em;font-weight:500;margin:2px 0}
+.market-skewers{--swatch:#dbead5}.market-hummus{--swatch:#ffd78d}
+.market-item i,.spread-menu i{position:absolute;display:grid;place-items:center;left:-5px;top:-5px;width:26px;height:26px;font-style:normal;border-radius:50%;color:white;background:var(--accent);font-size:17px}
+.market-item b,.market-item small,.market-item strong,.spread-menu b{display:block}
+.market-item b{font-size:17px}.market-item strong{font-family:var(--serif);font-size:27px;letter-spacing:-.045em;font-weight:500;margin:2px 0}
+.market-item span span,.spread-menu span span{display:block;font-weight:450;font-size:14px;color:#545649;margin-top:3px}
 .market-item small{font-size:13px;line-height:1.3;border-top:1px dashed #ccc4ad;padding-top:5px}
-@container (width < 463px){
-  .market-item{grid-template-columns:1fr;text-align:center;gap:2px;padding:5px 4px 7px;align-content:start}
-  .market-item svg{width:74px;margin:auto}
-  .market-item b{font-size:14px}.market-item small{font-size:12px;max-width:90%;margin:auto}
+.market-selected{display:flex;align-items:center;text-align:left;gap:14px}
+.market-selected svg{width:25%;flex:none}.market-selected h3{margin-bottom:6px}
+.market-order,.spread-order{display:flex;gap:20px;justify-content:space-between;align-items:center;margin-top:18px}
+.market-order .line,.spread-order .line{flex:none;width:340px}
+.market-order button,.spread-order button{flex:auto}
+.market-order b,.spread-order h3{font:500 clamp(23px,3.2vw,32px)/1.1 var(--serif);letter-spacing:-.02em;color:var(--accent)}
+.market-order p,.spread-order p{margin-top:6px}
+.spread-menus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 22px}
+.spread-menu{display:flex;flex-direction:column;padding:0 0 15px;gap:12px;border-color:#e5d4c0;text-align:center}
+.spread-menu>b,.spread-menu>span{padding:0 6px}
+.spread-menu b{font:500 clamp(21px,2.3vw,25px)/1.1 var(--serif);letter-spacing:-.035em}
+.spread-menu svg{width:100%;display:block;flex:none;background-color:#285348;border-radius:8px 8px 0 0;padding:6px 0;
+ background-image:repeating-linear-gradient(-10deg,#fff1b320 0 2px,transparent 2px 10px,#130f1420 10px 28px,transparent 28px 36px),repeating-linear-gradient(80deg,#fff1b320 0 2px,transparent 2px 10px,#130f1420 10px 28px,transparent 28px 36px)}
+.spread-menu:nth-child(2) svg{background-color:#943930}.spread-menu:nth-child(3) svg{background-color:#ac6225}
+@media(max-width:890px){
+ .market-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .market-title .pair{width:200px}
+ .market-order,.spread-order{display:block}
+ .market-order .line,.spread-order .line{margin-top:14px;width:auto}
+ .market-order .line button,.spread-order .line button{padding-inline:10px}
+}
+@media(max-width:650px){
+ .market-title{display:block}
+ .market-title .pair{width:100%;margin-top:10px}
+ .market-title .field{display:flex;align-items:center;gap:7px;white-space:nowrap}
+ .market-title input{min-width:0}
+ .spread-front .market-title>.field{width:146px}
+ .spread-menus{grid-template-columns:1fr;gap:10px;margin:12px 0 16px}
+ .spread-menu{flex-direction:row;text-align:left;gap:7px;padding:0}
+ .spread-menu svg{width:34%;border-radius:8px 0 0 8px;align-self:stretch}
+ .spread-menu b{font-size:19px}.spread-menu>span{padding:9px 6px 10px 0}
+ .spread-menu span span{font-size:13px}
+ .market-shelf{padding:20px 8px 12px;gap:10px}
+ .market-item{grid-template-columns:30% minmax(0,1fr);gap:5px;padding:7px 4px}
+ .market-item b{font-size:15px}.market-item small{font-size:12px;padding-top:2px}
+ .market-item strong{font-size:22px}
+ .market-item i,.spread-menu i{width:22px;height:22px;font-size:14px}
+ .market-item span span{font-size:12px}
+ .market-order,.spread-order{margin-top:12px}
+}
+@media(max-width:440px){
+ .market-item{grid-template-columns:1fr;text-align:center;align-content:start;gap:1px;padding:5px 3px}
+ .market-item svg{width:58px;margin:0 auto}
+ .market-item b{font-size:14px}
+ .market-item span span{display:none}
+ .market-order button,.spread-order button{font-size:14px}
+}
+@media(max-width:365px){
+ .market-title .field{display:grid}
+ .spread-front .market-title>.field{display:flex}
 }
 .market-fix{margin-top:12px;padding:10px;background:#ffebd8;border-radius:8px;color:#773715;font-size:15px}.market-fix b{display:block}.market-fix button{margin:8px 4px 0}
 .market-slip{background:#fffef8;padding:25px clamp(16px,4vw,30px);display:grid;gap:14px;font-variant-numeric:tabular-nums;box-shadow:0 2px 5px #44321e12;border-block:1px solid #d5cdb9}
@@ -176,7 +334,8 @@ button:disabled{opacity:.55;cursor:default}#warning{margin-top:14px}
 <body><main>
 <header><button id="menu" aria-haspopup="dialog"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M2 22h26M4 19a11 11 0 0122 0ZM15 7V4m-2 0h4M7 25h16"/></svg><span id="name"></span>⌄</button><button id="keep">Save plan</button></header>
 <div id="alert" role="alert" hidden></div>
-<div id="intro"><div class="tag" id="state"></div><div aria-live="polite"><h1 id="headline"></h1><p id="sub"></p></div></div>
+<section id="opening"></section>
+<div id="intro" tabindex="-1"><div class="tag" id="state"></div><div aria-live="polite"><h2 id="headline"></h2><p id="sub"></p></div></div>
 <button id="follow" hidden></button>
 <section class="work">
 <div id="art"><div id="visual"></div><p id="caption"></p><a class="jump" href="#reply">Review message ↓</a></div>
@@ -281,6 +440,124 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
 })();
 </script>
 <script>
+(function(){
+const {esc,num,time,field,check,clock}=Dinner
+const here=html=>html.replaceAll('id="f-','id="top-')
+const set=(label,state={},go='',attr='')=>`<button ${attr} data-set="${esc(JSON.stringify(state))}" ${go?'data-go="'+go+'"':''}>${esc(label)}</button>`
+const jump=(label,go)=>`<button data-go="${go}">${esc(label)} ↓</button>`
+function lead(title,s,tip,first='People, including you'){
+ return `<div class="occasion"><div><h1>${title}</h1><p>${tip}</p></div><div class="pair">${here(num(s,'heads',first,1,100)+time(s,'dinner','Dinner at'))}</div></div>`
+}
+function spread(winter){
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const garland=many(10,i=>`<g transform="translate(${16+50*i} ${11+i%3*4}) rotate(${i%2?175:10})"><path d="M-28 0Q-3 -4 30 3" stroke="#1e4634" stroke-width="3"/><path d="M-22 -1q7 -15 21 0q-9 10 -21 0M-8 0q11 17 22 5q-8 -9 -22 -5M4 1q8 -17 22 -2q-11 7 -22 2" fill="${i%2?'#567f4d':'#264f41'}"/><circle r="4.6" fill="#c0342b"/><circle cx="6" cy="-6" r="3.6" fill="#ed6350"/></g>`)
+ const plate=(x,y,content,r=63)=>`<g transform="translate(${x} ${y}) scale(${r/63})"><circle cy="5" r="63" fill="#49321c" opacity=".24"/><circle r="63" fill="#fffceb"/><circle r="57" stroke="#cea64f" fill="none" stroke-width="2"/><circle r="50" fill="#eee0bf"/>${content}</g>`
+ const pie=plate(454,80,`<circle r="50" fill="#995028"/><circle r="44" fill="#d17837"/>${many(28,i=>`<circle transform="rotate(${i*360/28})" cy="47" r="5.5" fill="#fac16b"/>`)}${many(8,i=>`<g transform="rotate(${i*45})"><path d="M0 0V42" stroke="#964827" stroke-width="2"/><path d="M-11 23q9 -10 16 -1q6 10 -4 13q-14 -2 -12 -12" fill="#fff4db" transform="rotate(22)"/></g>`)}`,57)
+ const bowl=plate(44,76,many(21,i=>`<g transform="rotate(${i*107}) translate(${(i*9)%43} 0) rotate(${i*41})"><rect x="-12" y="-5" width="25" height="10" rx="5" fill="${['#8ea747','#446937','#d67622','#658b39'][i%4]}"/><path d="M-8 -2H7" stroke="#ffefa1" opacity=".48" stroke-width="2"/></g>`),55)
+ const main=winter?`<path d="M-78 4Q-78 -46 -9 -49Q53 -54 63 -12L52 30Q-9 64 -66 33Z" fill="#8d3220"/><ellipse cx="-16" cy="-6" rx="60" ry="39" fill="#b64e23"/>${many(6,i=>`<path d="M${-70+i*16} -15l30 35M${-58+i*16} 24l28 -42" stroke="#e99246" stroke-width="3"/>`)}${many(4,i=>`<ellipse cx="${25+i*16}" cy="${2+i*4}" rx="16" ry="34" transform="skewX(-11)" fill="#ef9878" stroke="#9c3a28" stroke-width="4"/>`)}`:
+ `<ellipse rx="74" ry="45" fill="#833111"/><ellipse cy="-5" rx="69" ry="40" fill="#bd571e"/><ellipse cx="-5" cy="-11" rx="53" ry="31" fill="#dc8025"/><path d="M-43 -24q23 -19 52 -9" stroke="#ffc869" stroke-width="6" fill="none"/>${[-1,1].map(sign=>`<g transform="scale(${sign} 1) rotate(24 66 8)"><path fill="#fff3cd" d="M73 -12L83 -31q-5 -10 5 -10q12 2 5 11L81 -8Z"/><path d="M80 -19Q63 -21 40 5Q25 42 62 34Q80 33 80 -19" fill="#9e431a"/><ellipse cx="59" cy="9" rx="17" ry="21" fill="#ce691f"/><path d="M46 11q1 -11 13 -16" stroke="#efa443" stroke-width="5" fill="none"/></g>`).join('')}`
+ return `<svg class="dishes" aria-hidden="true" viewBox="0 0 500 146"><defs><pattern id="cloth" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="${winter?'#862831':'#955123'}"/><path fill="#f5c5a4" opacity=".17" d="M0 0H14V32H0Z"/><path fill="#fff5dd" opacity=".14" d="M0 0H32V14H0Z"/></pattern></defs><rect width="500" height="146" fill="url(#cloth)"/>
+ ${garland}${bowl}${pie}<g transform="translate(250 80) rotate(-4)"><ellipse cy="6" rx="127" ry="61" fill="#392113" opacity=".3"/><ellipse rx="127" ry="61" fill="#fffcec"/><ellipse rx="120" ry="56" fill="none" stroke="#b79147" stroke-width="2"/><ellipse rx="107" ry="49" fill="#ded1a1"/>
+ ${many(38,i=>`<ellipse cx="${Math.cos(i*.167)*97}" cy="${Math.sin(i*.167)*44}" rx="9" ry="7" fill="${['#506830','#86281d','#769451','#e8a135'][i%4]}"/>`)}${main}</g></svg>`
+}
+const when=(date,label,txt,go)=>`<div class="when"><b>${esc(date)}</b><div><strong>${esc(label)}</strong><p>${esc(txt)}</p>${go||''}</div></div>`
+const wrap=(lead,card,side)=>lead+`<div class="holiday"><article>${card}</article><div class="days">${side}</div></div>`
+function revise(s,values){
+ const next={...values}
+ for(const k of Object.keys(values)){
+  if(!/^task[0-6]$/.test(k))continue
+  const buy='buy'+k.slice(-1)
+  if(s[buy]===Dinner.jobs.xmas.defaults[buy]&&!Object.hasOwn(values,buy))next[buy]=''
+ }
+ return next
+}
+function grocery(s,j){
+ const defaults=Dinner.jobs.xmas.defaults
+ const key='buy'+j.i
+ const same=s['task'+j.i]===defaults['task'+j.i]
+ const item=j.buy===defaults[key]&&!same?'':j.buy
+ if(j.i===0)return item
+ if(same&&item===defaults[key]){
+  if(j.i===4)return Math.ceil(s.heads/8)+' × 8-slice pie + cream'
+  if(j.i===1)return Math.ceil(s.heads/8)+' × 64 fl oz cider + cinnamon sticks'
+ }
+ return (item||j.task)+' · '+s.heads+' serving'+(s.heads===1?'':'s')
+}
+function times(at,jobs){
+ return jobs.map(j=>{const label=clock(at)+' '+j.task;at+=j.mins;return label}).join(' · ')
+}
+function xmas(s,p){
+ const {lateStart,target,before,after,eve,early,late,issues,pending,guest,remaining}=p
+ const names=jobs=>jobs.map(j=>j.task).join(', ')
+ const ready=!issues.length&&!before&&target<1440
+ const tab=(key,label)=>set(label,{view:key},'','id="view-'+key+'" aria-pressed="'+(s.view===key)+'"')
+ const tasks=p.jobs.filter(j=>j.i!==0)
+ const showList=s.view==='list'
+ const rows=showList?remaining.filter(j=>j.buy||j.i!==0).map(j=>[grocery(s,j),j.task,'buy'+j.i]).concat(s.extra.trim()?[[s.extra,'Extras','extra']]:[]):
+ tasks.map(j=>[j.task,j.slot==='guest'?s.helper||'Guest':j.slot==='early'?'Morning':j.slot==='eve'?'Dec 24':j.mins+' min','task'+j.i])
+ const firstFree=[1,2,3,4,5,6].find(i=>!s['task'+i].trim())
+ if(!showList&&/^task[1-6]$/.test(s.edit)&&!s[s.edit].trim())rows.push(['New dish','',s.edit])
+ function editor(k){
+  const i=k.slice(4)
+  const drop={edit:'',[k]:'',['buy'+i]:'',['mins'+i]:15,['slot'+i]:'late',['extra'+i]:0}
+  const controls=showList?field(s,k,'What to buy',k==='extra'?150:120,false):
+   field(s,k,'Menu item',48,false)+num(s,'mins'+i,'Time needed (minutes)',1,720)+field(s,'buy'+i,'What to buy',120,false)
+  return `<div class="write">${here(controls)}<div class="moves">${set('Done',{edit:''})}${!showList&&s[k].trim()?set('Remove dish',drop):''}</div></div>`
+ }
+ const labels=showList?'Shopping list':'Menu'
+ const buttons=`<div class="paper-tabs">${tab('menu','Menu')}${tab('list','Shopping list')}</div>`
+ const panel=`${spread(true)}<div class="page">${buttons}<div class="paper-title">${labels} for ${s.heads} · tap to edit</div>${showList?'<p class="hint">Example portions · one slice and 8 fl oz of cider each. Check your recipes and package sizes.</p>':''}
+ ${rows.map(([label,sub,k])=>`<button class="dish" id="edit-${k}" data-pick="edit" value="${s.edit===k?'':k}" aria-expanded="${k===s.edit}"><span>${esc(label)}</span><small>${esc(sub)}</small><b>${k===s.edit?'−':'✎'}</b></button>${k===s.edit?editor(k):''}`).join('')}
+ <div class="moves">${firstFree!==undefined?set('Add a dish',{edit:'task'+firstFree,view:'menu'},'top-task'+firstFree):''}${set(showList?'Review shopping list':'Full schedule',{request:showList?'shopping':'plan'},'reply')}</div></div>`
+ const shop=remaining.filter(j=>j.i>0).map(j=>grocery(s,j))
+ const action=ready&&!pending.length?(after?'Earliest dinner at ':'Dinner at ')+clock(target):'Check the schedule'
+ const side=`<h2>Christmas week</h2>${when('Today','Set the menu','Ask about dietary needs. Plan '+s.heads+' serving'+(s.heads===1?'':'s')+' of each dish.'+(guest.length?' '+(s.helper||'A guest')+' has '+names(guest)+'.':''))}
+ ${when('Dec 23','Shop for dinner',shop.slice(0,2).join(' · ')+(shop.length>2?' and more.':''),set('See shopping list',{view:'list'},'view-list'))}
+ ${when('Dec 24','Get ahead',eve.length?eve.map(j=>j.task+' · '+j.mins+' min').join(', '):'Lay out serving dishes and clear the counters.')}
+ ${when('Dec 25',action,(early.length?times(s.start,early)+'. ':'')+(s.trip?'Away '+clock(s.leave)+' – '+clock(s.home)+'. ':'')+(!ready?issues[0]||'Change the times below.':pending.length?'Check how long the make-ahead work will take to finish.':(late.length?times(lateStart,late)+'. ':'')+'Set out food at '+clock(target-s.finish)+'.'),jump('Adjust the timeline','intro'))}
+ `
+ return wrap(lead('Plan Christmas dinner',s,'Try this menu or swap in your favorites. Set dinner time to work back to your first task.'),panel,side)
+}
+function thanksgiving(s,r){
+ const courses=[...(s.main?[[s.mainName,'mainName','serves','roast']]:[]),[s.first,'first','sidesServe','one'],...(s.include?[[s.last,'last','rollServe','two']]:[])]
+ const list=courses.map(([name])=>name).join(', ')
+ const short=courses.filter(([,,k])=>s[k]<s.heads)
+ const panel=`${spread(false)}<div class="page"><h2>Thanksgiving menu</h2><div class="paper-title">Oven dishes · tap to edit sample yields</div>
+ ${courses.map(([name,k,y,t])=>`<button class="dish" id="cook-${k}" data-pick="edit" value="${s.edit===k?'':k}" aria-expanded="${s.edit===k}"><span>${esc(name)}</span><small class="${s.heads>s[y]?'warn':''}">${s.heads>s[y]?(s.heads-s[y])+' short':'Serves '+s[y]}</small><b>${s.edit===k?'−':'✎'}</b></button>
+ ${s.edit===k?`<div class="write">${here(field(s,k,'Dish',45)+num(s,y,'How many does it serve?',1,200)+num(s,t,'Oven time (min)',1,t==='roast'?720:360))}${set('Done',{edit:''})}</div>`:''}`).join('')}
+ ${short.length?`<div class="write"><strong>Scale these recipes for ${s.heads}</strong>${short.map(([name,k,y])=>set(name+' · '+s.heads+' ÷ '+s[y]+' ≈ '+Number((s.heads/s[y]).toFixed(2))+'× ingredients',{edit:k},'top-'+y)).join('')}<p class="hint">Check the pan size and cooking time before updating the yield. Or ask a guest to cover the extra portions below.</p></div>`:''}
+ ${here(field(s,'extras','Other sides, drinks & dessert',160,false))}
+ <div class="moves">${jump('Edit oven times','intro')}${jump('Add groceries','f-shopping')}</div></div>`
+ const beginning=s.main?r.begin-s.change-s.roast-s.prep:Math.min(...r.slots.map(t=>t.a))
+ const ok=r.slots.length&&beginning>=0&&r.reason!=='date'
+ const side=`<h2>Your countdown</h2>
+ ${when('Today','Confirm the guest list','Ask about foods to avoid and agree who brings '+(s.extras.trim()||'any extra dishes')+'.')}
+ ${when('This week','Check recipes & shop','Plan for '+s.heads+' servings each of '+list+'. '+s.shopping)}
+ ${when('Day before','Prep ahead',s.prepAhead||'Set the table, label the pans and clear fridge space.')}
+ ${when('Thursday',ok?'Start at '+clock(beginning):'Check oven space',ok?(s.main?'Prep '+s.mainName+'. ':'')+r.slots.toSorted((a,b)=>a.a-b.a).map(t=>clock(t.a)+' · '+t.name).join(', ')+'. Dinner at '+clock(s.dinner)+'.':r.headline,jump('See the full oven plan','intro'))}`
+ return wrap(lead('Plan Thanksgiving dinner',s,'Choose your menu, check portions and work back from dinner. Use your recipe times.'),panel,side)
+}
+function hosting(s,items,gaps,inventory,loans){
+ const needs=gaps.map(g=>g.missing).join(', ')
+ const mine=items.filter(i=>i.owner==='open').map(i=>i.dish)
+ const flow=`<div class="page"><h2>Hosting checklist</h2>
+ ${when('01','Guests & dietary needs',s.arrival>s.dinner?'Set arrival at or before '+clock(s.dinner)+'.':'',here(time(s,'arrival','Guests arrive')+check(s,'invitees','Confirmed headcount & food needs')))}
+ ${when('02','Food & drinks',items.map(i=>i.dish).join(', ')+'.',jump('Assign dishes','f-dish0'))}
+ ${when('03','Seats & serving gear',!s.counted?'Count '+s.heads+' seats and place settings, plus a serving utensil for each shared dish.':needs?'Check for '+needs+'.':'Every item is covered.',jump('Count what I have','intro'))}
+ ${when('04','Shopping & cleanup',s.supplies,jump('Edit supplies','f-supplies'))}</div>`
+ const side=`<h2>Set a table for ${s.heads}</h2><p class="hint">One of each per guest, plus serving gear for the menu.</p>
+ <div class="gear-list">${inventory.map(g=>`<span>${g.need} × ${g.label.toLowerCase()}</span>`).join('')}</div>
+ ${s.arrival>s.dinner?'<p class="warn">Set arrival before dinner to finish your checklist.</p>':'<div class="moves">'+set('My full checklist',{request:'plan'},'reply','class="primary"')+set('Draft invitation',{request:'invite'},'reply')+'</div>'}
+ ${mine.length&&s.arrival<=s.dinner?when('Help','Still open',mine.join(', '),set('Ask for a dish',{request:'help'},'reply')):''}${loans.length?when('Loans','Pickups & returns',loans.map(l=>l.text).join(', ')):''}`
+ return wrap(lead('What you need to host Thanksgiving',s,'Start with your guest count. Check the menu, place settings, serving pieces and supplies.'),flow,side)
+}
+function oven(s,r){
+ return lead(s.sampleHost?'Will my dish fit the host’s oven?':'Can a guest use my oven?',s,'Check the pan, arrival time and other dishes before promising a rack.')+`<div class="guest-check">${s.bring?here(field(s,'dish','Guest dish',50)+time(s,'arrival',s.unload?'Parking at':'Ready at')+num(s,'unload','Unload (min)',0,180)+num(s,'duration','Bake (min)',1,300)):jump('Add a guest pan','f-bring')}</div>`
+}
+Dinner.holiday={xmas,thanksgiving,hosting,oven,grocery,revise}
+})();
+</script>
+<script>
 ;(function(){
   'use strict'
   const {register,esc,num,field,select,choices,group,time,clock} = Dinner
@@ -296,7 +573,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
   const label = (x,y,text,fill='#28312b',size=22) =>
     '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="650" fill="'+fill+'" text-anchor="middle">'+esc(text)+'</text>'
   const circle = (x,y,r,color) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>'
-  const drawing = (alt,body,role="img") => `<svg class="inv-art" viewBox="0 0 480 264" role="${role}" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">
+  const drawing = (alt,body,role="img",height=264) => `<svg class="inv-art" viewBox="0 0 480 ${height}" role="${role}" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <pattern id="invCloth" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
         <rect width="28" height="28" fill="#efdabc"/>
@@ -336,12 +613,39 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
         <path d="M${x} -${y}v${2*y}" stroke="#f7c576" stroke-width="7"/>`
     }),1,45+i*90))
   const cluster = food => place(0,0,food,.85)+repeat(6,i=>place(0,0,place(0,-29,food,.86),1,i*60+12))
+  const greens=repeat(20,i=>place(0,0,place(-10,i%2?-15:5,leaf,i%2?1.25:1,i*23),1,i*137))+
+    repeat(19,i=>circle(Math.cos(i*2)*((i%4)*9+6),Math.sin(i*2)*((i%4)*9+6),i%2?4:5,i%2?'#ad2432':'#f0b644'))
+  const pretzel='<path d="M-5 5C-20-12 -5-13 3 2S20-7 7-7Q1-6 -2 0T-7 5Z" fill="none" stroke="#ac5c23" stroke-width="4"/>'
+  const trail=repeat(19,i=>place(Math.cos(i*2.4)*(i%5*8+5),Math.sin(i*2.4)*(i%5*8+5),i%3?pretzel:circle(0,0,5,'#b73221')+circle(-5,-5,4,'#fea737'),1,i*24))
+  const dishArt=(food,scale=1)=>`<svg aria-hidden="true" viewBox="-60 -60 120 120">
+    ${circle(1,4,55,'#582d1f33')+circle(0,0,55,'#fff9e9')+circle(0,0,51,'#ad623c')+circle(0,0,49,'#fff9e9')+circle(0,0,43,'#edded0')+place(0,0,food,scale,-8)}</svg>`
+  const firstCount=s=>`<label class="inv-heads">For <input type="number" id="i-heads" data-key="heads" aria-label="People eating, including you" required min="1" max="500" inputmode="numeric" value="${s.heads}"> people</label>`
+  const pickButton=(id,change,current,body)=>`<button type="button" id="idea-${id}" data-set="${esc(JSON.stringify(change))}" aria-pressed="${current}">${body}</button>`
+  const more=(label,go='intro')=>`<button type="button" class="primary" data-go="${go}">${label} ↓</button>`
   const menu = [
-    {key:'bread',name:'Rolls',food:cluster(bun),item:'dinner roll',unit:'bag',pack:8,kit:'Line a basket with a napkin. Bring tongs and serve the rolls as they come.'},
-    {key:'fizz',name:'Drinks',food:repeat(4,i=>place(i%2?17:-17,i<2?-24:24,can,.91)),item:'can of seltzer',plural:'cans of seltzer',unit:'pack',pack:6,kit:'Use a handled tote. Set out the cans with a small bin for empties.'},
-    {key:'fruit',name:'Fruit',food:cluster(orange),item:'clementine',unit:'bag',pack:10,kit:'Take a bowl for the fruit and a smaller one for peels.'},
-    {key:'pie',name:'Dessert',food:pie,item:'slice of apple pie',plural:'slices of apple pie',unit:'pie',pack:8,kit:'Keep the box flat. Pack a knife, a pie server and small plates.'}
+    {key:'bread',title:'Dinner rolls',why:'Easy for soaking up gravy.',name:'Rolls',food:cluster(bun),item:'dinner roll',unit:'bag',pack:8,kit:'Line a basket with a napkin. Bring tongs and serve the rolls as they come.'},
+    {key:'fizz',title:'Citrus seltzer',why:'A bubbly alcohol-free toast.',name:'Drinks',food:repeat(4,i=>place(i%2?17:-17,i<2?-24:24,can,.91)),item:'can of seltzer',plural:'cans of seltzer',unit:'pack',pack:6,kit:'Use a handled tote. Set out the cans with a small bin for empties.'},
+    {key:'fruit',title:'Clementines',why:'Easy to peel after dinner.',name:'Fruit',food:cluster(orange),item:'clementine',unit:'bag',pack:10,kit:'Take a bowl for the fruit and a smaller one for peels.'},
+    {key:'pie',title:'Apple pie',why:'Buy it ready to slice.',name:'Dessert',food:pie,item:'slice of apple pie',plural:'slices of apple pie',unit:'pie',pack:8,kit:'Keep the box flat. Pack a knife, a pie server and small plates.'},
+    {key:'salad',title:'Cranberry salad',why:'A tart side for a rich meal.',name:'Salad',food:greens,item:'serving of cranberry salad',plural:'servings of cranberry salad',unit:'kit',pack:6,kit:'Toss a green salad kit with dried cranberries and sliced apples. Bring a bowl, tongs and dressing on the side.'},
+    {key:'mix',title:'Pretzel mix',why:'A snack before dinner.',name:'Snacks',food:trail,item:'serving of pretzel mix',plural:'servings of pretzel mix',unit:'bag',pack:6,kit:'Mix mini pretzels, dried cranberries and popcorn in a wide bowl. Bring a scoop.'}
   ]
+  function friendsOpening(s,pick,gap){
+    const dishes=['bread','salad','pie','fizz','mix','fruit'].map(key=>menu.find(x=>x.key===key))
+    const ideas=dishes.map(x=>{
+      const left=gap(x),chosen=pick===x&&left>0
+      const total=left*s.each+s.extra
+      const select=s.mark?{[x.key]:left?s.heads:0,pick:s.pick===x.key&&left?'auto':s.pick}:{pick:x.key}
+      const desc=!left?people(s.heads)+' covered':left<s.heads?people(s[x.key])+' covered':x.why
+      const amount=!left?'Already taken':count(total,({bread:'roll',fizz:'can',fruit:'piece',pie:'slice'})[x.key]||'serving')+' · '+count(Math.ceil(total/s[x.key+'Pack']),x.unit)
+      return pickButton(x.key,select,s.mark?!left:chosen,dishArt(x.food)+`<span><b>${x.title}</b>
+        <span>${desc}</span><strong>${s.mark?(!left?'✓ Taken':'Mark taken'):amount}</strong></span>`)
+    }).join('')
+    return `<div class="inv-first inv-friends"><h1>What to bring to Friendsgiving</h1>
+    <div class="inv-row">${firstCount(s)}${pickButton('taken',{mark:!s.mark},s.mark,s.mark?'Done marking ✓':'Mark what’s taken')}</div>
+    <div class="inv-spread">${ideas}</div>
+    <div class="inv-end">${s.mark?'Tap dishes your friends already have covered.':gap(pick)?'<span><b>'+esc(pick.title||s.own)+'</b> for '+people(gap(pick))+'</span>':'This dish is covered. Check what’s left.'}${s.mark?'':more('Plan my offer')}</div></div>`
+  }
   function spread(s,offer){
     const slots=menu.map(({key,name,food},i)=>{
       const mine=offer===key, gap=s.heads-s[key]
@@ -358,11 +662,11 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
         place(0,0,plate,1,i%2?-10:11)+place(113,0,tag,1,i%2?2:-3)+'</g>'
       return {alt,art:place(i%2*234+63,Math.floor(i/2)*130+66,control)}
     })
-    return drawing(slots.map(x=>x.alt).join(', '),'<rect width="480" height="264" fill="url(#invCloth)"/><rect width="480" height="264" fill="url(#invLinen)"/>'+slots.map(x=>x.art).join(''),'group')
+    return drawing(slots.map(x=>x.alt).join(', '),'<rect width="480" height="394" fill="url(#invCloth)"/><rect width="480" height="394" fill="url(#invLinen)"/>'+slots.map(x=>x.art).join(''),'group',394)
   }
   register('friends',{
     title:'Friendsgiving',color:'#8c381e',paper:'#fff7ec',
-    defaults:{heads:12,bread:0,fizz:6,fruit:0,pie:12,pick:'auto',own:'green salad',ownPack:6,extra:0,each:1,
+    defaults:{heads:12,bread:0,fizz:0,fruit:0,pie:0,salad:0,mix:0,mark:false,pick:'auto',own:'green salad',ownPack:6,extra:0,each:1,
       ...Object.fromEntries(menu.map(x=>[x.key+'Pack',x.pack]))},
     render(s){
       const salad=s.own.trim().toLowerCase()==='green salad'
@@ -376,29 +680,29 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
       const controls=heads(s)+
         '<div class="line">'+action({pick:'own',own:'green salad',ownPack:6},'Offer a green salad')+action({pick:'own',own:'rosemary snack mix',ownPack:8},'Offer snack mix')+'</div>'+group('How many people are covered?',
         hint('Use the group chat. Enter 0 for an open spot, or the full headcount if someone has it all.')+
-        [0,2].map(i=>pair(...menu.slice(i,i+2).map(x=>num(s,x.key,x.name,0,500)))).join(''))+
+        [0,2,4].map(i=>pair(...menu.slice(i,i+2).map(x=>num(s,x.key,x.name,0,500)))).join(''))+
         select(s,'pick','My offer',[['auto','Largest gap first'],...options])+
         (pick===custom?field(s,'own','My dish',42):'')
       const art=spread(s,mine)+(pick===custom?'<div class="inv-label"><strong>'+esc(s.own)+'</strong><p>'+people(need)+' · '+(salad?'Bring a bowl, tongs and dressing on the side.':'Confirm with the group first.')+'</p></div>':'')
       const next=[['store','Shop without cooking',{heads:need||s.heads}],['guest','Ask about kitchen space',
-        pick===custom?{dish:s.own.trim(),heads:s.heads,invitation:'offer',heat:'ready',yieldPack:s.ownPack}:{heads:need||s.heads,invitation:'offer',heat:'ready',
-          dish:({bread:'dinner rolls',fizz:'seltzer',fruit:'clementines',pie:'apple pie'})[pick.key]}]]
-      const base={controls,art,recipient:'Text the group',next,caption:'Pick a dish on the table. Each number counts people.'}
+        pick===custom?{dish:s.own.trim(),heads:s.heads,invitation:'offer',heat:'ready',yieldPack:s.ownPack,per:s.each,format:'food'}:{heads:need||s.heads,invitation:'offer',heat:'ready',
+          dish:({bread:'dinner rolls',fizz:'seltzer',fruit:'clementines',pie:'apple pie',salad:'cranberry salad',mix:'pretzel mix'})[pick.key],per:s.each,format:'food',yieldPack:s[pick.key+'Pack'],...(pick.key==='pie'?{piePack:s.piePack}:{})}]]
+      const base={opening:friendsOpening(s,pick,gap),controls,art,recipient:'Text the group',next,caption:'Pick a dish on the table. Each number counts people.'}
       if(!need){
         const other=gap(best)>0
         return {...base,headline:other?pick.name+' already covered':'Offer to handle cleanup',
-          sub:other?'We still need '+best.name.toLowerCase()+' for '+people(gap(best))+'. Pick that spot instead.':'All four spots cover the group. Check before adding more food.',
-          detail:note('Before you shop','Check the main dish and any dietary requests with the host. These counts cover only the four extras on the table.'),
-          message:other?'Looks like someone has '+pick.name.toLowerCase()+' covered. Do we still need '+best.name.toLowerCase()+' for '+people(gap(best))+'? I can take that.':'Looks like we’ve got rolls, drinks, fruit and dessert for all '+s.heads+'. Can I take care of dishes and cleanup?'}
+          sub:other?'We still need '+best.name.toLowerCase()+' for '+people(gap(best))+'. Pick that spot instead.':'All six spots cover the group. Check before adding more food.',
+          detail:note('Before you shop','Check the main dish and any dietary requests with the host. These counts cover only the six extras on the table.'),
+          message:other?'Looks like someone has '+pick.name.toLowerCase()+' covered. Do we still need '+best.name.toLowerCase()+' for '+people(gap(best))+'? I can take that.':'Looks like we’ve got rolls, drinks, fruit, dessert, salad and snacks for all '+s.heads+'. Can I take care of dishes and cleanup?'}
       }
       const total=need*s.each+s.extra, packs=Math.ceil(total/size), spare=packs*size-total
       const covered=pick===custom?0:s[pick.key]
       const qty=count(total,pick.item,pick.plural), buy=count(packs,unit,unit==='batch'?'batches':undefined), reason=covered?
-        people(s.heads)+' − '+covered+' covered = '+need+' left.':pick===custom?'Check the group chat for duplicates.':'No one has claimed '+pick.name.toLowerCase()+' on this list.'
+        people(s.heads)+' − '+covered+' covered = '+need+' left.':pick===custom?'Check the group chat for duplicates.':'Ask your friends first so nobody doubles up.'
       return {...base,headline:'Offer '+qty,sub:reason+' '+buy+' will cover '+people(need)+' at '+s.each+' each.',
         caption:'Pick a dish on the table. Each number counts people.'+(s.pick==='auto'?' Ties go to the first open spot.':''),
-        controls:controls+pair(num(s,'each',({bread:'Rolls',fizz:'Cans',fruit:'Clementines',pie:'Slices',own:'Servings'})[mine]+' per person',1,20),
-          num(s,mine+'Pack',({bread:'Rolls per bag',fizz:'Cans per pack',fruit:'Fruit per bag',pie:'Slices per pie',own:salad?'Servings per kit':'Servings per batch'})[mine],1,500))+
+        controls:controls+pair(num(s,'each',({bread:'Rolls',fizz:'Cans',fruit:'Clementines',pie:'Slices',salad:'Servings',mix:'Servings',own:'Servings'})[mine]+' per person',1,20),
+          num(s,mine+'Pack',({bread:'Rolls per bag',fizz:'Cans per pack',fruit:'Fruit per bag',pie:'Slices per pie',salad:'Servings per kit',mix:'Servings per bag',own:salad?'Servings per kit':'Servings per batch'})[mine],1,500))+
           num(s,'extra','Extra pieces or servings to bring',0,500)+hint('Check the package or recipe. Use 1 for a single item.'),
         detail:note(buy+' × '+size+' = '+packs*size,need+' × '+s.each+(s.extra?' + '+s.extra+' extra':'')+' = '+qty+' to share. '+(spare?spare+' extra. ':'')+pick.kit),
         message:'I can bring '+qty+(covered?' to cover the remaining '+people(need):' for '+people(s.heads))+'. '+(pick===custom&&salad?'I’ll bring a bowl, tongs and dressing on the side. Does anyone have this covered?':pick===custom?'Does anyone have this covered? I can bring the serving utensils.':'I won’t need the oven. Any dietary requests before I shop?')}
@@ -451,27 +755,76 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
       }).join('')}`)
   }
   const stamp = m => clock(m)+(m>=1440?' next day':m<0?' day before':'')
+  function invitationChoices(s,prefix){
+    const variants=[['offer','“Your choice”'],['nothing','“Just come”'],['assigned','Specific dish']]
+    const buttons=variants.map(([invitation,title],i)=>{
+      const change={invitation}
+      if(s.invitation!==invitation){
+        if(s.invitation!=='nothing'){
+          change[s.invitation+'Dish']=s.dish
+          change[s.invitation+'Heat']=s.heat
+          change[s.invitation+'Format']=s.format
+        }
+        if(invitation!=='nothing'){
+          change.dish=s[invitation+'Dish']
+          change.heat=s[invitation+'Heat']
+          change.format=s[invitation+'Format']
+        }
+      }
+      return `<button type="button" id="${prefix}-invitation-${i}" data-set="${esc(JSON.stringify(change))}" aria-pressed="${s.invitation===invitation}">${title}</button>`
+    }).join('')
+    return `<fieldset class="choose"><legend>What did your host say?</legend><div>${buttons}</div></fieldset>`
+  }
+  const requestedDish=(s,prefix)=>field(s,'dish','What did they ask you to bring?',50,false)
+    .replace('id="f-dish"','id="'+prefix+'-dish" placeholder="Type the dish from your invitation"')
+  function guestOpening(s){
+    const invite=invitationChoices(s,'i')
+    const head=`<div class="inv-first inv-guest"><h1>What to bring to Thanksgiving dinner as a guest</h1>${invite}`
+    if(s.invitation==='nothing')return head+`<div class="inv-thanks">${dishArt(bouquet,.8)}<div><h2>Skip the extra dish.</h2><p>Let your host handle the menu. Bring a handwritten thank-you or offer to clear the table.</p>${more('See my RSVP','reply')}</div></div></div>`
+    if(s.invitation==='assigned')return head+`<div class="inv-assigned">${requestedDish(s,'i')}${firstCount(s)}
+      ${choices(s,'heat','What will it need at their house?',[['ready','Ready to serve'],['oven','Time in the oven'],['full','Oven already full']]).replaceAll('id="b-','id="i-')}
+      ${s.dish.trim()?more(s.heat==='oven'?'Check the timing':s.heat==='full'?'Offer a swap':'Check amounts'):more('Ask the host','reply')}</div></div>`
+    const ideas=[
+      ['bakery rolls','Bakery rolls',cluster(bun),count(s.heads*s.per,'roll'),'Pass in a lined basket.'],
+      ['apple pie','Apple pie',pie,count(Math.ceil(s.heads*s.per/s.piePack),'pie'),'Bring a knife and server.'],
+      ['sparkling water','Sparkling water',menu[1].food,count(s.heads*s.per,'can'),'Bring chilled cans in a tote.'],
+      ['apple cider','Apple cider',cider,count(Math.ceil(s.heads*s.fluid/s.container),'bottle'),'Bring cups for everyone.']
+    ].map(([dish,title,food,n,why],i)=>pickButton('guest-'+i,{dish,heat:'ready',format:i===3?'drink':'food'},s.heat==='ready'&&s.dish.toLowerCase()===dish,
+      dishArt(food)+`<span><b>${title}</b><strong>${n}</strong><span>${why}</span></span>`)).join('')
+    return head+`<div class="inv-row"><p>Offer something that leaves the oven free.</p>${firstCount(s)}</div>
+      <div class="inv-offers">${ideas}</div>
+      <div class="inv-end"><span>${s.heat==='ready'?'Ask before buying <b>'+esc(s.dish)+'</b>.':s.heat==='oven'?'Confirm oven space first.':'Ask about a substitute.'}</span>${more('See my text','reply')}</div></div>`
+  }
+  const cider=`<path d="M-11 -39h22v14q16 5 16 20v39q0 8-8 8h-38q-8 0-8-8v-39q0-15 16-20Z" fill="#c07120" stroke="#733f1a" stroke-width="3"/>
+    <rect x="-13" y="-44" width="26" height="9" rx="2" fill="#49633a"/><rect x="-27" y="-7" width="54" height="35" fill="#fff6cb"/>
+    ${circle(-4,12,10,'#a1311a')}${circle(5,12,10,'#bc3c22')}${place(0,5,leaf,.45)}`
   register('guest',{
     title:'Thanksgiving guest',color:'#285047',paper:'#f6f7ee',
-    defaults:{heads:12,invitation:'offer',dish:'bakery rolls',heat:'ready',point:'leave',
+    defaults:{heads:12,invitation:'offer',dish:'',heat:'ready',point:'leave',
+      offerDish:'bakery rolls',offerHeat:'ready',offerFormat:'food',assignedDish:'',assignedHeat:'ready',assignedFormat:'food',
       arrival:840,drive:25,unload:5,dinner:1080,duration:30,rest:0,temp:350,pan:'9 × 13 in',host:'',backup:'dinner rolls',per:1,waterPack:6,rollPack:8,piePack:8,hold:'fridge space',yieldPack:6,fluid:8,container:64,format:'food'},
     render(s){
       const assigned=s.invitation==='assigned', nothing=s.invitation==='nothing', usesOven=s.heat==='oven'
       const host=s.host.trim(), hello=host?'Hi '+host+'! ':''
-      const intro=choices(s,'invitation','What did the host say?',[
-        ['assigned','Specific dish'],['offer','Up to me'],['nothing','Just come']])
+      if(!nothing&&!assigned&&!s.dish.trim())s={...s,dish:'bakery rolls'}
+      const intro=invitationChoices(s,'b')
       const name=field(s,'host','Host’s name (optional)',28,false)
-      const base={recipient:'Text the host'}
+      const base={opening:guestOpening(s),recipient:'Text the host'}
       if(nothing) return {...base,headline:'Take them at their word',sub:'They have the menu covered. Send your yes and offer a hand when you get there.',
         art:route([['Today','RSVP',bouquet],['At dinner','Say thanks',table]]),
         controls:intro+name,detail:note('At the door','Greet the host. If a hand would help, offer to clear plates. If they decline, sit down and enjoy dinner.'),
         message:hello+'Thank you for inviting me! Count me in for Thanksgiving. I’m looking forward to seeing you.'}
       const dish=s.dish.trim(), backup=s.backup.trim(), forWho=' for '+people(s.heads)
+      if(assigned&&!dish)return {...base,headline:'Confirm the dish before shopping',
+        sub:'Enter what the host asked for, or send a quick question if you’re unsure.',
+        art:route([['Ask first','What dish?',table],['Check','How much?',pan]]),
+        controls:intro+requestedDish(s,'f')+name,detail:'',
+        message:hello+'Thanks for hosting! Could you remind me which dish you’d like me to bring and how many people to plan for?'}
       const ideas=group(assigned?'Quick picks':'Offers that can arrive ready to serve',
         '<div class="line">'+action({dish:'bakery rolls',heat:'ready'},'Bakery rolls')+
           action({dish:'apple pie',heat:'ready'},'Apple pie')+action({dish:'sparkling water',heat:'ready'},'Sparkling water')+action({dish:'apple cider',format:'drink',heat:'ready'},'Apple cider')+'</div>')
       const readyItem={'sparkling water':['can','cans','pack','waterPack','Bring the cans in a tote with a bag for empties.',can],'bakery rolls':['roll','rolls','bag','rollPack','Pack a basket, napkin and tongs.',cluster(bun)],'apple pie':['slice','slices','pie','piePack','Pack a knife, pie server and plates.',pie]}[dish.toLowerCase()]
-      const controls=intro+ideas+(assigned?action({dish:'green bean casserole',heat:'oven'},'Try a casserole that needs the oven'):'')+field(s,'dish',assigned?'They asked me for':'I could offer',50)+heads(s)+
+      const controls=intro+ideas+(assigned?action({dish:'green bean casserole',heat:'oven'},'Try a casserole that needs the oven'):'')+(assigned?requestedDish(s,'f'):field(s,'dish','I could offer',50))+heads(s)+
         choices(s,'heat','At their house',[
           ['oven','Need oven'],['ready','Ready to serve'],['full','Oven full']])
       const alt=field(s,'backup','A no-oven swap I can offer',45)
@@ -552,12 +905,55 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
   const sprig = `<path d="M0 0H100" stroke="#9a764d" stroke-width="3"/>
     ${repeat(17,i=>place(5*i,0,`<path d="M0 0l21-${9+i%4*3}M3 0l19 ${13+i%3*4}" stroke="${i%2?'#60825b':'#9baa62'}" stroke-width="3" stroke-linecap="round"/>`))}
     ${repeat(3,i=>circle(36+i*10,7-i%2*9,6,'#c0432c')+circle(35+i*10,5-i%2*9,2,'#ffad78'))}`
-  const sweets=[
+  const twists=repeat(4,i=>place(-21+i*14,0,`<rect x="-6" y="-34" width="12" height="68" rx="6" fill="#b76821"/>
+    ${repeat(8,j=>place(0,j*8-28,'<path d="M-5 2Q0 3 5 -2" fill="none" stroke="#ffce6d" stroke-width="5"/>'))}`,1,12))
+  const wreath=circle(0,0,39,'#416543')+circle(0,0,16,'#fff9e9')+repeat(9,i=>place(0,0,place(0,-30,bun,.57)+circle(7,-38,3,'#c43524')+place(7,-38,leaf,.29),1,40*i))
+  const holidayMenu=[
+    {id:'wreath',name:'Roll wreath',piece:'dinner roll',draw:place(0,0,bun,1.2),pack:12,capacity:10,tip:'Arrange rolls in a ring on a plate after you arrive. Tuck rosemary sprigs between rolls.',kit:'a platter, rosemary sprigs and tongs'},
+    {id:'twists',name:'Parmesan twists',piece:'Parmesan twist',draw:place(0,0,twists,.55),pack:10,capacity:20,tip:'Stack with parchment between layers. Set them upright in jars to serve.',kit:'serving jars and napkins'},
     {id:'stars',name:'Ginger stars',piece:'ginger star',draw:biscuit,pack:12,capacity:16,tip:'Line each tin with parchment. Separate layers with another sheet and fill gaps with folded paper.',kit:'tongs and napkins'},
     {id:'bark',name:'Peppermint bark',piece:'piece of peppermint bark',plural:'pieces of peppermint bark',draw:bark,pack:16,capacity:20,tip:'Break the bark into pieces at home. Separate layers with parchment and keep the tins flat.',kit:'tongs and paper cups'},
     {id:'mix',name:'Savory snack mix',piece:'packet of savory snack mix',plural:'packets of savory snack mix',draw:'<path d="M-17 -20h34v40h-34Z" fill="#244e39" stroke="#faf1d9" stroke-width="2"/><path d="M-17 -15h34M-17 15h34" stroke="#eeb855"/>'+circle(0,0,10,'#ebcc86')+'<path d="M-6 6L6 -6M-6 0h6V-6M1 2h5" stroke="#224d36" stroke-width="2"/>',pack:10,capacity:20,tip:'Count the sealed snack packets that fit in your tin.',kit:'napkins and a bag for wrappers'},
     {id:'citrus',name:'Clementines',piece:'clementine',draw:place(0,0,orange,1.2),pack:10,capacity:8,tip:'Choose a deep tin. Leave enough headroom for the lid and keep other bags off the fruit.',kit:'a bowl for peels and napkins'}
   ]
+  if(typeof document!=='undefined')document.addEventListener('click',async event=>{
+    if(!event.target.closest('#inv-copy'))return
+    const invalid=document.querySelector('main input:invalid')
+    if(invalid){invalid.reportValidity();return}
+    const list=document.getElementById('inv-list'),status=document.getElementById('inv-status')
+    try{
+      await navigator.clipboard.writeText(list.textContent)
+      status.textContent='Packing list copied'
+    }catch{
+      if(!list.isConnected)return
+      const range=document.createRange()
+      range.selectNodeContents(list)
+      const selection=window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      status.textContent='List selected. Use Copy on your device.'
+    }
+  })
+  function holidayOpening(s,item,wanted,quantity,list){
+    const tips={wreath:'Ring a platter with rolls and rosemary.',stars:'Iced gingerbread cookies for a swap.',bark:'Break into bites for the dessert tray.',twists:'A crisp starter to go with drinks.',mix:'Grab-and-go packets for a crowd.',citrus:'Something fresh after a big dinner.'}
+    const body=['stars','twists','wreath','bark','mix','citrus'].map(id=>holidayMenu.find(x=>x.id===id)).map(x=>{
+      const each=x===item?s.each:['mix','citrus','wreath'].includes(x.id)?1:2
+      const icon=x.id==='wreath'?wreath:x.id==='twists'?twists:x.id==='citrus'?cluster(orange):repeat(3,j=>place([0,-20,21][j],[-17,15,15][j],x.draw,.97,18*j-12))
+      const planned=s.heads*each,room=s.tins*s[x.id+'Capacity']
+      const amount=s.packing!=='tins'?planned:s.plan==='less'&&room>=s.heads?Math.min(planned,Math.floor(room/s.heads)*s.heads):Math.min(planned,room)
+      const pack=s[x.id+(s.mode==='make'?'Batch':'Pack')]
+      const unit=s.mode==='make'?'batch':x.id==='citrus'?'bag':'pack'
+      const shopping=s.mode==='make'&&x.id==='citrus'?count(amount,x.piece):count(Math.ceil(amount/pack),unit,unit==='batch'?'batches':undefined)+' of '+pack
+      return pickButton('x-'+x.id,{food:x.id,each},s.food===x.id,dishArt(icon)+`<span><b>${x.name}</b><span>${tips[x.id]}</span><strong>${amount<planned?'Pack '+amount+' of '+planned:shopping}</strong></span>`)
+    }).join('')
+    return `<div class="inv-first inv-holiday"><h1>What to bring to a Christmas potluck</h1>
+    <div class="inv-row">${firstCount(s)}${choices(s,'mode','Choose your source',[['buy','Store-bought'],['make','Homemade']]).replaceAll('id="b-','id="i-')}</div>
+    <div class="inv-party">${body}</div>
+    <div class="inv-end"><span>${quantity<wanted?'<b>'+esc(item.name)+'</b> · '+quantity+' in '+count(s.tins,'tin')+(s.plan==='less'&&quantity>=s.heads?' · '+quantity/s.heads+' each':' · '+(wanted-quantity)+' short'):s.heads+' × '+s.each+' each = <b>'+count(wanted,item.piece,item.plural)+'</b>'}</span>
+      <button type="button" class="primary" id="inv-copy">Copy packing list</button></div>
+    <div class="inv-pack"><div id="inv-status" role="status"></div><div id="inv-list">${esc(list)}</div>
+    <div class="line"><button type="button" data-go="f-each">Adjust amounts ↓</button><button type="button" data-go="f-${item.id}Ingredients">Add label ↓</button><button type="button" data-go="reply">Edit group text ↓</button></div></div></div>`
+  }
   function tin(item,capacity,last,numTins){
     const cols=Math.round(Math.sqrt(capacity*1.19)), rows=Math.ceil(capacity/cols)
     const step=Math.min(236/cols,188/rows), scale=Math.min(step/53,1.6)
@@ -590,45 +986,57 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
   }
   register('christmas',{
     title:'Christmas potluck',color:'#862f2a',paper:'#fff9ef',
-    defaults:{heads:20,food:'stars',each:2,tins:3,mode:'buy',plan:'share',where:'work',from:'',
-      ...Object.fromEntries(sweets.flatMap(x=>[[x.id+'Pack',x.pack],[x.id+'Capacity',x.capacity],[x.id+'Ingredients','']]))},
+    defaults:{heads:20,food:'stars',each:2,tins:3,mode:'buy',plan:'share',where:'group',packing:'tray',from:'',
+      ...Object.fromEntries(holidayMenu.flatMap(x=>[[x.id+'Pack',x.pack],[x.id+'Batch',x.pack],[x.id+'Capacity',x.capacity],[x.id+'Ingredients','']]))},
     render(s){
-      const item=sweets.find(x=>x.id===s.food), buy=s.mode==='buy', office=s.where==='work'
-      const capacity=s[s.food+'Capacity'], pack=s[s.food+'Pack'], wanted=s.heads*s.each
+      const item=holidayMenu.find(x=>x.id===s.food), buy=s.mode==='buy', office=s.where==='work'
+      const capacity=s[s.food+'Capacity'], pack=s[s.food+(buy?'Pack':'Batch')], wanted=s.heads*s.each
       if(!Number.isInteger(capacity)||capacity<1||capacity>100)throw Error('Check how many pieces fit in a tin.')
       const ingredients=s[s.food+'Ingredients'].trim()
-      const needTins=Math.ceil(wanted/capacity), room=capacity*s.tins, short=room<wanted, perHead=Math.floor(room/s.heads)
+      const limited=s.packing==='tins'
+      const needTins=Math.ceil(wanted/capacity), room=limited?capacity*s.tins:wanted, short=room<wanted, perHead=Math.floor(room/s.heads)
       const adjust=short&&s.plan==='less'&&perHead>0
       const quantity=adjust?perHead*s.heads:Math.min(room,wanted), each=adjust?perHead:s.each
       const packs=Math.ceil(quantity/pack), extra=packs*pack-quantity, tins=Math.ceil(quantity/capacity), last=quantity-(tins-1)*capacity
-      const ask=short&&!adjust, deficit=wanted-quantity, where=office?'to work':'to the family dinner'
+      const ask=short&&!adjust, deficit=wanted-quantity, where=office?'to work':s.where==='family'?'to the family dinner':'to the potluck'
       const description=n=>count(n,item.piece,item.plural)
       const packed=description(quantity)
       const source=buy?count(packs,s.food==='citrus'?'bag':'pack'):count(packs,'batch','batches')
       const shopping=(buy?'Buy ':'Make ')+source+' × '+pack+' = '+packs*pack
       const piecewise=s.food==='citrus'&&!buy
+      const list=[
+        item.name+' · Christmas potluck for '+people(s.heads),
+        piecewise?'Pick out '+packed+'.':shopping+'.'+(extra?' Leave '+extra+' at home.':''),
+        'Pack '+packed+(limited?' in '+count(tins,'tin')+' ('+capacity+' per tin).':' on a platter.'),
+        limited?item.tip:'',
+        'Bring '+item.kit+'.',
+        ask?'Ask someone else for '+description(deficit)+' to reach '+s.each+' each.':'Allow '+each+' per person.',
+        ingredients?'Ingredients · '+ingredients:'Bring the package or recipe for the ingredient label.',
+        s.from.trim()?'Return dishes to '+s.from.trim()+'.':''
+      ].filter(Boolean).join('\n')
       const detail=note(piecewise?'Pick out '+packed:shopping,!piecewise&&extra?'Pack '+quantity+' and leave '+extra+' at home.':'Pack all '+quantity+'.')+
-        note(tins===1?'One tin with '+quantity:last===capacity?tins+' full tins × '+capacity:count(tins-1,'full tin')+' × '+capacity+' + '+last+' in the last',item.tip+' Bring '+item.kit+'. Serve from the open tin.')+
-        '<div class="inv-label"><strong>'+esc(item.name)+'</strong><p>'+esc(ingredients||'Put the package or recipe alongside the tin.')+'</p>'+
+        (limited?note(tins===1?'One tin with '+quantity:last===capacity?tins+' full tins × '+capacity:count(tins-1,'full tin')+' × '+capacity+' + '+last+' in the last',item.tip+' Bring '+item.kit+'. Serve from the open tin.'):note('On the table','Bring '+item.kit+'. Keep the label alongside the food.'))+
+        '<div class="inv-label"><strong>'+esc(item.name)+'</strong><p>'+esc(ingredients||'Display the package or recipe here.')+'</p>'+
         (s.from.trim()?'<p>Return to '+esc(s.from.trim())+'</p>':'')+'</div>'
       const solo=s.food!=='mix'&&short&&s.tins*s.mixCapacity>=s.heads?action({food:'mix',each:1},'Fit one savory packet each · '+s.heads+' total'):''
-      const controls=solo+choices(s,'food','What travels with me?',sweets.map(x=>[x.id,x.name]))+
+      const controls=solo+choices(s,'food','What travels with me?',holidayMenu.map(x=>[x.id,x.name]))+
         pair(heads(s),num(s,'each','Pieces per person',1,20))+
-        group('What fits in my bag?',pair(num(s,s.food+'Capacity','Pieces per tin',1,100),num(s,'tins','Tins I can carry',1,500))+
+        choices(s,'packing','Serving from',[['tray','Platter'],['tins','Tins with lids']])+
+        (limited?group('What fits in my bag?',pair(num(s,s.food+'Capacity','Pieces per tin',1,100),num(s,'tins','Tins I can carry',1,500))+
         hint('Try a row in your own tin. Count all layers that fit with the lid closed.')+
         (short?(perHead?choices(s,'plan','I’m short on room',[['share','Split with someone'],['less','Bring '+perHead+' each']]):'')+
-          hint('For '+s.each+' each, take '+count(needTins,'tin')+' or split the load.')+(needTins<=500?action({tins:needTins},'I can take '+count(needTins,'tin')):''):'') )+
+          hint('For '+s.each+' each, take '+count(needTins,'tin')+' or split the load.')+(needTins<=500?action({tins:needTins},'I can take '+count(needTins,'tin')):''):'') ):'')+
         pair(select(s,'mode','Source',[['buy',s.food==='citrus'?'Bag':'Store'],['make',s.food==='citrus'?'Loose':'Homemade']]),
-          piecewise?'':num(s,s.food+'Pack',s.food==='citrus'?'Fruit per bag':buy?'Pieces per pack':'Pieces per batch',1,500))+
+          piecewise?'':num(s,s.food+(buy?'Pack':'Batch'),s.food==='citrus'?'Fruit per bag':buy?'Pieces per pack':'Pieces per batch',1,500))+
         (piecewise?'':hint('Use the yield from your package or recipe.'))+
-        choices(s,'where','Who’s coming?',[['work','Coworkers'],['family','Family']])+
-        group('A label for the table',field(s,s.food+'Ingredients','Ingredients from the package or recipe (optional)',250,false)+field(s,'from','Return tins to (optional)',42,false))
-      return {headline:'Pack '+packed,sub:ask?count(s.tins,'tin')+' can hold '+room+'. Ask someone to bring '+deficit+' more to reach '+s.each+' each.':
-        people(s.heads)+' × '+each+' each'+(adjust?' to fit your bag':'')+'. '+'Take '+count(tins,'tin')+' '+where+'.',
-        controls,detail,art:tin(item,capacity,last,tins),
-        caption:s.heads+' × '+s.each+' = '+wanted+' planned. '+s.tins+' × '+capacity+' = '+room+' spots in your bag.',
-        recipient:office?'Post in the work chat':'Text the family',
-        message:(office?'For the Christmas potluck, I can bring ':'I’ll bring ')+packed+' in '+count(tins,'tin')+' with '+item.kit+'. '+
+        choices(s,'where','Who’s coming?',[['group','Group'],['work','Coworkers'],['family','Family']])+
+        group('A label for the table',field(s,s.food+'Ingredients','Ingredients from the package or recipe (optional)',250,false)+field(s,'from','Return dishes to (optional)',42,false))
+      return {opening:holidayOpening(s,item,wanted,quantity,list),headline:(limited?'Pack ':'Bring ')+packed,sub:ask?count(s.tins,'tin')+' can hold '+room+'. Ask someone to bring '+deficit+' more to reach '+s.each+' each.':
+        people(s.heads)+' × '+each+' each'+(adjust?' to fit your bag':'')+'. '+(limited?'Take '+count(tins,'tin')+' '+where+'.':piecewise?'Choose loose fruit.':shopping+'.'),
+        controls,detail,art:limited?tin(item,capacity,last,tins):drawing(item.name+' serving idea',`<rect width="480" height="264" fill="#1a473b"/>${place(11,1,sprig,1.6,43)}${place(469,263,sprig,1.6,-137)}<ellipse cx="240" cy="132" rx="197" ry="113" fill="#fff5d7" stroke="#d39c45" stroke-width="6"/>${s.food==='wreath'?place(240,132,wreath,2.4):repeat(Math.min(quantity,15),i=>place(240+(i%5-2)*55,132+(Math.floor(i/5)-1)*54,item.draw,1.08,i*31))}`),
+        caption:!limited?'Serving idea · '+packed+' in total.':s.heads+' × '+s.each+' = '+wanted+' planned. '+s.tins+' × '+capacity+' = '+room+' spots in your bag.',
+        recipient:office?'Post in the work chat':s.where==='family'?'Text the family':'Text the group',
+        message:(office?'For the Christmas potluck, I can bring ':'I’ll bring ')+packed+(limited?' in '+count(tins,'tin'):'')+' with '+item.kit+'. '+
           (ask?'Can someone else bring '+description(deficit)+(s.food==='stars'?' or other cookies':'')+' so all '+s.heads+' of us get '+each+' each?':
             'That’s '+each+' each for '+people(s.heads)+'. Is anyone else bringing '+item.name.toLowerCase()+'?')+
           (ingredients?' Ingredients include '+ingredients.replace(/[.]$/,'')+'.':''),
@@ -640,6 +1048,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
 <script>
 (function(){
   'use strict'
+  if(!Dinner.holiday && typeof require==='function')require('./holiday.js')
   const {register,esc,num,field,select,choices,check,group,time,clock}=Dinner
   const pair=(a,b)=>`<div class="pair">${a}${b}</div>`
   const hint=text=>`<p class="hint">${esc(text)}</p>`
@@ -666,7 +1075,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
   const menu=[
     ['Turkey','me','platter',''],['Stuffing','me','spoon',''],
     ['Mashed potatoes','me','bowl',''],['Green beans','open','bowl',''],
-    ['Rolls','yes','tong','Sam'],['Pie','open','none',''],['Cider','me','none',''],
+    ['Rolls','open','tong',''],['Pie','open','none',''],['Cider','me','none',''],
     ['','me','none',''],['','me','none','']
   ]
   const loanSlots=Array.from({length:24},(_,i)=>'loan'+i)
@@ -701,7 +1110,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
     }]]
   }
   const hostDefaults={
-    loanLimit:0,...Object.assign({},...loanSlots.map(emptyLoan)),
+    counted:false,loanLimit:0,...Object.assign({},...loanSlots.map(emptyLoan)),
     heads:10,arrival:900,dinner:960,chairs:8,places:8,plates:12,cups:10,forks:12,knives:12,napkins:16,
     platters:1,tongs:2,bowls:2,spoons:2,helper:'',request:'gear',focus:'all',
     place:'our place',pickup:'Wednesday evening',invitees:false,
@@ -789,7 +1198,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
     const {items,gaps,inventory,full}=stock(totals)
     const open=items.filter(m=>m.owner==='open'),mine=items.filter(m=>m.owner==='me'),others=items.filter(m=>m.owner==='yes')
     const early=s.arrival<=s.dinner
-    const missing=gaps.map(g=>g.missing)
+    const missing=s.counted?gaps.map(g=>g.missing):[]
     const short=missing.length>0
     const focus=open.length===1?open[0]:open.find(m=>String(m.i)===s.focus)
     const target=s.helper.trim()
@@ -802,6 +1211,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
     const count=people(s.heads)
     const todo=[
       ['This week',s.invitees?`Count confirmed for ${count}.`:'Confirm the headcount and food restrictions before shopping.'],
+      ['Have ready',inventory.filter(g=>g.need).map(g=>gearCount(g.id,g.need)).join(', ')+'.'],
       ...(short?[['Borrow',needs+'.']]:[]),
       ...loans.map(l=>[l.collected?'Collected':'Pick up',l.text]),
       ...(open.length?[['Still open',list(outstanding)+'. Ask who can cover each and what kitchen space they need.']]:[]),
@@ -831,9 +1241,9 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
     }else if(request==='help'){
       message=`${greeting(target)}Could you bring ${focus?focus.dish:list(outstanding,'or')} for Thanksgiving? We’re planning for ${count}. ${timing} Please tell me ${focus?'if that works':'which one you’d like'} and if you need oven time here, including when your dish can go in and how long it needs.`
     }else message=`Thanksgiving${at} · ${count}\n`+todo.map(([title,text])=>`${title==='Collected'?'✓':'□'} ${title} — ${text}`).join('\n')
-    const headline=!early?'Set arrival before dinner':full<s.heads?`${full} complete settings for ${s.heads}`:
+    const headline=!early?'Set arrival before dinner':!s.counted?'Count what you have for '+s.heads:full<s.heads?`${full} complete settings for ${s.heads}`:
       short?'The table is set. Check serving gear.':open.length?`${qty(open.length,'menu item')} still open`:'A place for everyone'
-    const sub=!early?'Guests would arrive after dinner. Check the two times.':short?`You still need ${list(missing.slice(0,3))}${missing.length>3?' and '+(missing.length-3)+(missing.length===4?' more item':' more kinds of supplies'):''}.`:
+    const sub=!early?'Guests would arrive after dinner. Check the two times.':!s.counted?'Replace the sample counts below. Confirm them to see what’s missing.':short?`You still need ${list(missing.slice(0,3))}${missing.length>3?' and '+(missing.length-3)+(missing.length===4?' more item':' more kinds of supplies'):''}.`:
       open.length?`Still to cover — ${list(outstanding)}.`:`You have gear for ${count} and ${qty(items.length,'menu item')}.`
     const promised=g=>{
       const n=Math.min(s.loanLimit||g.short,g.short)
@@ -848,9 +1258,9 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
       (!free?hint('All 24 loan entries are in use.'):request==='gear'?
         hint((target||'Lender to confirm')+' · '+(s.pickup.trim()||'Arrange pickup'))+gaps.map(promised).join(''):
         action({request:'gear'},'Record a loan'))+'</div>':''
-    const row=g=>`<tr><th scope="row">${g.label}</th><td>${g.need}</td><td>${g.have}</td><td class="${g.short?'warn':'good'}">${g.short||'✓'}</td></tr>`
+    const row=g=>`<tr><th scope="row">${g.label}</th><td>${g.need}</td><td>${g.have}</td><td class="${s.counted&&g.short?'warn':'good'}">${s.counted?g.short||'✓':'—'}</td></tr>`
     const detail=section('Count before you shop',
-      '<table class="ga-stock"><thead><tr><th>Equipment</th><th>Need</th><th>Covered</th><th>Short</th></tr></thead><tbody>'+
+      '<table class="ga-stock"><thead><tr><th>Equipment</th><th>Need</th><th>'+(s.counted?'Covered':'Example')+'</th><th>Short</th></tr></thead><tbody>'+
       inventory.map(row).join('')+'</tbody></table>'+
       hint('One of each at every place. Shared bowls, platters and utensils come from your menu.')+
       borrow+recorded)+
@@ -858,10 +1268,11 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
       (early?section('Through dinner',lines(todo.filter(([k])=>!['My menu','Guests','Still open'].includes(k)))):'')
     const counters=items=>`<div class="ga-counters">${items.map(([key,,label])=>num(s,key,label,0,500,1)).join('')}</div>`
     const showRows=Math.min(menu.length,Math.max(...items.map(m=>m.i),-1)+2)
-    const controls=group('Around the table',
+    const controls=group(s.counted?'Your counts':'Enter your counts',
       pair(num(s,'heads','People, including you',1,100,1),num(s,'places','Table spaces',0,500,1))+
       pair(num(s,'chairs','Chairs',0,500,1),num(s,'plates','Plates',0,500,1))+
       hint('Count your own places and chairs. Promised loans are added separately.')+
+      counters(tableware.slice(3))+counters(serving)+check(s,'counted','I checked these counts. Show what’s missing.')+
       pair(time(s,'arrival','Guests arrive'),time(s,'dinner','Dinner'))+
       field(s,'place','Where to meet',65,false)+
       check(s,'invitees','Headcount and food restrictions confirmed'))+
@@ -871,15 +1282,13 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
           num(s,'loanLimit','Next loan quantity (0 covers the whole gap)',0,100,1)+
           hint('Use Add under the equipment count to record each promised item.'):'')+
         (request==='help'&&open.length>1?select({...s,focus:focus?String(focus.i):'all'},'focus','Ask for', [['all','Let them choose'],...open.map(m=>[String(m.i),m.dish])]):''))+
-      group('What you have',counters(tableware.slice(3))+counters(serving)+
-      hint('Enter your own supply here. The equipment count includes recorded loans.'))+
       group('Dishes & drinks',hint('Clear a name to remove the item. Pick the gear you’ll supply with it.')+
         repeat(showRows,i=>`<div class="ga-menu">${pair(field(s,'dish'+i,i===showRows-1&&!s['dish'+i]?'Add a dish':'Item '+(i+1),45,false),
           select(s,'who'+i,'Who’s covering it?',[['me','I am'],['open','Still open'],['yes','Guest confirmed']]))}
           ${s['dish'+i].trim()?'<div class="'+(s['who'+i]==='yes'?'pair':'')+'">'+select(s,'kit'+i,'Serving gear',gear)+
             (s['who'+i]==='yes'?field(s,'name'+i,'Guest name',32,false):'')+'</div>':''}</div>`))+
       group('Before guests arrive',field(s,'supplies','Drinks, cleanup & extras to buy',200,false))
-    return {headline,sub,art:feast(totals,full),caption:(s.heads>14?'Last 14 places shown. ':'')+(full<s.heads?'A + marks a place missing at least one item.':'Every place has a seat and a full setting.')+(open.length?` ${qty(open.length,'menu item')} still open.`:''),
+    return {opening:Dinner.holiday.hosting(s,items,gaps,inventory,loans),headline,sub,art:feast(totals,s.counted?full:s.heads),caption:!s.counted?'Place settings needed for '+count+'.':(s.heads>14?'Last 14 places shown. ':'')+(full<s.heads?'A + marks a place missing at least one item.':'Every place has a seat and a full setting.')+(open.length?` ${qty(open.length,'menu item')} still open.`:''),
       controls,detail,recipient:role[request],message,issues,
       next:early?ovenLink(s,hostJobs):[]}
   }
@@ -887,17 +1296,17 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
 
   const tasks=[
     ['Set the table','early',25,'Candles, napkins'],
-    ['Set up drinks','early',15,'Cider, sparkling water'],
-    ['Main dish','late',95,'Ham, glaze'],
-    ['Sides','late',25,'Green beans, potatoes'],
-    ['Dessert','eve',35,'Pie, cream'],
+    ['Spiced cider','early',15,'Cider, cinnamon sticks'],
+    ['Glazed ham','late',95,'Ham, glaze'],
+    ['Potatoes & green beans','late',25,'Green beans, potatoes'],
+    ['Apple pie','eve',35,'Pie, cream'],
     ['','late',15,''],['','late',15,'']
   ]
   const stamp=(slot,task,mins,extra)=>[slot,mins,extra,task].join('|')
   const christmasDefaults={
     arrival:990,
-    heads:8,dinner:1020,trip:true,start:555,leave:690,home:900,finish:15,
-    helper:'Alex',offer:'3',request:'family',extra:'Ice, gift bags, foil',
+    heads:8,dinner:1020,trip:false,view:'menu',edit:'',start:555,leave:690,home:900,finish:15,
+    helper:'',offer:'3',request:'plan',extra:'Ice, gift bags, foil',
     ...Object.assign({},...tasks.map(([task,slot,mins,buy],i)=>({['task'+i]:task,['slot'+i]:slot,['mins'+i]:mins,['buy'+i]:buy,
       ['extra'+i]:0,['confirmed'+i]:stamp(slot,task,mins,0)})))
   }
@@ -1029,7 +1438,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
     const earlier=fixes[0]
     const suggestions=blocked&&isValid?`<div class="ga-fix">${change}${relief}${!relief&&earlier?action({['slot'+earlier.i]:'eve'},'Move '+earlier.task+' to Dec 24'):''}
       ${hint(earlier?'Move a task only if it can be done earlier. You can also ask a guest below.':'Move work to an earlier day or ask for help below.')}</div>`:''
-    const shopping=remaining.filter(j=>j.buy).map(j=>[j.task,j.buy])
+    const shopping=remaining.filter(j=>j.buy||j.i!==0).map(j=>[j.task,Dinner.holiday.grocery(s,j)])
     if(s.extra.trim())shopping.push(['Extras',s.extra.trim()])
     const shoppingText=shopping.map(([what,buy])=>'□ '+what+' — '+buy).join('\n')||'Check your menu for anything to buy.'
     const setup=[['Dec 23',`Check labels, quantities for ${count} and store hours. Pick up the shopping list.`],
@@ -1101,7 +1510,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
     }else if(request==='shopping'){
       message=`Christmas dinner · ${count} · Dec 23\n${shoppingText}${guest.length?'\n'+helper+' is covering '+list(guest.map(j=>j.task))+'.':''}`
     }else message=`Christmas dinner · ${count}${caution?'\n'+caution:(!before&&!nextDay?'\nGuests arrive at '+clock(arrivals):'')}\n\nShopping · Dec 23\n${setup[0][1]}\n${shoppingText}\n\nChristmas Eve\n${setup.slice(1).map(([,v])=>'□ '+v).join('\n')}\n\nChristmas Day${after&&!before&&!nextDay?' · proposed later dinner':''}\n${timeline.length?timeline.map(([t,w])=>t+'  '+w).join('\n'):headline+'. '+sub}`
-    return {headline,sub,controls,detail,recipient,message:message.replace(/  +/g,' '),issues,
+    return {opening:Dinner.holiday.xmas(s,p),headline,sub,controls,detail,recipient,message:message.replace(/  +/g,' '),issues,
       art:winter(s,p),caption:isValid?(provisional?caution:before?'Morning tasks run into the visit.':after?'Coral marks work that won’t fit before dinner.':'Gold shows time reserved for the final stretch.'):'',
       next:[['christmas','Plan a Christmas potluck contribution',{heads:s.heads}]]}
   }
@@ -1122,6 +1531,19 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
 
   // Shelf illustrations share a baseline so a different price never shifts the goods.
   const packet = {
+    skewers: `<ellipse cx="65" cy="75" rx="63" ry="49" fill="#7b5642"/><ellipse cx="65" cy="71" rx="63" ry="50" fill="#fffbec"/><ellipse cx="65" cy="71" rx="53" ry="40" fill="#f6e7c8"/>
+      ${repeat(3,i=>`<g transform="translate(${31+i*34} ${i===1?6:13}) rotate(${(i-1)*22} 0 55)">
+      <rect x="-2" width="4" height="104" rx="2" fill="#92502e"/><rect x="-4" width="8" height="12" rx="4" fill="#b5804a"/>
+      ${[24,86].map(y=>`<circle cy="${y+2}" r="16" fill="#ad2916"/><circle cy="${y}" r="15" fill="#e34022"/><ellipse cy="${y-6}" cx="-6" rx="5" ry="3" fill="#ffb16a"/>`).join('')}
+      <circle cy="58" r="17" fill="#e4bb81"/><circle cy="56" r="16" fill="#fff8da"/><path d="M-11 51Q-9 45 1 44" stroke="white" stroke-width="4" fill="none"/>
+      <path d="M-11 70L11 70" stroke="#e5bc7a" stroke-width="1.5"/></g>`)}
+      `,
+    hummus: `<ellipse cx="67" cy="74" rx="66" ry="54" fill="#355749"/><ellipse cx="67" cy="70" rx="66" ry="55" fill="#58846c"/>
+      ${repeat(26,i=>`<g transform="translate(67 70) scale(1 .83) rotate(${i*360/26})"><rect x="-5.5" y="-62" rx="5" width="11" height="35" fill="${['#f99b35','#e0672a','#96cb82'][i%3]}"/><path d="M-2 -59V-38" stroke="#ffdfa6" stroke-width="2"/></g>`)}
+      <ellipse cx="67" cy="71" rx="36" ry="30" fill="#704d35"/><ellipse cx="67" cy="69" rx="36" ry="30" fill="#ebc17f" stroke="#fffbdd" stroke-width="5"/>
+      <path d="M41 66C44 31 117 53 91 81S36 70 55 61S77 70 64 72" stroke="#ffe1a5" fill="none" stroke-width="5" stroke-linecap="round"/>
+      <path d="M55 69l8 3m0 -15l4 3m5 11l5 -2m-19 8l8 3" stroke="#804525" stroke-width="3"/>
+      `,
     chips: `<g transform="rotate(-9 59 75)">
       <path fill="#ad3c2d" d="M20 14H99L93 36Q104 64 93 104L99 120H20L24 105Q11 66 24 28Z"/>
       <path fill="#df5436" d="M20 14H99L90 36Q97 78 86 104L93 116H26L30 106Q14 70 24 28Z"/>
@@ -1184,6 +1606,14 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
       kitLabel:'two bowls, a spoon and napkins', extras:4,
       setup:'Pour out a little at a time. Keep the spoon in the salsa bowl and the spare bags under the table.',
       rows:[['chips','Tortilla chips','bag','oz',12,1,3.49], ['salsa','Salsa','jar','oz',16,1,3.29]]},
+    {id:'hummus', title:'Hummus & veggies', name:'hummus and sliced veggies', aisle:'Produce & deli',
+      kitLabel:'a platter, tongs and a spoon', extras:4,
+      setup:'Pick up ready-to-eat veggie sticks. Set the open hummus tub in the middle of the platter and fan the veggies around it.',
+      rows:[['dip','Hummus','tub','oz',12,1,3.99],['veg','Pre-cut veggie sticks','bag','oz',24,2,4.49]]},
+    {id:'skewers', title:'Caprese bites', name:'tomato and mozzarella bites', aisle:'Produce & deli',
+      kitLabel:'a plate and cocktail picks', extras:3,
+      setup:'Slip a pearl of mozzarella between two grape tomatoes on each pick. Set any extras around the edge of the plate.',
+      rows:[['tomatoes','Grape tomatoes','box','tomatoes',24,4,2.99],['cheese','Mozzarella pearls','tub','pearls',24,2,4.99]]},
     {id:'fruit', title:'Clementines', name:'clementines', aisle:'Produce',
       kitLabel:'a basket and a bag for peels', extras:3,
       setup:'Count the fruit through the net. Tip the whole clementines into the basket and tuck the open peel bag beside it.',
@@ -1216,18 +1646,53 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
     const kit = s.kit==='buy' ? cost(s[item.id+'Kit']) : 0
     const fees = s.kit==='buy' || rows.some(row=>row.buy) ? cost(s.fees) : 0
     const total = rows.reduce((sum,r)=>sum+r.subtotal,kit+fees)
-    return {...item, rows, kit, fees, total, left:cost(s.budget)-total}
+    let {kitLabel, setup} = item
+    if (item.id==='skewers') {
+      const n = Math.min(Math.floor(rows[0].need/2),rows[1].need)
+      kitLabel = n ? 'a plate and '+plural(n,'cocktail pick') : 'a plate'
+      setup = n ? 'Make '+plural(n,'bite')+'. '+setup : 'Serve the tomatoes and mozzarella side by side on a plate.'
+    }
+    return {...item, kitLabel, setup, rows, kit, fees, total, left:cost(s.budget)-total}
   }
   const packCount = (r,n) => plural(n,r.pack,r.pack==='box'?'boxes':r.pack+'s')
-  const units = (r,n) => n+' '+(n===1 && r.unit.endsWith('s') ? r.unit.slice(0,-1) : r.unit)
+  const units = (r,n) => n+' '+(n===1 && r.unit.endsWith('s') ? (r.unit==='tomatoes'?'tomato':r.unit.slice(0,-1)) : r.unit)
   const sizeLabel = r => r.size+' '+(r.unit==='oz'?'oz':'ct')
-  function shelfButton(s,item) {
-    const active = item.id===s.item
-    return `<button type="button" id="basket-${item.id}" class="market-item market-${item.id}" data-pick="item" value="${item.id}" aria-pressed="${active}">
-      <svg aria-hidden="true" viewBox="0 0 134 136"><ellipse cx="68" cy="121" rx="60" ry="9" fill="#502918" opacity=".14"/>${packet[item.id]}</svg>
-      <span><b>${item.title}</b><strong>${money(item.total)}</strong>
-      <small class="${item.left<0?'warn':''}">${item.left<0?money(-item.left)+' over':item.left?money(item.left)+' left':'Right on budget'}</small></span>
-      ${active?'<i aria-hidden="true">✓</i>':''}</button>`
+  const servingStyle={chips:'Pour into two bowls',hummus:'Use pre-cut veggies',skewers:'Thread tomatoes & cheese',fruit:'Peel at the table',cookies:'Serve from the box',water:'Bring pull-tab cans'}
+  function frontInput(s,k,label,min,max,step=1) {
+    return num(s,k,label,min,max,step).replace('id="f-', 'id="front-')
+  }
+  const jump=(send,label)=>`<button class="primary" data-set="${esc(JSON.stringify({send}))}" data-go="reply">${label} ↓</button>`
+  function marketOpening(s,baskets,item,split,hostMode) {
+    const confirmed=split?.confirmed
+    const buy=order(item.rows,r=>r.buy)
+    const fullOrder=hostMode||item.left<0
+    const bring=fullOrder?'The full order needs ':'Buy '
+    const pack=s.kit==='buy'?'Buy':fullOrder?'Allow for':'Pack'
+    const warning=item.left<0?' · '+money(-item.left)+' over budget':''
+    const basketAction=hostMode
+      ? jump('request','Ask the guest to swap')
+      : jump('list',split&&!confirmed?'Split shopping list':'Shopping list')
+    const followUp=item.left<0
+      ? '<button data-go="intro">Budget options ↓</button>'
+      : hostMode?'':jump(s.send==='swap'?'swap':'host','Draft a host text')
+    return `<section class="market-front">
+      <div class="market-title"><h1>6 no-cook potluck ideas</h1>
+        ${pair(frontInput(s,'heads','People',1,500),frontInput(s,'budget','Budget · USD',0,99999,.01))}</div>
+      <p class="hint">Pick one to see what to buy. Prices and portions are examples.</p>
+      <div class="market-shelf">${baskets.map(i=>shelfButton(s,i.id===item.id?item:i,item.left<0)).join('')}</div>
+      <div class="market-order"><div aria-live="polite"><b>${item.title} for ${people(s.heads)}${confirmed?(hostMode?' · Guest’s share':' · Your share'):warning}</b>
+        <p>${buy?bring+buy+'.':'Food on hand.'} ${item.rows.some(r=>r.home)?'Pack '+order(item.rows,r=>r.home)+' from home. ':''}${pack} ${item.kitLabel}.</p></div>
+        <div class="line">${basketAction}${followUp}<button data-go="intro">Edit prices & portions ↓</button></div></div>
+      </section>`
+  }
+  function shelfButton(s,item,showFit) {
+    const active = item.id===s.item, over=item.left<0
+    const pickup=item.rows.filter(r=>r.buy).map(r=>packCount(r,r.buy)).join(' + ')||'Food at home'
+    return `<button type="button" id="basket-${item.id}" class="market-item market-${item.id}${over?' market-over':''}" data-pick="item" value="${item.id}" aria-pressed="${active}">
+      <svg aria-hidden="true" viewBox="0 0 134 136"><ellipse cx="68" cy="121" rx="60" ry="9" fill="#502918" opacity=".14"/>${packet[item.id].replaceAll("fruit-net","fruit-net-front")}</svg>
+      <span><b>${item.title}</b><span>${servingStyle[item.id]}</span><strong>${money(item.total)}</strong>
+      <small class="${over?'warn':showFit?'good':''}">${over?money(-item.left)+' over budget':item.rows.some(r=>r.help)?'Your share':(showFit?'Fits · ':'')+pickup}</small></span>
+      ${active?'<i aria-hidden="true">'+(over?'!':'✓')+'</i>':''}</button>`
   }
   function priceControls(s,r) {
     return group(r.title, pair(num(s,r.key+'Size',r.unit==='oz'?'Ounces per '+r.pack:'Count per '+r.pack,1,999,r.unit==='oz'?.5:1),
@@ -1278,7 +1743,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
       ...rows.map(r=>[r.key,r.size,r.portion,r.price,r.home,r.help])])
     const complete=rows.filter(r=>!r.help).map(r=>r.title.toLowerCase())
     const enough=complete.length?'I have enough '+list(complete)+' for all '+s.heads+'. ':''
-    return {full,personal:{...share,rows},signature,confirmed:s.helper===signature,missing,
+    return {full,personal:{...share,rows,kitLabel:full.kitLabel,setup:full.setup},signature,confirmed:s.helper===signature,missing,
       mine:order(rows,r=>r.buy+r.home),enough}
   }
   function hostRequest(s,item,alternate,split) {
@@ -1343,14 +1808,15 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
       const expired = s.helper && !confirmed ? '<p>The order changed. The previous split no longer applies.</p>'+button({helper:''},'Clear old split') : ''
       const action = over ? `<div class="market-fix${confirmed?' market-ok':''}">${expired}<b>${outcome}</b>
         ${confirmation}${confirmed?'':change}</div>`:expired
-      const advice = confirmed ? 'Full basket '+money(item.total)+' before splitting.' : !over ? 'Pick a shelf tag to see what to buy.'
+      const advice = confirmed ? 'Full basket '+money(item.total)+' before splitting.' : !over ? 'Adjust the pack sizes and prices to match your store.'
         : alternate ? cheapest.title+' for '+money(cheapest.total)+' would work.'
         : covered ? 'You can cover '+people(covered)+' at these portions.'
         : 'No full basket fits at these prices.'
       return {
+        opening:marketOpening(s,baskets,selected,split,hostMode),
         headline:item.title+' · '+money(selected.total),
         sub:(selected.left<0?money(-selected.left)+' over':money(selected.left)+' left')+' for '+people(s.heads)+'. '+advice,
-        art:'<div class="market-shelf">'+baskets.map(i=>shelfButton(s,i===item?selected:i)).join('')+'</div>'+action,
+        art:`<div class="market-selected"><svg aria-hidden="true" viewBox="0 0 134 136">${packet[item.id]}</svg><div><h3>${item.aisle}</h3>${item.setup}</div></div>`+action,
         caption:'Basket totals in USD. Starting prices, pack sizes and portions are examples. Check the shelf and edit below.',
         controls:pair(num(s,'heads','People to cover',1,500),num(s,'budget','Budget · USD',0,99999,.01))+
           item.rows.map(r=>priceControls(s,r)).join('')+
@@ -1359,7 +1825,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
           (s.kit==='buy'?pair(num(s,item.id+'Kit','Supplies · USD',0,999,.01),num(s,'fees','Tax, deposits · USD',0,999,.01)):num(s,'fees','Tax, deposits per trip · USD',0,999,.01))+
           choices({...s,send},'send','What do you need?',recipients)+
           (hostMode||s.send==='swap'?field(s,'dish',hostMode?'What was the guest bringing?':'What did you promise?',60):''),
-        detail:receipt(s,selected)+'<div class="box"><h3>At the table</h3><p>'+item.setup+'</p></div>',
+        detail:receipt(s,selected),
         recipient:recipients.find(([key])=>key===send)[1],
         message:send==='helper'?helperText:listMode?shoppingList(s,split?.personal||item,split):hostMode?hostRequest(s,item,alternate&&cheapest,split):intro+offer,
         next:[['board','Split a snack board with friends',{heads:s.heads}]]
@@ -1410,15 +1876,27 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
       <circle r="13" cy="-1.5" fill="none" stroke="#83503a" stroke-width="3" stroke-dasharray="2 2.1"/>
       <path d="M0 -11L3 -5L9 -2L3 1L0 7L-3 1L-9 -2L-3 -5Z" fill="none" stroke="#88543c" stroke-width="2"/>`
   }
+  snacks.corn=`<g stroke="#ba6022" stroke-width="2" fill="#eda137"><path d="M-11 0C-25 -15 -3 -22 0 -12C12 -21 21 -9 13 1C23 17 0 17 -2 11C-14 23 -21 7 -11 0Z"/><path d="M-10 -7Q-1 -14 6 -4T7 7M-10 4L-3 0" fill="none" stroke="#ffe297" stroke-width="4" stroke-linecap="round"/></g>`
+  snacks.berry=`<path d="M-11 -3Q-8 -15 5 -10Q18 -5 10 7Q5 14 -6 11Q-17 6 -11 -3" fill="#891832" stroke="#541629" stroke-width="2"/><path d="M-6 -3L1 -7L6 -5M-8 2L-3 7Q2 7 4 3" fill="none" stroke="#ca4b54" stroke-linecap="round" stroke-width="3"/>`
+  snacks.donut=`<circle r="16" fill="#8d471f" cy="2"/><circle r="16" fill="#d88536"/><circle cx="-2" cy="-3" r="13" fill="#f1a74a"/><path d="M-10 -6Q-5 -14 5 -10" stroke="#ffce83" stroke-width="3" fill="none"/>${repeat(16,i=>put(Math.sin(i*5)*12,Math.cos(i*13.34)*10,'<circle r="1.15" fill="#fff0c6"/>'))}`
   const foods = {
+    corn:['Caramel popcorn',.5,4],berry:['Dried cranberries',.5,5],donut:['Cider donut holes',2,12],
     cracker:['Round crackers',3,24], pretzel:['Mini pretzels',3,36],
     cheddar:['Cheddar cubes',2,20], chip:['Pita chips',3,24],
     apricot:['Dried apricots',1,16], date:['Pitted dates',1,8],
     chocolate:['Chocolate squares',1,12], cookie:['Sandwich cookies',1,12]
   }
+  const weighed = new Set(['corn','berry'])
+  const amount=(z,n)=>n+(z.weighted?' oz':'')
+  const requiredFood=z=>amount(z,z.need)+' '+(z.need===1&&!z.weighted?z.title.slice(0,-1):z.title).toLowerCase()
   const regions = [
-    ['Top left','cracker','pretzel'],['Top right','cheddar','chip'],
-    ['Bottom right','apricot','date'],['Bottom left','chocolate','cookie']
+    ['Top left','cracker','pretzel','donut'],['Top right','cheddar','chip','corn'],
+    ['Bottom right','apricot','date','berry'],['Bottom left','chocolate','cookie']
+  ]
+  const menus = [
+    ['Cheese & fruit board','While the oven’s busy','tray',['cracker','cheddar','apricot','chocolate']],
+    ['Cranberry party mix','Let everyone scoop their own','bowls',['pretzel','corn','berry','chocolate']],
+    ['Cider donut dessert','Pass two plates after dinner','plates',['donut','corn','apricot','cookie']]
   ]
   const boardDefaults = {heads:12,surface:'tray',batch:6,send:'list',solo:true,chipWeight:''}
   regions.forEach(([,food],i)=>{
@@ -1430,6 +1908,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
   for(const [key,[,per,size]] of Object.entries(foods)) {
     boardDefaults[key+'Each']=per
     boardDefaults[key+'Size']=size
+    if(weighed.has(key)) continue
     boardDefaults[key+'ByLabel']=false
     boardDefaults[key+'Servings']=4
     boardDefaults[key+'Pieces']=size/4
@@ -1440,23 +1919,24 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
     if(food==='skip') return {n,position,food}
     if(!regions[i].slice(1).includes(food)) throw Error('Unknown snack')
     const title=foods[food][0], per=s[food+'Each']
-    const byLabel=s[food+'ByLabel']
+    const weighted=weighed.has(food), byLabel=s[food+'ByLabel']
     const size=byLabel ? Math.floor(s[food+'Servings']*s[food+'Pieces']) : s[food+'Size']
     const need=s.heads*per, packs=Math.ceil(need/size), first=Math.min(s.batch,s.heads)*per
     const me=/^(me|myself|i)$/i.test(name)
     const weight = food==='chip' ? s.chipWeight.trim() : ''
     const yes = JSON.stringify([name.toLowerCase(),food,size,packs,...(weight?[weight]:[])])
     const agreed=!!name && s['agreed'+n]===yes
-    return {n,position,food,title,name,per,size,byLabel,need,packs,first,me,yes,agreed,
+    return {n,position,food,title,name,per,size,byLabel,need,packs,first,me,yes,agreed,weighted,
       status:me?'Me':agreed?name+' ✓':name?'Ask '+name:'Open',
-      order:weight ? plural(packs,'bag')+' of pita chips ('+weight+' each, about '+size+' chips per bag)' :
+      order:weighted ? plural(packs,'bag')+' of '+title.toLowerCase()+' ('+size+' oz each)' : weight ? plural(packs,'bag')+' of pita chips ('+weight+' each, about '+size+' chips per bag)' :
         plural(packs,'pack')+' of '+title.toLowerCase()+' ('+size+' per pack)'}
   }
 
-  // One drawn piece per piece in the first pass. Compress the rows for large spreads.
   function layOut(z,x,y) {
-    if(z.food==='skip'||z.first<1||z.first>72) return ''
-    const count=z.first, cols=Math.min(count,Math.ceil(Math.sqrt(count*1.75))), rows=Math.ceil(count/cols)
+    if(z.food==='skip') return ''
+    const count=z.weighted ? Math.min(72,Math.ceil(z.first*12)) : z.first
+    if(count<1||count>72) return ''
+    const cols=Math.min(count,Math.ceil(Math.sqrt(count*1.75))), rows=Math.ceil(count/cols)
     const dx=Math.min(37,145/cols), dy=Math.min(37,86/rows)
     const scale=Math.min(1.12,dx/32,dy/32)
     return repeat(count,i=>{
@@ -1486,14 +1966,42 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
     <rect x="-102" y="-125" width="204" height="248" rx="65" fill="#fae7bf" stroke="#e8cb96" stroke-width="3"/>
     <rect x="-95" y="-118" width="190" height="234" rx="59" fill="none" stroke="#7b302b" stroke-width="3" stroke-dasharray="3 5"/>
     <rect x="-88" y="-111" width="176" height="220" rx="53" fill="#fff7dc" stroke="#bc703e" stroke-width="2"/>`
+  const bowl=`<ellipse cy="6" rx="94" ry="63" fill="#371a18" opacity=".48"/><ellipse rx="94" ry="62" fill="#b84e2d" stroke="#ffce83" stroke-width="2"/><ellipse rx="90" ry="58" fill="#fae3be"/><ellipse rx="79" ry="50" fill="#e7bd84" stroke="#c6773d" stroke-width="2"/>`
+  function menuArt(keys,surface) {
+    const scene=surface==='tray'
+      ? '<rect x="-133" y="-20" width="262" height="40" fill="#ad693e" rx="20"/><rect x="-97" y="-56" width="194" height="112" rx="19" stroke="#ffc689" fill="#cf8f52" stroke-width="4"/><rect x="-90" y="-49" width="180" height="98" rx="15" stroke="#a06339" fill="none" stroke-width="2"/>'
+      : surface==='plates' ? put(-52,0,plate,.51)+put(52,0,plate,.51) : ''
+    const pieces=keys.map((k,i)=>{
+      const x=i===1||i===2?52:-52, y=i<2?-29:29
+      return put(x,y,(surface==='bowls'?put(0,0,bowl,.49):'')+repeat(8,j=>put(30*Math.sin(j*2.25)*Math.sqrt(j/8),16*Math.cos(j*2.25)*Math.sqrt(j/8),snacks[k],.62+j*.022,j*33)))
+    }).join('')
+    return `<svg aria-hidden="true" viewBox="0 0 300 150">${put(150,76,scene+pieces,1,-5)}</svg>`
+  }
+  function boardOpening(s,active,kit) {
+    const cards=menus.map(([title,why,surface,keys],index)=>{
+      const plan={surface,...Object.fromEntries(keys.map((k,i)=>['food'+(i+1),k]))}
+      const picked=Object.entries(plan).every(([k,v])=>s[k]===v)
+      return `<button id="spread-choice-${index}" class="spread-menu" aria-pressed="${picked}" data-set="${esc(JSON.stringify(plan))}">
+        ${menuArt(keys,surface)}<span><b>${title}</b><span>${why}</span></span>${picked?'<i aria-hidden="true">✓</i>':''}</button>`
+    }).join('')
+    return `<section class="spread-front">
+      <div class="market-title"><h1>No-cook Friendsgiving ideas</h1>${frontInput(s,'heads','People',1,500)}</div>
+      <div class="spread-menus">${cards}</div>
+      <div class="spread-order"><div aria-live="polite">
+        <h3>${active.length?'What to bring for '+people(s.heads):'No food selected'}</h3>
+        <p>${active.length?list(active.map(requiredFood))+'. ':''}Pack ${kit}.</p>
+        <p class="hint">${s.solo?'':'Amounts for the whole group. '}${s.surface==='bowls'?'Put each snack in its own bowl so friends can mix a handful.':'Choose ready-to-serve pieces and arrange them at the table.'} Adjust the sample portions below.</p>
+      </div><div class="line">${jump('list','My packing list')}${jump('chat','Draft a group text')}<button data-go="intro">Swap snacks & split the shopping ↓</button></div></div></section>`
+  }
   function spread(s,zones) {
-    const split=s.surface==='plates'
-    const alt=zones.filter(z=>z.title).map(z=>z.position+', '+z.first+' pieces of '+z.title.toLowerCase()).join('. ')
+    const split=s.surface!=='tray', bowls=s.surface==='bowls'
+    const alt=zones.filter(z=>z.title).map(z=>z.position+', '+amount(z,z.first)+(z.weighted?' of ':' pieces of ')+z.title.toLowerCase()).join('. ')
     const contents=zones.map((z,i)=>{
       const right=i===1||i===2, top=i<2
       const x=split?(right?355:125):(right?300:131)
       const labelX=split?(right?449:31):(right?400:32)
-      const piece=layOut(z,x,top?83:190)
+      const y=bowls?(top?72:204):(top?83:190)
+      const piece=bowls ? put(x,y,bowl)+put(x,y,layOut(z,0,0),.81) : layOut(z,x,y)
       return piece+put(labelX,top?57:217,`<circle r="19" fill="${z.title?'#782f30':'#795c47'}" stroke="#fff1d2" stroke-width="2"/>
         <text y="7" fill="#fff6e5" font-family="Georgia, serif" font-weight="bold" font-size="22" text-anchor="middle">${z.n}</text>`)
     }).join('')
@@ -1503,7 +2011,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
       <path d="M9 0V36M0 9H36" stroke="#132f2d" opacity=".35" stroke-width="18"/>
       <path d="M3 0V36M0 3H36" stroke="#f0d19c" opacity=".26" stroke-width="1.8"/>
       </pattern></defs><rect width="480" height="276" fill="url(#board-linen)"/>
-      ${split?put(125,138,plate)+put(355,138,plate):tray}
+      ${bowls?'':split?put(125,138,plate)+put(355,138,plate):tray}
       ${contents}</svg>`
   }
   function contribution(s,z) {
@@ -1514,18 +2022,23 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
     const reply=z.me?'':(z.name?button({['agreed'+z.n]:z.agreed?'':z.yes},z.agreed?'Undo confirmation':'Mark confirmed'):'')+button({['who'+z.n]:'Me'},'I’ll bring it')
     const reminder=!z.me && z.name && !z.agreed && s['agreed'+z.n] ? '<p class="warn">This ask changed. Check with '+esc(z.name)+' again.</p>' : ''
     const bag = z.food==='chip' ? field(s,'chipWeight','Bag weight, optional (8 oz or 227 g)',24,false) : ''
-    const portion = num(s,z.food+'Each','Pieces per person',1,6)
-    const byLabel = check(s,z.food+'ByLabel','Calculate pieces from the serving label')
-    const pack = z.byLabel ?
+    const portion = z.weighted ? '' : num(s,z.food+'Each','Pieces per person',1,6)
+    const byLabel = z.weighted ? '' : check(s,z.food+'ByLabel','Calculate pieces from the serving label')
+    const pack = z.weighted ?
+      pair(num(s,z.food+'Each','Ounces per person',.25,6,.25),num(s,z.food+'Size','Ounces per bag',.25,999,.25)) :
+      z.byLabel ?
       portion+byLabel+pair(num(s,z.food+'Servings','Servings per pack',1,999,.1),num(s,z.food+'Pieces','Pieces per serving',1,999))+
       `<p class="hint">${s[z.food+'Servings']} × ${s[z.food+'Pieces']} gives about ${z.size} whole pieces per pack. Uncheck to use your count of ${s[z.food+'Size']}.</p>` :
       pair(portion,num(s,z.food+'Size',z.food==='chip'?'Chips in a bag':'Pieces in a pack',1,999))+byLabel
     return group(z.n+' · '+z.position,(s.solo?chooseFood:pair(chooseFood,owner))+pack+bag+
-      `<div class="spread-count"><b>${plural(z.packs,'pack')}</b> · ${s.heads} × ${z.per} = ${z.need} pieces${z.packs*z.size>z.need?' · '+(z.packs*z.size-z.need)+' extra':''}
+      `<div class="spread-count"><b>${plural(z.packs,z.weighted?'bag':'pack')}</b> · ${s.heads} × ${amount(z,z.per)} = ${amount(z,z.need)}${z.weighted?'':' pieces'}${z.packs*z.size>z.need?' · '+amount(z,z.packs*z.size-z.need)+' extra':''}
       ${reply?'<div class="line">'+reply+'</div>':''}${reminder}</div>`)
   }
   function zoneCard(z) {
-    return `<div><span aria-hidden="true">${z.n}</span><div><b>${z.title||'Leave empty'}</b>${z.title?'<small>'+esc(z.status)+' · '+plural(z.packs,'pack')+'</small>':''}</div></div>`
+    return `<div><span aria-hidden="true">${z.n}</span><div><b>${z.title||'Leave empty'}</b>${z.title?'<small>'+esc(z.status)+' · '+plural(z.packs,z.weighted?'bag':'pack')+'</small>':''}</div></div>`
+  }
+  function menuName(s) {
+    return menus.find(([, ,surface,keys])=>surface===s.surface&&keys.every((k,i)=>s['food'+(i+1)]===k))?.[0]
   }
   function boardChat(s,zones,kit) {
     if(!zones.length) return 'Are we all set for Friendsgiving snacks? I can bring '+kit+' if that helps.'
@@ -1537,7 +2050,7 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
       group.get(key).items.push(z.order)
     }
     return [
-      `How about a snack spread for ${people(s.heads)} at Friendsgiving? I’ll bring ${kit} and set it up at the table.`,
+      `How about ${menuName(s)?(s.surface==='bowls'?'':'a ')+menuName(s).toLowerCase():'a snack spread'} for ${people(s.heads)} at Friendsgiving? I’ll bring ${kit} and set it up at the table.`,
       mine.length?'I’ve got '+list(mine)+'.':'',
       ...Array.from(confirmed.values(),({name,items})=>'Thanks, '+name+', for taking '+list(items)+'!'),
       ...Array.from(asks.values(),({name,items})=>(name?name+', could you':'Could someone')+' bring '+list(items)+'?'),
@@ -1546,37 +2059,39 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
   }
   function boardList(s,zones,kit) {
     const mine=zones.filter(z=>z.me), pending=zones.filter(z=>!z.me&&!z.agreed)
-    return ['Friendsgiving · '+people(s.heads),'Pack '+kit+'.',
+    return ['Friendsgiving · '+people(s.heads),menuName(s),'Pack '+kit+'.',
+      s.surface==='bowls'?'Put each snack in a separate bowl so friends can mix their own.':'',
       ...mine.map(z=>'□ '+z.order),
       ...pending.map(z=>'□ Check '+(z.name?'with '+z.name:'the group chat')+' about '+z.order),
       zones.length?'First round for '+people(Math.min(s.batch,s.heads))+'.':'',
-      ...zones.map(z=>z.position+' · '+z.title+' × '+z.first+(z.need>z.first?' · hold '+(z.need-z.first)+' to refill':''))].filter(Boolean).join('\n')
+      ...zones.map(z=>z.position+' · '+z.title+' × '+amount(z,z.first)+(z.need>z.first?' · hold '+amount(z,z.need-z.first)+' to refill':''))].filter(Boolean).join('\n')
   }
   register('board',{
-    title:'Friendsgiving snack board',color:'#772e36',paper:'#f1e4d5',defaults:boardDefaults,
+    title:'No-cook Friendsgiving',color:'#772e36',paper:'#f1e4d5',defaults:boardDefaults,
     render(s) {
       const zones=regions.map((r,i)=>zone(s,r,i)), active=zones.filter(z=>z.title)
       const pending=active.filter(z=>!z.me&&!z.agreed), me=active.filter(z=>z.me)
-      const kit=(s.surface==='tray'?'a tray':'two plates')+', tongs and napkins'
+      const kit=s.surface==='bowls'?'four bowls, scoops and napkins':(s.surface==='tray'?'a tray':'two plates')+', tongs and napkins'
       const batch=Math.min(s.heads,s.batch), refills=Math.ceil(s.heads/s.batch)-1
       const shopping=s.send==='list'
       const allMine=Object.fromEntries(pending.map(z=>['who'+z.n,'Me']))
       const party=button({solo:!s.solo,send:s.solo?'chat':'list'},s.solo?'Split the shopping with friends':'Just me')
       const setup=active.map(z=>`<div class="spread-plan"><span>${z.n}</span><div><b>${z.title}</b><small>${z.position} · ${esc(z.status)}</small></div>
-        <b>${z.first} now</b>${refills?'<div>Hold '+(z.need-z.first)+'</div>':''}</div>`).join('')
+        <b>${amount(z,z.first)} now</b>${refills?'<div>Hold '+amount(z,z.need-z.first)+'</div>':''}</div>`).join('')
       return {
-        headline:active.length?'Snacks for '+s.heads+' · '+(pending.length?plural(pending.length,'job')+' open':'all covered'):'Choose a snack for the table',
-        sub:active.length?'You bring '+(me.length?plural(me.reduce((n,z)=>n+z.packs,0),'pack')+' plus ':'')+kit+'. Set out '+batch+' '+(batch===1?'share':'shares')+' at a time.':'Pick a snack in any spot or offer to bring the serving pieces.',
+        opening:boardOpening(s,active,kit),
+        headline:!active.length?'Choose a snack for the table':s.solo?'How to serve '+people(s.heads):'Snacks for '+s.heads+' · '+(pending.length?plural(pending.length,'job')+' open':'all covered'),
+        sub:active.length?'Bring '+(me.length?plural(me.reduce((n,z)=>n+z.packs,0),'pack')+' plus ':'')+kit+'. Set out enough for '+people(batch)+' at a time.':'Choose a snack for any spot or offer to bring the serving pieces.',
         art:spread(s,zones)+'<div class="spread-key">'+[0,1,3,2].map(i=>zoneCard(zones[i])).join('')+'</div><div class="spread-party">'+party+'</div>',
-        caption:active.length?'First round for '+people(batch)+'. Each piece shown goes on the table. '+(refills?'Plan '+plural(refills,'refill')+'.':'No refill needed.'):'',
+        caption:active.length?'First round for '+people(batch)+'. '+(active.some(z=>z.weighted)?'Use the ounces below for loose snacks. The drawing shows the layout. ':'Each piece shown goes on the table. ')+(refills?'Plan '+plural(refills,'refill')+'.':'No refill needed.'):'',
         controls:pair(num(s,'heads','People snacking',1,500),num(s,'batch','Shares per round',1,12))+
-          choices(s,'surface','I can bring',[['tray','One tray'],['plates','Two plates']])+
+          choices(s,'surface','I can bring',[['tray','One tray'],['plates','Two plates'],['bowls','Four bowls']])+
           choices(s,'send','Take with you',[['chat','Group chat'],['list','My packing list']])+
           '<p class="hint">'+(s.solo?'':'Enter Me, a friend’s name, or leave it blank to ask the group. ')+'Portions and pack counts are examples. Check the package and choose pieces that come ready to serve.</p>'+
           zones.map(z=>contribution(s,z)).join(''),
         detail:(pending.length?'<div class="line">'+button(allMine,'I’ll cover all open spots')+'</div>':'')+
           '<section class="box"><h3>Set up at the table</h3><p>Bring '+kit+'. '+(active.length?'Open the packs there and keep the labels handy.':'Check who has the snacks.')+'</p>'+setup+
-          (refills&&active.length?'<p>Repeat for '+people(s.heads-batch)+' more in rounds of up to '+batch+'. Extra pieces stay in their packs.</p>':'')+'</section>',
+          (refills&&active.length?'<p>Refill for the remaining '+people(s.heads-batch)+', up to '+batch+' at a time. Leave extras in their packs.</p>':'')+'</section>',
         recipient:shopping?'My packing list':'Friendsgiving group chat',
         message:shopping?boardList(s,active,kit):boardChat(s,active,kit),
         next:[['store','Pick up a whole contribution at the store',{heads:s.heads}]]
@@ -1588,9 +2103,10 @@ if(typeof module!=='undefined')module.exports=globalThis.Dinner
 <script>
 (function(){
 const {register,esc,num,field,select,choices,check,group,time,clock}=Dinner
+if(!Dinner.holiday && typeof require==='function')require('./holiday.js')
 const range=(a,b)=>clock(a)+' – '+clock(b)
 const defaults={dinner:960,arrival:925,unload:5,duration:30,rest:0,dish:'Green beans',guestTemp:350,tempStatus:'known',temp:350,
- racks:2,space:45,first:'Stuffing',one:30,flex:15,last:'Rolls',two:15,early:0,include:true,bring:true,heads:10,pan:'9 × 13 in',main:false,mainName:'Roast',roast:180,prep:30,change:10,mainTemp:325,serves:10,sidesServe:10,rollServe:10,shopping:'',prepAhead:'',sampleHost:false,inspect:-1}
+ racks:2,space:45,first:'Stuffing',one:30,flex:15,last:'Rolls',two:15,early:0,include:true,bring:true,heads:10,pan:'9 × 13 in',main:false,mainName:'Roast',roast:180,prep:30,change:10,mainTemp:325,serves:10,sidesServe:10,rollServe:10,shopping:'',prepAhead:'',sampleHost:false,inspect:-1,edit:'',extras:''}
 function fit(s,guest){
  const end=s.dinner,begin=end-s.space
  if(begin<0)return null
@@ -1720,7 +2236,7 @@ function render(s,plan){
  let detail=table(s,r)
  if(s.bring)detail+=`<p class="hint">${esc(s.dish)} · ${s.duration} min in the oven${s.rest?' + '+s.rest+' min afterward':''}. ${yes?'Confirm the change before promising the rack.':'The guest pan has no reservation.'}</p>`
  if(s.bring&&yes)detail+=`<p>Check that the ${esc(s.pan)} pan fits one rack and leaves room for the other dishes.</p>`
- if(plan)detail+=`<div class="box"><b>Shopping & prep</b><p style="white-space:pre-line">${esc(quantities)}</p><p>${esc(s.shopping.trim()||'Check the pantry against the recipes before shopping.')}</p><p>${esc(s.prepAhead.trim()||'The day before, label the pans and set out serving gear.')}</p></div>`
+ if(plan)detail+=`<div class="box"><b>Shopping & prep</b><p style="white-space:pre-line">${esc(quantities+(s.extras?'\nAlso on the menu · '+s.extras:''))}</p><p>${esc(s.shopping.trim()||'Check the pantry against the recipes before shopping.')}</p><p>${esc(s.prepAhead.trim()||'The day before, label the pans and set out serving gear.')}</p></div>`
  if(plan)detail+=`<div class="box"><b>Before the oven opens</b><p>Count ${s.heads} seats and place settings. Confirm who brings each side and which pans you’ll need. ${r.begin>=0?'Have the oven ready at '+s.temp+'°F by '+clock(r.begin)+'.':''}</p></div>`
  const next=[[plan?'oven':'thanksgiving',plan?'Check a guest’s arrival':'See the kitchen schedule',plan?{...s,bring:true}:s],['host','Count seats and supplies',{heads:s.heads,dinner:s.dinner,arrival:Math.max(0,s.dinner-60)}],['store',s.sampleHost?'Offer a no-oven swap':'Find a no-oven swap',s.sampleHost?{heads:s.heads,send:'swap',dish:s.dish}:s.bring?{heads:s.heads,send:'request',dish:s.dish}:{heads:s.heads}]]
  const headline=!plan&&yes&&s.unload?`Yes, if they park by ${clock(r.park)}`:plan&&s.main&&(yes||r.reason==='alone')?`Start prep at ${clock(r.begin-s.change-s.roast-s.prep)}`:plan&&yes?`First pan in at ${clock(Math.min(...r.slots.map(t=>t.a)))}`:r.headline
@@ -1728,12 +2244,12 @@ function render(s,plan){
  const gap=plan&&more.length?more.map(([name,k])=>name+' · '+(s.heads-s[k])+' more serving'+(s.heads-s[k]===1?'':'s')).join(', '):''
  const ask=gap?`For ${s.heads} at ${clock(s.dinner)}, ${gap}. Could you cover the extra portions without using our oven? Let me know before I confirm the schedule.`:''
  const review=s.sampleHost&&s.bring
- return {headline:review?'Check the host’s oven first':gap?'Check portions for '+s.heads:headline,sub:review?'With the example racks and pans · '+r.headline:gap?gap+'. '+headline+'.':sub,controls,art:plan?ticket(s,r):drawing(s,r),detail,next,
+ return {opening:plan?Dinner.holiday.thanksgiving(s,r):Dinner.holiday.oven(s,r),headline:review?'Check the host’s oven first':gap?'Check portions for '+s.heads:headline,sub:review?'With the example racks and pans · '+r.headline:gap?gap+'. '+headline+'.':sub,controls,art:plan?ticket(s,r):drawing(s,r),detail,next,
  caption:r.slots.length?`Racks from ${range(r.begin,s.dinner)} · ${yes?'Proposed with guest':'Host pans only'}`:'No pan times confirmed',
  recipient:review?'Ask the host':gap?'Ask for extra portions':s.bring?'Text the guest':'Text a kitchen helper',message:review?`Can we check oven space for ${s.dish}? My ${s.pan} pan needs ${s.duration} minutes${s.tempStatus==='known'?' at '+s.guestTemp+'°F':''}${s.rest?' plus '+s.rest+' minutes afterward':''}. ${r.ready<1440?'I can have it ready by '+clock(r.ready)+'. ':''}Will that work for dinner at ${clock(s.dinner)}?`:ask||(!s.bring&&s.main&&r.reason==='alone'?`Could you help with the kitchen for ${s.heads}? Dinner at ${clock(s.dinner)}. Prep ${s.mainName} at ${clock(r.begin-s.change-s.roast-s.prep)}, oven at ${s.mainTemp}°F from ${range(r.begin-s.change-s.roast,r.begin-s.change)}. Reset to ${s.temp}°F by ${clock(r.begin)}. ${steps(r.slots)}`:r.message)}
 }
 register('oven',{title:'Can I offer a rack?',color:'#155f54',paper:'#f4e9d7',defaults,render:s=>render(s,false),resolve,fit})
-register('thanksgiving',{title:'Thanksgiving dinner',color:'#873c1c',paper:'#f7e9cf',defaults:{...defaults,bring:false,space:45,main:true},render:s=>render(s,true)})
+register('thanksgiving',{title:'Thanksgiving dinner',color:'#873c1c',paper:'#f7e9cf',defaults:{...defaults,bring:false,space:45,main:true,mainName:'Turkey',extras:'Green beans, cranberry sauce, cider, pumpkin pie'},render:s=>render(s,true)})
 })();
 </script>
 <script>
@@ -1763,24 +2279,26 @@ function onscroll(){
 function paint(edit=false){
  const job=jobs[id],old=result,focused=document.activeElement
  const keepY=focused?.getBoundingClientRect().top
- const before=($('controls').contains(focused)||$('visual').contains(focused))?focused.id:null
+ const before=focused?.closest('#controls,#opening,#visual,#detail')?focused.id:null
  const cursor=focused?.selectionStart
  result=job.render(s)
  if(edit&&draft!=null&&old?.message!==result.message){prior=draft;draft=undefined}
  const {headline,sub,art,caption,detail,controls,message,recipient,next=[]}=result
  document.title=job.title+' · At the table'
- $('name').textContent=job.title
+ $('name').textContent='At the Table'
  $('state').textContent=changed?'Your plan · check example values':'Example · make it yours'
  text('headline',headline);text('sub',sub)
  $('visual').innerHTML=art;text('caption',caption)
  $('detail').innerHTML=detail||''
- const temp=document.createElement('template')
- temp.innerHTML=controls
- if(before&&focused.matches('input:not([type=checkbox])')){
+ for(const [container,html] of [['opening',result.opening||''],['controls',controls]]){
+  const temp=document.createElement('template')
+  temp.innerHTML=html
+  if(before&&focused.matches('input:not([type=checkbox])')&&$(container).contains(focused)){
    const node=temp.content.getElementById(before)
-   if(node)node.replaceWith(focused)
+   if(node&&node.dataset.key===focused.dataset.key)node.replaceWith(focused)
+  }
+  $(container).replaceChildren(temp.content)
  }
- $('controls').replaceChildren(temp.content)
  document.querySelector('.jump').textContent=/list|label|plan|schedule/i.test(recipient)?'Review '+recipient.toLowerCase()+' ↓':'Review message ↓'
  text('recipient',recipient);text('draftLabel',draft!=null?'Your wording':changed?'Draft':'Example draft')
  $('note').value=draft??message??''
@@ -1819,12 +2337,13 @@ function open(){
  }
 }
 function apply(values){
+ if(id==='xmas')values=Dinner.holiday.revise(s,values)
  s=make(id,{...s,...values});changed=true;paint(true)
 }
 function invalid(){
- const bad=document.querySelector('#controls input:invalid')
+ const bad=document.querySelector('main input:invalid')
  if(bad){
-   warn('Check '+bad.closest('label').querySelector('span').textContent+' · '+bad.validationMessage)
+   warn('Check '+(bad.closest('label')?.querySelector('span')?.textContent||bad.getAttribute('aria-label')||'your entry')+' · '+bad.validationMessage)
    text('state','Last complete result · check the field below')
    return true
  }
@@ -1834,17 +2353,20 @@ function read(e){
  const el=e.target,key=el.dataset.key
  if(!key||invalid())return
  const values={}
- for(const input of $('controls').querySelectorAll('[data-key]')){
+ for(const input of document.querySelectorAll('#opening [data-key],#controls [data-key]')){
    const k=input.dataset.key
-   if(k!==key&&!blocked)continue
+   if(k===key?input!==el:!blocked)continue
    const value=input.type==='time'?input.valueAsNumber/60000:input.type==='checkbox'?input.checked:typeof s[k]==='number'?Number(input.value):input.value
    if(value!==s[k])values[k]=value
  }
  if(Object.keys(values).length||blocked)apply(values)
 }
-$('controls').addEventListener('input',read)
-$('controls').addEventListener('change',read)
+for(const part of ['opening','controls']){
+ $(part).addEventListener('input',read)
+ $(part).addEventListener('change',read)
+}
 document.addEventListener('click',e=>{
+ const targetId=e.target.closest('[data-go]')?.dataset.go
  const el=e.target.closest('[data-pick],[data-set]')
  if(el){
   if(invalid()){document.querySelector('input:invalid').reportValidity();return}
@@ -1862,6 +2384,17 @@ document.addEventListener('click',e=>{
   link.setAttribute('href',onward(destination,transfer))
   try{history.replaceState(null,'',hash())}catch{}
   $('plans').close()
+ }
+ if(targetId){
+  e.preventDefault()
+  const dest=document.querySelector('main input:invalid')||(blocked&&targetId==='reply'?$('warning'):$(targetId))
+  if(dest){
+    if(dest.matches('input:invalid'))dest.reportValidity()
+    else{
+     dest.focus({preventScroll:true})
+     dest.scrollIntoView({block:dest.matches('input,select')?'center':'start'})
+    }
+  }
  }
 })
 document.addEventListener('keydown',e=>{

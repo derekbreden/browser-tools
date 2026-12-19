@@ -264,6 +264,12 @@
       const unique=[...new Set(measured)].sort((a,b)=>a-b)
       const rows=!s.delivered?listed:unique.length===1?[['Measured',unique[0]]]:[['Shortest',unique[0]],['Longest',unique.at(-1)]]
       const sample=`${units(qty,'panel')}, ${inch(panel)} wide each · ${order(s,p)}`
+      const side=target/(s.split?2:1)
+      const exact=(s.totalLabel?s.pack:1)*side
+      const exactOption=side!==panel&&s.pick==='target'&&exact>=1&&exact<=1000?
+        set(s.totalLabel?'combined':'panel',exact,s.split?'Try one '+inch(side)+' panel on each side':'Try one '+inch(side)+' panel'):''
+      const targetLine=side===panel&&flat===target?`These give ${s.fullness}× folds.`:
+        `For exactly ${s.fullness}× folds, the alternative is ${s.split?'two panels':'one panel'} at ${inch(side)} wide by ${inch(goal)} long${s.split?' each':''}.`
       const answer=pending || (s.delivered&&!valid) ? {
         headline:'Measure what arrived',
         sub:`Check ${units(qty,'panel')} against ${inch(goal)} from the very top of the fabric to the hem.`,
@@ -272,7 +278,7 @@
         headline:`${units(qty,'panel')} · ${inch(panel)} × ${inch(goal)} each`,
         sub:`${order(s,p)}. For ${s.fullness}× folds across ${inch(span)}, aim for ${inch(target/qty)} per panel. ${inch(panel)} is the size being tried.`,
         recipient:'Shopping list',
-        message:`Look for ${units(qty,'panel')} measuring ${inch(panel)} wide laid flat by ${inch(goal)} from fabric top to hem. ${units(packs,'pack')} if sold ${s.pack} per pack. ${inch(target/qty)} wide per panel would give ${s.fullness}× folds. Confirm the finished length and width per panel. ${inch(span)} between rod stops. Fabric starts ${inch(s.drop)} above the floor for ${finish(s.gap)}.`
+        message:`${units(qty,'panel')} measuring ${inch(panel)} wide laid flat by ${inch(goal)} from fabric top to hem. ${units(packs,'pack')} if sold ${s.pack} per pack. ${targetLine} Confirm the finished length and width per panel. ${inch(span)} between rod stops. Fabric starts ${inch(s.drop)} above the floor for ${finish(s.gap)}.`
       } : {
         headline:`${units(qty,'panel')} · ${inch(panel)} × ${inch(goal)} finished`,
         sub:`${order(s,p)}. ${conflict?'Two lengths listed. Ask before ordering.':fit(s.titleLength,goal)+' at the listed length.'}`,
@@ -280,7 +286,7 @@
         message:`${conflict?`The selected size says ${inch(s.titleLength)} long but the details say ${inch(s.secondLength)}. `:''}Could you confirm the finished length from the top edge of the fabric to the hem${conflict?'':' for the '+inch(s.titleLength)+' option'}? I need ${inch(goal)} finished. Does each pack contain ${units(s.pack,'panel')} at ${inch(panel)} wide each laid flat? I’m planning on ${units(packs,'pack')} to hang ${units(qty,'panel')} across ${inch(span)}.`
       }
       return {
-        visual: choose('stepView','Where are you?',s.delivered?'arrived':s.listing?'listing':'find',[['find','Find my size'],['listing','Check listing'],['arrived','After delivery']])+(!s.delivered&&!s.listing ? widthScene(s,p,qty,'needed')+hint('Start at the top edge of the hanging fabric. Check how the heading sits on your rod.') : (
+        visual: (!s.delivered&&!s.listing?exactOption:'')+choose('stepView','Where are you?',s.delivered?'arrived':s.listing?'listing':'find',[['find','Find my size'],['listing','Check listing'],['arrived','After delivery']])+(!s.delivered&&!s.listing ? widthScene(s,p,qty,'needed')+hint('Start at the top edge of the hanging fabric. Check how the heading sits on your rod.') : (
           (goal>0 && (!s.delivered || valid)?lengthsScene(s,goal,pending?[['Target',goal]]:rows):'')+
           (s.delivered ? choose('varied','Actual measurements',s.varied,[[false,'All the same'],[true,'Enter each one']])+
              (s.varied ? `<label class="fit-list">${qty} hanging lengths in inches, separated by commas<input data-field="lengths" value="${esc(s.lengths)}" placeholder="90, 96, 84, 90"></label>${valid?hint(measured.map((v,i)=>'Panel '+(i+1)+' · '+inch(v)+' '+fit(v,goal)).join(' / ')):''}` :
@@ -353,7 +359,14 @@
       const stacks=stackSides(s)
       const gathered=s.stack*stacks.length>span?(s.split?'The two bundles exceed the rod span.':'The bundle exceeds the rod span.'):
         stacks.map(side=>`The ${inch(s.stack)} bundle on the ${side} reaches ${inch(Math.max(0,s.stack-(side==='left'?left:right)))} inside the trim.`).join(' ')
+      const blocked=usable<=0||!fits||tightEnd
+      const position=left===right?inch(left)+' past each edge':inch(left)+' left · '+inch(right)+' right'
+      const placement=blocked?{}:{
+        headline:position,
+        sub:`${inch(span)} where curtains can slide · ${inch(span+tips)} including both ends. ${s.showStack?gathered:sides}`
+      }
       return {
+        placement,
         headline:usable<=0?'Check the end lengths':!fits?'This position won’t work':(!lGap||!rGap)?'No clearance at the end':`${inch(span)} between stops`,
         sub:`${inch(span+tips)} tip to tip. The stops are where the fabric ends. ${sides}`,
         visual:rodScene(s,{span,left,right,lGap,rGap})+
@@ -438,6 +451,10 @@
       const wide=s.fromRod?`${inch(span)} between the stops, excluding the decorative ends`:`${inch(s.width)} outside the trim plus ${inch(s.extra)} each side for ${inch(span)} between stops`
       const tall=s.checkEnds?`${readings.map(inch).join(' / ')} from left to right`:`${inch(center)} at the center`
       return {
+        reading:tight||s.projected||s.checkEnds?{}:{
+          headline:goal<=0?'Check your floor gap':inch(span)+' usable rod · '+inch(goal)+' drop',
+          sub:goal<=0?'Choose a gap smaller than the distance to the floor.':'This leaves '+finish(s.gap)+'. Exclude both decorative ends from the rod width.'
+        },
         headline:tight?'Lower the top mark':s.checkEnds?inch(goal)+' finished at the shortest drop':s.fromRod?'Measure between the stops':'Start at the outer trim edges',
         sub:tight?ceiling:`${recheck}${s.fromRod?'':inch(s.width)+' + '+inch(s.extra)+' on each side = '}${inch(span)} usable rod · ${inch(goal)} finished for ${finish(s.gap)}.`,
         visual:tapeScene(s,span,center)+(s.checkEnds?`<div class="fit-key readings">${readings.map((value,i)=>`<div>${['Left','Center','Right'][i]}<b>${inch(value)}</b>${finish(n(value-goal))}</div>`).join('')}</div>`:'')+
@@ -446,9 +463,9 @@
         controls:windowInputs(s)+choose('byParts','Height to the fabric top',s.byParts,[[false,'Top to floor'],[true,'Build from sill']])+
           (s.byParts?pair(dim(s,'sill','Floor to sill'),dim(s,'trimHeight','Sill to top of trim',1),dim(s,'rise','Trim to fabric top',0,100),dim(s,'gap','Floor gap',-24,100))+
             hint(`${inch(s.sill)} + ${inch(s.trimHeight)} + ${inch(s.rise)} = ${inch(center)} at the center.`):
-            pair(dim(s,'drop','Top to floor, center',1),dim(s,'gap','Floor gap',-24,100)))+
+            pair(dim(s,'drop',s.checkEnds?'Center drop':'Fabric top to floor',1),dim(s,'gap','Floor gap',-24,100)))+
           choose('checkEnds','Where did you measure down?',s.checkEnds,[[false,'Center'],[true,'All three points']])+
-          (s.checkEnds?pair(dim(s,'leftDrop','Left top to floor',1),dim(s,'rightDrop','Right top to floor',1)):'')+
+          (s.checkEnds?pair(dim(s,'leftDrop','Left drop',1),dim(s,'rightDrop','Right drop',1)):'')+
           (s.projected?box(recheck+set('projected',false,'I remeasured at this height')):''),
         detail:(s.byParts?pair(dim(s,'ceiling','Trim to ceiling'),dim(s,'reserve','Kit above fabric top'))+
           hint('Use your bracket dimensions. The 2″ reserve is a trial allowance.')+(tight?box(ceiling+(canLower?set('projected',true,'Lower the mark'):room>=0?' Check your shortest measurement first.':'')):''):'')+

@@ -4,20 +4,19 @@
   const href=hash=>new URL('#'+hash,location.href).href
   const controls=()=>all('[data-field]')
   let estimate=null
-  let id,spec,s,edited,custom='',prev='',draft='',invalid=new Map(),result,ready=false,stamp=''
+  let id,route,spec,s,edited,custom='',prev='',draft='',invalid=new Map(),result,ready=false,stamp=''
   const text=(k,value)=>$(k).textContent=value||''
   const hide=(k,yes)=>$(k).hidden=!!yes
   const resize=()=>{const a=$('message');a.style.height='auto';a.style.height=(a.scrollHeight+6)+'px'}
   function start(hash,record){
     const read=restore(hash || 'width')
     const state=read||restore('width')
-    id=state.id; spec=jobs.get(id); s=state.s; edited=new Set(state.entered)
+    id=state.id;route=state.route; spec=jobs.get(id); s=state.s; edited=new Set(state.entered)
     estimate=id==='gap' && typeof record?.estimate==='string' ? restore(record.estimate):null
     if(estimate?.id!=='hem')estimate=null
     invalid.clear(); custom=record?.draft||''; prev=record?.previous||''; draft=''
     document.body.dataset.job=id
-    document.title=spec.question
-    text('label',spec.title)
+    text('label','At the Window')
     hide('warning',read)
     text('warning',read?'':'This plan could not be read. Showing an example.')
     try{render()}catch(e){
@@ -25,6 +24,7 @@
       start(id);hide('warning',false);text('warning','This plan needs new measurements. Check the example before using it.')
     }
     window.scrollTo(0,0)
+    follow()
   }
   // Leave a focused input in place while a decimal or a sentence is being typed.
   function update(part,markup,active) {
@@ -63,7 +63,13 @@
     const r=result=spec.render({...s})
     const pos=active?.getBoundingClientRect().top
     const open=all('details').filter(d=>d.open).map(d=>d.querySelector('summary')?.textContent)
-    update('visual',r.visual,active); update('controls',r.controls,active); update('detail',r.detail,active)
+    const first=window.Curtains.arrival(route,s,r)
+    const parts=window.Curtains.prioritize(first,r)
+    text('ask',first.question)
+    text('how',first.tip)
+    document.title=first.question+' · At the Window'
+    text('scope',(edited.size?'Update':'Try the example')+' · '+first.scope)
+    for(const key of ['quick','visual','controls','detail'])update(key,parts[key],active)
     for(const d of all('details'))if(open.includes(d.querySelector('summary')?.textContent))d.open=true
     const fields=controls()
     for(const k of invalid.keys())if(!fields.some(e=>e.dataset.field===k))invalid.delete(k)
@@ -82,13 +88,14 @@
     }
     const wrong=invalid.size>0, issues=[...invalid.values()].map(v=>v.why).concat(r.issues||[])
     ready=!issues.length
-    text('headline',wrong?'Check your entry':r.headline)
-    text('sub',wrong?issues[0]:r.sub)
+    text('headline',wrong?'Check your entry':first.headline)
+    text('sub',wrong?issues[0]:first.sub)
+    text('total',first.breakdown);hide('total',wrong||!first.breakdown)
     const paid=['hem','hang','sew'].includes(id)
-    text('state',paid?(edited.has('rate')?'Your hourly goal':'Example goal')+' · '+window.Curtains.dollars(s.rate)+'/h USD':(edited.size?'Your comparison':'Editable example')+(id==='color'?'':' · inches'))
+    text('state',paid?(edited.has('rate')?'Your hourly goal':'Example goal')+' · '+window.Curtains.dollars(s.rate)+'/h USD':first.label)
     text('share',paid?'The link includes your costs and pay goal. Send just the message to someone else.':'Includes your choices and measurements. Use the saved file to keep a handwritten note as well.')
     if(estimate)text('share','The file also keeps your hemming estimate and costs. The link contains only the fit plan.')
-    text('summary',(wrong?issues[0]:r.summary||r.headline)+' ↑')
+    text('summary',(wrong?issues[0]:r.summary||first.headline)+' ↑')
     text('copy',r.recipient==='Shopping list'?'Copy list':'Copy message')
     text('note',wrong?'':r.note)
     text('issues',issues.join(' '))
@@ -115,7 +122,7 @@
       if(document.activeElement!==active)active.focus({preventScroll:true})
       window.scrollBy(0,active.getBoundingClientRect().top-pos)
     }
-    stamp=signature(id,s,[...edited])
+    stamp=signature(id,s,[...edited],route)
     if(location.hash.slice(1)!==stamp||history.state?.estimate!==estimateKey()) {
       try{ history.replaceState({estimate:estimateKey()},'','#'+stamp) }catch{}
     }
@@ -166,7 +173,7 @@
   $('destinations').onclick=()=>$('pick').close()
   $('menu').onclick=()=>$('pick').showModal()
   $('back').onclick=()=>window.scrollTo(0,0)
-  $('reset').onclick=()=>{if(!edited.size&&!custom&&!invalid.size||confirm('Replace this plan with the starting example?'))start(id)}
+  $('reset').onclick=()=>{if(!edited.size&&!custom&&!invalid.size||confirm('Replace this plan with the starting example?'))start(route)}
   document.querySelector('.jump').onclick=()=>{
     const dest=ready?$('reply'):document.querySelector('input[aria-invalid=true]')||$('issues')
     dest.scrollIntoView({block:'center'});dest.focus({preventScroll:true})

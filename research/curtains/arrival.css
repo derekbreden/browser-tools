@@ -1,0 +1,44 @@
+#start,#opening,#quick{min-width:0}
+#start{padding:22px 0 14px}
+#ask{margin:0 0 10px;line-height:1.04;font-size:clamp(1.9rem,3.6vw,2.95rem)}
+#how{font-size:clamp(1rem,1.55vw,1.15rem);line-height:1.39;max-width:59ch}
+#opening{padding:16px;background:#e9eedf;border-radius:15px}
+#scope,#state{font-size:.72rem;line-height:1.4;letter-spacing:.1em}
+#quick{margin-top:11px;display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+#quick .number:only-child{grid-column:1/-1}
+#quick .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#quick .choices>div{flex-wrap:nowrap}
+#quick .choices button{flex:1 1 auto;min-width:0;padding-inline:6px;text-wrap:balance}
+#quick .len-set{margin:0}
+#quick .swatches{margin-bottom:0}
+#intro{padding:18px 0}
+#headline{font-size:clamp(1.75rem,3.25vw,2.6rem);margin:4px 0 6px;font-variant-numeric:tabular-nums;line-height:1.06}
+#total{font-weight:650;font-size:1.08rem;margin:6px 0}
+#sub{font-size:clamp(.97rem,1.4vw,1.1rem)}
+#controls:empty{display:none}
+#art .work-board > :last-child{margin-bottom:12px}
+[data-job=eye] #opening,[data-job=gap] #opening,[data-job=kitchen] #opening{background:#f2e9d4}
+[data-job=sew] #opening,[data-job=hem] #opening,[data-job=hang] #opening{background:#f4e7dc}
+[data-job=sew] #state,[data-job=hem] #state,[data-job=hang] #state{color:#8f472c}
+@media(min-width:800px){
+ #work{grid-template-rows:auto auto 1fr;gap:0 clamp(18px,3vw,40px)}
+ #start{grid-area:1/1;padding:24px 0 17px}
+ #opening{grid-area:1/2/3/3;align-self:start;margin-top:24px;padding:clamp(16px,2vw,24px)}
+ #intro{grid-area:2/1;border-top:1px solid var(--line)}
+ #art{grid-area:3/1}
+ #panel{grid-area:3/2;padding:4px 0 0;border:0}
+ #controls{margin-top:0!important}
+ #opening{margin-bottom:20px}
+}
+@media(max-width:799px){
+ #start{padding:15px 0}
+ #ask{margin-bottom:7px}
+ #opening{padding:13px}
+ #intro{padding:15px 0}
+ #quick{gap:10px;margin-top:8px}
+ #quick .choices button{font-size:.89rem}
+ #quick .three input{font-size:1.05rem;padding-right:26px}
+ #quick .three small{right:6px}
+ #quick .choices legend,#quick .number{font-size:.88rem}
+}
+@media print{#opening,#intro,#start{break-inside:avoid}}

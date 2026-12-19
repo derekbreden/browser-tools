@@ -1,13 +1,15 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dinner plans</title>
 <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="holiday.css">
 <link rel="stylesheet" href="invites.css">
 <link rel="stylesheet" href="gather.css">
 <link rel="stylesheet" href="shopping.css">
 <body><main>
 <header><button id="menu" aria-haspopup="dialog"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M2 22h26M4 19a11 11 0 0122 0ZM15 7V4m-2 0h4M7 25h16"/></svg><span id="name"></span>⌄</button><button id="keep">Save plan</button></header>
 <div id="alert" role="alert" hidden></div>
-<div id="intro"><div class="tag" id="state"></div><div aria-live="polite"><h1 id="headline"></h1><p id="sub"></p></div></div>
+<section id="opening"></section>
+<div id="intro" tabindex="-1"><div class="tag" id="state"></div><div aria-live="polite"><h2 id="headline"></h2><p id="sub"></p></div></div>
 <button id="follow" hidden></button>
 <section class="work">
 <div id="art"><div id="visual"></div><p id="caption"></p><a class="jump" href="#reply">Review message ↓</a></div>
@@ -32,6 +34,7 @@
 <noscript>Turn on JavaScript to open your dinner plans.</noscript>
 <script type="application/json" id="kept">""</script>
 <script src="core.js"></script>
+<script src="holiday.js"></script>
 <script src="invites.js"></script>
 <script src="gather.js"></script>
 <script src="shopping.js"></script>

@@ -226,3 +226,7 @@ label[for=whichRound],#latest{font-size:13px}
 .trialLinks{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:0 0 20px}
 .trialLinks a{font-weight:650}
 .trialLinks a:first-child{background:#165344;color:white;padding:10px 14px;border-radius:8px;text-decoration:none}
+.startQueries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:0 24px;margin-bottom:16px}
+.startQueries a{border-top:1px solid var(--line);padding:12px 2px;text-decoration:none;font-size:16px;font-weight:600}
+.startQueries a:hover{text-decoration:underline}
+.sketch>summary{padding:12px 0;color:var(--brand);font-weight:600;list-style-position:inside}

@@ -125,6 +125,7 @@
       s.useTrial ? 'Based on your timed sample. Check the width, lining and stitching match the other panels.' :
       s.pace==='first' ? job.tip : job.proTip || 'Set the minutes from a similar job you’ve finished.'
     return {
+      breakdown:bad||job.issues?.length||old||checking||s.mode!=='paid'?'':`${money(full.labor)} labor + ${money(full.outlay)} costs${full.floor?' + '+money(full.floor)+' minimum adjustment':''}${full.target>full.labor+full.outlay+full.floor?' + '+money(full.target-full.labor-full.outlay-full.floor)+' fees':''}`,
       headline:answer, summary:old?money(delta)+' extra · '+money(price)+' total':answer, sub, visual:job.visual,
       controls:job.controls + (bad ? '' : priceControls),
       detail:bad ? '' : card('Time and materials',hint(done?'Use your receipts and actual hours.':'The starting minutes are a sample budget for each step. Use your pace.') + job.inputs + timetable) +
@@ -229,7 +230,7 @@
         tip:'Time one panel from marking to pressing. Set your hourly goal.',
         carry:{fitMode:'both',actual:s.actual},next:[['gap','Check the floor gap'],['sew','Quote new panels']]
       })
-      if(trialIssue)return {...result,headline:'Check the time per panel',summary:'Check the time per panel',
+      if(trialIssue)return {...result,breakdown:'',headline:'Check the time per panel',summary:'Check the time per panel',
         sub:trialIssue,note:'',detail:'',message:''}
       return result
     }

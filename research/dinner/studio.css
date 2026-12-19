@@ -64,3 +64,11 @@ button:disabled{opacity:.55;cursor:default}#warning{margin-top:14px}
 .rack-times{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .rack-times button{padding:7px 9px;flex:auto;font-size:14px}
 @media(max-width:420px){.rack-times button{padding-inline:5px}.park-choices button{padding-inline:7px}}
+#opening{margin-top:clamp(14px,2.3vw,26px);padding-bottom:clamp(18px,3vw,35px);border-bottom:1px solid var(--edge)}
+#opening:empty{display:none}
+#intro:focus,#reply:focus{outline:none}
+#headline{font-size:clamp(30px,3.7vw,43px);margin:6px 0 8px;text-wrap:balance}
+#opening .field{min-width:0}
+#opening button{touch-action:manipulation}
+@media(max-width:760px){#opening h1{font-size:clamp(30px,8vw,40px)}}
+@media print{#opening{break-inside:avoid}}

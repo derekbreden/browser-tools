@@ -1,4 +1,5 @@
 (function(){
+if(!location.hash){location.replace('../start.html#dinner');return}
 const {jobs,esc,path,make}=Dinner, $=id=>document.getElementById(id)
 const ids=Object.keys(dinnerCases)
 const num=id=>String(ids.indexOf(id)+1).padStart(2,'0')
@@ -12,11 +13,12 @@ function gallery(){
  <h1>What can I bring?</h1><p class="intro">Start with the words someone searched. Try the plan, see what the other person would receive, then change one detail.</p>
  <div class="cards">${ids.map(id=>{
   const page=trial(id,0),job=jobs[id], [q]=dinnerCases[id]
-  let art=[...page.art.matchAll(/<svg[\s\S]*?<\/svg>/g)].slice(0,id==='store'?3:1).map(m=>m[0]).join('')
+  const picture=['xmas','thanksgiving'].includes(id)?page.opening:page.art
+  let art=[...picture.matchAll(/<svg[\s\S]*?<\/svg>/g)].slice(0,id==='store'?3:1).map(m=>m[0]).join('')
   art=art.replaceAll('id="','id="'+id+'-').replaceAll('url(#','url(#'+id+'-').replaceAll('href="#','href="#'+id+'-').replaceAll('tabindex="0"','tabindex="-1"')
-  return `<article><a class="card" href="#${id}"><div inert class="art" style="background:${job.paper}" aria-hidden="true">${art}</div>
+  return `<article><a class="card" href="${id==='oven'?'#oven':'../start.html#dinner/'+id}"><div inert class="art" style="background:${job.paper}" aria-hidden="true">${art}</div>
    <div class="caption"><span class="kicker">${num(id)} / ${job.title}</span><h3>${esc(q)}</h3><small>${esc(dinnerSearches[id]||'Can I put the green beans in your oven?')}</small></div></a>
-   <div class="actions"><a href="#${id}">Compare →</a><a href="index.html#${id}">Open plan ↗</a></div></article>`
+   <div class="actions"><a href="#${id}">Compare →</a><a href="${id==='oven'?'index.html#oven':'../start.html#dinner/'+id}">${id==='oven'?'Open plan':'See ad'} ↗</a></div></article>`
  }).join('')}</div>`
 }
 function resize(){
@@ -44,8 +46,8 @@ function show(){
  const para=(label,p)=>`<div class="kicker">${label}</div><p>${esc(p)}</p>`
  const i=ids.indexOf(id),prev=ids[(i+ids.length-1)%ids.length],next=ids[(i+1)%ids.length]
  $('story').innerHTML=`<div class="bar"><span class="kicker">${num(id)} / 09</span><select aria-label="Choose a comparison">${ids.map(k=>`<option value="${k}" ${k===id?'selected':''}>${jobs[k].title}</option>`).join('')}</select>
- <a class="open" href="${esc((back?b:changed?a:current).url)}">Try it ↗</a></div>
- <div class="prompt">${phrase?'Search · '+esc(phrase):'Guest request · Can I put the green beans in your oven?'}</div>
+ <a class="open" href="${esc(phrase&&!back&&!changed?'../start.html#dinner/'+id:(back?b:changed?a:current).url)}">${phrase&&!back&&!changed?'See ad':'Try it'} ↗</a></div>
+ <div class="prompt">${phrase?'<a href="../start.html#dinner/'+id+'">'+esc(phrase)+' ↗</a>':'Guest request · Can I put the green beans in your oven?'}</div>
  <h1>${esc(q)}</h1><p class="intro">${esc(back?scenario+' '+revision:changed?scenario:lead)}</p>
  <div class="choose">${controls([['Before & after','compare'],['Changed job','case'],['Reopen','return']],mode)}${controls([['Phone','phone'],['Desktop','wide']],wide?'wide':'phone')}</div>
  <div class="screens ${wide?'wide':'phone'}">${back?frame('Saved plan',a.url,true)+frame('One change',b.url):changed?frame('Starting example',current.url,true)+frame('Changed job',a.url):frame('Original oven sketch','earlier.html',true)+frame(jobs[id].title,current.url)}</div>

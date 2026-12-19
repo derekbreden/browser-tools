@@ -203,7 +203,7 @@
         headline,sub,issues,note:label,
         visual:eyeArt(s,full,inside,blocked)+pick('start','Where does the seller start?', ['ask','Unsure'],['top','A · Fabric top'],['rim','B · Inside top']),
         controls:pick('tape','My tape starts at', ['pole','Pole top'],['fabric','Fabric top'])+
-          grid(s.tape==='pole'?f('pole','Pole top to floor',1):f('drop','Fabric top to floor',1),f('lip','A to B above pole',.01,20))+
+          grid(s.tape==='pole'?f('pole','Pole top to floor',1):f('drop','Fabric top to floor',1),f('lip','Cloth above ring',.01,20))+
           hint('Measure straight up from the top inside edge of the opening to the fabric edge. The 1″ example varies by panel.')+
           floorInputs(f)+pick('compare','Have a listed length?', [false,'Find my size'],[true,'Try a label'])+
           (s.compare?f('eyeLabel','Length on the label',1)+hint(known?fits(s.eyeLabel)+' against your target.':'The seller’s starting point changes where this panel ends.'):''),

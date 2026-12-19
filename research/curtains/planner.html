@@ -8,16 +8,25 @@
 <link rel="stylesheet" href="trade.css">
 <link rel="stylesheet" href="lengths.css">
 <link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="arrival.css">
 <body>
 <p id="loading">Opening the curtain planner… <button onclick="location.reload()">Reload</button></p><main hidden>
-  <header><button id="menu" aria-haspopup="dialog"><svg width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 3h26M4 3v20h6l-2-8q5-4 5-12m11 0v20h-6l2-8q-5-4-5-12M4 15h4m12 0h4"/></svg><span id="label"></span>⌄</button>
+  <header><button id="menu" aria-label="At the Window · choose a curtain planner" aria-haspopup="dialog"><svg width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 3h26M4 3v20h6l-2-8q5-4 5-12m11 0v20h-6l2-8q-5-4-5-12M4 15h4m12 0h4"/></svg><span id="label"></span>⌄</button>
   <button id="keep">Save / open</button></header>
   <p id="warning" role="alert" hidden></p>
   <div id="follow" hidden><button id="summary"></button></div>
   <section id="work">
+    <div id="start">
+      <h1 id="ask"></h1>
+      <p id="how"></p>
+    </div>
+    <section id="opening" aria-label="Start here">
+      <div class="eyebrow" id="scope"></div>
+      <div id="quick"></div>
+    </section>
     <div id="intro">
       <div id="state" class="eyebrow"></div>
-      <div aria-live="polite" aria-atomic="true"><h1 id="headline"></h1><p id="sub"></p></div>
+      <div aria-live="polite" aria-atomic="true"><h2 id="headline"></h2><p id="total" hidden></p><p id="sub"></p></div>
     </div>
     <div id="art"><div id="visual"></div><div id="note"></div><button class="jump" type="button">Review message ↓</button></div>
     <div id="panel"><div id="controls"></div><div id="detail"></div></div>
@@ -45,10 +54,12 @@
 <label class="openFile">Open a saved plan<input id="load" type="file" accept=".json,application/json"></label><p role="status" id="fileStatus"></p></dialog>
 <noscript>Turn on JavaScript to use this planner.</noscript>
 
+<script src="searches.js"></script>
 <script src="core.js"></script>
 <script src="fit.js"></script>
 <script src="trade.js"></script>
 <script src="lengths.js"></script>
 <script src="rooms.js"></script>
+<script src="arrival.js"></script>
 <script src="studio.js"></script>
 </body></html>

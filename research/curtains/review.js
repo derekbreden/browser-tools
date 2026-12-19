@@ -1,4 +1,5 @@
 (() => {
+if(!location.hash){location.replace('../start.html#curtains');return}
   const {jobs,signature,escape:esc}=window.Curtains, data=window.curtainCases, notes=window.curtainNotes
   const ids=Object.keys(data), $=id=>document.getElementById(id)
   const n=id=>String(1+ids.indexOf(id)).padStart(2,'0')
@@ -51,7 +52,7 @@
     const steps=`<div class="steps"><a href="#${previous}">← ${jobs.get(previous).title}</a><a href="#${next}">${jobs.get(next).title} →</a></div>`
     $('story').innerHTML=`<div class="bar"><span class="kicker">${n(id)} of 12</span>
     <select aria-label="Choose another comparison">${ids.map(k=>`<option ${k===id?'selected':''} value="${k}">${jobs.get(k).title}</option>`).join('')}</select>
-    <a href="${mode===0?'index.html#'+id:esc(chosen.url)}" class="open">Try it ↗</a></div>
+    <a href="${mode===0?'../start.html#curtains/'+id:esc(chosen.url)}" class="open">${mode===0?'See ad':'Try it'} ↗</a></div>
     <h1>${spec.question}</h1><p class="intro">${mode===2?again:mode===1?short:changed}</p>
     <div class="choose">${options('mode',['Before & after','Changed job','Reopen'],mode)}${options('screen',['Phone','Desktop'],Number(wide))}</div>
     <div class="screens ${wide?'wide':'phone'} ${mode===1?'single':''}">${mode===0?frame('First sketch'+entry[0],'earlier.html#'+id,true)+frame('Current planner'+entry[1],'index.html#'+id):mode===1?frame(plan.label,plan.url):frame(before,plan.url,true)+frame(after,reopen.url)}</div>
@@ -70,7 +71,7 @@
     </section>
     <section>${mode===2?excerpt('What to look for',changed):excerpt('Reopening with one change',again)}
     <div class="facts"><a href="#${id}/case">${esc(plan.headline)} ↗</a><a href="#${id}/return">${esc(reopen.headline)} ↗</a></div></section>
-    <section><div class="kicker">Search wording · click to try</div><div class="traces">${links.map(([key,q])=>`<a href="index.html#${key}">${esc(q)} ↗</a>`).join('')}</div>${steps}</section>`
+    <section><div class="kicker">Search wording · click to try</div><div class="traces">${links.map(([key,q])=>`<a href="../start.html#curtains/${key}">${esc(q)} ↗</a>`).join('')}</div>${steps}</section>`
     const view=$('story').querySelector('select')
     view.onchange=()=>location.hash=view.value
     $('story').onclick=e=>{

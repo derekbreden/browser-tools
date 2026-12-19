@@ -1,8 +1,9 @@
 (function(){
 const {register,esc,num,field,select,choices,check,group,time,clock}=Dinner
+if(!Dinner.holiday && typeof require==='function')require('./holiday.js')
 const range=(a,b)=>clock(a)+' – '+clock(b)
 const defaults={dinner:960,arrival:925,unload:5,duration:30,rest:0,dish:'Green beans',guestTemp:350,tempStatus:'known',temp:350,
- racks:2,space:45,first:'Stuffing',one:30,flex:15,last:'Rolls',two:15,early:0,include:true,bring:true,heads:10,pan:'9 × 13 in',main:false,mainName:'Roast',roast:180,prep:30,change:10,mainTemp:325,serves:10,sidesServe:10,rollServe:10,shopping:'',prepAhead:'',sampleHost:false,inspect:-1}
+ racks:2,space:45,first:'Stuffing',one:30,flex:15,last:'Rolls',two:15,early:0,include:true,bring:true,heads:10,pan:'9 × 13 in',main:false,mainName:'Roast',roast:180,prep:30,change:10,mainTemp:325,serves:10,sidesServe:10,rollServe:10,shopping:'',prepAhead:'',sampleHost:false,inspect:-1,edit:'',extras:''}
 function fit(s,guest){
  const end=s.dinner,begin=end-s.space
  if(begin<0)return null
@@ -132,7 +133,7 @@ function render(s,plan){
  let detail=table(s,r)
  if(s.bring)detail+=`<p class="hint">${esc(s.dish)} · ${s.duration} min in the oven${s.rest?' + '+s.rest+' min afterward':''}. ${yes?'Confirm the change before promising the rack.':'The guest pan has no reservation.'}</p>`
  if(s.bring&&yes)detail+=`<p>Check that the ${esc(s.pan)} pan fits one rack and leaves room for the other dishes.</p>`
- if(plan)detail+=`<div class="box"><b>Shopping & prep</b><p style="white-space:pre-line">${esc(quantities)}</p><p>${esc(s.shopping.trim()||'Check the pantry against the recipes before shopping.')}</p><p>${esc(s.prepAhead.trim()||'The day before, label the pans and set out serving gear.')}</p></div>`
+ if(plan)detail+=`<div class="box"><b>Shopping & prep</b><p style="white-space:pre-line">${esc(quantities+(s.extras?'\nAlso on the menu · '+s.extras:''))}</p><p>${esc(s.shopping.trim()||'Check the pantry against the recipes before shopping.')}</p><p>${esc(s.prepAhead.trim()||'The day before, label the pans and set out serving gear.')}</p></div>`
  if(plan)detail+=`<div class="box"><b>Before the oven opens</b><p>Count ${s.heads} seats and place settings. Confirm who brings each side and which pans you’ll need. ${r.begin>=0?'Have the oven ready at '+s.temp+'°F by '+clock(r.begin)+'.':''}</p></div>`
  const next=[[plan?'oven':'thanksgiving',plan?'Check a guest’s arrival':'See the kitchen schedule',plan?{...s,bring:true}:s],['host','Count seats and supplies',{heads:s.heads,dinner:s.dinner,arrival:Math.max(0,s.dinner-60)}],['store',s.sampleHost?'Offer a no-oven swap':'Find a no-oven swap',s.sampleHost?{heads:s.heads,send:'swap',dish:s.dish}:s.bring?{heads:s.heads,send:'request',dish:s.dish}:{heads:s.heads}]]
  const headline=!plan&&yes&&s.unload?`Yes, if they park by ${clock(r.park)}`:plan&&s.main&&(yes||r.reason==='alone')?`Start prep at ${clock(r.begin-s.change-s.roast-s.prep)}`:plan&&yes?`First pan in at ${clock(Math.min(...r.slots.map(t=>t.a)))}`:r.headline
@@ -140,10 +141,10 @@ function render(s,plan){
  const gap=plan&&more.length?more.map(([name,k])=>name+' · '+(s.heads-s[k])+' more serving'+(s.heads-s[k]===1?'':'s')).join(', '):''
  const ask=gap?`For ${s.heads} at ${clock(s.dinner)}, ${gap}. Could you cover the extra portions without using our oven? Let me know before I confirm the schedule.`:''
  const review=s.sampleHost&&s.bring
- return {headline:review?'Check the host’s oven first':gap?'Check portions for '+s.heads:headline,sub:review?'With the example racks and pans · '+r.headline:gap?gap+'. '+headline+'.':sub,controls,art:plan?ticket(s,r):drawing(s,r),detail,next,
+ return {opening:plan?Dinner.holiday.thanksgiving(s,r):Dinner.holiday.oven(s,r),headline:review?'Check the host’s oven first':gap?'Check portions for '+s.heads:headline,sub:review?'With the example racks and pans · '+r.headline:gap?gap+'. '+headline+'.':sub,controls,art:plan?ticket(s,r):drawing(s,r),detail,next,
  caption:r.slots.length?`Racks from ${range(r.begin,s.dinner)} · ${yes?'Proposed with guest':'Host pans only'}`:'No pan times confirmed',
  recipient:review?'Ask the host':gap?'Ask for extra portions':s.bring?'Text the guest':'Text a kitchen helper',message:review?`Can we check oven space for ${s.dish}? My ${s.pan} pan needs ${s.duration} minutes${s.tempStatus==='known'?' at '+s.guestTemp+'°F':''}${s.rest?' plus '+s.rest+' minutes afterward':''}. ${r.ready<1440?'I can have it ready by '+clock(r.ready)+'. ':''}Will that work for dinner at ${clock(s.dinner)}?`:ask||(!s.bring&&s.main&&r.reason==='alone'?`Could you help with the kitchen for ${s.heads}? Dinner at ${clock(s.dinner)}. Prep ${s.mainName} at ${clock(r.begin-s.change-s.roast-s.prep)}, oven at ${s.mainTemp}°F from ${range(r.begin-s.change-s.roast,r.begin-s.change)}. Reset to ${s.temp}°F by ${clock(r.begin)}. ${steps(r.slots)}`:r.message)}
 }
 register('oven',{title:'Can I offer a rack?',color:'#155f54',paper:'#f4e9d7',defaults,render:s=>render(s,false),resolve,fit})
-register('thanksgiving',{title:'Thanksgiving dinner',color:'#873c1c',paper:'#f7e9cf',defaults:{...defaults,bring:false,space:45,main:true},render:s=>render(s,true)})
+register('thanksgiving',{title:'Thanksgiving dinner',color:'#873c1c',paper:'#f7e9cf',defaults:{...defaults,bring:false,space:45,main:true,mainName:'Turkey',extras:'Green beans, cranberry sauce, cider, pumpkin pie'},render:s=>render(s,true)})
 })();

@@ -2,18 +2,19 @@ const test=require('node:test')
 const assert=require('node:assert/strict')
 const {jobs,make,path,decode}=require('./core.js')
 require('./gather.js')
-const render=(id,s={})=>jobs[id].render(make(id,s))
+const render=(id,s={})=>jobs[id].render(make(id,id==='host'?{counted:true,...s}:s))
 const host=s=>render('host',s)
-const xmas=s=>render('xmas',s)
+const visit={trip:true,request:'family'}
+const xmas=s=>render('xmas',{...visit,...s})
 function press(id,state,button){
   const {controls,detail}=render(id,state)
   const action=[...(controls+detail).matchAll(/data-set="([^"]+)">([^<]*)</g)].find(m=>button.test(m[2]))
   assert.ok(action,'Button '+button)
   const change=JSON.parse(action[1].replaceAll('&quot;','"'))
-  return {...state,...change}
+  return {...(id==='host'?{counted:true}:{}),...state,...change}
 }
 function act(id,state,button){
-  return render(id,press(id,state,button))
+  return render(id,press(id,id==='xmas'?{...visit,...state}:state,button))
 }
 test('Dinner for ten needs a bigger table even if the neighbor has chairs',()=>{
   const r=host()
@@ -37,7 +38,7 @@ test('Borrow only the gear required by this menu, counting a guest’s own bowl 
   assert.match(host({bowls:1}).message,/1 serving bowl and 1 serving spoon/)
   const changed=host({kit3:'none',bowls:1})
   assert.doesNotMatch(changed.message,/bowl|spoon/)
-  const smaller=host({heads:8,dish3:'',bowls:1})
+  const smaller=host({heads:8,dish3:'',bowls:1,who4:'yes',name4:'Pat'})
   assert.match(smaller.headline,/1 menu item/)
   assert.match(smaller.message,/Still open — Pie\./)
   assert.doesNotMatch(smaller.message,/Green beans|Borrow/)
@@ -69,17 +70,17 @@ test('Christmas example works back to a later dinner and protects the whole trip
   assert.match(r.headline,/15 min short/)
   assert.match(r.message,/5:00 pm to 5:15 pm.*11:30 am until 3:00 pm.*135 minutes/)
   const schedule=xmas({request:'plan'}).message
-  assert.match(schedule,/Dec 23[\s\S]*Christmas Eve[\s\S]*Dessert · 35 min[\s\S]*Christmas Day/)
-  assert.match(schedule,/11:30 am – 3:00 pm Away[\s\S]*3:00 pm – 4:35 pm Main dish[\s\S]*4:35 pm – 5:00 pm Sides[\s\S]*5:00 pm – 5:15 pm Set out/)
+  assert.match(schedule,/Dec 23[\s\S]*Christmas Eve[\s\S]*Apple pie · 35 min[\s\S]*Christmas Day/)
+  assert.match(schedule,/11:30 am – 3:00 pm Away[\s\S]*3:00 pm – 4:35 pm Glazed ham[\s\S]*4:35 pm – 5:00 pm Potatoes & green beans[\s\S]*5:00 pm – 5:15 pm Set out/)
   const later=act('xmas',{},/Move dinner/)
   assert.match(later.headline,/fits at 5:15 pm/)
   assert.doesNotMatch(later.message,/Could we move/)
   assert.match(later.sub,/no spare time/)
   const earlier=act('xmas',{request:'plan'},/to morning/)
   assert.match(earlier.headline,/Check the remaining work/)
-  assert.match(earlier.sub,/10 min.*Sides/)
+  assert.match(earlier.sub,/10 min.*Potatoes & green beans/)
   assert.match(earlier.message,/Tentative/)
-  assert.match(earlier.message,/9:55 am – 10:20 am Sides/)
+  assert.match(earlier.message,/9:55 am – 10:20 am Potatoes & green beans/)
 })
 test('A proposed handoff leaves both the clock and shopping alone until confirmed',()=>{
   const s={request:'help',helper:'Lee',task3:'Salad',buy3:'Lettuce',heads:12}
@@ -88,7 +89,7 @@ test('A proposed handoff leaves both the clock and shopping alone until confirme
   assert.match(pending.message,/Hi Lee!.*Salad.*12 people.*4:45 pm.*5:00 pm/)
   assert.match(pending.detail,/Lettuce/)
   assert.match(pending.message,/Lettuce/)
-  assert.match(xmas({slot3:'guest',request:'help'}).message,/in addition to Sides/)
+  assert.match(xmas({slot3:'guest',request:'help'}).message,/in addition to Potatoes & green beans/)
   const yes=act('xmas',s,/They confirmed/)
   assert.match(yes.headline,/fits at 5:00 pm/)
   assert.match(yes.sub,/10 min free/)
@@ -115,12 +116,12 @@ test('Same-day plans never silently wrap onto the next day or invent an outing',
   const home=xmas({trip:false,request:'plan',home:420,leave:420})
   assert.deepEqual(home.issues,[])
   assert.doesNotMatch(home.message,/Away/)
-  assert.match(home.message,/2:45 pm – 4:20 pm Main dish/)
+  assert.match(home.message,/2:45 pm – 4:20 pm Glazed ham/)
   assert.match(home.message,/5:00 pm Dinner/)
 })
 test('A saved custom dinner reopens with the same result and escaped user text',()=>{
   for(const [id,params] of [['host',{dish7:'<figs & pears>',kit7:'bowl',request:'plan'}],['xmas',{task5:'<figs & pears>',mins5:13,request:'plan'}]]){
-    const s=make(id,params)
+    const s=make(id,id==='host'?{counted:true,...params}:params)
     const result=render(id,s)
     const reopened=decode(path(id,s))
     assert.deepEqual(render(id,reopened.s),result)

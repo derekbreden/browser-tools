@@ -24,24 +24,26 @@ function onscroll(){
 function paint(edit=false){
  const job=jobs[id],old=result,focused=document.activeElement
  const keepY=focused?.getBoundingClientRect().top
- const before=($('controls').contains(focused)||$('visual').contains(focused))?focused.id:null
+ const before=focused?.closest('#controls,#opening,#visual,#detail')?focused.id:null
  const cursor=focused?.selectionStart
  result=job.render(s)
  if(edit&&draft!=null&&old?.message!==result.message){prior=draft;draft=undefined}
  const {headline,sub,art,caption,detail,controls,message,recipient,next=[]}=result
  document.title=job.title+' · At the table'
- $('name').textContent=job.title
+ $('name').textContent='At the Table'
  $('state').textContent=changed?'Your plan · check example values':'Example · make it yours'
  text('headline',headline);text('sub',sub)
  $('visual').innerHTML=art;text('caption',caption)
  $('detail').innerHTML=detail||''
- const temp=document.createElement('template')
- temp.innerHTML=controls
- if(before&&focused.matches('input:not([type=checkbox])')){
+ for(const [container,html] of [['opening',result.opening||''],['controls',controls]]){
+  const temp=document.createElement('template')
+  temp.innerHTML=html
+  if(before&&focused.matches('input:not([type=checkbox])')&&$(container).contains(focused)){
    const node=temp.content.getElementById(before)
-   if(node)node.replaceWith(focused)
+   if(node&&node.dataset.key===focused.dataset.key)node.replaceWith(focused)
+  }
+  $(container).replaceChildren(temp.content)
  }
- $('controls').replaceChildren(temp.content)
  document.querySelector('.jump').textContent=/list|label|plan|schedule/i.test(recipient)?'Review '+recipient.toLowerCase()+' ↓':'Review message ↓'
  text('recipient',recipient);text('draftLabel',draft!=null?'Your wording':changed?'Draft':'Example draft')
  $('note').value=draft??message??''
@@ -80,12 +82,13 @@ function open(){
  }
 }
 function apply(values){
+ if(id==='xmas')values=Dinner.holiday.revise(s,values)
  s=make(id,{...s,...values});changed=true;paint(true)
 }
 function invalid(){
- const bad=document.querySelector('#controls input:invalid')
+ const bad=document.querySelector('main input:invalid')
  if(bad){
-   warn('Check '+bad.closest('label').querySelector('span').textContent+' · '+bad.validationMessage)
+   warn('Check '+(bad.closest('label')?.querySelector('span')?.textContent||bad.getAttribute('aria-label')||'your entry')+' · '+bad.validationMessage)
    text('state','Last complete result · check the field below')
    return true
  }
@@ -95,17 +98,20 @@ function read(e){
  const el=e.target,key=el.dataset.key
  if(!key||invalid())return
  const values={}
- for(const input of $('controls').querySelectorAll('[data-key]')){
+ for(const input of document.querySelectorAll('#opening [data-key],#controls [data-key]')){
    const k=input.dataset.key
-   if(k!==key&&!blocked)continue
+   if(k===key?input!==el:!blocked)continue
    const value=input.type==='time'?input.valueAsNumber/60000:input.type==='checkbox'?input.checked:typeof s[k]==='number'?Number(input.value):input.value
    if(value!==s[k])values[k]=value
  }
  if(Object.keys(values).length||blocked)apply(values)
 }
-$('controls').addEventListener('input',read)
-$('controls').addEventListener('change',read)
+for(const part of ['opening','controls']){
+ $(part).addEventListener('input',read)
+ $(part).addEventListener('change',read)
+}
 document.addEventListener('click',e=>{
+ const targetId=e.target.closest('[data-go]')?.dataset.go
  const el=e.target.closest('[data-pick],[data-set]')
  if(el){
   if(invalid()){document.querySelector('input:invalid').reportValidity();return}
@@ -123,6 +129,17 @@ document.addEventListener('click',e=>{
   link.setAttribute('href',onward(destination,transfer))
   try{history.replaceState(null,'',hash())}catch{}
   $('plans').close()
+ }
+ if(targetId){
+  e.preventDefault()
+  const dest=document.querySelector('main input:invalid')||(blocked&&targetId==='reply'?$('warning'):$(targetId))
+  if(dest){
+    if(dest.matches('input:invalid'))dest.reportValidity()
+    else{
+     dest.focus({preventScroll:true})
+     dest.scrollIntoView({block:dest.matches('input,select')?'center':'start'})
+    }
+  }
  }
 })
 document.addEventListener('keydown',e=>{

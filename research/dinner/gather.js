@@ -1,5 +1,6 @@
 (function(){
   'use strict'
+  if(!Dinner.holiday && typeof require==='function')require('./holiday.js')
   const {register,esc,num,field,select,choices,check,group,time,clock}=Dinner
   const pair=(a,b)=>`<div class="pair">${a}${b}</div>`
   const hint=text=>`<p class="hint">${esc(text)}</p>`
@@ -26,7 +27,7 @@
   const menu=[
     ['Turkey','me','platter',''],['Stuffing','me','spoon',''],
     ['Mashed potatoes','me','bowl',''],['Green beans','open','bowl',''],
-    ['Rolls','yes','tong','Sam'],['Pie','open','none',''],['Cider','me','none',''],
+    ['Rolls','open','tong',''],['Pie','open','none',''],['Cider','me','none',''],
     ['','me','none',''],['','me','none','']
   ]
   const loanSlots=Array.from({length:24},(_,i)=>'loan'+i)
@@ -61,7 +62,7 @@
     }]]
   }
   const hostDefaults={
-    loanLimit:0,...Object.assign({},...loanSlots.map(emptyLoan)),
+    counted:false,loanLimit:0,...Object.assign({},...loanSlots.map(emptyLoan)),
     heads:10,arrival:900,dinner:960,chairs:8,places:8,plates:12,cups:10,forks:12,knives:12,napkins:16,
     platters:1,tongs:2,bowls:2,spoons:2,helper:'',request:'gear',focus:'all',
     place:'our place',pickup:'Wednesday evening',invitees:false,
@@ -149,7 +150,7 @@
     const {items,gaps,inventory,full}=stock(totals)
     const open=items.filter(m=>m.owner==='open'),mine=items.filter(m=>m.owner==='me'),others=items.filter(m=>m.owner==='yes')
     const early=s.arrival<=s.dinner
-    const missing=gaps.map(g=>g.missing)
+    const missing=s.counted?gaps.map(g=>g.missing):[]
     const short=missing.length>0
     const focus=open.length===1?open[0]:open.find(m=>String(m.i)===s.focus)
     const target=s.helper.trim()
@@ -162,6 +163,7 @@
     const count=people(s.heads)
     const todo=[
       ['This week',s.invitees?`Count confirmed for ${count}.`:'Confirm the headcount and food restrictions before shopping.'],
+      ['Have ready',inventory.filter(g=>g.need).map(g=>gearCount(g.id,g.need)).join(', ')+'.'],
       ...(short?[['Borrow',needs+'.']]:[]),
       ...loans.map(l=>[l.collected?'Collected':'Pick up',l.text]),
       ...(open.length?[['Still open',list(outstanding)+'. Ask who can cover each and what kitchen space they need.']]:[]),
@@ -191,9 +193,9 @@
     }else if(request==='help'){
       message=`${greeting(target)}Could you bring ${focus?focus.dish:list(outstanding,'or')} for Thanksgiving? We’re planning for ${count}. ${timing} Please tell me ${focus?'if that works':'which one you’d like'} and if you need oven time here, including when your dish can go in and how long it needs.`
     }else message=`Thanksgiving${at} · ${count}\n`+todo.map(([title,text])=>`${title==='Collected'?'✓':'□'} ${title} — ${text}`).join('\n')
-    const headline=!early?'Set arrival before dinner':full<s.heads?`${full} complete settings for ${s.heads}`:
+    const headline=!early?'Set arrival before dinner':!s.counted?'Count what you have for '+s.heads:full<s.heads?`${full} complete settings for ${s.heads}`:
       short?'The table is set. Check serving gear.':open.length?`${qty(open.length,'menu item')} still open`:'A place for everyone'
-    const sub=!early?'Guests would arrive after dinner. Check the two times.':short?`You still need ${list(missing.slice(0,3))}${missing.length>3?' and '+(missing.length-3)+(missing.length===4?' more item':' more kinds of supplies'):''}.`:
+    const sub=!early?'Guests would arrive after dinner. Check the two times.':!s.counted?'Replace the sample counts below. Confirm them to see what’s missing.':short?`You still need ${list(missing.slice(0,3))}${missing.length>3?' and '+(missing.length-3)+(missing.length===4?' more item':' more kinds of supplies'):''}.`:
       open.length?`Still to cover — ${list(outstanding)}.`:`You have gear for ${count} and ${qty(items.length,'menu item')}.`
     const promised=g=>{
       const n=Math.min(s.loanLimit||g.short,g.short)
@@ -208,9 +210,9 @@
       (!free?hint('All 24 loan entries are in use.'):request==='gear'?
         hint((target||'Lender to confirm')+' · '+(s.pickup.trim()||'Arrange pickup'))+gaps.map(promised).join(''):
         action({request:'gear'},'Record a loan'))+'</div>':''
-    const row=g=>`<tr><th scope="row">${g.label}</th><td>${g.need}</td><td>${g.have}</td><td class="${g.short?'warn':'good'}">${g.short||'✓'}</td></tr>`
+    const row=g=>`<tr><th scope="row">${g.label}</th><td>${g.need}</td><td>${g.have}</td><td class="${s.counted&&g.short?'warn':'good'}">${s.counted?g.short||'✓':'—'}</td></tr>`
     const detail=section('Count before you shop',
-      '<table class="ga-stock"><thead><tr><th>Equipment</th><th>Need</th><th>Covered</th><th>Short</th></tr></thead><tbody>'+
+      '<table class="ga-stock"><thead><tr><th>Equipment</th><th>Need</th><th>'+(s.counted?'Covered':'Example')+'</th><th>Short</th></tr></thead><tbody>'+
       inventory.map(row).join('')+'</tbody></table>'+
       hint('One of each at every place. Shared bowls, platters and utensils come from your menu.')+
       borrow+recorded)+
@@ -218,10 +220,11 @@
       (early?section('Through dinner',lines(todo.filter(([k])=>!['My menu','Guests','Still open'].includes(k)))):'')
     const counters=items=>`<div class="ga-counters">${items.map(([key,,label])=>num(s,key,label,0,500,1)).join('')}</div>`
     const showRows=Math.min(menu.length,Math.max(...items.map(m=>m.i),-1)+2)
-    const controls=group('Around the table',
+    const controls=group(s.counted?'Your counts':'Enter your counts',
       pair(num(s,'heads','People, including you',1,100,1),num(s,'places','Table spaces',0,500,1))+
       pair(num(s,'chairs','Chairs',0,500,1),num(s,'plates','Plates',0,500,1))+
       hint('Count your own places and chairs. Promised loans are added separately.')+
+      counters(tableware.slice(3))+counters(serving)+check(s,'counted','I checked these counts. Show what’s missing.')+
       pair(time(s,'arrival','Guests arrive'),time(s,'dinner','Dinner'))+
       field(s,'place','Where to meet',65,false)+
       check(s,'invitees','Headcount and food restrictions confirmed'))+
@@ -231,15 +234,13 @@
           num(s,'loanLimit','Next loan quantity (0 covers the whole gap)',0,100,1)+
           hint('Use Add under the equipment count to record each promised item.'):'')+
         (request==='help'&&open.length>1?select({...s,focus:focus?String(focus.i):'all'},'focus','Ask for', [['all','Let them choose'],...open.map(m=>[String(m.i),m.dish])]):''))+
-      group('What you have',counters(tableware.slice(3))+counters(serving)+
-      hint('Enter your own supply here. The equipment count includes recorded loans.'))+
       group('Dishes & drinks',hint('Clear a name to remove the item. Pick the gear you’ll supply with it.')+
         repeat(showRows,i=>`<div class="ga-menu">${pair(field(s,'dish'+i,i===showRows-1&&!s['dish'+i]?'Add a dish':'Item '+(i+1),45,false),
           select(s,'who'+i,'Who’s covering it?',[['me','I am'],['open','Still open'],['yes','Guest confirmed']]))}
           ${s['dish'+i].trim()?'<div class="'+(s['who'+i]==='yes'?'pair':'')+'">'+select(s,'kit'+i,'Serving gear',gear)+
             (s['who'+i]==='yes'?field(s,'name'+i,'Guest name',32,false):'')+'</div>':''}</div>`))+
       group('Before guests arrive',field(s,'supplies','Drinks, cleanup & extras to buy',200,false))
-    return {headline,sub,art:feast(totals,full),caption:(s.heads>14?'Last 14 places shown. ':'')+(full<s.heads?'A + marks a place missing at least one item.':'Every place has a seat and a full setting.')+(open.length?` ${qty(open.length,'menu item')} still open.`:''),
+    return {opening:Dinner.holiday.hosting(s,items,gaps,inventory,loans),headline,sub,art:feast(totals,s.counted?full:s.heads),caption:!s.counted?'Place settings needed for '+count+'.':(s.heads>14?'Last 14 places shown. ':'')+(full<s.heads?'A + marks a place missing at least one item.':'Every place has a seat and a full setting.')+(open.length?` ${qty(open.length,'menu item')} still open.`:''),
       controls,detail,recipient:role[request],message,issues,
       next:early?ovenLink(s,hostJobs):[]}
   }
@@ -247,17 +248,17 @@
 
   const tasks=[
     ['Set the table','early',25,'Candles, napkins'],
-    ['Set up drinks','early',15,'Cider, sparkling water'],
-    ['Main dish','late',95,'Ham, glaze'],
-    ['Sides','late',25,'Green beans, potatoes'],
-    ['Dessert','eve',35,'Pie, cream'],
+    ['Spiced cider','early',15,'Cider, cinnamon sticks'],
+    ['Glazed ham','late',95,'Ham, glaze'],
+    ['Potatoes & green beans','late',25,'Green beans, potatoes'],
+    ['Apple pie','eve',35,'Pie, cream'],
     ['','late',15,''],['','late',15,'']
   ]
   const stamp=(slot,task,mins,extra)=>[slot,mins,extra,task].join('|')
   const christmasDefaults={
     arrival:990,
-    heads:8,dinner:1020,trip:true,start:555,leave:690,home:900,finish:15,
-    helper:'Alex',offer:'3',request:'family',extra:'Ice, gift bags, foil',
+    heads:8,dinner:1020,trip:false,view:'menu',edit:'',start:555,leave:690,home:900,finish:15,
+    helper:'',offer:'3',request:'plan',extra:'Ice, gift bags, foil',
     ...Object.assign({},...tasks.map(([task,slot,mins,buy],i)=>({['task'+i]:task,['slot'+i]:slot,['mins'+i]:mins,['buy'+i]:buy,
       ['extra'+i]:0,['confirmed'+i]:stamp(slot,task,mins,0)})))
   }
@@ -389,7 +390,7 @@
     const earlier=fixes[0]
     const suggestions=blocked&&isValid?`<div class="ga-fix">${change}${relief}${!relief&&earlier?action({['slot'+earlier.i]:'eve'},'Move '+earlier.task+' to Dec 24'):''}
       ${hint(earlier?'Move a task only if it can be done earlier. You can also ask a guest below.':'Move work to an earlier day or ask for help below.')}</div>`:''
-    const shopping=remaining.filter(j=>j.buy).map(j=>[j.task,j.buy])
+    const shopping=remaining.filter(j=>j.buy||j.i!==0).map(j=>[j.task,Dinner.holiday.grocery(s,j)])
     if(s.extra.trim())shopping.push(['Extras',s.extra.trim()])
     const shoppingText=shopping.map(([what,buy])=>'□ '+what+' — '+buy).join('\n')||'Check your menu for anything to buy.'
     const setup=[['Dec 23',`Check labels, quantities for ${count} and store hours. Pick up the shopping list.`],
@@ -461,7 +462,7 @@
     }else if(request==='shopping'){
       message=`Christmas dinner · ${count} · Dec 23\n${shoppingText}${guest.length?'\n'+helper+' is covering '+list(guest.map(j=>j.task))+'.':''}`
     }else message=`Christmas dinner · ${count}${caution?'\n'+caution:(!before&&!nextDay?'\nGuests arrive at '+clock(arrivals):'')}\n\nShopping · Dec 23\n${setup[0][1]}\n${shoppingText}\n\nChristmas Eve\n${setup.slice(1).map(([,v])=>'□ '+v).join('\n')}\n\nChristmas Day${after&&!before&&!nextDay?' · proposed later dinner':''}\n${timeline.length?timeline.map(([t,w])=>t+'  '+w).join('\n'):headline+'. '+sub}`
-    return {headline,sub,controls,detail,recipient,message:message.replace(/  +/g,' '),issues,
+    return {opening:Dinner.holiday.xmas(s,p),headline,sub,controls,detail,recipient,message:message.replace(/  +/g,' '),issues,
       art:winter(s,p),caption:isValid?(provisional?caution:before?'Morning tasks run into the visit.':after?'Coral marks work that won’t fit before dinner.':'Gold shows time reserved for the final stretch.'):'',
       next:[['christmas','Plan a Christmas potluck contribution',{heads:s.heads}]]}
   }

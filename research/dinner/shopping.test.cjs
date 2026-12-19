@@ -92,7 +92,7 @@ test('group asks consolidate by person, one shopper can take all remaining work,
     assert.ok(!html.includes(name))
   }
   const solo=action(plan.detail,'I’ll cover all open spots')
-  const packing=board({...solo,send:'list',batch:8})
+  const packing=board({...solo,solo:false,send:'list',batch:8})
   assert.match(packing.headline,/all covered/)
   assert.doesNotMatch(packing.message,/Maya|Check/)
   assert.match(packing.message,/Top left · Round crackers × 24 · hold 12 to refill/)
@@ -164,7 +164,7 @@ test('a solo board needs no example names and keeps real bag weights',()=>{
   assert.doesNotMatch(plan.message,/Maya/)
   assert.match(plan.controls,/Bag weight, optional/)
   const solo=plan
-  assert.match(solo.headline,/all covered/)
+  assert.match(solo.headline,/How to serve 10 people/)
   assert.match(solo.message,/□ 2 bags of pita chips \(227 g each, about 24 chips per bag\)/)
   assert.doesNotMatch(solo.message,/Check|Maya/)
   assert.deepEqual(action(solo.art,'Split the shopping with friends'),{solo:false,send:'chat'})
@@ -192,7 +192,7 @@ test('a split distinguishes the host, the helper, and a guest asked by the host'
   for(const r of [ask,thank,pending,confirmed,host,store({...agreed,send:'swap'}),store({...agreed,send:'list'})]){
     assert.ok(r.controls.includes('aria-pressed="true">'+esc(r.recipient)+'</button>'))
   }
-  assert.match(store({item:'cookies',budget:9,waterPrice:13,chipsPrice:9}).sub,/Clementines for \$9.00/)
+  assert.match(store({item:'cookies',budget:9,waterPrice:13,chipsPrice:9,dipPrice:9}).sub,/Clementines for \$9.00/)
 })
 
 test('the packing list comes first and split assignments survive the solo view',()=>{
@@ -218,4 +218,106 @@ test('package label arithmetic preserves independent counted and derived pack si
   assert.match(board(saved).message,/3 packs of cheddar cubes \(12 per pack\)/)
   assert.equal(board({...saved,food2:'chip'}).message,derived.message)
   assert.match(board({...saved,food2:'chip',chipByLabel:false}).message,/3 bags of pita chips \(6 oz each, about 19 chips per bag\)/)
+})
+
+function menu(index,data={}) {
+  const opening=board(data).opening
+  const button=[...opening.matchAll(/id="spread-choice-(\d+)"[^>]+data-set="([^"]+)"/g)].find(m=>m[1]===String(index))
+  assert.ok(button)
+  return {...data,...JSON.parse(button[2].replaceAll('&quot;','"'))}
+}
+
+test('the six visible potluck ideas are real shopping choices with quantities and adjustable costs',()=>{
+  const first=store()
+  assert.match(first.opening,/6 no-cook potluck ideas/)
+  const ids=Array.from(first.opening.matchAll(/data-pick="item" value="(\w+)"/g),m=>m[1])
+  assert.equal(new Set(ids).size,6)
+  assert.match(first.opening,/1 bag \+ 1 jar/)
+  assert.match(first.opening,/Buy 1 bag of tortilla chips \(12 oz\) and 1 jar of salsa \(16 oz\)/)
+  for(const item of ids){
+    const plan=store({item,send:'list',heads:15,budget:55})
+    assert.ok(plan.opening.includes(esc(plan.headline.split(' · ')[0]))||plan.opening.includes(plan.headline.split(' · ')[0]))
+    assert.ok(plan.opening.includes(plan.headline.split(' · ')[1]))
+    assert.match(plan.opening,/15 people/)
+    assert.match(plan.message,/15 people/)
+    assert.match(plan.opening,/data-go="reply">Shopping list/)
+    assert.doesNotMatch(plan.opening,/undefined|NaN/)
+  }
+  assert.match(store({item:'hummus',heads:13,budget:20}).opening,/2 tubs of hummus .* and 2 bags of pre-cut veggie sticks/)
+  assert.match(store({item:'hummus',heads:13,budget:20,dipHome:1}).opening,/Pack 1 tub of hummus .* from home/)
+  assert.match(store({item:'cookies',budget:9,waterPrice:13,chipsPrice:9}).sub,/Hummus & veggies for \$8.48/)
+})
+
+test('count the picks for the entire group even after splitting the groceries',()=>{
+  const small=store({item:'skewers',send:'list'})
+  assert.match(small.opening,/24 cocktail picks/)
+  assert.match(small.message,/Make 24 bites/)
+  const more={item:'skewers',heads:14}
+  const plan=store(more)
+  assert.match(plan.opening,/over budget/)
+  assert.match(plan.message,/28 cocktail picks/)
+  assert.match(plan.message,/Could you pick up 1 box .* and 1 tub/)
+  const confirmed=store({...more,...action(plan.art,'Helper confirmed'),send:'list'})
+  assert.match(confirmed.opening,/Your share/)
+  assert.match(confirmed.message,/28 cocktail picks/)
+  assert.match(confirmed.message,/Make 28 bites/)
+  assert.match(confirmed.message,/Helper confirmed/)
+})
+
+test('each Friendsgiving idea can be chosen from the first screen and carried into its own list and text',()=>{
+  for (const [i,title,detail] of [[0,'Cheese & fruit board','a tray'],[1,'Cranberry party mix','four bowls'],[2,'Cider donut dessert','two plates']]){
+    const clicked=menu(i,{heads:13})
+    const saved=decode(path('board',make('board',clicked))).s
+    const packed=board(saved), text=board({...saved,send:'chat'})
+    assert.match(packed.opening,/No-cook Friendsgiving ideas/)
+    assert.match(packed.opening,/What to bring for 13 people/)
+    assert.ok(packed.message.includes(title)&&packed.message.includes(detail))
+    assert.ok(text.message.includes(title.toLowerCase())&&text.message.includes(detail))
+    assert.equal((packed.opening.match(/aria-pressed="true"/g)||[]).length,1)
+    assert.doesNotMatch(packed.opening,/undefined|NaN/)
+    assert.doesNotMatch(text.message,/Maya|agreed|Thanks/)
+  }
+})
+
+test('buy loose snacks by weight and distinguish a refill from a whole order',()=>{
+  const mix=menu(1,{heads:15,batch:5,berrySize:8,cornSize:4})
+  const plan=board(mix)
+  assert.match(plan.opening,/7.5 oz caramel popcorn, 7.5 oz dried cranberries/)
+  assert.match(plan.message,/1 bag of dried cranberries \(8 oz each\)/)
+  assert.match(plan.message,/2 bags of caramel popcorn \(4 oz each\)/)
+  assert.match(plan.message,/Caramel popcorn × 2.5 oz · hold 5 oz to refill/)
+  assert.doesNotMatch(plan.message,/pieces of caramel popcorn|pieces of dried cranberries/)
+  const named=menu(0,{solo:false,who2:'Jo',who4:'Me',send:'chat'})
+  const agreed={...named,...action(board(named).controls,'Mark confirmed')}
+  assert.match(board(agreed).message,/Thanks, Jo/)
+  const changed=board(menu(1,agreed))
+  assert.doesNotMatch(changed.message,/Thanks, Jo/)
+  assert.match(changed.message,/Jo, could you bring .*caramel popcorn/)
+})
+
+test('a tight budget keeps my choice but only marks an affordable basket with a check',()=>{
+  const budget={budget:6}
+  const initial=store(budget).opening
+  assert.match(initial,/market-chips market-over"[^>]*aria-pressed="true"/)
+  assert.match(initial,/\$0.78 over budget<\/small><\/span>\s*<i aria-hidden="true">!/)
+  assert.doesNotMatch(initial,/✓/)
+  assert.equal((initial.match(/over budget<\/small>/g)||[]).length,5)
+  assert.match(initial,/Fits · 1 case/)
+  const affordable=store({...budget,item:'water'}).opening
+  assert.match(affordable,/market-water"[^>]*aria-pressed="true"/)
+  assert.match(affordable,/1 case<\/small><\/span>\s*<i aria-hidden="true">✓/)
+  assert.match(store({budget:6.78}).opening,/✓/)
+})
+
+test('saved grocery and Friendsgiving examples retain budget and assignment changes',()=>{
+  require('./cases.js')
+  const reopen=(id,again=false)=>{
+    const c=globalThis.dinnerCases[id]
+    return jobs[id].render(decode(path(id,make(id,{...c[2],...(again?c[4]:{})}))).s)
+  }
+  assert.match(reopen('store').opening,/\$2.27 over budget/)
+  assert.match(reopen('store',true).opening,/✓/)
+  assert.equal(jobs.board.title,'No-cook Friendsgiving')
+  assert.match(reopen('board').message,/Thanks, Maya/)
+  assert.match(reopen('board',true).message,/Maya, could you bring 3 packs/)
 })

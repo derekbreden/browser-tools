@@ -8,3 +8,59 @@
 @media print{.inv-note,.inv-label{break-inside:avoid}}
 .inv-art [role=button]{cursor:pointer;outline:none}
 .inv-art [role=button]:is(:hover,:focus-visible)>rect{stroke:var(--ink);stroke-width:3;fill:#fff3b57d}
+.inv-first h1{font-size:clamp(31px,4.1vw,49px);margin:0 0 15px;line-height:1.03}
+.inv-first .inv-row,.inv-end,.inv-heads,.inv-thanks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inv-row{justify-content:space-between;margin-bottom:14px}
+.inv-heads{font-size:17px;gap:7px;font-weight:600}
+.inv-heads input{font-weight:650;color:var(--accent);text-align:center;width:4.4em;padding:6px;min-height:42px}
+.inv-spread,.inv-offers,.inv-party{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.inv-spread{padding:14px;border-radius:16px;background-color:#f7dbb0;background-image:linear-gradient(90deg,#b5593728 50%,transparent 50%),linear-gradient(#b5593728 50%,transparent 50%);background-size:23px 23px}
+.inv-offers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.inv-first :is(.inv-spread,.inv-offers,.inv-party) button{position:relative;display:flex;align-items:center;text-align:left;padding:10px;gap:12px;border:2px solid #0000;background:#fffdf5;line-height:1.24;color:var(--ink);box-shadow:0 1px 3px #44260530}
+.inv-first :is(.inv-spread,.inv-offers,.inv-party) button[aria-pressed=true]{background:var(--accent);color:white}
+.inv-first :is(.inv-spread,.inv-offers,.inv-party) button[aria-pressed=true]::after{content:'✓';position:absolute;left:6px;top:6px;display:grid;place-items:center;width:21px;height:21px;color:var(--accent);background:#fffde8;border-radius:50%}
+.inv-first svg{width:clamp(68px,8vw,94px);flex:none;display:block}
+.inv-first button>span{display:grid;gap:4px;min-width:0}
+.inv-first button>span b{font-size:clamp(16px,1.6vw,19px);letter-spacing:-.025em}
+.inv-first button>span span{font-size:14px;font-weight:420}
+.inv-first button>span strong{font-size:14px;color:var(--accent)}
+.inv-first button[aria-pressed=true]>span strong{color:#ffecb2}
+.inv-first .inv-offers button{flex-direction:column;align-items:center;text-align:center;border-color:#dcd4c2;background:#f2ecdd;padding-block:13px}
+.inv-offers svg{width:100px}
+.inv-end{padding-top:15px;justify-content:space-between;gap:8px;font-size:18px}
+.inv-end span{flex:1 1 9em}
+.inv-end button{flex:auto;max-width:210px}
+.inv-guest .choose,.inv-thanks{margin-bottom:16px}
+.inv-guest .choose>div{max-width:550px}
+.inv-thanks{flex-wrap:nowrap}.inv-thanks p{margin:10px 0}
+.inv-assigned{display:grid;grid-template-columns:2fr 1fr;align-items:end;gap:12px}.inv-assigned .choose{margin-bottom:0}
+.inv-assigned button.primary{justify-self:start}
+.inv-holiday .inv-row .choose legend{position:absolute;clip-path:inset(50%)}
+.inv-holiday .inv-party{padding:15px;border-radius:16px;background:repeating-linear-gradient(-45deg,#20493e,#20493e 14px,#1e433a 14px,#1e433a 28px)}
+.inv-holiday .inv-party button[aria-pressed=true]{border-color:#edc686}
+@media(max-width:900px){
+ .inv-spread,.inv-party,.inv-offers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .inv-first .inv-offers button{padding:8px;gap:5px}
+ .inv-offers svg{width:72px}
+ .inv-assigned{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .inv-spread,.inv-holiday .inv-party{gap:7px;padding:8px}
+ .inv-first .inv-row{gap:8px;margin-bottom:10px}
+ .inv-first .inv-row>button,.inv-holiday .choose button{font-size:14px;padding:7px}
+ .inv-heads{font-size:15px;gap:4px}.inv-heads input{width:3.75em;appearance:textfield}.inv-heads input::-webkit-inner-spin-button{appearance:none}
+ .inv-first :is(.inv-spread,.inv-party) button{flex-direction:column;align-items:center;justify-content:start;gap:2px;text-align:center;padding:5px 3px}
+ .inv-first button>span{gap:3px}.inv-first button>span span{font-size:13px}
+ .inv-first button>span strong{font-size:13px}
+ .inv-first svg{width:53px}
+ .inv-guest .inv-row p{font-size:15px;flex:1 1 160px}
+ .inv-guest .choose button{font-size:14px;padding-inline:5px}
+ .inv-end{font-size:16px;padding-top:11px}
+}
+@media print{.inv-first{display:none}}
+.inv-pack{margin-top:12px;padding:14px 18px;border:1px solid #dbccb2;background:#fffdf6;border-radius:10px}
+#inv-list{white-space:pre-line;line-height:1.55}
+#inv-list::first-line{font-weight:700;color:var(--accent)}
+#inv-status:not(:empty){font-weight:680;color:#1e4738;margin-bottom:5px}
+.inv-pack .line{margin-top:10px;gap:7px}
+.inv-pack .line button{padding:7px 9px;font-size:14px}

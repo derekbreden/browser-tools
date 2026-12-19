@@ -13,7 +13,7 @@
   const label = (x,y,text,fill='#28312b',size=22) =>
     '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="650" fill="'+fill+'" text-anchor="middle">'+esc(text)+'</text>'
   const circle = (x,y,r,color) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>'
-  const drawing = (alt,body,role="img") => `<svg class="inv-art" viewBox="0 0 480 264" role="${role}" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">
+  const drawing = (alt,body,role="img",height=264) => `<svg class="inv-art" viewBox="0 0 480 ${height}" role="${role}" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <pattern id="invCloth" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
         <rect width="28" height="28" fill="#efdabc"/>
@@ -53,12 +53,39 @@
         <path d="M${x} -${y}v${2*y}" stroke="#f7c576" stroke-width="7"/>`
     }),1,45+i*90))
   const cluster = food => place(0,0,food,.85)+repeat(6,i=>place(0,0,place(0,-29,food,.86),1,i*60+12))
+  const greens=repeat(20,i=>place(0,0,place(-10,i%2?-15:5,leaf,i%2?1.25:1,i*23),1,i*137))+
+    repeat(19,i=>circle(Math.cos(i*2)*((i%4)*9+6),Math.sin(i*2)*((i%4)*9+6),i%2?4:5,i%2?'#ad2432':'#f0b644'))
+  const pretzel='<path d="M-5 5C-20-12 -5-13 3 2S20-7 7-7Q1-6 -2 0T-7 5Z" fill="none" stroke="#ac5c23" stroke-width="4"/>'
+  const trail=repeat(19,i=>place(Math.cos(i*2.4)*(i%5*8+5),Math.sin(i*2.4)*(i%5*8+5),i%3?pretzel:circle(0,0,5,'#b73221')+circle(-5,-5,4,'#fea737'),1,i*24))
+  const dishArt=(food,scale=1)=>`<svg aria-hidden="true" viewBox="-60 -60 120 120">
+    ${circle(1,4,55,'#582d1f33')+circle(0,0,55,'#fff9e9')+circle(0,0,51,'#ad623c')+circle(0,0,49,'#fff9e9')+circle(0,0,43,'#edded0')+place(0,0,food,scale,-8)}</svg>`
+  const firstCount=s=>`<label class="inv-heads">For <input type="number" id="i-heads" data-key="heads" aria-label="People eating, including you" required min="1" max="500" inputmode="numeric" value="${s.heads}"> people</label>`
+  const pickButton=(id,change,current,body)=>`<button type="button" id="idea-${id}" data-set="${esc(JSON.stringify(change))}" aria-pressed="${current}">${body}</button>`
+  const more=(label,go='intro')=>`<button type="button" class="primary" data-go="${go}">${label} ↓</button>`
   const menu = [
-    {key:'bread',name:'Rolls',food:cluster(bun),item:'dinner roll',unit:'bag',pack:8,kit:'Line a basket with a napkin. Bring tongs and serve the rolls as they come.'},
-    {key:'fizz',name:'Drinks',food:repeat(4,i=>place(i%2?17:-17,i<2?-24:24,can,.91)),item:'can of seltzer',plural:'cans of seltzer',unit:'pack',pack:6,kit:'Use a handled tote. Set out the cans with a small bin for empties.'},
-    {key:'fruit',name:'Fruit',food:cluster(orange),item:'clementine',unit:'bag',pack:10,kit:'Take a bowl for the fruit and a smaller one for peels.'},
-    {key:'pie',name:'Dessert',food:pie,item:'slice of apple pie',plural:'slices of apple pie',unit:'pie',pack:8,kit:'Keep the box flat. Pack a knife, a pie server and small plates.'}
+    {key:'bread',title:'Dinner rolls',why:'Easy for soaking up gravy.',name:'Rolls',food:cluster(bun),item:'dinner roll',unit:'bag',pack:8,kit:'Line a basket with a napkin. Bring tongs and serve the rolls as they come.'},
+    {key:'fizz',title:'Citrus seltzer',why:'A bubbly alcohol-free toast.',name:'Drinks',food:repeat(4,i=>place(i%2?17:-17,i<2?-24:24,can,.91)),item:'can of seltzer',plural:'cans of seltzer',unit:'pack',pack:6,kit:'Use a handled tote. Set out the cans with a small bin for empties.'},
+    {key:'fruit',title:'Clementines',why:'Easy to peel after dinner.',name:'Fruit',food:cluster(orange),item:'clementine',unit:'bag',pack:10,kit:'Take a bowl for the fruit and a smaller one for peels.'},
+    {key:'pie',title:'Apple pie',why:'Buy it ready to slice.',name:'Dessert',food:pie,item:'slice of apple pie',plural:'slices of apple pie',unit:'pie',pack:8,kit:'Keep the box flat. Pack a knife, a pie server and small plates.'},
+    {key:'salad',title:'Cranberry salad',why:'A tart side for a rich meal.',name:'Salad',food:greens,item:'serving of cranberry salad',plural:'servings of cranberry salad',unit:'kit',pack:6,kit:'Toss a green salad kit with dried cranberries and sliced apples. Bring a bowl, tongs and dressing on the side.'},
+    {key:'mix',title:'Pretzel mix',why:'A snack before dinner.',name:'Snacks',food:trail,item:'serving of pretzel mix',plural:'servings of pretzel mix',unit:'bag',pack:6,kit:'Mix mini pretzels, dried cranberries and popcorn in a wide bowl. Bring a scoop.'}
   ]
+  function friendsOpening(s,pick,gap){
+    const dishes=['bread','salad','pie','fizz','mix','fruit'].map(key=>menu.find(x=>x.key===key))
+    const ideas=dishes.map(x=>{
+      const left=gap(x),chosen=pick===x&&left>0
+      const total=left*s.each+s.extra
+      const select=s.mark?{[x.key]:left?s.heads:0,pick:s.pick===x.key&&left?'auto':s.pick}:{pick:x.key}
+      const desc=!left?people(s.heads)+' covered':left<s.heads?people(s[x.key])+' covered':x.why
+      const amount=!left?'Already taken':count(total,({bread:'roll',fizz:'can',fruit:'piece',pie:'slice'})[x.key]||'serving')+' · '+count(Math.ceil(total/s[x.key+'Pack']),x.unit)
+      return pickButton(x.key,select,s.mark?!left:chosen,dishArt(x.food)+`<span><b>${x.title}</b>
+        <span>${desc}</span><strong>${s.mark?(!left?'✓ Taken':'Mark taken'):amount}</strong></span>`)
+    }).join('')
+    return `<div class="inv-first inv-friends"><h1>What to bring to Friendsgiving</h1>
+    <div class="inv-row">${firstCount(s)}${pickButton('taken',{mark:!s.mark},s.mark,s.mark?'Done marking ✓':'Mark what’s taken')}</div>
+    <div class="inv-spread">${ideas}</div>
+    <div class="inv-end">${s.mark?'Tap dishes your friends already have covered.':gap(pick)?'<span><b>'+esc(pick.title||s.own)+'</b> for '+people(gap(pick))+'</span>':'This dish is covered. Check what’s left.'}${s.mark?'':more('Plan my offer')}</div></div>`
+  }
   function spread(s,offer){
     const slots=menu.map(({key,name,food},i)=>{
       const mine=offer===key, gap=s.heads-s[key]
@@ -75,11 +102,11 @@
         place(0,0,plate,1,i%2?-10:11)+place(113,0,tag,1,i%2?2:-3)+'</g>'
       return {alt,art:place(i%2*234+63,Math.floor(i/2)*130+66,control)}
     })
-    return drawing(slots.map(x=>x.alt).join(', '),'<rect width="480" height="264" fill="url(#invCloth)"/><rect width="480" height="264" fill="url(#invLinen)"/>'+slots.map(x=>x.art).join(''),'group')
+    return drawing(slots.map(x=>x.alt).join(', '),'<rect width="480" height="394" fill="url(#invCloth)"/><rect width="480" height="394" fill="url(#invLinen)"/>'+slots.map(x=>x.art).join(''),'group',394)
   }
   register('friends',{
     title:'Friendsgiving',color:'#8c381e',paper:'#fff7ec',
-    defaults:{heads:12,bread:0,fizz:6,fruit:0,pie:12,pick:'auto',own:'green salad',ownPack:6,extra:0,each:1,
+    defaults:{heads:12,bread:0,fizz:0,fruit:0,pie:0,salad:0,mix:0,mark:false,pick:'auto',own:'green salad',ownPack:6,extra:0,each:1,
       ...Object.fromEntries(menu.map(x=>[x.key+'Pack',x.pack]))},
     render(s){
       const salad=s.own.trim().toLowerCase()==='green salad'
@@ -93,29 +120,29 @@
       const controls=heads(s)+
         '<div class="line">'+action({pick:'own',own:'green salad',ownPack:6},'Offer a green salad')+action({pick:'own',own:'rosemary snack mix',ownPack:8},'Offer snack mix')+'</div>'+group('How many people are covered?',
         hint('Use the group chat. Enter 0 for an open spot, or the full headcount if someone has it all.')+
-        [0,2].map(i=>pair(...menu.slice(i,i+2).map(x=>num(s,x.key,x.name,0,500)))).join(''))+
+        [0,2,4].map(i=>pair(...menu.slice(i,i+2).map(x=>num(s,x.key,x.name,0,500)))).join(''))+
         select(s,'pick','My offer',[['auto','Largest gap first'],...options])+
         (pick===custom?field(s,'own','My dish',42):'')
       const art=spread(s,mine)+(pick===custom?'<div class="inv-label"><strong>'+esc(s.own)+'</strong><p>'+people(need)+' · '+(salad?'Bring a bowl, tongs and dressing on the side.':'Confirm with the group first.')+'</p></div>':'')
       const next=[['store','Shop without cooking',{heads:need||s.heads}],['guest','Ask about kitchen space',
-        pick===custom?{dish:s.own.trim(),heads:s.heads,invitation:'offer',heat:'ready',yieldPack:s.ownPack}:{heads:need||s.heads,invitation:'offer',heat:'ready',
-          dish:({bread:'dinner rolls',fizz:'seltzer',fruit:'clementines',pie:'apple pie'})[pick.key]}]]
-      const base={controls,art,recipient:'Text the group',next,caption:'Pick a dish on the table. Each number counts people.'}
+        pick===custom?{dish:s.own.trim(),heads:s.heads,invitation:'offer',heat:'ready',yieldPack:s.ownPack,per:s.each,format:'food'}:{heads:need||s.heads,invitation:'offer',heat:'ready',
+          dish:({bread:'dinner rolls',fizz:'seltzer',fruit:'clementines',pie:'apple pie',salad:'cranberry salad',mix:'pretzel mix'})[pick.key],per:s.each,format:'food',yieldPack:s[pick.key+'Pack'],...(pick.key==='pie'?{piePack:s.piePack}:{})}]]
+      const base={opening:friendsOpening(s,pick,gap),controls,art,recipient:'Text the group',next,caption:'Pick a dish on the table. Each number counts people.'}
       if(!need){
         const other=gap(best)>0
         return {...base,headline:other?pick.name+' already covered':'Offer to handle cleanup',
-          sub:other?'We still need '+best.name.toLowerCase()+' for '+people(gap(best))+'. Pick that spot instead.':'All four spots cover the group. Check before adding more food.',
-          detail:note('Before you shop','Check the main dish and any dietary requests with the host. These counts cover only the four extras on the table.'),
-          message:other?'Looks like someone has '+pick.name.toLowerCase()+' covered. Do we still need '+best.name.toLowerCase()+' for '+people(gap(best))+'? I can take that.':'Looks like we’ve got rolls, drinks, fruit and dessert for all '+s.heads+'. Can I take care of dishes and cleanup?'}
+          sub:other?'We still need '+best.name.toLowerCase()+' for '+people(gap(best))+'. Pick that spot instead.':'All six spots cover the group. Check before adding more food.',
+          detail:note('Before you shop','Check the main dish and any dietary requests with the host. These counts cover only the six extras on the table.'),
+          message:other?'Looks like someone has '+pick.name.toLowerCase()+' covered. Do we still need '+best.name.toLowerCase()+' for '+people(gap(best))+'? I can take that.':'Looks like we’ve got rolls, drinks, fruit, dessert, salad and snacks for all '+s.heads+'. Can I take care of dishes and cleanup?'}
       }
       const total=need*s.each+s.extra, packs=Math.ceil(total/size), spare=packs*size-total
       const covered=pick===custom?0:s[pick.key]
       const qty=count(total,pick.item,pick.plural), buy=count(packs,unit,unit==='batch'?'batches':undefined), reason=covered?
-        people(s.heads)+' − '+covered+' covered = '+need+' left.':pick===custom?'Check the group chat for duplicates.':'No one has claimed '+pick.name.toLowerCase()+' on this list.'
+        people(s.heads)+' − '+covered+' covered = '+need+' left.':pick===custom?'Check the group chat for duplicates.':'Ask your friends first so nobody doubles up.'
       return {...base,headline:'Offer '+qty,sub:reason+' '+buy+' will cover '+people(need)+' at '+s.each+' each.',
         caption:'Pick a dish on the table. Each number counts people.'+(s.pick==='auto'?' Ties go to the first open spot.':''),
-        controls:controls+pair(num(s,'each',({bread:'Rolls',fizz:'Cans',fruit:'Clementines',pie:'Slices',own:'Servings'})[mine]+' per person',1,20),
-          num(s,mine+'Pack',({bread:'Rolls per bag',fizz:'Cans per pack',fruit:'Fruit per bag',pie:'Slices per pie',own:salad?'Servings per kit':'Servings per batch'})[mine],1,500))+
+        controls:controls+pair(num(s,'each',({bread:'Rolls',fizz:'Cans',fruit:'Clementines',pie:'Slices',salad:'Servings',mix:'Servings',own:'Servings'})[mine]+' per person',1,20),
+          num(s,mine+'Pack',({bread:'Rolls per bag',fizz:'Cans per pack',fruit:'Fruit per bag',pie:'Slices per pie',salad:'Servings per kit',mix:'Servings per bag',own:salad?'Servings per kit':'Servings per batch'})[mine],1,500))+
           num(s,'extra','Extra pieces or servings to bring',0,500)+hint('Check the package or recipe. Use 1 for a single item.'),
         detail:note(buy+' × '+size+' = '+packs*size,need+' × '+s.each+(s.extra?' + '+s.extra+' extra':'')+' = '+qty+' to share. '+(spare?spare+' extra. ':'')+pick.kit),
         message:'I can bring '+qty+(covered?' to cover the remaining '+people(need):' for '+people(s.heads))+'. '+(pick===custom&&salad?'I’ll bring a bowl, tongs and dressing on the side. Does anyone have this covered?':pick===custom?'Does anyone have this covered? I can bring the serving utensils.':'I won’t need the oven. Any dietary requests before I shop?')}
@@ -168,27 +195,76 @@
       }).join('')}`)
   }
   const stamp = m => clock(m)+(m>=1440?' next day':m<0?' day before':'')
+  function invitationChoices(s,prefix){
+    const variants=[['offer','“Your choice”'],['nothing','“Just come”'],['assigned','Specific dish']]
+    const buttons=variants.map(([invitation,title],i)=>{
+      const change={invitation}
+      if(s.invitation!==invitation){
+        if(s.invitation!=='nothing'){
+          change[s.invitation+'Dish']=s.dish
+          change[s.invitation+'Heat']=s.heat
+          change[s.invitation+'Format']=s.format
+        }
+        if(invitation!=='nothing'){
+          change.dish=s[invitation+'Dish']
+          change.heat=s[invitation+'Heat']
+          change.format=s[invitation+'Format']
+        }
+      }
+      return `<button type="button" id="${prefix}-invitation-${i}" data-set="${esc(JSON.stringify(change))}" aria-pressed="${s.invitation===invitation}">${title}</button>`
+    }).join('')
+    return `<fieldset class="choose"><legend>What did your host say?</legend><div>${buttons}</div></fieldset>`
+  }
+  const requestedDish=(s,prefix)=>field(s,'dish','What did they ask you to bring?',50,false)
+    .replace('id="f-dish"','id="'+prefix+'-dish" placeholder="Type the dish from your invitation"')
+  function guestOpening(s){
+    const invite=invitationChoices(s,'i')
+    const head=`<div class="inv-first inv-guest"><h1>What to bring to Thanksgiving dinner as a guest</h1>${invite}`
+    if(s.invitation==='nothing')return head+`<div class="inv-thanks">${dishArt(bouquet,.8)}<div><h2>Skip the extra dish.</h2><p>Let your host handle the menu. Bring a handwritten thank-you or offer to clear the table.</p>${more('See my RSVP','reply')}</div></div></div>`
+    if(s.invitation==='assigned')return head+`<div class="inv-assigned">${requestedDish(s,'i')}${firstCount(s)}
+      ${choices(s,'heat','What will it need at their house?',[['ready','Ready to serve'],['oven','Time in the oven'],['full','Oven already full']]).replaceAll('id="b-','id="i-')}
+      ${s.dish.trim()?more(s.heat==='oven'?'Check the timing':s.heat==='full'?'Offer a swap':'Check amounts'):more('Ask the host','reply')}</div></div>`
+    const ideas=[
+      ['bakery rolls','Bakery rolls',cluster(bun),count(s.heads*s.per,'roll'),'Pass in a lined basket.'],
+      ['apple pie','Apple pie',pie,count(Math.ceil(s.heads*s.per/s.piePack),'pie'),'Bring a knife and server.'],
+      ['sparkling water','Sparkling water',menu[1].food,count(s.heads*s.per,'can'),'Bring chilled cans in a tote.'],
+      ['apple cider','Apple cider',cider,count(Math.ceil(s.heads*s.fluid/s.container),'bottle'),'Bring cups for everyone.']
+    ].map(([dish,title,food,n,why],i)=>pickButton('guest-'+i,{dish,heat:'ready',format:i===3?'drink':'food'},s.heat==='ready'&&s.dish.toLowerCase()===dish,
+      dishArt(food)+`<span><b>${title}</b><strong>${n}</strong><span>${why}</span></span>`)).join('')
+    return head+`<div class="inv-row"><p>Offer something that leaves the oven free.</p>${firstCount(s)}</div>
+      <div class="inv-offers">${ideas}</div>
+      <div class="inv-end"><span>${s.heat==='ready'?'Ask before buying <b>'+esc(s.dish)+'</b>.':s.heat==='oven'?'Confirm oven space first.':'Ask about a substitute.'}</span>${more('See my text','reply')}</div></div>`
+  }
+  const cider=`<path d="M-11 -39h22v14q16 5 16 20v39q0 8-8 8h-38q-8 0-8-8v-39q0-15 16-20Z" fill="#c07120" stroke="#733f1a" stroke-width="3"/>
+    <rect x="-13" y="-44" width="26" height="9" rx="2" fill="#49633a"/><rect x="-27" y="-7" width="54" height="35" fill="#fff6cb"/>
+    ${circle(-4,12,10,'#a1311a')}${circle(5,12,10,'#bc3c22')}${place(0,5,leaf,.45)}`
   register('guest',{
     title:'Thanksgiving guest',color:'#285047',paper:'#f6f7ee',
-    defaults:{heads:12,invitation:'offer',dish:'bakery rolls',heat:'ready',point:'leave',
+    defaults:{heads:12,invitation:'offer',dish:'',heat:'ready',point:'leave',
+      offerDish:'bakery rolls',offerHeat:'ready',offerFormat:'food',assignedDish:'',assignedHeat:'ready',assignedFormat:'food',
       arrival:840,drive:25,unload:5,dinner:1080,duration:30,rest:0,temp:350,pan:'9 × 13 in',host:'',backup:'dinner rolls',per:1,waterPack:6,rollPack:8,piePack:8,hold:'fridge space',yieldPack:6,fluid:8,container:64,format:'food'},
     render(s){
       const assigned=s.invitation==='assigned', nothing=s.invitation==='nothing', usesOven=s.heat==='oven'
       const host=s.host.trim(), hello=host?'Hi '+host+'! ':''
-      const intro=choices(s,'invitation','What did the host say?',[
-        ['assigned','Specific dish'],['offer','Up to me'],['nothing','Just come']])
+      if(!nothing&&!assigned&&!s.dish.trim())s={...s,dish:'bakery rolls'}
+      const intro=invitationChoices(s,'b')
       const name=field(s,'host','Host’s name (optional)',28,false)
-      const base={recipient:'Text the host'}
+      const base={opening:guestOpening(s),recipient:'Text the host'}
       if(nothing) return {...base,headline:'Take them at their word',sub:'They have the menu covered. Send your yes and offer a hand when you get there.',
         art:route([['Today','RSVP',bouquet],['At dinner','Say thanks',table]]),
         controls:intro+name,detail:note('At the door','Greet the host. If a hand would help, offer to clear plates. If they decline, sit down and enjoy dinner.'),
         message:hello+'Thank you for inviting me! Count me in for Thanksgiving. I’m looking forward to seeing you.'}
       const dish=s.dish.trim(), backup=s.backup.trim(), forWho=' for '+people(s.heads)
+      if(assigned&&!dish)return {...base,headline:'Confirm the dish before shopping',
+        sub:'Enter what the host asked for, or send a quick question if you’re unsure.',
+        art:route([['Ask first','What dish?',table],['Check','How much?',pan]]),
+        controls:intro+requestedDish(s,'f')+name,detail:'',
+        message:hello+'Thanks for hosting! Could you remind me which dish you’d like me to bring and how many people to plan for?'}
       const ideas=group(assigned?'Quick picks':'Offers that can arrive ready to serve',
         '<div class="line">'+action({dish:'bakery rolls',heat:'ready'},'Bakery rolls')+
           action({dish:'apple pie',heat:'ready'},'Apple pie')+action({dish:'sparkling water',heat:'ready'},'Sparkling water')+action({dish:'apple cider',format:'drink',heat:'ready'},'Apple cider')+'</div>')
       const readyItem={'sparkling water':['can','cans','pack','waterPack','Bring the cans in a tote with a bag for empties.',can],'bakery rolls':['roll','rolls','bag','rollPack','Pack a basket, napkin and tongs.',cluster(bun)],'apple pie':['slice','slices','pie','piePack','Pack a knife, pie server and plates.',pie]}[dish.toLowerCase()]
-      const controls=intro+ideas+(assigned?action({dish:'green bean casserole',heat:'oven'},'Try a casserole that needs the oven'):'')+field(s,'dish',assigned?'They asked me for':'I could offer',50)+heads(s)+
+      const controls=intro+ideas+(assigned?action({dish:'green bean casserole',heat:'oven'},'Try a casserole that needs the oven'):'')+(assigned?requestedDish(s,'f'):field(s,'dish','I could offer',50))+heads(s)+
         choices(s,'heat','At their house',[
           ['oven','Need oven'],['ready','Ready to serve'],['full','Oven full']])
       const alt=field(s,'backup','A no-oven swap I can offer',45)
@@ -269,12 +345,55 @@
   const sprig = `<path d="M0 0H100" stroke="#9a764d" stroke-width="3"/>
     ${repeat(17,i=>place(5*i,0,`<path d="M0 0l21-${9+i%4*3}M3 0l19 ${13+i%3*4}" stroke="${i%2?'#60825b':'#9baa62'}" stroke-width="3" stroke-linecap="round"/>`))}
     ${repeat(3,i=>circle(36+i*10,7-i%2*9,6,'#c0432c')+circle(35+i*10,5-i%2*9,2,'#ffad78'))}`
-  const sweets=[
+  const twists=repeat(4,i=>place(-21+i*14,0,`<rect x="-6" y="-34" width="12" height="68" rx="6" fill="#b76821"/>
+    ${repeat(8,j=>place(0,j*8-28,'<path d="M-5 2Q0 3 5 -2" fill="none" stroke="#ffce6d" stroke-width="5"/>'))}`,1,12))
+  const wreath=circle(0,0,39,'#416543')+circle(0,0,16,'#fff9e9')+repeat(9,i=>place(0,0,place(0,-30,bun,.57)+circle(7,-38,3,'#c43524')+place(7,-38,leaf,.29),1,40*i))
+  const holidayMenu=[
+    {id:'wreath',name:'Roll wreath',piece:'dinner roll',draw:place(0,0,bun,1.2),pack:12,capacity:10,tip:'Arrange rolls in a ring on a plate after you arrive. Tuck rosemary sprigs between rolls.',kit:'a platter, rosemary sprigs and tongs'},
+    {id:'twists',name:'Parmesan twists',piece:'Parmesan twist',draw:place(0,0,twists,.55),pack:10,capacity:20,tip:'Stack with parchment between layers. Set them upright in jars to serve.',kit:'serving jars and napkins'},
     {id:'stars',name:'Ginger stars',piece:'ginger star',draw:biscuit,pack:12,capacity:16,tip:'Line each tin with parchment. Separate layers with another sheet and fill gaps with folded paper.',kit:'tongs and napkins'},
     {id:'bark',name:'Peppermint bark',piece:'piece of peppermint bark',plural:'pieces of peppermint bark',draw:bark,pack:16,capacity:20,tip:'Break the bark into pieces at home. Separate layers with parchment and keep the tins flat.',kit:'tongs and paper cups'},
     {id:'mix',name:'Savory snack mix',piece:'packet of savory snack mix',plural:'packets of savory snack mix',draw:'<path d="M-17 -20h34v40h-34Z" fill="#244e39" stroke="#faf1d9" stroke-width="2"/><path d="M-17 -15h34M-17 15h34" stroke="#eeb855"/>'+circle(0,0,10,'#ebcc86')+'<path d="M-6 6L6 -6M-6 0h6V-6M1 2h5" stroke="#224d36" stroke-width="2"/>',pack:10,capacity:20,tip:'Count the sealed snack packets that fit in your tin.',kit:'napkins and a bag for wrappers'},
     {id:'citrus',name:'Clementines',piece:'clementine',draw:place(0,0,orange,1.2),pack:10,capacity:8,tip:'Choose a deep tin. Leave enough headroom for the lid and keep other bags off the fruit.',kit:'a bowl for peels and napkins'}
   ]
+  if(typeof document!=='undefined')document.addEventListener('click',async event=>{
+    if(!event.target.closest('#inv-copy'))return
+    const invalid=document.querySelector('main input:invalid')
+    if(invalid){invalid.reportValidity();return}
+    const list=document.getElementById('inv-list'),status=document.getElementById('inv-status')
+    try{
+      await navigator.clipboard.writeText(list.textContent)
+      status.textContent='Packing list copied'
+    }catch{
+      if(!list.isConnected)return
+      const range=document.createRange()
+      range.selectNodeContents(list)
+      const selection=window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      status.textContent='List selected. Use Copy on your device.'
+    }
+  })
+  function holidayOpening(s,item,wanted,quantity,list){
+    const tips={wreath:'Ring a platter with rolls and rosemary.',stars:'Iced gingerbread cookies for a swap.',bark:'Break into bites for the dessert tray.',twists:'A crisp starter to go with drinks.',mix:'Grab-and-go packets for a crowd.',citrus:'Something fresh after a big dinner.'}
+    const body=['stars','twists','wreath','bark','mix','citrus'].map(id=>holidayMenu.find(x=>x.id===id)).map(x=>{
+      const each=x===item?s.each:['mix','citrus','wreath'].includes(x.id)?1:2
+      const icon=x.id==='wreath'?wreath:x.id==='twists'?twists:x.id==='citrus'?cluster(orange):repeat(3,j=>place([0,-20,21][j],[-17,15,15][j],x.draw,.97,18*j-12))
+      const planned=s.heads*each,room=s.tins*s[x.id+'Capacity']
+      const amount=s.packing!=='tins'?planned:s.plan==='less'&&room>=s.heads?Math.min(planned,Math.floor(room/s.heads)*s.heads):Math.min(planned,room)
+      const pack=s[x.id+(s.mode==='make'?'Batch':'Pack')]
+      const unit=s.mode==='make'?'batch':x.id==='citrus'?'bag':'pack'
+      const shopping=s.mode==='make'&&x.id==='citrus'?count(amount,x.piece):count(Math.ceil(amount/pack),unit,unit==='batch'?'batches':undefined)+' of '+pack
+      return pickButton('x-'+x.id,{food:x.id,each},s.food===x.id,dishArt(icon)+`<span><b>${x.name}</b><span>${tips[x.id]}</span><strong>${amount<planned?'Pack '+amount+' of '+planned:shopping}</strong></span>`)
+    }).join('')
+    return `<div class="inv-first inv-holiday"><h1>What to bring to a Christmas potluck</h1>
+    <div class="inv-row">${firstCount(s)}${choices(s,'mode','Choose your source',[['buy','Store-bought'],['make','Homemade']]).replaceAll('id="b-','id="i-')}</div>
+    <div class="inv-party">${body}</div>
+    <div class="inv-end"><span>${quantity<wanted?'<b>'+esc(item.name)+'</b> · '+quantity+' in '+count(s.tins,'tin')+(s.plan==='less'&&quantity>=s.heads?' · '+quantity/s.heads+' each':' · '+(wanted-quantity)+' short'):s.heads+' × '+s.each+' each = <b>'+count(wanted,item.piece,item.plural)+'</b>'}</span>
+      <button type="button" class="primary" id="inv-copy">Copy packing list</button></div>
+    <div class="inv-pack"><div id="inv-status" role="status"></div><div id="inv-list">${esc(list)}</div>
+    <div class="line"><button type="button" data-go="f-each">Adjust amounts ↓</button><button type="button" data-go="f-${item.id}Ingredients">Add label ↓</button><button type="button" data-go="reply">Edit group text ↓</button></div></div></div>`
+  }
   function tin(item,capacity,last,numTins){
     const cols=Math.round(Math.sqrt(capacity*1.19)), rows=Math.ceil(capacity/cols)
     const step=Math.min(236/cols,188/rows), scale=Math.min(step/53,1.6)
@@ -307,45 +426,57 @@
   }
   register('christmas',{
     title:'Christmas potluck',color:'#862f2a',paper:'#fff9ef',
-    defaults:{heads:20,food:'stars',each:2,tins:3,mode:'buy',plan:'share',where:'work',from:'',
-      ...Object.fromEntries(sweets.flatMap(x=>[[x.id+'Pack',x.pack],[x.id+'Capacity',x.capacity],[x.id+'Ingredients','']]))},
+    defaults:{heads:20,food:'stars',each:2,tins:3,mode:'buy',plan:'share',where:'group',packing:'tray',from:'',
+      ...Object.fromEntries(holidayMenu.flatMap(x=>[[x.id+'Pack',x.pack],[x.id+'Batch',x.pack],[x.id+'Capacity',x.capacity],[x.id+'Ingredients','']]))},
     render(s){
-      const item=sweets.find(x=>x.id===s.food), buy=s.mode==='buy', office=s.where==='work'
-      const capacity=s[s.food+'Capacity'], pack=s[s.food+'Pack'], wanted=s.heads*s.each
+      const item=holidayMenu.find(x=>x.id===s.food), buy=s.mode==='buy', office=s.where==='work'
+      const capacity=s[s.food+'Capacity'], pack=s[s.food+(buy?'Pack':'Batch')], wanted=s.heads*s.each
       if(!Number.isInteger(capacity)||capacity<1||capacity>100)throw Error('Check how many pieces fit in a tin.')
       const ingredients=s[s.food+'Ingredients'].trim()
-      const needTins=Math.ceil(wanted/capacity), room=capacity*s.tins, short=room<wanted, perHead=Math.floor(room/s.heads)
+      const limited=s.packing==='tins'
+      const needTins=Math.ceil(wanted/capacity), room=limited?capacity*s.tins:wanted, short=room<wanted, perHead=Math.floor(room/s.heads)
       const adjust=short&&s.plan==='less'&&perHead>0
       const quantity=adjust?perHead*s.heads:Math.min(room,wanted), each=adjust?perHead:s.each
       const packs=Math.ceil(quantity/pack), extra=packs*pack-quantity, tins=Math.ceil(quantity/capacity), last=quantity-(tins-1)*capacity
-      const ask=short&&!adjust, deficit=wanted-quantity, where=office?'to work':'to the family dinner'
+      const ask=short&&!adjust, deficit=wanted-quantity, where=office?'to work':s.where==='family'?'to the family dinner':'to the potluck'
       const description=n=>count(n,item.piece,item.plural)
       const packed=description(quantity)
       const source=buy?count(packs,s.food==='citrus'?'bag':'pack'):count(packs,'batch','batches')
       const shopping=(buy?'Buy ':'Make ')+source+' × '+pack+' = '+packs*pack
       const piecewise=s.food==='citrus'&&!buy
+      const list=[
+        item.name+' · Christmas potluck for '+people(s.heads),
+        piecewise?'Pick out '+packed+'.':shopping+'.'+(extra?' Leave '+extra+' at home.':''),
+        'Pack '+packed+(limited?' in '+count(tins,'tin')+' ('+capacity+' per tin).':' on a platter.'),
+        limited?item.tip:'',
+        'Bring '+item.kit+'.',
+        ask?'Ask someone else for '+description(deficit)+' to reach '+s.each+' each.':'Allow '+each+' per person.',
+        ingredients?'Ingredients · '+ingredients:'Bring the package or recipe for the ingredient label.',
+        s.from.trim()?'Return dishes to '+s.from.trim()+'.':''
+      ].filter(Boolean).join('\n')
       const detail=note(piecewise?'Pick out '+packed:shopping,!piecewise&&extra?'Pack '+quantity+' and leave '+extra+' at home.':'Pack all '+quantity+'.')+
-        note(tins===1?'One tin with '+quantity:last===capacity?tins+' full tins × '+capacity:count(tins-1,'full tin')+' × '+capacity+' + '+last+' in the last',item.tip+' Bring '+item.kit+'. Serve from the open tin.')+
-        '<div class="inv-label"><strong>'+esc(item.name)+'</strong><p>'+esc(ingredients||'Put the package or recipe alongside the tin.')+'</p>'+
+        (limited?note(tins===1?'One tin with '+quantity:last===capacity?tins+' full tins × '+capacity:count(tins-1,'full tin')+' × '+capacity+' + '+last+' in the last',item.tip+' Bring '+item.kit+'. Serve from the open tin.'):note('On the table','Bring '+item.kit+'. Keep the label alongside the food.'))+
+        '<div class="inv-label"><strong>'+esc(item.name)+'</strong><p>'+esc(ingredients||'Display the package or recipe here.')+'</p>'+
         (s.from.trim()?'<p>Return to '+esc(s.from.trim())+'</p>':'')+'</div>'
       const solo=s.food!=='mix'&&short&&s.tins*s.mixCapacity>=s.heads?action({food:'mix',each:1},'Fit one savory packet each · '+s.heads+' total'):''
-      const controls=solo+choices(s,'food','What travels with me?',sweets.map(x=>[x.id,x.name]))+
+      const controls=solo+choices(s,'food','What travels with me?',holidayMenu.map(x=>[x.id,x.name]))+
         pair(heads(s),num(s,'each','Pieces per person',1,20))+
-        group('What fits in my bag?',pair(num(s,s.food+'Capacity','Pieces per tin',1,100),num(s,'tins','Tins I can carry',1,500))+
+        choices(s,'packing','Serving from',[['tray','Platter'],['tins','Tins with lids']])+
+        (limited?group('What fits in my bag?',pair(num(s,s.food+'Capacity','Pieces per tin',1,100),num(s,'tins','Tins I can carry',1,500))+
         hint('Try a row in your own tin. Count all layers that fit with the lid closed.')+
         (short?(perHead?choices(s,'plan','I’m short on room',[['share','Split with someone'],['less','Bring '+perHead+' each']]):'')+
-          hint('For '+s.each+' each, take '+count(needTins,'tin')+' or split the load.')+(needTins<=500?action({tins:needTins},'I can take '+count(needTins,'tin')):''):'') )+
+          hint('For '+s.each+' each, take '+count(needTins,'tin')+' or split the load.')+(needTins<=500?action({tins:needTins},'I can take '+count(needTins,'tin')):''):'') ):'')+
         pair(select(s,'mode','Source',[['buy',s.food==='citrus'?'Bag':'Store'],['make',s.food==='citrus'?'Loose':'Homemade']]),
-          piecewise?'':num(s,s.food+'Pack',s.food==='citrus'?'Fruit per bag':buy?'Pieces per pack':'Pieces per batch',1,500))+
+          piecewise?'':num(s,s.food+(buy?'Pack':'Batch'),s.food==='citrus'?'Fruit per bag':buy?'Pieces per pack':'Pieces per batch',1,500))+
         (piecewise?'':hint('Use the yield from your package or recipe.'))+
-        choices(s,'where','Who’s coming?',[['work','Coworkers'],['family','Family']])+
-        group('A label for the table',field(s,s.food+'Ingredients','Ingredients from the package or recipe (optional)',250,false)+field(s,'from','Return tins to (optional)',42,false))
-      return {headline:'Pack '+packed,sub:ask?count(s.tins,'tin')+' can hold '+room+'. Ask someone to bring '+deficit+' more to reach '+s.each+' each.':
-        people(s.heads)+' × '+each+' each'+(adjust?' to fit your bag':'')+'. '+'Take '+count(tins,'tin')+' '+where+'.',
-        controls,detail,art:tin(item,capacity,last,tins),
-        caption:s.heads+' × '+s.each+' = '+wanted+' planned. '+s.tins+' × '+capacity+' = '+room+' spots in your bag.',
-        recipient:office?'Post in the work chat':'Text the family',
-        message:(office?'For the Christmas potluck, I can bring ':'I’ll bring ')+packed+' in '+count(tins,'tin')+' with '+item.kit+'. '+
+        choices(s,'where','Who’s coming?',[['group','Group'],['work','Coworkers'],['family','Family']])+
+        group('A label for the table',field(s,s.food+'Ingredients','Ingredients from the package or recipe (optional)',250,false)+field(s,'from','Return dishes to (optional)',42,false))
+      return {opening:holidayOpening(s,item,wanted,quantity,list),headline:(limited?'Pack ':'Bring ')+packed,sub:ask?count(s.tins,'tin')+' can hold '+room+'. Ask someone to bring '+deficit+' more to reach '+s.each+' each.':
+        people(s.heads)+' × '+each+' each'+(adjust?' to fit your bag':'')+'. '+(limited?'Take '+count(tins,'tin')+' '+where+'.':piecewise?'Choose loose fruit.':shopping+'.'),
+        controls,detail,art:limited?tin(item,capacity,last,tins):drawing(item.name+' serving idea',`<rect width="480" height="264" fill="#1a473b"/>${place(11,1,sprig,1.6,43)}${place(469,263,sprig,1.6,-137)}<ellipse cx="240" cy="132" rx="197" ry="113" fill="#fff5d7" stroke="#d39c45" stroke-width="6"/>${s.food==='wreath'?place(240,132,wreath,2.4):repeat(Math.min(quantity,15),i=>place(240+(i%5-2)*55,132+(Math.floor(i/5)-1)*54,item.draw,1.08,i*31))}`),
+        caption:!limited?'Serving idea · '+packed+' in total.':s.heads+' × '+s.each+' = '+wanted+' planned. '+s.tins+' × '+capacity+' = '+room+' spots in your bag.',
+        recipient:office?'Post in the work chat':s.where==='family'?'Text the family':'Text the group',
+        message:(office?'For the Christmas potluck, I can bring ':'I’ll bring ')+packed+(limited?' in '+count(tins,'tin'):'')+' with '+item.kit+'. '+
           (ask?'Can someone else bring '+description(deficit)+(s.food==='stars'?' or other cookies':'')+' so all '+s.heads+' of us get '+each+' each?':
             'That’s '+each+' each for '+people(s.heads)+'. Is anyone else bringing '+item.name.toLowerCase()+'?')+
           (ingredients?' Ingredients include '+ingredients.replace(/[.]$/,'')+'.':''),

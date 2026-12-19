@@ -23,14 +23,14 @@ globalThis.dinnerReadings={
  host:[
   'The two missing seats were obvious. The reader wanted a borrowing list.',
   'Accepting chairs from Jess cleared the shortage and lost the pickup. The oven link also scheduled a guest’s rolls as the host’s responsibility.',
-  'Record each loan with a name, pickup details and quantity. Going to the kitchen schedule and back keeps those loans. The checklist keeps them until collection and reminds you about returns. Only the host’s own dishes go to the schedule for confirmation.',
+  'Record each loan with a name, pickup details and quantity. Going to the kitchen schedule and back keeps those loans. The checklist keeps them until collection and reminds you about returns. A loan request now waits for the host to check their inventory. Only the host’s own dishes go to the schedule for confirmation.',
   'I have four chairs and three glasses. Can you pick up Tuesday at six?',
   'Set the pickup and record each offer separately. Four chairs still leave one chair missing. The table is a separate request.',
   'Five chairs brought the count to thirteen. Only eight places were usable. The reader wanted Jill acknowledged in the follow-up, so her recorded loan now appears there too.'],
  xmas:[
   'The reader recognized a family visit and wanted to keep dinner at five.',
   'Moving the main dish to the morning appeared to settle everything, even when it finished at departure. The reader still needed to check what had to be done after returning.',
-  'The cook must account for remaining work, including an explicit zero. The plan uses one cook working in sequence. A cook who can overlap two jobs can enter the combined time.',
+  'The schedule starts at home. Add a family visit only if it affects your day. The cook accounts for remaining work, including an explicit zero. The plan uses one cook working in sequence. A cook who can overlap two jobs can enter the combined time.',
   '5:30 works. Should we still arrive at five?',
   'Arrival is its own time. Set it to five if the family should come then. A later meal does not have to move the visit.',
   'Getting home at 2:30 leaves fifteen minutes before a 2:45 start. The family gets a five o’clock dinner again.'],

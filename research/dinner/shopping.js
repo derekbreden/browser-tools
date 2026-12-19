@@ -11,6 +11,19 @@
 
   // Shelf illustrations share a baseline so a different price never shifts the goods.
   const packet = {
+    skewers: `<ellipse cx="65" cy="75" rx="63" ry="49" fill="#7b5642"/><ellipse cx="65" cy="71" rx="63" ry="50" fill="#fffbec"/><ellipse cx="65" cy="71" rx="53" ry="40" fill="#f6e7c8"/>
+      ${repeat(3,i=>`<g transform="translate(${31+i*34} ${i===1?6:13}) rotate(${(i-1)*22} 0 55)">
+      <rect x="-2" width="4" height="104" rx="2" fill="#92502e"/><rect x="-4" width="8" height="12" rx="4" fill="#b5804a"/>
+      ${[24,86].map(y=>`<circle cy="${y+2}" r="16" fill="#ad2916"/><circle cy="${y}" r="15" fill="#e34022"/><ellipse cy="${y-6}" cx="-6" rx="5" ry="3" fill="#ffb16a"/>`).join('')}
+      <circle cy="58" r="17" fill="#e4bb81"/><circle cy="56" r="16" fill="#fff8da"/><path d="M-11 51Q-9 45 1 44" stroke="white" stroke-width="4" fill="none"/>
+      <path d="M-11 70L11 70" stroke="#e5bc7a" stroke-width="1.5"/></g>`)}
+      `,
+    hummus: `<ellipse cx="67" cy="74" rx="66" ry="54" fill="#355749"/><ellipse cx="67" cy="70" rx="66" ry="55" fill="#58846c"/>
+      ${repeat(26,i=>`<g transform="translate(67 70) scale(1 .83) rotate(${i*360/26})"><rect x="-5.5" y="-62" rx="5" width="11" height="35" fill="${['#f99b35','#e0672a','#96cb82'][i%3]}"/><path d="M-2 -59V-38" stroke="#ffdfa6" stroke-width="2"/></g>`)}
+      <ellipse cx="67" cy="71" rx="36" ry="30" fill="#704d35"/><ellipse cx="67" cy="69" rx="36" ry="30" fill="#ebc17f" stroke="#fffbdd" stroke-width="5"/>
+      <path d="M41 66C44 31 117 53 91 81S36 70 55 61S77 70 64 72" stroke="#ffe1a5" fill="none" stroke-width="5" stroke-linecap="round"/>
+      <path d="M55 69l8 3m0 -15l4 3m5 11l5 -2m-19 8l8 3" stroke="#804525" stroke-width="3"/>
+      `,
     chips: `<g transform="rotate(-9 59 75)">
       <path fill="#ad3c2d" d="M20 14H99L93 36Q104 64 93 104L99 120H20L24 105Q11 66 24 28Z"/>
       <path fill="#df5436" d="M20 14H99L90 36Q97 78 86 104L93 116H26L30 106Q14 70 24 28Z"/>
@@ -73,6 +86,14 @@
       kitLabel:'two bowls, a spoon and napkins', extras:4,
       setup:'Pour out a little at a time. Keep the spoon in the salsa bowl and the spare bags under the table.',
       rows:[['chips','Tortilla chips','bag','oz',12,1,3.49], ['salsa','Salsa','jar','oz',16,1,3.29]]},
+    {id:'hummus', title:'Hummus & veggies', name:'hummus and sliced veggies', aisle:'Produce & deli',
+      kitLabel:'a platter, tongs and a spoon', extras:4,
+      setup:'Pick up ready-to-eat veggie sticks. Set the open hummus tub in the middle of the platter and fan the veggies around it.',
+      rows:[['dip','Hummus','tub','oz',12,1,3.99],['veg','Pre-cut veggie sticks','bag','oz',24,2,4.49]]},
+    {id:'skewers', title:'Caprese bites', name:'tomato and mozzarella bites', aisle:'Produce & deli',
+      kitLabel:'a plate and cocktail picks', extras:3,
+      setup:'Slip a pearl of mozzarella between two grape tomatoes on each pick. Set any extras around the edge of the plate.',
+      rows:[['tomatoes','Grape tomatoes','box','tomatoes',24,4,2.99],['cheese','Mozzarella pearls','tub','pearls',24,2,4.99]]},
     {id:'fruit', title:'Clementines', name:'clementines', aisle:'Produce',
       kitLabel:'a basket and a bag for peels', extras:3,
       setup:'Count the fruit through the net. Tip the whole clementines into the basket and tuck the open peel bag beside it.',
@@ -105,18 +126,53 @@
     const kit = s.kit==='buy' ? cost(s[item.id+'Kit']) : 0
     const fees = s.kit==='buy' || rows.some(row=>row.buy) ? cost(s.fees) : 0
     const total = rows.reduce((sum,r)=>sum+r.subtotal,kit+fees)
-    return {...item, rows, kit, fees, total, left:cost(s.budget)-total}
+    let {kitLabel, setup} = item
+    if (item.id==='skewers') {
+      const n = Math.min(Math.floor(rows[0].need/2),rows[1].need)
+      kitLabel = n ? 'a plate and '+plural(n,'cocktail pick') : 'a plate'
+      setup = n ? 'Make '+plural(n,'bite')+'. '+setup : 'Serve the tomatoes and mozzarella side by side on a plate.'
+    }
+    return {...item, kitLabel, setup, rows, kit, fees, total, left:cost(s.budget)-total}
   }
   const packCount = (r,n) => plural(n,r.pack,r.pack==='box'?'boxes':r.pack+'s')
-  const units = (r,n) => n+' '+(n===1 && r.unit.endsWith('s') ? r.unit.slice(0,-1) : r.unit)
+  const units = (r,n) => n+' '+(n===1 && r.unit.endsWith('s') ? (r.unit==='tomatoes'?'tomato':r.unit.slice(0,-1)) : r.unit)
   const sizeLabel = r => r.size+' '+(r.unit==='oz'?'oz':'ct')
-  function shelfButton(s,item) {
-    const active = item.id===s.item
-    return `<button type="button" id="basket-${item.id}" class="market-item market-${item.id}" data-pick="item" value="${item.id}" aria-pressed="${active}">
-      <svg aria-hidden="true" viewBox="0 0 134 136"><ellipse cx="68" cy="121" rx="60" ry="9" fill="#502918" opacity=".14"/>${packet[item.id]}</svg>
-      <span><b>${item.title}</b><strong>${money(item.total)}</strong>
-      <small class="${item.left<0?'warn':''}">${item.left<0?money(-item.left)+' over':item.left?money(item.left)+' left':'Right on budget'}</small></span>
-      ${active?'<i aria-hidden="true">✓</i>':''}</button>`
+  const servingStyle={chips:'Pour into two bowls',hummus:'Use pre-cut veggies',skewers:'Thread tomatoes & cheese',fruit:'Peel at the table',cookies:'Serve from the box',water:'Bring pull-tab cans'}
+  function frontInput(s,k,label,min,max,step=1) {
+    return num(s,k,label,min,max,step).replace('id="f-', 'id="front-')
+  }
+  const jump=(send,label)=>`<button class="primary" data-set="${esc(JSON.stringify({send}))}" data-go="reply">${label} ↓</button>`
+  function marketOpening(s,baskets,item,split,hostMode) {
+    const confirmed=split?.confirmed
+    const buy=order(item.rows,r=>r.buy)
+    const fullOrder=hostMode||item.left<0
+    const bring=fullOrder?'The full order needs ':'Buy '
+    const pack=s.kit==='buy'?'Buy':fullOrder?'Allow for':'Pack'
+    const warning=item.left<0?' · '+money(-item.left)+' over budget':''
+    const basketAction=hostMode
+      ? jump('request','Ask the guest to swap')
+      : jump('list',split&&!confirmed?'Split shopping list':'Shopping list')
+    const followUp=item.left<0
+      ? '<button data-go="intro">Budget options ↓</button>'
+      : hostMode?'':jump(s.send==='swap'?'swap':'host','Draft a host text')
+    return `<section class="market-front">
+      <div class="market-title"><h1>6 no-cook potluck ideas</h1>
+        ${pair(frontInput(s,'heads','People',1,500),frontInput(s,'budget','Budget · USD',0,99999,.01))}</div>
+      <p class="hint">Pick one to see what to buy. Prices and portions are examples.</p>
+      <div class="market-shelf">${baskets.map(i=>shelfButton(s,i.id===item.id?item:i,item.left<0)).join('')}</div>
+      <div class="market-order"><div aria-live="polite"><b>${item.title} for ${people(s.heads)}${confirmed?(hostMode?' · Guest’s share':' · Your share'):warning}</b>
+        <p>${buy?bring+buy+'.':'Food on hand.'} ${item.rows.some(r=>r.home)?'Pack '+order(item.rows,r=>r.home)+' from home. ':''}${pack} ${item.kitLabel}.</p></div>
+        <div class="line">${basketAction}${followUp}<button data-go="intro">Edit prices & portions ↓</button></div></div>
+      </section>`
+  }
+  function shelfButton(s,item,showFit) {
+    const active = item.id===s.item, over=item.left<0
+    const pickup=item.rows.filter(r=>r.buy).map(r=>packCount(r,r.buy)).join(' + ')||'Food at home'
+    return `<button type="button" id="basket-${item.id}" class="market-item market-${item.id}${over?' market-over':''}" data-pick="item" value="${item.id}" aria-pressed="${active}">
+      <svg aria-hidden="true" viewBox="0 0 134 136"><ellipse cx="68" cy="121" rx="60" ry="9" fill="#502918" opacity=".14"/>${packet[item.id].replaceAll("fruit-net","fruit-net-front")}</svg>
+      <span><b>${item.title}</b><span>${servingStyle[item.id]}</span><strong>${money(item.total)}</strong>
+      <small class="${over?'warn':showFit?'good':''}">${over?money(-item.left)+' over budget':item.rows.some(r=>r.help)?'Your share':(showFit?'Fits · ':'')+pickup}</small></span>
+      ${active?'<i aria-hidden="true">'+(over?'!':'✓')+'</i>':''}</button>`
   }
   function priceControls(s,r) {
     return group(r.title, pair(num(s,r.key+'Size',r.unit==='oz'?'Ounces per '+r.pack:'Count per '+r.pack,1,999,r.unit==='oz'?.5:1),
@@ -167,7 +223,7 @@
       ...rows.map(r=>[r.key,r.size,r.portion,r.price,r.home,r.help])])
     const complete=rows.filter(r=>!r.help).map(r=>r.title.toLowerCase())
     const enough=complete.length?'I have enough '+list(complete)+' for all '+s.heads+'. ':''
-    return {full,personal:{...share,rows},signature,confirmed:s.helper===signature,missing,
+    return {full,personal:{...share,rows,kitLabel:full.kitLabel,setup:full.setup},signature,confirmed:s.helper===signature,missing,
       mine:order(rows,r=>r.buy+r.home),enough}
   }
   function hostRequest(s,item,alternate,split) {
@@ -232,14 +288,15 @@
       const expired = s.helper && !confirmed ? '<p>The order changed. The previous split no longer applies.</p>'+button({helper:''},'Clear old split') : ''
       const action = over ? `<div class="market-fix${confirmed?' market-ok':''}">${expired}<b>${outcome}</b>
         ${confirmation}${confirmed?'':change}</div>`:expired
-      const advice = confirmed ? 'Full basket '+money(item.total)+' before splitting.' : !over ? 'Pick a shelf tag to see what to buy.'
+      const advice = confirmed ? 'Full basket '+money(item.total)+' before splitting.' : !over ? 'Adjust the pack sizes and prices to match your store.'
         : alternate ? cheapest.title+' for '+money(cheapest.total)+' would work.'
         : covered ? 'You can cover '+people(covered)+' at these portions.'
         : 'No full basket fits at these prices.'
       return {
+        opening:marketOpening(s,baskets,selected,split,hostMode),
         headline:item.title+' · '+money(selected.total),
         sub:(selected.left<0?money(-selected.left)+' over':money(selected.left)+' left')+' for '+people(s.heads)+'. '+advice,
-        art:'<div class="market-shelf">'+baskets.map(i=>shelfButton(s,i===item?selected:i)).join('')+'</div>'+action,
+        art:`<div class="market-selected"><svg aria-hidden="true" viewBox="0 0 134 136">${packet[item.id]}</svg><div><h3>${item.aisle}</h3>${item.setup}</div></div>`+action,
         caption:'Basket totals in USD. Starting prices, pack sizes and portions are examples. Check the shelf and edit below.',
         controls:pair(num(s,'heads','People to cover',1,500),num(s,'budget','Budget · USD',0,99999,.01))+
           item.rows.map(r=>priceControls(s,r)).join('')+
@@ -248,7 +305,7 @@
           (s.kit==='buy'?pair(num(s,item.id+'Kit','Supplies · USD',0,999,.01),num(s,'fees','Tax, deposits · USD',0,999,.01)):num(s,'fees','Tax, deposits per trip · USD',0,999,.01))+
           choices({...s,send},'send','What do you need?',recipients)+
           (hostMode||s.send==='swap'?field(s,'dish',hostMode?'What was the guest bringing?':'What did you promise?',60):''),
-        detail:receipt(s,selected)+'<div class="box"><h3>At the table</h3><p>'+item.setup+'</p></div>',
+        detail:receipt(s,selected),
         recipient:recipients.find(([key])=>key===send)[1],
         message:send==='helper'?helperText:listMode?shoppingList(s,split?.personal||item,split):hostMode?hostRequest(s,item,alternate&&cheapest,split):intro+offer,
         next:[['board','Split a snack board with friends',{heads:s.heads}]]
@@ -299,15 +356,27 @@
       <circle r="13" cy="-1.5" fill="none" stroke="#83503a" stroke-width="3" stroke-dasharray="2 2.1"/>
       <path d="M0 -11L3 -5L9 -2L3 1L0 7L-3 1L-9 -2L-3 -5Z" fill="none" stroke="#88543c" stroke-width="2"/>`
   }
+  snacks.corn=`<g stroke="#ba6022" stroke-width="2" fill="#eda137"><path d="M-11 0C-25 -15 -3 -22 0 -12C12 -21 21 -9 13 1C23 17 0 17 -2 11C-14 23 -21 7 -11 0Z"/><path d="M-10 -7Q-1 -14 6 -4T7 7M-10 4L-3 0" fill="none" stroke="#ffe297" stroke-width="4" stroke-linecap="round"/></g>`
+  snacks.berry=`<path d="M-11 -3Q-8 -15 5 -10Q18 -5 10 7Q5 14 -6 11Q-17 6 -11 -3" fill="#891832" stroke="#541629" stroke-width="2"/><path d="M-6 -3L1 -7L6 -5M-8 2L-3 7Q2 7 4 3" fill="none" stroke="#ca4b54" stroke-linecap="round" stroke-width="3"/>`
+  snacks.donut=`<circle r="16" fill="#8d471f" cy="2"/><circle r="16" fill="#d88536"/><circle cx="-2" cy="-3" r="13" fill="#f1a74a"/><path d="M-10 -6Q-5 -14 5 -10" stroke="#ffce83" stroke-width="3" fill="none"/>${repeat(16,i=>put(Math.sin(i*5)*12,Math.cos(i*13.34)*10,'<circle r="1.15" fill="#fff0c6"/>'))}`
   const foods = {
+    corn:['Caramel popcorn',.5,4],berry:['Dried cranberries',.5,5],donut:['Cider donut holes',2,12],
     cracker:['Round crackers',3,24], pretzel:['Mini pretzels',3,36],
     cheddar:['Cheddar cubes',2,20], chip:['Pita chips',3,24],
     apricot:['Dried apricots',1,16], date:['Pitted dates',1,8],
     chocolate:['Chocolate squares',1,12], cookie:['Sandwich cookies',1,12]
   }
+  const weighed = new Set(['corn','berry'])
+  const amount=(z,n)=>n+(z.weighted?' oz':'')
+  const requiredFood=z=>amount(z,z.need)+' '+(z.need===1&&!z.weighted?z.title.slice(0,-1):z.title).toLowerCase()
   const regions = [
-    ['Top left','cracker','pretzel'],['Top right','cheddar','chip'],
-    ['Bottom right','apricot','date'],['Bottom left','chocolate','cookie']
+    ['Top left','cracker','pretzel','donut'],['Top right','cheddar','chip','corn'],
+    ['Bottom right','apricot','date','berry'],['Bottom left','chocolate','cookie']
+  ]
+  const menus = [
+    ['Cheese & fruit board','While the oven’s busy','tray',['cracker','cheddar','apricot','chocolate']],
+    ['Cranberry party mix','Let everyone scoop their own','bowls',['pretzel','corn','berry','chocolate']],
+    ['Cider donut dessert','Pass two plates after dinner','plates',['donut','corn','apricot','cookie']]
   ]
   const boardDefaults = {heads:12,surface:'tray',batch:6,send:'list',solo:true,chipWeight:''}
   regions.forEach(([,food],i)=>{
@@ -319,6 +388,7 @@
   for(const [key,[,per,size]] of Object.entries(foods)) {
     boardDefaults[key+'Each']=per
     boardDefaults[key+'Size']=size
+    if(weighed.has(key)) continue
     boardDefaults[key+'ByLabel']=false
     boardDefaults[key+'Servings']=4
     boardDefaults[key+'Pieces']=size/4
@@ -329,23 +399,24 @@
     if(food==='skip') return {n,position,food}
     if(!regions[i].slice(1).includes(food)) throw Error('Unknown snack')
     const title=foods[food][0], per=s[food+'Each']
-    const byLabel=s[food+'ByLabel']
+    const weighted=weighed.has(food), byLabel=s[food+'ByLabel']
     const size=byLabel ? Math.floor(s[food+'Servings']*s[food+'Pieces']) : s[food+'Size']
     const need=s.heads*per, packs=Math.ceil(need/size), first=Math.min(s.batch,s.heads)*per
     const me=/^(me|myself|i)$/i.test(name)
     const weight = food==='chip' ? s.chipWeight.trim() : ''
     const yes = JSON.stringify([name.toLowerCase(),food,size,packs,...(weight?[weight]:[])])
     const agreed=!!name && s['agreed'+n]===yes
-    return {n,position,food,title,name,per,size,byLabel,need,packs,first,me,yes,agreed,
+    return {n,position,food,title,name,per,size,byLabel,need,packs,first,me,yes,agreed,weighted,
       status:me?'Me':agreed?name+' ✓':name?'Ask '+name:'Open',
-      order:weight ? plural(packs,'bag')+' of pita chips ('+weight+' each, about '+size+' chips per bag)' :
+      order:weighted ? plural(packs,'bag')+' of '+title.toLowerCase()+' ('+size+' oz each)' : weight ? plural(packs,'bag')+' of pita chips ('+weight+' each, about '+size+' chips per bag)' :
         plural(packs,'pack')+' of '+title.toLowerCase()+' ('+size+' per pack)'}
   }
 
-  // One drawn piece per piece in the first pass. Compress the rows for large spreads.
   function layOut(z,x,y) {
-    if(z.food==='skip'||z.first<1||z.first>72) return ''
-    const count=z.first, cols=Math.min(count,Math.ceil(Math.sqrt(count*1.75))), rows=Math.ceil(count/cols)
+    if(z.food==='skip') return ''
+    const count=z.weighted ? Math.min(72,Math.ceil(z.first*12)) : z.first
+    if(count<1||count>72) return ''
+    const cols=Math.min(count,Math.ceil(Math.sqrt(count*1.75))), rows=Math.ceil(count/cols)
     const dx=Math.min(37,145/cols), dy=Math.min(37,86/rows)
     const scale=Math.min(1.12,dx/32,dy/32)
     return repeat(count,i=>{
@@ -375,14 +446,42 @@
     <rect x="-102" y="-125" width="204" height="248" rx="65" fill="#fae7bf" stroke="#e8cb96" stroke-width="3"/>
     <rect x="-95" y="-118" width="190" height="234" rx="59" fill="none" stroke="#7b302b" stroke-width="3" stroke-dasharray="3 5"/>
     <rect x="-88" y="-111" width="176" height="220" rx="53" fill="#fff7dc" stroke="#bc703e" stroke-width="2"/>`
+  const bowl=`<ellipse cy="6" rx="94" ry="63" fill="#371a18" opacity=".48"/><ellipse rx="94" ry="62" fill="#b84e2d" stroke="#ffce83" stroke-width="2"/><ellipse rx="90" ry="58" fill="#fae3be"/><ellipse rx="79" ry="50" fill="#e7bd84" stroke="#c6773d" stroke-width="2"/>`
+  function menuArt(keys,surface) {
+    const scene=surface==='tray'
+      ? '<rect x="-133" y="-20" width="262" height="40" fill="#ad693e" rx="20"/><rect x="-97" y="-56" width="194" height="112" rx="19" stroke="#ffc689" fill="#cf8f52" stroke-width="4"/><rect x="-90" y="-49" width="180" height="98" rx="15" stroke="#a06339" fill="none" stroke-width="2"/>'
+      : surface==='plates' ? put(-52,0,plate,.51)+put(52,0,plate,.51) : ''
+    const pieces=keys.map((k,i)=>{
+      const x=i===1||i===2?52:-52, y=i<2?-29:29
+      return put(x,y,(surface==='bowls'?put(0,0,bowl,.49):'')+repeat(8,j=>put(30*Math.sin(j*2.25)*Math.sqrt(j/8),16*Math.cos(j*2.25)*Math.sqrt(j/8),snacks[k],.62+j*.022,j*33)))
+    }).join('')
+    return `<svg aria-hidden="true" viewBox="0 0 300 150">${put(150,76,scene+pieces,1,-5)}</svg>`
+  }
+  function boardOpening(s,active,kit) {
+    const cards=menus.map(([title,why,surface,keys],index)=>{
+      const plan={surface,...Object.fromEntries(keys.map((k,i)=>['food'+(i+1),k]))}
+      const picked=Object.entries(plan).every(([k,v])=>s[k]===v)
+      return `<button id="spread-choice-${index}" class="spread-menu" aria-pressed="${picked}" data-set="${esc(JSON.stringify(plan))}">
+        ${menuArt(keys,surface)}<span><b>${title}</b><span>${why}</span></span>${picked?'<i aria-hidden="true">✓</i>':''}</button>`
+    }).join('')
+    return `<section class="spread-front">
+      <div class="market-title"><h1>No-cook Friendsgiving ideas</h1>${frontInput(s,'heads','People',1,500)}</div>
+      <div class="spread-menus">${cards}</div>
+      <div class="spread-order"><div aria-live="polite">
+        <h3>${active.length?'What to bring for '+people(s.heads):'No food selected'}</h3>
+        <p>${active.length?list(active.map(requiredFood))+'. ':''}Pack ${kit}.</p>
+        <p class="hint">${s.solo?'':'Amounts for the whole group. '}${s.surface==='bowls'?'Put each snack in its own bowl so friends can mix a handful.':'Choose ready-to-serve pieces and arrange them at the table.'} Adjust the sample portions below.</p>
+      </div><div class="line">${jump('list','My packing list')}${jump('chat','Draft a group text')}<button data-go="intro">Swap snacks & split the shopping ↓</button></div></div></section>`
+  }
   function spread(s,zones) {
-    const split=s.surface==='plates'
-    const alt=zones.filter(z=>z.title).map(z=>z.position+', '+z.first+' pieces of '+z.title.toLowerCase()).join('. ')
+    const split=s.surface!=='tray', bowls=s.surface==='bowls'
+    const alt=zones.filter(z=>z.title).map(z=>z.position+', '+amount(z,z.first)+(z.weighted?' of ':' pieces of ')+z.title.toLowerCase()).join('. ')
     const contents=zones.map((z,i)=>{
       const right=i===1||i===2, top=i<2
       const x=split?(right?355:125):(right?300:131)
       const labelX=split?(right?449:31):(right?400:32)
-      const piece=layOut(z,x,top?83:190)
+      const y=bowls?(top?72:204):(top?83:190)
+      const piece=bowls ? put(x,y,bowl)+put(x,y,layOut(z,0,0),.81) : layOut(z,x,y)
       return piece+put(labelX,top?57:217,`<circle r="19" fill="${z.title?'#782f30':'#795c47'}" stroke="#fff1d2" stroke-width="2"/>
         <text y="7" fill="#fff6e5" font-family="Georgia, serif" font-weight="bold" font-size="22" text-anchor="middle">${z.n}</text>`)
     }).join('')
@@ -392,7 +491,7 @@
       <path d="M9 0V36M0 9H36" stroke="#132f2d" opacity=".35" stroke-width="18"/>
       <path d="M3 0V36M0 3H36" stroke="#f0d19c" opacity=".26" stroke-width="1.8"/>
       </pattern></defs><rect width="480" height="276" fill="url(#board-linen)"/>
-      ${split?put(125,138,plate)+put(355,138,plate):tray}
+      ${bowls?'':split?put(125,138,plate)+put(355,138,plate):tray}
       ${contents}</svg>`
   }
   function contribution(s,z) {
@@ -403,18 +502,23 @@
     const reply=z.me?'':(z.name?button({['agreed'+z.n]:z.agreed?'':z.yes},z.agreed?'Undo confirmation':'Mark confirmed'):'')+button({['who'+z.n]:'Me'},'I’ll bring it')
     const reminder=!z.me && z.name && !z.agreed && s['agreed'+z.n] ? '<p class="warn">This ask changed. Check with '+esc(z.name)+' again.</p>' : ''
     const bag = z.food==='chip' ? field(s,'chipWeight','Bag weight, optional (8 oz or 227 g)',24,false) : ''
-    const portion = num(s,z.food+'Each','Pieces per person',1,6)
-    const byLabel = check(s,z.food+'ByLabel','Calculate pieces from the serving label')
-    const pack = z.byLabel ?
+    const portion = z.weighted ? '' : num(s,z.food+'Each','Pieces per person',1,6)
+    const byLabel = z.weighted ? '' : check(s,z.food+'ByLabel','Calculate pieces from the serving label')
+    const pack = z.weighted ?
+      pair(num(s,z.food+'Each','Ounces per person',.25,6,.25),num(s,z.food+'Size','Ounces per bag',.25,999,.25)) :
+      z.byLabel ?
       portion+byLabel+pair(num(s,z.food+'Servings','Servings per pack',1,999,.1),num(s,z.food+'Pieces','Pieces per serving',1,999))+
       `<p class="hint">${s[z.food+'Servings']} × ${s[z.food+'Pieces']} gives about ${z.size} whole pieces per pack. Uncheck to use your count of ${s[z.food+'Size']}.</p>` :
       pair(portion,num(s,z.food+'Size',z.food==='chip'?'Chips in a bag':'Pieces in a pack',1,999))+byLabel
     return group(z.n+' · '+z.position,(s.solo?chooseFood:pair(chooseFood,owner))+pack+bag+
-      `<div class="spread-count"><b>${plural(z.packs,'pack')}</b> · ${s.heads} × ${z.per} = ${z.need} pieces${z.packs*z.size>z.need?' · '+(z.packs*z.size-z.need)+' extra':''}
+      `<div class="spread-count"><b>${plural(z.packs,z.weighted?'bag':'pack')}</b> · ${s.heads} × ${amount(z,z.per)} = ${amount(z,z.need)}${z.weighted?'':' pieces'}${z.packs*z.size>z.need?' · '+amount(z,z.packs*z.size-z.need)+' extra':''}
       ${reply?'<div class="line">'+reply+'</div>':''}${reminder}</div>`)
   }
   function zoneCard(z) {
-    return `<div><span aria-hidden="true">${z.n}</span><div><b>${z.title||'Leave empty'}</b>${z.title?'<small>'+esc(z.status)+' · '+plural(z.packs,'pack')+'</small>':''}</div></div>`
+    return `<div><span aria-hidden="true">${z.n}</span><div><b>${z.title||'Leave empty'}</b>${z.title?'<small>'+esc(z.status)+' · '+plural(z.packs,z.weighted?'bag':'pack')+'</small>':''}</div></div>`
+  }
+  function menuName(s) {
+    return menus.find(([, ,surface,keys])=>surface===s.surface&&keys.every((k,i)=>s['food'+(i+1)]===k))?.[0]
   }
   function boardChat(s,zones,kit) {
     if(!zones.length) return 'Are we all set for Friendsgiving snacks? I can bring '+kit+' if that helps.'
@@ -426,7 +530,7 @@
       group.get(key).items.push(z.order)
     }
     return [
-      `How about a snack spread for ${people(s.heads)} at Friendsgiving? I’ll bring ${kit} and set it up at the table.`,
+      `How about ${menuName(s)?(s.surface==='bowls'?'':'a ')+menuName(s).toLowerCase():'a snack spread'} for ${people(s.heads)} at Friendsgiving? I’ll bring ${kit} and set it up at the table.`,
       mine.length?'I’ve got '+list(mine)+'.':'',
       ...Array.from(confirmed.values(),({name,items})=>'Thanks, '+name+', for taking '+list(items)+'!'),
       ...Array.from(asks.values(),({name,items})=>(name?name+', could you':'Could someone')+' bring '+list(items)+'?'),
@@ -435,37 +539,39 @@
   }
   function boardList(s,zones,kit) {
     const mine=zones.filter(z=>z.me), pending=zones.filter(z=>!z.me&&!z.agreed)
-    return ['Friendsgiving · '+people(s.heads),'Pack '+kit+'.',
+    return ['Friendsgiving · '+people(s.heads),menuName(s),'Pack '+kit+'.',
+      s.surface==='bowls'?'Put each snack in a separate bowl so friends can mix their own.':'',
       ...mine.map(z=>'□ '+z.order),
       ...pending.map(z=>'□ Check '+(z.name?'with '+z.name:'the group chat')+' about '+z.order),
       zones.length?'First round for '+people(Math.min(s.batch,s.heads))+'.':'',
-      ...zones.map(z=>z.position+' · '+z.title+' × '+z.first+(z.need>z.first?' · hold '+(z.need-z.first)+' to refill':''))].filter(Boolean).join('\n')
+      ...zones.map(z=>z.position+' · '+z.title+' × '+amount(z,z.first)+(z.need>z.first?' · hold '+amount(z,z.need-z.first)+' to refill':''))].filter(Boolean).join('\n')
   }
   register('board',{
-    title:'Friendsgiving snack board',color:'#772e36',paper:'#f1e4d5',defaults:boardDefaults,
+    title:'No-cook Friendsgiving',color:'#772e36',paper:'#f1e4d5',defaults:boardDefaults,
     render(s) {
       const zones=regions.map((r,i)=>zone(s,r,i)), active=zones.filter(z=>z.title)
       const pending=active.filter(z=>!z.me&&!z.agreed), me=active.filter(z=>z.me)
-      const kit=(s.surface==='tray'?'a tray':'two plates')+', tongs and napkins'
+      const kit=s.surface==='bowls'?'four bowls, scoops and napkins':(s.surface==='tray'?'a tray':'two plates')+', tongs and napkins'
       const batch=Math.min(s.heads,s.batch), refills=Math.ceil(s.heads/s.batch)-1
       const shopping=s.send==='list'
       const allMine=Object.fromEntries(pending.map(z=>['who'+z.n,'Me']))
       const party=button({solo:!s.solo,send:s.solo?'chat':'list'},s.solo?'Split the shopping with friends':'Just me')
       const setup=active.map(z=>`<div class="spread-plan"><span>${z.n}</span><div><b>${z.title}</b><small>${z.position} · ${esc(z.status)}</small></div>
-        <b>${z.first} now</b>${refills?'<div>Hold '+(z.need-z.first)+'</div>':''}</div>`).join('')
+        <b>${amount(z,z.first)} now</b>${refills?'<div>Hold '+amount(z,z.need-z.first)+'</div>':''}</div>`).join('')
       return {
-        headline:active.length?'Snacks for '+s.heads+' · '+(pending.length?plural(pending.length,'job')+' open':'all covered'):'Choose a snack for the table',
-        sub:active.length?'You bring '+(me.length?plural(me.reduce((n,z)=>n+z.packs,0),'pack')+' plus ':'')+kit+'. Set out '+batch+' '+(batch===1?'share':'shares')+' at a time.':'Pick a snack in any spot or offer to bring the serving pieces.',
+        opening:boardOpening(s,active,kit),
+        headline:!active.length?'Choose a snack for the table':s.solo?'How to serve '+people(s.heads):'Snacks for '+s.heads+' · '+(pending.length?plural(pending.length,'job')+' open':'all covered'),
+        sub:active.length?'Bring '+(me.length?plural(me.reduce((n,z)=>n+z.packs,0),'pack')+' plus ':'')+kit+'. Set out enough for '+people(batch)+' at a time.':'Choose a snack for any spot or offer to bring the serving pieces.',
         art:spread(s,zones)+'<div class="spread-key">'+[0,1,3,2].map(i=>zoneCard(zones[i])).join('')+'</div><div class="spread-party">'+party+'</div>',
-        caption:active.length?'First round for '+people(batch)+'. Each piece shown goes on the table. '+(refills?'Plan '+plural(refills,'refill')+'.':'No refill needed.'):'',
+        caption:active.length?'First round for '+people(batch)+'. '+(active.some(z=>z.weighted)?'Use the ounces below for loose snacks. The drawing shows the layout. ':'Each piece shown goes on the table. ')+(refills?'Plan '+plural(refills,'refill')+'.':'No refill needed.'):'',
         controls:pair(num(s,'heads','People snacking',1,500),num(s,'batch','Shares per round',1,12))+
-          choices(s,'surface','I can bring',[['tray','One tray'],['plates','Two plates']])+
+          choices(s,'surface','I can bring',[['tray','One tray'],['plates','Two plates'],['bowls','Four bowls']])+
           choices(s,'send','Take with you',[['chat','Group chat'],['list','My packing list']])+
           '<p class="hint">'+(s.solo?'':'Enter Me, a friend’s name, or leave it blank to ask the group. ')+'Portions and pack counts are examples. Check the package and choose pieces that come ready to serve.</p>'+
           zones.map(z=>contribution(s,z)).join(''),
         detail:(pending.length?'<div class="line">'+button(allMine,'I’ll cover all open spots')+'</div>':'')+
           '<section class="box"><h3>Set up at the table</h3><p>Bring '+kit+'. '+(active.length?'Open the packs there and keep the labels handy.':'Check who has the snacks.')+'</p>'+setup+
-          (refills&&active.length?'<p>Repeat for '+people(s.heads-batch)+' more in rounds of up to '+batch+'. Extra pieces stay in their packs.</p>':'')+'</section>',
+          (refills&&active.length?'<p>Refill for the remaining '+people(s.heads-batch)+', up to '+batch+' at a time. Leave extras in their packs.</p>':'')+'</section>',
         recipient:shopping?'My packing list':'Friendsgiving group chat',
         message:shopping?boardList(s,active,kit):boardChat(s,active,kit),
         next:[['store','Pick up a whole contribution at the store',{heads:s.heads}]]

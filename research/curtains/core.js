@@ -29,20 +29,26 @@
     return {...measurements,...jobs.get('kitchen').defaults,stepView:'',titleLength:0,secondLength:0,twoLengths:true,
       listing:false,delivered:false,actual:0,varied:false,lengths:'',checkedLength:false}
   }
-  const signature = (id,s,entered=[]) => {
+  const signature = (id,s,entered=[],route=id) => {
     const q = new URLSearchParams(), shared=transit(id)
     if(entered.length)q.set('_',entered.join(','))
     for(const key of Object.keys(s)){
       if(!Object.hasOwn(jobs.get(id).defaults,key) && !Object.hasOwn(shared,key))continue
       if(s[key]!==jobs.get(id).defaults[key] || entered.includes(key))q.set(key,s[key])
     }
-    return id+(q.size?'?'+q:'')
+    return route+(q.size?'?'+q:'')
+  }
+  const starts={
+    'width-a':{fromRod:true},
+    'rod-a':{showStack:true},
+    'measure-b':{fromRod:true,checkEnds:true}
   }
   function restore(hash){
     const [path,params] = hash.replace(/^#/,'').split('?')
     const id=path.split('-')[0]
-    if(!jobs.has(id))return null
+    if(!jobs.has(id)||path!==id&&!Object.hasOwn(window.curtainSearches||{},path))return null
     const spec=jobs.get(id), s={...spec.defaults}, q=new URLSearchParams(params), shared=transit(id)
+    if(!params && Object.hasOwn(starts,path))Object.assign(s,starts[path])
     for(const [k,v] of q){
       if(k==='_') continue
       if((!Object.hasOwn(s,k)&&!Object.hasOwn(shared,k)) || v.length>7000)return null
@@ -53,7 +59,7 @@
       s[k]=value
     }
     const entered=(q.get('_')||'').split(',').filter(k=>k && Object.hasOwn(s,k))
-    return {id,s,entered}
+    return {id,s,entered,route:path}
   }
   function transfer(to,s,carry={},edited=[],estimate=null){
     const spec=jobs.get(to), resume=to==='hem'&&estimate?.id==='hem'?estimate:null
