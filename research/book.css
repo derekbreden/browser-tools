@@ -223,3 +223,6 @@ label[for=whichRound],#latest{font-size:13px}
  #discoveries:has(#picture) .leadRound{padding-top:12px}
  .strands{gap:12px}
 }
+.trialLinks{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:0 0 20px}
+.trialLinks a{font-weight:650}
+.trialLinks a:first-child{background:#165344;color:white;padding:10px 14px;border-radius:8px;text-decoration:none}

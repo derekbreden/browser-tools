@@ -188,6 +188,7 @@ def build(dest):
             source = (HOME / "pictures" / (key + ".js")).read_text(encoding="utf8")
             pictures.append(f"'{key}': function(root, save) {{\n{source}\n}}")
     script = (HOME / "book.js").read_text().replace("/* study pictures */", "const pictures = {\n" + ",\n".join(pictures) + "\n};")
+    script = script.replace("/* curtain openings */", (HOME / "curtains" / "searches.js").read_text() + ";")
     page = shell.replace("{{STYLE}}", (HOME / "book.css").read_text()).replace("{{SCRIPT}}", script).replace("{{DATA}}", content)
     dest.write_text(page, encoding="utf8")
     print(dest, len(data["jobs"]), "jobs,", len({w[0] for w in data["words"]}), "distinct phrases")

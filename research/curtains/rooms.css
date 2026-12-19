@@ -1,0 +1,23 @@
+.drawing{display:block;width:100%;border-radius:11px;background:#dfd6bf}
+.swatch-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.swatch-pair figure,.room-view{margin:0}
+.swatch-pair figcaption,.room-view figcaption{font-weight:600;line-height:1.35;font-size:.94rem;padding:8px 0}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+.swatches button{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 3px;border-radius:26px;font-size:.89rem}
+.swatches button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--green);background:#eff1e6}
+.swatches i{width:23px;height:23px;border-radius:50%;border:1px solid #0002}
+.walls{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:0}
+.pin-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.91rem;margin-bottom:10px}
+.pin-row button{padding:6px;font-size:.89rem}
+.room-pickers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tint{display:grid;gap:4px;font-weight:600;font-size:.94rem}
+.tint input{cursor:pointer;border:0;padding:0;height:45px;background:none}
+.tint small{font-weight:400;color:var(--muted)}
+.room-view{margin-bottom:12px}
+.room-view figcaption{padding:10px 12px;background:#eee6d3;border-radius:0 0 10px 10px}
+.room-view .drawing{border-radius:12px 12px 0 0}
+.view-scale{display:flex;height:16px;margin-bottom:9px;background:#b5875f;overflow:hidden;border-radius:5px;justify-content:center}
+.view-scale span{background:#8eb7bd}
+[data-job="living"] #visual .choices,[data-job="living"] #visual .box{margin-top:12px}
+#work .box h3{font-size:1.36rem;margin-bottom:8px}
+@media(max-width:450px){.walls button{flex-direction:column}.swatch-pair svg{height:130px;object-fit:cover}.swatch-pair .drawing{background:none}}

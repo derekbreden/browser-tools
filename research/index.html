@@ -231,6 +231,9 @@ label[for=whichRound],#latest{font-size:13px}
  #discoveries:has(#picture) .leadRound{padding-top:12px}
  .strands{gap:12px}
 }
+.trialLinks{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:0 0 20px}
+.trialLinks a{font-weight:650}
+.trialLinks a:first-child{background:#165344;color:white;padding:10px 14px;border-radius:8px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -532,6 +535,34 @@ redraw()
 
 }
 };
+window.curtainSearches = {
+  "width": "how wide should curtains be compared to window",
+  "size": "what size curtains do i need",
+  "eye": "what size curtains do i need eyelet",
+  "width-a": "how wide curtains do i need",
+  "width-b": "how wide of curtains do i need",
+  "width-c": "how wide should curtains be",
+  "gap": "how far off the ground should curtains be",
+  "rod": "how wide to hang curtain rods",
+  "rod-a": "how wide to hang curtains",
+  "rod-b": "how to measure for curtain rods",
+  "measure": "how to measure for curtains",
+  "kitchen": "how to measure for kitchen curtains",
+  "measure-a": "how to measure a window for curtains",
+  "measure-b": "how to measure for drapes",
+  "measure-c": "how to measure for window curtains",
+  "color": "how to choose curtain color",
+  "living": "how to choose curtains for living room",
+  "hem": "how much should i charge to hem curtains",
+  "hang": "how much should i charge to hang curtains",
+  "sew": "how much should i charge for sewing curtains"
+}
+;
+const curtainPaths=new Map(Object.entries(window.curtainSearches).map(([key,q])=>[q,key]))
+function curtainLink(q){
+ const key=curtainPaths.get(q)
+ return key?'<a class="relatedCase" href="curtains/index.html#'+key+'">Try the planner →</a>':''
+}
 const $=id=>document.getElementById(id)
 const {jobs,discoveries,words,states,lanes,bands,sets,kits,inquiries,openings,families,repeats,pricingNames,pricingLabels}=JSON.parse($('data').textContent)
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -710,7 +741,7 @@ for(const {id,study,title} of discoveries)if(study){
  for(const [,questions] of study.stages)addStudyLinks(questions,id,title)
  for(const [i,[heading,questions]] of (study.directions||[]).entries())addStudyLinks(questions,id+'/ideas/'+i,heading)
 }
-const studyLinks=q=>[...(studiesByTerm.get(q)||[])].map(([id,title])=>'<a class="relatedCase" href="#discoveries/'+id+'">'+safe(title)+' →</a>').join('')
+const studyLinks=q=>curtainLink(q)+[...(studiesByTerm.get(q)||[])].map(([id,title])=>'<a class="relatedCase" href="#discoveries/'+id+'">'+safe(title)+' →</a>').join('')
 function evidence([q,group,band,id,i]){
  const source=sets[id]
  return [source.label,source.market,source.period,i==null?'':openings[families[i].o],group,band].filter(Boolean).join(' · ')
@@ -914,10 +945,11 @@ function drawStudy(report){
  $('roundLabelTop').textContent=s?'Opportunity study':'What we learned'
  if(!s)return
  const strand=([heading,phrases,detail])=>'<div><h3>'+safe(heading)+'</h3><p>'+safe(detail)+'</p>'+
-   phrases.map(q=>'<a href="#searches?'+new URLSearchParams({q})+'">'+safe(q)+' →</a>').join('')+
+   phrases.map(q=>'<a href="#searches?'+new URLSearchParams({q})+'">'+safe(q)+' →</a>'+curtainLink(q)).join('')+
    (s.related?.[heading]||[]).map(id=>'<a class="relatedCase" href="#job/'+id+'">Earlier case · '+safe(mapById.get(id).title)+' →</a>').join('')+'</div>'
  const notes=rows=>rows.map(([heading,body,url])=>'<div><h3>'+(url?link(url,heading):safe(heading))+'</h3><p>'+safe(body)+'</p></div>').join('')
- host.innerHTML='<div id="picture"></div><div class="studyText">'+
+ const trials=report.id==='2026-12-18-1948'?'<div class="trialLinks"><a href="curtains/review.html">Compare all 12 curtain tools →</a><a href="curtains/index.html#size">Find a size</a><a href="curtains/review.html#sew/case">Try a sewing quote</a></div>':''
+ host.innerHTML=trials+'<div id="picture"></div><div class="studyText">'+
    '<h2>'+safe(s.thread)+'</h2><p>'+safe(s.context)+'</p><div class="strands">'+s.stages.map(strand).join('')+'</div>'+
    '<h2>What people ran into</h2><div class="strands">'+notes(s.people)+'</div>'+
    '<h2>Where we could help</h2><div class="strands">'+notes(s.options)+'</div>'+

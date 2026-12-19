@@ -1,0 +1,22 @@
+window.curtainSearches = {
+  "width": "how wide should curtains be compared to window",
+  "size": "what size curtains do i need",
+  "eye": "what size curtains do i need eyelet",
+  "width-a": "how wide curtains do i need",
+  "width-b": "how wide of curtains do i need",
+  "width-c": "how wide should curtains be",
+  "gap": "how far off the ground should curtains be",
+  "rod": "how wide to hang curtain rods",
+  "rod-a": "how wide to hang curtains",
+  "rod-b": "how to measure for curtain rods",
+  "measure": "how to measure for curtains",
+  "kitchen": "how to measure for kitchen curtains",
+  "measure-a": "how to measure a window for curtains",
+  "measure-b": "how to measure for drapes",
+  "measure-c": "how to measure for window curtains",
+  "color": "how to choose curtain color",
+  "living": "how to choose curtains for living room",
+  "hem": "how much should i charge to hem curtains",
+  "hang": "how much should i charge to hang curtains",
+  "sew": "how much should i charge for sewing curtains"
+}

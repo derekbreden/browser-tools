@@ -6,7 +6,9 @@ Open the [research notebook](index.html) from disk. Only the sibling site direct
 
 ## Starting a round
 
-Open [Discovery](index.html#discoveries) for the newest study. Follow the [independent discovery procedure](DISCOVERY.md) to continue from the latest evidence. Run `python3 research/discovery.py` from the repository root for subjects that cross several question openings and leads suggested by previous research. Supply words such as `curtain drape` to look across every collection. See [the window study](index.html#discoveries/2026-12-18-1948) for a shopping question connected to a maker’s pricing problem. The drawing belongs to the study. Supporting trials and test files live with cases.
+Open [Discovery](index.html#discoveries) for the newest study. Follow the [independent discovery procedure](DISCOVERY.md) to continue from the latest evidence. Run `python3 research/discovery.py` from the repository root for subjects that cross several question openings and leads suggested by previous research. Supply words such as `curtain drape` to look across every collection. See [the window study](index.html#discoveries/2026-12-18-1948) for a shopping question connected to a maker’s pricing problem. [Compare the twelve curtain tools](curtains/review.html) at phone and desktop sizes. The [planner](curtains/index.html) also works on its own. Each comparison links to the exact search wording, the first sketch, a changed job, the outgoing draft and the result of reopening a saved plan.
+
+The curtain planner is built separately from the notebook. From `research/curtains`, run `python3 bundle.py` to assemble the offline file and `node --test *.test.cjs` to check the calculations, saved cases and transfers. Changing the search mapping also needs `python3 ../build.py` for the notebook.
 
 The [research guide](index.html#method) offers six independent questions at a time. Download a single assignment or a whole round. The sample rounds illustrate the approaches. A new investigation can start with any good source. [Searches](index.html#searches) also turns unassigned wording into a brief.
 

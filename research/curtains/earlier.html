@@ -1,0 +1,464 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Earlier curtain studies</title><style>body{margin:12px;font:16px system-ui;color:#202524}</style>
+<div id="windowpaths" aria-label="Curtain search and first screen comparison">
+  <div class="try">
+    <label for="windowquery">Try another search</label>
+    <div class="pick">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <select id="windowquery" class="cursor-interaction">
+       <optgroup label="Sizing and shopping">
+        <option value="width">how wide should curtains be compared to window</option>
+        <option value="size">what size curtains do i need</option>
+        <option value="eye">what size curtains do i need eyelet</option>
+        <option value="width-a">how wide curtains do i need</option>
+        <option value="width-b">how wide of curtains do i need</option>
+        <option value="width-c">how wide should curtains be</option>
+       </optgroup>
+       <optgroup label="Length and placement">
+        <option value="gap">how far off the ground should curtains be</option>
+        <option value="rod">how wide to hang curtain rods</option>
+        <option value="rod-a">how wide to hang curtains</option>
+        <option value="rod-b">how to measure for curtain rods</option>
+       </optgroup>
+       <optgroup label="Measuring">
+        <option value="measure">how to measure for curtains</option>
+        <option value="kitchen">how to measure for kitchen curtains</option>
+        <option value="measure-a">how to measure a window for curtains</option>
+        <option value="measure-b">how to measure for drapes</option>
+        <option value="measure-c">how to measure for window curtains</option>
+       </optgroup>
+       <optgroup label="Choosing the look">
+        <option value="color">how to choose curtain color</option>
+        <option value="living">how to choose curtains for living room</option>
+       </optgroup>
+       <optgroup label="Quoting a job">
+        <option value="hem">how much should i charge to hem curtains</option>
+        <option value="hang">how much should i charge to hang curtains</option>
+        <option value="sew">how much should i charge for sewing curtains</option>
+       </optgroup>
+      </select>
+      <span id="windowphrase"></span>
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+    </div>
+  </div>
+  <div class="product" aria-label="Curtain planner">
+    <div class="cap"><span id="wstep"></span><button type="button" data-act="start" id="wback">← Back</button></div>
+    <div id="wtitle" aria-live="polite"></div>
+    <div id="winputs"></div>
+    <div id="wscene"></div>
+    <div id="wtools"></div>
+    <div id="wfooter"></div>
+  </div>
+</div>
+<style>
+#windowpaths{
+ color-scheme:inherit;--paper:light-dark(#fbf9f2,#1a2521);--ink:light-dark(#18382f,#f0eee4);
+ --mut:light-dark(#4b6257,#b8cbbf);--line:light-dark(#c9d1c7,#455c52);--accent:light-dark(#135844,#b4e1c5);
+ --wash:light-dark(#e8eee4,#23392e);--soft:light-dark(#fffefb,#22332c);--reverse:light-dark(#fffef8,#132b22);
+ --rust:light-dark(#a14925,#ffc293);--sky:light-dark(#a4c3c8,#718e94);
+ width:100%;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);
+ font-variant-numeric:tabular-nums;container-type:inline-size
+}
+#windowpaths *{box-sizing:border-box}
+#windowpaths [hidden]{display:none!important}
+#windowpaths .try{padding:0 0 14px;max-width:calc(100% - 80px)}
+#windowpaths .try label,#windowpaths .cap{font-size:11px;font-weight:650;color:var(--mut);text-transform:uppercase;letter-spacing:.115em}
+#windowpaths .pick{display:flex;position:relative;gap:10px;align-items:center;border:1px solid var(--line);padding:10px 14px;min-height:46px;border-radius:13px;margin-top:6px;background:var(--soft)}
+#windowpaths .pick:focus-within{outline:2px solid var(--accent)}
+#windowpaths .pick svg{flex:none;color:var(--accent)}
+#windowpaths #windowphrase{flex:1;line-height:1.25}
+#windowpaths select{font-size:16px;width:100%;height:100%;inset:0;position:absolute;opacity:0}
+#windowpaths .product{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:clamp(14px,3.2cqw,26px)}
+#windowpaths .cap,#windowpaths .line,#windowpaths #wfooter{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#windowpaths .cap{color:var(--accent)}
+#windowpaths h2{font:normal clamp(25px,4.9cqw,37px)/1.09 Georgia,serif;letter-spacing:-.035em;color:var(--ink);margin:8px 0 5px;text-wrap:balance}
+#windowpaths p{margin:0;color:var(--mut);font-size:14px}
+#windowpaths button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;line-height:1.25;font-family:inherit;font-weight:550;font-size:14px;padding:8px 12px;min-height:37px}
+#windowpaths button:hover{border-color:var(--accent)}
+#windowpaths button[aria-pressed=true]{border-color:var(--accent);background:var(--wash);box-shadow:inset 0 0 0 1px var(--accent)}
+#windowpaths button.go{color:var(--reverse);background:var(--accent);border-color:var(--accent);padding:11px 17px;font-size:15px;gap:12px}
+#windowpaths #wback{min-height:32px;font-size:13px;padding:5px 11px;font-weight:500}
+#windowpaths .row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#windowpaths .row>button{flex:auto}
+#windowpaths #winputs:not(:empty),#windowpaths #wscene:not(:empty),#windowpaths #wtools:not(:empty){margin-top:15px}
+#windowpaths #wfooter:not(:empty){margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+#windowpaths #wfooter p{flex:1;min-width:145px;font-size:13px}
+#windowpaths .pair,#windowpaths .ranges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#windowpaths .ranges{gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(min(214px,100%),1fr))}
+#windowpaths .ranges label{display:block;font-size:13px;color:var(--mut);font-weight:500}
+#windowpaths output{font-size:16px;font-weight:650;color:var(--ink)}
+#windowpaths input[type=range]{display:block;width:100%;margin:0;height:27px;accent-color:var(--accent);padding:0}
+#windowpaths .sample{overflow:hidden;position:relative;display:block;padding:0 0 10px;text-align:left;width:100%;border-radius:12px}
+#windowpaths .sample .result{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline;margin:9px 12px 3px;gap:2px 8px;font-size:16px}
+#windowpaths .sample small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin:0 12px}
+#windowpaths .sample .tick{position:absolute;right:8px;top:8px;background:var(--soft);color:var(--ink);border-radius:20px;width:25px;height:25px;border:1px solid var(--line);font:600 17px/23px system-ui;text-align:center}
+#windowpaths .sample[aria-pressed=true] .tick{background:var(--accent);color:var(--reverse);border-color:var(--accent)}
+#windowpaths .sample[aria-pressed=true] .tick:before{content:"✓"}
+#windowpaths .drawing{display:block;position:relative;overflow:hidden;border-radius:12px;min-width:0;background:var(--wash)}
+#windowpaths .drawing svg,#windowpaths .sample svg{display:block;width:100%;height:100%}
+#windowpaths .tag{position:absolute;left:50%;top:10px;padding:3px 9px;border-radius:6px;transform:translateX(-50%);color:var(--ink);background:var(--soft);font-size:13px;white-space:nowrap;font-weight:600}
+#windowpaths .legend{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);color:var(--ink);background:var(--soft);font-size:13px;border-radius:6px;white-space:nowrap;padding:3px 9px}
+#windowpaths .sheet{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(210px,1fr);gap:18px;align-items:center}
+#windowpaths .bill{display:grid;gap:8px}
+#windowpaths .bill>.line{padding-bottom:6px;border-bottom:1px solid var(--line);font-size:14px}
+#windowpaths .sub{color:var(--mut);font-size:13px}
+#windowpaths .slip{border-block:1px dashed var(--line);background:var(--soft);padding:15px;display:grid;gap:12px}
+#windowpaths .slip p{font-size:16px;line-height:1.5;color:var(--ink);user-select:text}
+#windowpaths .chip{width:15px;height:15px;display:inline-block;border-radius:50%;margin-right:7px}
+#windowpaths .room{height:clamp(198px,39cqw,285px)}
+#windowpaths .inset{height:clamp(153px,31cqw,212px)}
+#windowpaths .frame{height:clamp(112px,24cqw,168px);overflow:hidden}
+#windowpaths .minor{font-size:12px;color:var(--mut);text-align:right}
+#windowpaths .move{animation:wp-pull .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes wp-pull{from{transform:scale(1.34);opacity:.35}to{transform:scale(1);opacity:1}}
+@container(max-width:550px){
+ #windowpaths .try{max-width:none;padding-top:0}
+ #windowpaths .sheet{grid-template-columns:1fr;gap:12px}
+ #windowpaths .pair{gap:8px}
+ #windowpaths .sample .result{font-size:15px;margin:7px 9px 2px}
+ #windowpaths .sample small{font-size:12px;margin:0 9px}
+ #windowpaths .product{border-radius:13px}
+ #windowpaths button{font-size:13px}
+ #windowpaths #wfooter .go{width:100%}
+ #windowpaths #winputs:not(:empty),#windowpaths #wscene:not(:empty),#windowpaths #wtools:not(:empty){margin-top:11px}
+}
+@media(pointer:coarse){#windowpaths button,#windowpaths #wback,#windowpaths input[type=range]{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#windowpaths .move{animation:none}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('windowpaths')
+const $=id=>root.querySelector('#'+id)
+const choice=$('windowquery'),paths=[...choice.options].map(o=>o.value)
+const defaults={route:'width',page:'start',width:45,extension:4,rod:53,known:false,pairs:1,top:90,delivered:96,short:42,length:96,locked:false,gap:0,lip:1,pole:89,wall:0,dye:0,light:0,closed:false,kHeight:42,kGap:1,hemCount:12,hemMins:20,hangCount:3,hangMins:55,sewCount:4,sewMins:80,rate:30,extras:0}
+const bounds={width:[36,80],extension:[0,8],rod:[36,96],top:[84,100],delivered:[80,104,.5],short:[18,56,.5],length:[84,100],gap:[-2,2,.5],lip:[0,3,.25],pole:[84,98],kHeight:[22,52],kGap:[0,3,.5],hemCount:[1,24],hangCount:[1,10],sewCount:[1,16],hemMins:[5,90,5],hangMins:[15,180,5],sewMins:[20,240,5],rate:[10,100,1],extras:[0,200,5],dye:[0,2],wall:[0,2],light:[0,1],pairs:[1,2]}
+let s={...defaults},serial=0
+const kind=()=>s.route.split('-')[0]
+const providers=['hem','hang','sew']
+const store=()=>{
+ const {route,page,...rest}=s
+ window.openai?.setWidgetState?.({modelContent:{search:choice.selectedOptions[0].text,route,page},privateContent:rest})?.catch(()=>{})
+}
+function load(state){
+ if(!paths.includes(state?.modelContent?.route))return
+ const {route,page}=state.modelContent
+ s={...defaults,route,page:['start','plan','note','width','listing'].includes(page)?page:'start'}
+ for(const [key,x] of Object.entries(state.privateContent||{})){
+   if(bounds[key]&&typeof x==='number'&&x>=bounds[key][0]&&x<=bounds[key][1])s[key]=x
+   if(typeof defaults[key]==='boolean'&&typeof x==='boolean')s[key]=x
+ }
+}
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const inch=x=>Number(x.toFixed(2))+'″', money=x=>'$'+(+x.toFixed(2)).toLocaleString('en-US',{minimumFractionDigits:x%1===0?0:2,maximumFractionDigits:2})
+const pack=n=>n+' pair'+(n===1?'':'s')
+const tones=[['Moss','#254238','#698565','#b6c59a'],['Clay','#723224','#bf6748','#f0af82'],['Ink','#23374a','#44617b','#97aec1']]
+const walls=[['Sand','#ddc9a8','#f8edd3'],['Sage','#a3b3a1','#e3e5d5'],['Rose','#cfaaa1','#f1d5c7']]
+const act=(name,text,primary=false)=>`<button type="button" data-act="${name}" class="cursor-interaction ${primary?'go':''}">${text}</button>`
+const btn=(key,value,label)=>`<button type="button" data-pick="${key}" data-val="${value}" aria-pressed="${s[key]===value}" class="cursor-interaction">${label}</button>`
+const row=(...items)=>'<div class="row">'+items.join('')+'</div>'
+const entry=(a,b)=>`<div class="line"><span>${a}</span><strong>${b}</strong></div>`
+const group=(...items)=>'<div class="ranges">'+items.join('')+'</div>'
+function slider(key,name,unit='″'){
+ const [min,max,step=1]=bounds[key]
+ return `<label><span class="line"><span>${name}</span><output>${unit==='$'?money(s[key]):s[key]+unit}</output></span><input type="range" data-key="${key}" aria-label="${name}" min="${min}" max="${max}" step="${step}" value="${s[key]}"></label>`
+}
+function dims(){
+ const k=kind(),span=s.known?s.rod:s.width+s.extension*2,top=k==='eye'?s.pole+s.lip:k==='kitchen'?s.kHeight:k==='gap'&&s.locked?s.length+s.gap:s.top
+ const gap=k==='kitchen'?s.kGap:s.gap
+ return {span,top,gap,cut:top-gap,mult:(104*s.pairs/span).toFixed(2),k}
+}
+function scene(mode,colour=s.dye,pairs=s.pairs,closed=s.closed){
+ const {span,top,gap,cut,k}=dims(),key='d'+(++serial),id=n=>'url(#'+key+n+')',t=tones[colour],a=walls[s.wall]
+ const g=(name,stops,vert=false)=>`<linearGradient id="${key+name}" x1="0" y1="0" x2="${vert?0:1}" y2="${vert?1:0}">${stops.map((col,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${col}"/>`).join('')}</linearGradient>`
+ const kitchen=k==='kitchen',mini=mode==='compare',tape=mode==='tape',rail=mode==='rail',detail=mode==='hem',eye=mode==='eye'
+ const shade=s.light===1
+ const w=s.width*3.2, left=300-w/2, right=600-left,start=300-span*1.6,finish=600-start,base=kitchen?220:340
+ const y=base-top*3.2,bot=base-gap*3.2
+ const folds=mini?pairs*5:4+pairs*3,fw=closed?span*1.6:Math.min(span*1.3,25+pairs*14)
+ const canvas=root.clientWidth
+ const ratio=mini?Math.max(1.05,(canvas*.456)/Math.min(168,Math.max(112,canvas*.24))):mode==='plan'?(canvas>550?canvas*.51:canvas*.88)/Math.min(285,Math.max(198,canvas*.39)):canvas*.9/Math.min(212,Math.max(153,canvas*.31))
+ let vw=420,vh=390,cy=190
+ if(mini){vw=span*3.2+94;vh=157;cy=y+Math.max(vh,vw/ratio)*.32}
+ if(rail||tape){vw=Math.max(280,Math.max(s.width,span)*3.2+75);vh=166;cy=rail?y+35:85}
+ if(detail){vw=220;vh=94;cy=320}
+ if(eye){vw=180;vh=96;cy=54}
+ if(mode==='plan'||mode==='look'){vw=380;vh=380;cy=190}
+ const cx=detail?start+32:eye?300:300
+ const finalW=Math.max(vw,vh*ratio),finalH=finalW/ratio
+ const dimsLine=(x1,x2,h)=>`<path d="M${x1} ${h}H${x2} M${x1} ${h-6}v12 M${x2} ${h-6}v12" stroke="#183f36" stroke-width="2"/>`
+ const blind=(x,dir)=>{
+  const step=fw/folds
+  return `<g transform="translate(${x},${y}) scale(${dir},1)">
+    <path d="M-4 0H${fw+4}l5 ${bot-y}H-10Z" fill="#362912" opacity=".18"/>
+    ${many(folds,i=>{const b=step*i,foot=b-5+5*i/folds-(mini&&closed?span*.37*i/folds:0),h=bot-y
+       return `<path d="M${b} 0q${step/2} ${mini?3:-2} ${step+.4} 0L${foot+step+(6-(mini&&closed?span*.37:0))/folds} ${h}q-${step/2} 2 -${step+(6-(mini&&closed?span*.37:0))/folds} 0Z" fill="${id('p')}"/>
+          <path d="M${b+step*.6} 9L${foot+step*.6} ${h-6}" stroke="#fffbce" opacity=".14" fill="none"/>`})}
+    <path d="M0 6H${fw}M-5 ${bot-y-5}H${fw}" stroke="${t[3]}" opacity=".75" stroke-width=".8" stroke-dasharray="1.5 1.5"/>
+    ${k==='eye'?many(Math.min(folds,5),i=>`<circle cx="${(i+.5)*fw/Math.min(folds,5)}" cy="${s.lip*3.2+2}" r="3" fill="#3a3025" stroke="#d8b87a"/>`):''}</g>`
+ }
+ const tree=`<g transform="translate(90 286)">
+ <ellipse rx="41" ry="6" cy="55" fill="#342819" opacity=".18"/>
+ ${many(9,i=>`<g transform="rotate(${(i-4)*13})"><path d="M0 9Q-8 -32 0 -${44+(i*47)%46}" fill="none" stroke="#40583e" stroke-width="1.4"/><path fill="${['#456848','#6f834d','#264e3b'][i%3]}" d="M0 -${44+(i*47)%46}q-24 -18 0 -43q18 19 0 43"/></g>`)}
+ <path fill="#a85837" d="M-25 0h50l-6 53h-38z"/><path fill="#d68a61" d="M-25 0h33l-4 53h-23z"/><rect x="-27" width="54" height="8" rx="2" fill="#e4a178"/></g>`
+ const trim=`<rect x="${left-3}" y="73" width="${w+6}" height="156" fill="#725c38" opacity=".22"/><rect x="${left}" y="70" width="${w}" height="150" fill="#fff9e8"/>
+ <g clip-path="${id('view')}">
+  <path fill="${id('glass')}" d="M100 65h400v180H100Z"/>
+  <circle r="15" cx="328" cy="108" fill="${shade?'#f3f5d3':'#fff7c9'}"/>
+  <path d="M118 155 Q180 97 269 143T417 124L465 127V236H118Z" fill="#93ac93"/>
+  <path d="M120 155 Q210 109 288 159T421 142L480 129V233H120Z" fill="#59857c"/>
+  <path d="M102 176 Q248 150 353 177T482 163V237H102Z" fill="#c6b16e"/>
+  ${many(29,i=>`<path fill="${['#345854','#486950','#5b7754'][i%3]}" d="M${139+11*i} 216l11 -${18+(i*17)%36} 9 ${18+(i*17)%36}Z"/>`)}
+  <rect x="266" y="178" width="44" height="32" fill="#f4ecce"/><path d="M261 180l27 -19 28 19Z" fill="#a45536"/><path d="M279 186h8v10h-8Z" fill="#425e52"/>
+ </g>
+ <path d="M300 71v145M${left+3} 143h${w-6}" stroke="#fff9e9" stroke-width="4"/><path d="M${left-6} 220h${w+12}" stroke="#fffbea" stroke-width="6"/>`
+ const railY=k==='eye'?y+s.lip*3.2:y
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${cx-finalW/2} ${cy-finalH/2} ${finalW} ${finalH}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+ ${g('wall',[a[1],a[2],a[1]])}${g('glass',shade?['#536181','#e8aa7d']:['#87bdca','#ffeed1'],true)}
+ ${g('p',[t[1],t[2],t[3],t[2],t[1]])}
+ <clipPath id="${key}view"><rect x="${left+6}" y="76" width="${w-12}" height="138"/></clipPath>
+ </defs>
+ <rect x="-500" y="-400" width="1600" height="1100" fill="${id('wall')}"/>
+ <rect x="-500" y="322" width="1600" height="18" fill="#e9dfc8"/>
+ <path d="M-500 324H1100" stroke="#fff9e9" stroke-width="3"/>
+ <rect x="-500" y="340" width="1600" height="400" fill="#b68d65"/>
+ <path d="M-500 340H1100M-500 360H1100M-500 389H1100 ${many(21,i=>`M${-190+i*49} 340l${(i-10)*26} 60 `)}" stroke="#785331" opacity=".47"/>
+ ${eye?'':trim}${kitchen?`<path d="M-280 235H900V420H-280Z" fill="#62877e"/><rect x="-280" y="230" width="1180" height="10" fill="#fff9e9"/>
+ <path d="M310 230v-20q0 -25 -21 -22q-12 0 -12 12" fill="none" stroke="#998665" stroke-width="7"/>`:tree}
+ ${!tape&&!eye?`<path d="M${start-9} ${railY}H${finish+9}" stroke="#393831" stroke-width="4"/><circle r="5" cx="${start-9}" cy="${railY}" fill="#393831"/><circle r="5" cx="${finish+9}" cy="${railY}" fill="#393831"/>`:''}
+ ${!tape&&!rail&&!eye?blind(start,1)+blind(finish,-1):''}
+ ${rail?`<path d="M${left} ${y-10}V90 M${right} ${y-10}V90" stroke="#674f31" stroke-dasharray="4 3"/>${dimsLine(start,finish,y-9)}<path d="M${start} ${y+8}H${left}M${right} ${y+8}H${finish}" stroke="#b7552a" stroke-width="5"/>`:''}
+ ${tape?`<rect x="${left}" y="82" width="${w}" height="14" fill="#ffce62"/> <path d="${many(s.width,i=>`M${left+i*3.2} 82v${i%4===0?9:5} `)}" stroke="#664015" stroke-width=".8"/>
+ <path d="M${left} 66v39 M${right} 66v39" stroke="#aa4621" stroke-width="2"/>${dimsLine(left,right,58)}`:''}
+ ${eye?`<rect x="-500" y="-200" width="1600" height="500" fill="${id('wall')}"/>
+ <path d="M216 33H384V115H216Z" fill="${t[2]}"/>
+ ${many(7,i=>`<path d="M${216+24*i} 33h24v82h-24Z" fill="${id('p')}"/>`)}
+ <circle cx="300" cy="${47+s.lip*10}" r="15" stroke="#e2be75" stroke-width="3" fill="#4d453c"/>
+ <path d="M199 ${36+s.lip*10}H401" stroke="#413c32" stroke-width="6"/>
+ <path d="M220 33H256 M237 33V${33+s.lip*10}h19" fill="none" stroke="#fff8d7" stroke-width="2"/>`:''}
+ ${shade?'<rect x="-500" y="-400" width="1600" height="1100" fill="#2a2542" opacity=".24"/>':''}
+ </svg>`
+}
+
+const art=(mode,tag,legend='',ink=s.dye,pairs=s.pairs,shut=s.closed)=>`<div class="drawing ${mode==='plan'||mode==='look'?'room':'inset'}">${scene(mode,ink,pairs,shut)}${tag?'<span class="tag">'+tag+'</span>':''}${legend?'<span class="legend">'+legend+'</span>':''}</div>`
+const swatches=()=>row(...tones.map((t,i)=>btn('dye',i,`<span class="chip" style="background:${t[2]}"></span>${t[0]}`)))
+const wallChips=()=>row(...walls.map((t,i)=>btn('wall',i,`<span class="chip" style="background:${t[1]}"></span>${t[0]} wall`)))
+function render(drag=false,motion=false){
+ const {span,top,gap,cut,mult}=dims(),k=s.page==='width'?'width':kind()
+ const role=providers.includes(k)
+ const isRoom=s.page==='plan'
+ const sight=gap<0?inch(-gap)+' on the floor':gap===0?'Just touches':inch(gap)+' clear'
+ const widthAsk=s.known?slider('rod','Rod between end stops'):slider('width','Window including trim')
+ const basis=()=>row(btn('known',false,'I measured the window'),btn('known',true,'I measured the rod'))
+ const plan=(name='See it in the room')=>act('plan',name+' →',true)
+ const fold=n=>`<button type="button" class="sample cursor-interaction" data-pick="pairs" data-val="${n}" aria-pressed="${s.pairs===n}">
+ <div class="frame">${scene('compare',s.dye,n,true)}</div><span class="tick"></span>
+ <span class="result"><strong>${pack(n)}</strong><span>${(104*n/span).toFixed(2)}×</span></span>
+ <small>${2*n} panels · ${104*n}″ flat</small></button>`
+ let caption='',heading='',desc='',inputs='',picture='',tools='',footer='',reason=''
+ if(role){
+   const count=s[k+'Count'],mins=s[k+'Mins'],total=count*mins,price=total*s.rate/60+s.extras
+   const [name,unit,work,confirm,due]={
+     hem:['Hemming','panel','shorten','finished length, lining and hem style','Hem'],
+     hang:['Installation','window','hang curtains at','wall material, access and supplied hardware','Fit'],
+     sew:['Making curtains','panel','sew','fabric, heading, lining and finished sizes','Sew']
+   }[k]
+   const pieces=count+' '+unit+(count===1?'':'s')
+   caption=name+' · Example rates'
+   heading=money(price)+' for '+pieces
+   desc=money(price/count)+' per '+unit+' on average · '+Math.floor(total/60)+' h '+total%60+' min of work'
+   if(s.page==='note'){
+     picture=`<div class="slip"><strong>Draft for the customer</strong><p>I’d estimate ${money(price)} to ${work} ${pieces}. ${s.extras?'That includes '+money(s.extras)+' for supplies and travel.':'That covers labor only.'} Can we confirm the ${confirm} before I give you a firm price?</p></div>`
+     footer=act('start','Edit this estimate')
+     reason='Private costs stay off the quote.'
+   }else{
+     inputs=group(slider(k+'Count',unit==='panel'?'Panels':'Windows',''),slider(k+'Mins','Minutes per '+unit,' min'),slider('rate','Hourly rate','$'),slider('extras','Supplies and travel','$'))
+     picture=`<div class="slip">
+      <div class="row" aria-hidden="true">${many(count,i=>`<svg width="23" height="32" viewBox="0 0 23 32"><path d="M2 3H21L22 29H1Z" fill="currentColor" opacity=".12"/><path d="M2 3H21L22 29H1ZM7 4L6 29M16 4L17 29" fill="none" stroke="currentColor" opacity=".55"/><path d="${k==='hem'?'M1 24H22':k==='hang'?'M0 2H23':'M2 24H21M2 7H21'}" stroke="var(--rust)" stroke-width="2" stroke-dasharray="${k==='hang'?'0':'3 1'}"/></svg>`)}</div>
+      ${entry(due+' '+pieces,money(total*s.rate/60))}${entry('Supplies and travel',money(s.extras))}</div>`
+     reason='Still to confirm · '+confirm
+     footer=act('note','Draft my quote →',true)
+   }
+ }else if(s.page==='listing'){
+    caption='Shopping · Example listing'
+    heading='Which length is in the box?'
+    desc=inch(cut)+' needed · The title and highlights disagree.'
+    const condition=n=>n===cut?'Meets your target':n>cut?inch(n-cut)+' extra':inch(cut-n)+' short'
+    picture=`<div class="slip">${entry('Title · 52″ × 90″',condition(90))}${entry('Highlights · 52″ × 96″',condition(96))}
+    <strong>Ask the seller</strong><p>Could you confirm the finished length from the fabric top to the hem? I see both 90″ and 96″. Is each panel 52″ wide, with two in the pack?</p></div>`
+    reason='Your plan calls for '+pack(s.pairs)+' · '+inch(104*s.pairs)+' flat.'
+    footer=act('note','Check what arrived →',true)
+ }else if(s.page==='note'){
+    const actual=k==='kitchen'?s.short:s.delivered,difference=actual-cut
+    caption='Fitting · Example delivery'
+    heading=difference>0?inch(difference)+' extra per panel':difference<0?inch(-difference)+' short':'The length matches'
+    desc=pack(s.pairs)+' · '+2*s.pairs+' panels · '+inch(cut)+' finished length'
+    inputs=group(slider(k==='kitchen'?'short':'delivered','Actual panel length'))
+    picture=`<div class="slip"><strong>${difference>0?'Ask for a hemming quote':difference<0?'Ask for an exchange':'Before finishing the room'}</strong>
+     <p>${difference>0?'Could you quote shortening '+2*s.pairs+' panels, each 52″ wide, from '+inch(actual)+' to '+inch(cut)+'? Let’s check the lining, hem style and each hanging panel first.':difference<0?'I measured the panels at '+inch(actual)+'. Can we exchange them for '+inch(cut)+' panels in the same width?':'Hang one panel and check both edges at the planned height.'}</p></div>`
+    footer=act('plan','Return to my room')
+    reason='Measure each panel before altering it.'
+ }else if(isRoom){
+    caption=k==='kitchen'?'Kitchen · Sill finish':'Living room · Your choices'
+    heading=pack(s.pairs)+' of 52″ × '+inch(cut)+' panels'
+    desc=inch(span)+' rod span · '+inch(104*s.pairs)+' flat · '+mult+'× fullness'
+    inputs=group(widthAsk,k==='eye'?slider('pole','Pole top above floor'):k==='kitchen'?slider('kHeight','Fabric top to sill'):k==='gap'&&s.locked?slider('length','Panel length'):slider('top','Fabric top above floor'))
+    picture=`<div class="sheet">${art('plan',inch(span)+' rod span',inch(cut)+' finished length')}
+    <div class="bill">
+     ${entry('Fabric',tones[s.dye][0])}
+     ${entry('Panels per side',s.pairs)}
+     ${entry(k==='kitchen'?'Top to sill':'Top to floor',inch(top))}
+     ${entry(k==='kitchen'?'Above sill':'At the floor',k==='kitchen'?inch(gap):sight)}
+     ${row(btn('closed',false,'Open'),btn('closed',true,'Closed'))}
+     ${swatches()}
+    </div></div>`
+    tools=row(btn('pairs',1,'1 pair · '+(104/span).toFixed(2)+'×'),btn('pairs',2,'2 pairs · '+(208/span).toFixed(2)+'×'))
+    footer=k==='kitchen'?act('note','Check what arrived →',true):act('listing','Check a listing →',true)
+    reason=k==='kitchen'?'Check handles and faucet clearance in person.':s.known&&s.rod<s.width?'The rod is narrower than the trim. Check side coverage.':'Example width per panel. Check the pack label.'
+ }else if(k==='width'){
+    caption='Fabric width · 52″ per panel'
+    heading=inch(2*span)+' of fabric for 2× fullness'
+    desc=inch(span)+' of rod to cover'+(s.known?'.':' including '+inch(s.extension)+' beyond each side of the trim.')
+    inputs=group(widthAsk,...(s.known?[]:[slider('extension','Rod past each side')]))
+    picture=`<div class="pair">${fold(1)}${fold(2)}</div>`
+    tools=basis()
+    reason=s.pairs===1?(104>=span*2?'One pair meets the 2× target.':inch(2*span-104)+' below the 2× target. The rod is still covered.'):(104>=span*2?'One pair already meets 2×.':'An extra pair gives deeper folds. Check how much fabric can stack at the sides.')
+    footer=plan('See '+pack(s.pairs)+' in the room')
+ }else if(k==='gap'){
+    caption='Floor clearance · Example fit'
+    heading=s.locked?'Set the fabric top at '+inch(top):'Look for '+inch(cut)+' panels'
+    desc=s.locked?inch(s.length)+' panels · '+sight:'Fabric starts '+inch(s.top)+' above the floor · '+sight
+    inputs=row(btn('locked',false,'Height is fixed'),btn('locked',true,'I own the panels'))
+    picture=art('hem','Floor detail',sight,s.dye,s.pairs,false)
+    tools=group(s.locked?slider('length','Panel length'):slider('top','Fabric top above floor'),slider('gap','Gap above floor'))
+    reason=s.locked?'Check the available wall space above the trim.':'A small gap leaves room to sweep.'
+    footer=plan()
+ }else if(k==='eye'){
+    caption='Eyelet curtains · Top edge detail'
+    heading=inch(cut)+' from top edge to hem'
+    desc=inch(s.pole)+' from pole top to floor, plus '+inch(s.lip)+' above the pole'+(gap?' · '+sight:'.')
+    inputs=group(slider('pole','Pole top above floor'),slider('lip','Fabric above pole'))
+    picture=art('eye','Top edge to inside of ring',inch(s.lip)+' above pole')
+    reason='Check whether the seller includes the fabric above the eyelet in the listed length.'
+    footer=plan('Check width and fit')
+ }else if(k==='kitchen'){
+    caption='Kitchen · Short curtains'
+    heading=inch(cut)+' to finish above the sill'
+    desc='Measure straight down from the top of the fabric to the sill.'
+    picture=art('look',inch(s.kHeight)+' down to sill',inch(s.kGap)+' above sill',s.dye,s.pairs,false)
+    tools=group(slider('kHeight','Fabric top to sill'),slider('kGap','Leave above sill'))
+    reason='Check that the faucet and handles move freely.'
+    footer=plan('See the kitchen')
+ }else if(k==='color'||k==='living'){
+    const color=k==='color'
+    caption='Living room · Color study'
+    heading=color?tones[s.dye][0]+' on '+walls[s.wall][0].toLowerCase()+' walls':s.closed?'How the fabric fills the wall':'What stays in view?'
+    desc=color?'Compare the same fabric against your wall in two lights.':'Try the curtains open by day and drawn after dusk.'
+    const light=row(btn('light',0,'Daylight'),btn('light',1,'Dusk'))
+    inputs=color?wallChips():row(btn('closed',false,'Open'),btn('closed',true,'Closed'))
+    picture=art('look','','')
+    tools=`<div class="line">${swatches()}${light}</div>`
+    reason='Illustrative colors and folds. Check a real swatch in the room.'
+    footer=plan('Size these curtains')
+ }else if(k==='rod'){
+    caption='Rod placement · Outside mount'
+    heading=inch(span)+' between the end stops'
+    desc=inch(s.width)+' of trim plus '+inch(s.extension)+' on each side. Allow separate room for the finials.'
+    if(s.known){
+      heading=inch(s.rod)+' of usable rod'
+      desc=s.rod>=s.width?inch((s.rod-s.width)/2)+' past each side if centered over '+inch(s.width)+' of trim.':'Shorter than the '+inch(s.width)+' trim. Check the span.'
+    }
+    inputs=group(slider('width','Outer trim width'),s.known?slider('rod','Existing rod span'):slider('extension','Extra on each side'))
+    picture=art('rail',inch(span)+' usable span',inch(s.width)+' trim')
+    tools=basis()
+    reason='Fabric coverage is a separate choice.'
+    footer=act('width','Compare fabric widths →',true)
+ }else if(k==='measure'||k==='size'){
+    const sizing=k==='size'
+    caption=sizing?'Ready-made sizes · 2× example':'Measuring · Outside mount'
+    heading=sizing?inch(span*2)+' wide in total, '+inch(cut)+' long':s.known?'Measure between the stops':'Measure outside edge to outside edge'
+    desc=sizing?inch(span)+' of rod · '+inch(top)+' from top of fabric to floor · '+sight:s.known?'Leave off the decorative ends.':'Start at the trim. Add the extra rod width separately.'
+    inputs=group(widthAsk,slider('top','Fabric top above floor'))
+    picture=art(s.known?'rail':'tape',s.known?inch(span)+' between stops':inch(s.width)+' across trim',sizing?inch(cut)+' finished length':inch(top)+' fabric top to floor')
+    tools=basis()
+    reason=s.known?inch(span)+' usable span':inch(s.extension)+' each side gives a '+inch(span)+' rod span.'
+    footer=act('width','Compare pairs →',true)
+ }
+ $('wstep').textContent=caption
+ $('wback').hidden=s.page==='start'
+ $('wback').textContent=['listing','note'].includes(s.page)&&!role?'← Room':s.page==='plan'&&['measure','size','rod'].includes(k)?'← Pairs':'← First view'
+ $('wback').dataset.act=['listing','note'].includes(s.page)&&!role?'plan':s.page==='plan'&&['measure','size','rod'].includes(k)?'width':'start'
+ $('wtitle').innerHTML='<h2>'+heading+'</h2><p>'+desc+'</p>'
+ const fill=(id,html)=>{
+   const el=$(id)
+   if(drag&&el.querySelector('input')){
+      for(const item of el.querySelectorAll('input')){
+        const unit=item.dataset.key
+        const value=item.previousElementSibling.querySelector('output')
+        value.textContent=unit==='rate'||unit==='extras'?money(s[unit]):s[unit]+(unit.endsWith('Count')?'':unit.endsWith('Mins')?' min':'″')
+      }
+   }else el.innerHTML=html
+ }
+ fill('winputs',inputs)
+ $('wscene').innerHTML=picture
+ fill('wtools',tools)
+ $('wfooter').innerHTML=`<p>${reason}</p>${footer}`
+ if(root.dataset.pull!=='off'&&motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const svg=$('wscene').querySelector('.drawing svg')
+   if(svg){svg.style.transformOrigin=k==='gap'?'35% 90%':k==='rod'||k==='eye'||k==='measure'?'50% 14%':'center';svg.classList.add('move')}
+ }
+}
+
+function sync(){
+ choice.value=s.route
+ $('windowphrase').textContent=choice.selectedOptions[0].text
+ render()
+}
+choice.onchange=()=>{
+ s.route=choice.value
+ s.page='start'
+ sync()
+ store()
+}
+root.addEventListener('input',e=>{
+ const key=e.target.dataset.key
+ if(!key)return
+ s[key]=e.target.valueAsNumber
+ if(!s.known&&(key==='width'||key==='extension'))s.rod=s.width+2*s.extension
+ render(true)
+})
+root.addEventListener('change',e=>{if(e.target.dataset.key)store()})
+root.addEventListener('click',e=>{
+ const el=e.target.closest('button')
+ if(!el)return
+ const {act:action,pick,val}=el.dataset
+ if(pick){
+   s[pick]=typeof defaults[pick]==='boolean'?val==='true':Number(val)
+   if(pick==='known'&&!s.known)s.rod=s.width+2*s.extension
+ }
+ if(action)s.page=action
+ render(false,!!action)
+ if(pick){
+    const target=[...root.querySelectorAll('[data-pick]')].find(b=>b.dataset.pick===pick&&b.dataset.val===val)
+    target?.focus({preventScroll:true})
+ }else (s.page==='start'?choice:$('wback')).focus({preventScroll:true})
+ store()
+})
+if(paths.includes(location.hash.slice(1)))s.route=location.hash.slice(1)
+sync()
+window.addEventListener('openai:set_globals',e=>{
+ const state=e.detail?.globals?.widgetState
+ if(state){load(state);sync()}
+})
+let oldWidth=root.clientWidth
+new ResizeObserver(()=>{
+ if(root.clientWidth!==oldWidth){oldWidth=root.clientWidth;render()}
+}).observe(root)
+if(globalThis.Tweak){
+ const config={zoom:true}
+ const tweak=new Tweak({container:root.querySelector('.product'),onChange:()=>root.dataset.pull=config.zoom?'on':'off'})
+ tweak.addToggle(config,'zoom',{label:'Zoom out to room'})
+}
+})()
+</script>
+
+</html>

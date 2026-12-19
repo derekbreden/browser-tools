@@ -1,0 +1,1900 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curtain plans</title>
+<style>
+:root{--paper:#faf8f0;--ink:#183a32;--muted:#50665e;--green:#175e49;--line:#c8d2c4;--rust:#a45131;--cream:#fffef9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+main{width:min(1080px,100% - 32px);margin:auto;padding-bottom:26px}
+header,footer,form,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,footer{padding:10px 0;border-bottom:1px solid var(--line)}
+footer{border:0;margin-top:10px}
+button,a,input,textarea,select{color:inherit;font:inherit}
+button,a{touch-action:manipulation}
+a{color:var(--green);text-underline-offset:3px}
+button,nav a{cursor:pointer;background:var(--cream);border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:.95rem;font-weight:600;line-height:1.24;min-height:43px}
+button:hover,nav a:hover,input:hover{border-color:var(--green)}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #c25e28;outline-offset:2px}
+header button,footer button,.jump{border:none;background:none;color:var(--green);padding:4px 0;display:flex;align-items:center;gap:8px}
+header #menu{font-family:Georgia,serif;font-weight:500;font-size:1.28rem;letter-spacing:-.04em}
+#keep,.jump{font-size:.91rem;text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,p,fieldset{margin:0}
+h1,h2,h3{font:400 1.6rem/1.09 Georgia,serif;letter-spacing:-.033em;text-wrap:balance}
+h1{font-size:clamp(2rem,4vw,3.22rem);margin:6px 0 9px}
+.eyebrow,#sample{font-size:.75rem;color:var(--green);letter-spacing:.12em;font-weight:750;text-transform:uppercase}
+#intro{padding:20px 0 17px}
+#sub{color:var(--muted);font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.38;max-width:65ch}
+#panel,#art,#intro,#work,#visual{min-width:0}
+#art{align-self:start}
+#visual svg{max-width:100%}
+#note:not(:empty){padding:12px 0 0;color:var(--rust);font-size:.97rem}
+#art .jump{margin:0 0 4px}
+#controls,#detail{display:grid;gap:15px;grid-template-columns:100%;align-items:start}
+#detail:not(:empty){margin-top:17px}
+.hint{font-size:.9rem;color:var(--muted)}
+.box,.fig{background:#fffef8;border:1px solid var(--line);border-radius:14px;padding:15px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:12px}
+.number,.choices legend,#file label{font-size:.92rem;line-height:1.28;font-weight:600}
+.number{display:flex;flex-direction:column;min-width:0;gap:6px}
+.amount{min-width:0;position:relative}
+.amount small{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:.85rem}
+input,textarea{background:white;border:1px solid #99ad9f;border-radius:8px;font-size:1.025rem;font-weight:450;width:100%;padding:10px;min-width:0}
+.amount input{padding:7px 35px 7px 10px;min-height:45px;appearance:textfield;font-size:1.23rem;font-weight:540}
+.amount input::-webkit-inner-spin-button{appearance:none}
+input[aria-invalid=true],input:invalid{border-color:#b54319;background:#fff4ea}
+.invalid{color:#973312;font-size:.88rem}
+.choices{border:0;min-width:0;padding:0}
+.choices legend{padding:0;margin-bottom:6px}
+.choices>div,nav{display:flex;flex-wrap:wrap;gap:6px}
+.choices button{flex:auto;padding:8px;font-size:.93rem}
+#issues:not(:empty),#warning{padding:14px;color:#833d23;background:#ffe8ce;border-radius:8px;margin:14px 0}
+#reply{margin:24px auto 14px;border-top:3px solid var(--green);background:#e9eee2;padding:clamp(13px,2vw,25px);scroll-margin:20px}
+#reply h2{font-size:1.56rem}
+#message{display:block;min-height:115px;line-height:1.5;resize:vertical;overflow:auto;margin:13px 0}
+#prior{font-size:.94rem;margin:12px 0}
+blockquote{margin:4px 0;white-space:pre-wrap}
+[role=status]:not(:empty){display:block;margin-top:12px;color:var(--green)}
+nav a{display:flex;align-items:center;text-decoration:none}
+dialog{max-width:min(94vw,520px);padding:20px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:15px}
+dialog::backdrop{background:rgb(10 35 30/.46)}
+dialog form{margin-bottom:18px}
+dialog nav{display:grid;grid-template-columns:1fr 1fr}
+#file p{margin:7px 0 14px}
+#file .box{margin:15px 0}
+#file input{margin:6px 0}
+@media (min-width:800px){
+ #work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 clamp(25px,4vw,54px);align-items:start}
+ #intro{padding:30px 0 20px}
+ #art{grid-area:2/1;position:sticky;top:15px}
+ #panel{grid-area:1/2/3/3;border-left:1px solid var(--line);padding:30px 0 5px clamp(22px,3vw,40px)}
+ #reply{margin-top:35px}
+}
+@media(max-width:440px){header{padding:5px 0}header #menu{font-size:1.15rem}#intro{padding-top:14px}main{width:calc(100% - 26px)}}
+@media(max-width:355px){header #menu{font-size:1.04rem;gap:4px}#keep{font-size:.84rem}.amount input{padding-left:6px}}
+@media print{body{background:white}header button,#next,#back,#reset,#art .jump,#reply button,dialog,dialog::backdrop{display:none!important}#work{display:block}#art{position:static;max-width:500px}#visual,.fields,.choices,#reply{break-inside:avoid}*{print-color-adjust:exact}}
+#loading{margin:30px}
+#follow{position:sticky;top:0;height:0;z-index:5;width:100%}
+#summary{width:100%;background:var(--ink);color:white;border:none;border-radius:0 0 10px 10px;box-shadow:0 3px 8px #183a3222}
+.pending #visual svg{opacity:.3}
+.pending #reply{display:none}
+#work input,button,fieldset{scroll-margin:72px}
+#visual{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+#visual .choices{margin:0}
+@media(min-width:800px){#art{top:min(0px,100vh - 850px)}}
+@media(max-width:799px){#work .jump{margin:2px 0 8px}}
+
+#exampleList details{font-size:.9rem;color:var(--muted);margin-top:10px}summary{cursor:pointer}#exampleList p{padding:8px;border-bottom:1px solid var(--line)}
+</style>
+<style>
+.fit-art{display:block;width:100%;height:auto;border-radius:14px}
+.fit-options,.fit-key{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));font-variant-numeric:tabular-nums}
+.fit-options button{display:flex;flex-direction:column;position:relative;align-items:stretch;justify-content:flex-start;padding:0;box-shadow:none;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fffdf6;color:var(--ink);text-align:left}
+.fit-options .fit-art{border-radius:0}
+.fit-options button:hover,.fit-options button[aria-pressed=true]{border-color:var(--green)}
+.fit-options button[aria-pressed=true]{background:#e3eddd;color:var(--ink)}
+.fit-options button[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;border-radius:50%;background:var(--green);color:white;border:2px solid #fffdf6;line-height:22px;width:22px;text-align:center;font-weight:bold}
+.fit-cap,.fit-key div{display:grid;gap:5px;padding:10px;font-size:.89rem;line-height:1.3}
+.fit-cap b,.fit-key b{font-size:1rem;font-weight:650}
+.fit-cap span{font-weight:450}
+.fit-key{background:#eee6d3;border-radius:12px;grid-template-columns:repeat(auto-fit,minmax(45%,1fr));text-align:center;gap:1px}
+.fit-key div+div{border-left:1px dashed #ae9675}
+.fit-key b{font-family:Georgia,serif;font-size:1.2rem;font-weight:500}
+.fit-box button{display:block;margin-top:10px;background:var(--green);color:white;border-radius:9px;padding:9px;border:none}
+.fit-list{display:grid;gap:6px}
+.fit-list input{min-width:0;color:var(--ink);background:white;border-radius:10px;border:1px solid var(--line);padding:11px;font:inherit}
+.fit-box p{margin:5px 0 0}
+@media(max-width:400px){.fit-cap{padding:8px;font-size:.82rem}.fit-options{gap:6px}.fit-cap b{font-size:.92rem}}
+
+:is([data-job="width"],[data-job="size"],[data-job="measure"],[data-job="rod"]) #visual{display:grid;grid-template-columns:100%;gap:12px}
+:is([data-job="width"],[data-job="size"],[data-job="measure"],[data-job="rod"]) #controls{margin-top:12px}
+
+
+.fit-key.readings{grid-template-columns:repeat(3,minmax(0,1fr));font-size:.82rem}.fit-key.readings div{padding:8px 4px}
+</style>
+<style>
+.work-board {
+  overflow: hidden;
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.work-board svg {
+  width: 100%;
+  display: block;
+  height: auto;
+  color: var(--ink);
+  font: 19px/1.2 system-ui, sans-serif;
+}
+.work-board svg text:not([fill]) { fill: currentColor }
+.work-board > :not(svg) { margin: 12px 15px }
+.work-board .trade-caption { font-size: .95rem; line-height:1.45; font-weight: 550 }
+.workshop { margin: 18px 0 0; padding: 14px 0; border-top: 1px solid var(--line) }
+.workshop h3 { font: 500 1.4rem/1.2 Georgia, serif; margin: 0 0 10px }
+.workshop .fields, .workshop .hint { margin: 12px 0 }
+.trade-word { display:flex; flex-direction:column; gap:5px; min-width:0; font-size:.9rem; font-weight:600 }
+.trade-word input { min-width:0; width:100%; background:#fffdf7; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px; font: inherit; font-size:1rem }
+.trade-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  border-top: 1px dotted var(--line);
+  padding: 7px 0;
+  font-variant-numeric: tabular-nums;
+  font-size: .95rem;
+}
+.trade-row b { margin-left:auto; color:var(--green); text-align:right }
+.trade-row + .choices, .workshop .choices { margin-top:15px }
+</style>
+<style>
+.len-frame{position:relative;overflow:hidden;border-radius:18px;background:#f5edda;color:#183a32;box-shadow:inset 0 0 0 1px #624a2730}
+.len-frame svg{width:100%;display:block;height:auto}
+.len-frame figcaption,.len-key{padding:11px 15px;font-size:.94rem;line-height:1.4}
+.len-frame figcaption{border-top:1px solid #82704635}
+.len-frame figure{margin:0}
+.len-set{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.len-set button{display:flex;align-items:center;gap:4px;justify-content:center;flex-direction:column;min-height:60px;padding:9px 3px;border:1px solid var(--line);font-size:clamp(.84rem,2vw,1rem);line-height:1.18;border-radius:12px;background:#fffdf7;color:var(--ink);white-space:normal}
+.len-set button[aria-pressed=true]{background:#e2edda;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);color:#183a32}
+.len-set button:hover{border-color:var(--green)}
+.len-set button span{font-size:.85em}
+.len-set button svg{display:block;max-width:80px;width:74%;margin-bottom:4px}
+.len-set button b{font-weight:670}
+.len-calcs{display:grid;gap:6px;margin:12px 0;line-height:1.38}
+.len-calcs p{margin:0}
+.len-calcs strong,.len-key b{font-variant-numeric:tabular-nums}
+.len-warn{color:#8c371d}
+.len-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.len-pair div{border-radius:12px;background:#efe6d3;padding:12px;color:#6a4f32;line-height:1.26;font-size:.92rem}
+.len-pair b{font:600 1.45rem Georgia,serif;display:block;margin-bottom:5px}
+.len-pair .len-active{background:#205646;color:#fffbed}
+.len-pair .len-active b{color:inherit}
+.len-frame+.choices,.len-frame~.choices,.len-set+.hint{margin-top:12px}
+.len-frame .len-pair{margin:0;padding:10px;background:#fffaf1}
+</style>
+<style>
+.drawing{display:block;width:100%;border-radius:11px;background:#dfd6bf}
+.swatch-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.swatch-pair figure,.room-view{margin:0}
+.swatch-pair figcaption,.room-view figcaption{font-weight:600;line-height:1.35;font-size:.94rem;padding:8px 0}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+.swatches button{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 3px;border-radius:26px;font-size:.89rem}
+.swatches button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--green);background:#eff1e6}
+.swatches i{width:23px;height:23px;border-radius:50%;border:1px solid #0002}
+.walls{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:0}
+.pin-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.91rem;margin-bottom:10px}
+.pin-row button{padding:6px;font-size:.89rem}
+.room-pickers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tint{display:grid;gap:4px;font-weight:600;font-size:.94rem}
+.tint input{cursor:pointer;border:0;padding:0;height:45px;background:none}
+.tint small{font-weight:400;color:var(--muted)}
+.room-view{margin-bottom:12px}
+.room-view figcaption{padding:10px 12px;background:#eee6d3;border-radius:0 0 10px 10px}
+.room-view .drawing{border-radius:12px 12px 0 0}
+.view-scale{display:flex;height:16px;margin-bottom:9px;background:#b5875f;overflow:hidden;border-radius:5px;justify-content:center}
+.view-scale span{background:#8eb7bd}
+[data-job="living"] #visual .choices,[data-job="living"] #visual .box{margin-top:12px}
+#work .box h3{font-size:1.36rem;margin-bottom:8px}
+@media(max-width:450px){.walls button{flex-direction:column}.swatch-pair svg{height:130px;object-fit:cover}.swatch-pair .drawing{background:none}}
+</style>
+<body>
+<p id="loading">Opening the curtain planner… <button onclick="location.reload()">Reload</button></p><main hidden>
+  <header><button id="menu" aria-haspopup="dialog"><svg width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 3h26M4 3v20h6l-2-8q5-4 5-12m11 0v20h-6l2-8q-5-4-5-12M4 15h4m12 0h4"/></svg><span id="label"></span>⌄</button>
+  <button id="keep">Save / open</button></header>
+  <p id="warning" role="alert" hidden></p>
+  <div id="follow" hidden><button id="summary"></button></div>
+  <section id="work">
+    <div id="intro">
+      <div id="state" class="eyebrow"></div>
+      <div aria-live="polite" aria-atomic="true"><h1 id="headline"></h1><p id="sub"></p></div>
+    </div>
+    <div id="art"><div id="visual"></div><div id="note"></div><button class="jump" type="button">Review message ↓</button></div>
+    <div id="panel"><div id="controls"></div><div id="detail"></div></div>
+  </section>
+  <div id="issues" role="alert"></div>
+  <section id="reply" tabindex="-1">
+    <div class="line"><h2 id="recipient"></h2><span id="sample"></span></div>
+    <div id="exampleList"></div>
+    <textarea spellcheck="true" id="message" aria-labelledby="recipient"></textarea>
+    <div id="prior" hidden><p>Your earlier wording is here to compare. The new figures are above.</p><blockquote></blockquote></div>
+    <div class="line"><button class="primary" id="copy">Copy message</button><button id="resetText" hidden>Use calculated draft</button><button id="save">Keep this plan</button></div>
+    <span role="status" id="sent"></span>
+  </section>
+  <nav id="next"></nav><footer><button id="reset">Start over</button><button id="back">Back to the top ↑</button></footer>
+</main>
+<dialog id="pick"><form method="dialog"><h2>Curtain plans</h2><button>Close</button></form><nav id="destinations"></nav></dialog>
+<dialog id="file"><form method="dialog"><h2>Keep a copy</h2><button>Close</button></form>
+<div id="valid">
+<p>Save your inputs and draft together on this device. Open the file here when the job changes.</p>
+<button class="primary" id="download">Save plan ↓</button> <button id="print">Print</button>
+<div class="box"><label for="permalink">Link with inputs only</label>
+<p class="hint" id="share"></p><input id="permalink" readonly>
+<button id="link">Copy link</button></div></div>
+<p id="incomplete" hidden>Finish the marked fields to save this plan.</p>
+<label class="openFile">Open a saved plan<input id="load" type="file" accept=".json,application/json"></label><p role="status" id="fileStatus"></p></dialog>
+<noscript>Turn on JavaScript to use this planner.</noscript>
+
+<script>
+(() => {
+  const jobs = new Map()
+  const add = (id, spec) => jobs.set(id, spec)
+  const escape = text => String(text ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+  const inch = n => +(Math.round((n+1e-10)*1000)/1000)+'″'
+  const dollars = n => '$'+n.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})
+  const field = (key,label,value,unit='in',min=0,max=500,step='any') =>
+    `<label class="number"><span>${escape(label)}</span><span class="amount"><input type="number" aria-label="${escape(label)}${unit?' ('+escape(unit)+')':''}" min="${min}" max="${max}" step="${step}" inputmode="${step===1?'numeric':'decimal'}" data-field="${key}" value="${escape(value)}" required><small>${escape(unit)}</small></span></label>`
+  const choose = (key,label,value,choices) =>
+    `<fieldset class="choices"><legend>${escape(label)}</legend><div>${choices.map(([v,t])=>
+      `<button type="button" data-set="${key}" data-value="${escape(v)}" aria-pressed="${v===value}">${escape(t)}</button>`).join('')}</div></fieldset>`
+  const room = props => window.Curtains.scene(props)
+  const parse = (sample,raw) => {
+    if(typeof sample==='boolean')return raw==='true' || raw===true
+    if(typeof sample==='number')return Number(raw)
+    return String(raw)
+  }
+  // Keep physical inputs through intermediate tools, even when they aren't visible there.
+  const measurements = {
+    width:0, span:0, fromRod:false, extra:0, drop:0, gap:0, panel:0, qty:0,
+    split:true, pack:0, totalLabel:false, combined:0, pick:'', fullness:0,
+    glass:0, stack:0, stackRight:false, layer:'', goal:'', evening:false, lined:false,
+    paint:'', dye:'', sofa:'', tone:'', other:'', otherDye:'', closed:true,
+    wallL:0, wallR:0, tipL:0, tipR:0, shift:0
+  }
+  function transit(id){
+    if(id==='kitchen')return jobs.get(id).defaults
+    if(id!=='width')return measurements
+    return {...measurements,...jobs.get('kitchen').defaults,stepView:'',titleLength:0,secondLength:0,twoLengths:true,
+      listing:false,delivered:false,actual:0,varied:false,lengths:'',checkedLength:false}
+  }
+  const signature = (id,s,entered=[]) => {
+    const q = new URLSearchParams(), shared=transit(id)
+    if(entered.length)q.set('_',entered.join(','))
+    for(const key of Object.keys(s)){
+      if(!Object.hasOwn(jobs.get(id).defaults,key) && !Object.hasOwn(shared,key))continue
+      if(s[key]!==jobs.get(id).defaults[key] || entered.includes(key))q.set(key,s[key])
+    }
+    return id+(q.size?'?'+q:'')
+  }
+  function restore(hash){
+    const [path,params] = hash.replace(/^#/,'').split('?')
+    const id=path.split('-')[0]
+    if(!jobs.has(id))return null
+    const spec=jobs.get(id), s={...spec.defaults}, q=new URLSearchParams(params), shared=transit(id)
+    for(const [k,v] of q){
+      if(k==='_') continue
+      if((!Object.hasOwn(s,k)&&!Object.hasOwn(shared,k)) || v.length>7000)return null
+      const value=parse(s[k]??shared[k],v)
+      if(typeof value==='number' && (!v.trim() || !Number.isFinite(value) || Math.abs(value)>1000000))return null
+      if(typeof value==='boolean' && !['true','false'].includes(v))return null
+      if(typeof value==='string' && !['lengths','deadline'].includes(k) && /[^ a-zA-Z0-9#_+./-]/.test(v))return null
+      s[k]=value
+    }
+    const entered=(q.get('_')||'').split(',').filter(k=>k && Object.hasOwn(s,k))
+    return {id,s,entered}
+  }
+  function transfer(to,s,carry={},edited=[],estimate=null){
+    const spec=jobs.get(to), resume=to==='hem'&&estimate?.id==='hem'?estimate:null
+    const next={...spec.defaults,...resume?.s}, received={}
+    const shared=transit(to), allowed={...shared,...spec.defaults}
+    for(const key of Object.keys(allowed)){
+      const v=Object.hasOwn(carry,key)?carry[key]:Object.hasOwn(shared,key)?s[key]:undefined
+      if(typeof v===typeof allowed[key])next[key]=received[key]=v
+    }
+    if(to==='hem' && !resume)next.buyer='client'
+    if(resume && (next.panel!==resume.s.panel || next.lined!==resume.s.lined))next.trialSet=false
+    if(next.totalLabel && Math.abs(next.panel-next.combined/next.pack)>1e-6)next.totalLabel=false
+    spec.enter?.(next,received)
+    const touched=edited.filter(key=>Object.hasOwn(received,key))
+    return signature(to,next,[...new Set([...(resume?.entered||[]),...touched])])
+  }
+  window.Curtains={add,jobs,inch,dollars,room,field,choose,escape,parse,signature,restore,transfer}
+})()
+</script>
+<script>
+(() => {
+  'use strict'
+  const { add, field, choose, escape:esc, inch } = window.Curtains
+  const times = (n, fn) => Array.from({length:Math.min(n,100)}, (_,i)=>fn(i)).join('')
+  const n = x => +x.toFixed(6)
+  const units = (q, word) => `${q} ${word}${q===1?'':'s'}`
+  const set = (key,val,label,on=false) => `<button type="button" data-set="${key}" data-value="${val}" aria-pressed="${on}">${label}</button>`
+  const pair = (...fields) => `<div class="fields">${fields.join('')}</div>`
+  const dim = (s,key,label,min=0,max=500) => field(key,label,s[key],'in',min,max)
+  const box = content => `<div class="box fit-box">${content}</div>`
+  const hint = text => `<p class="hint">${text}</p>`
+  const source = (url,title) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${title}</a>`
+  const roomCase = source('https://curtaincalc.com/curtain-size-calculator/','Curtain Calc')
+  const hues = {
+    Rose:['#5a343d','#8d4856','#bb7982','#ecb9bf'],
+    Mist:['#38484c','#6c8182','#9faeae','#c5d3d3'],
+    Moss:['#213d37','#446146','#779166','#afba80'],
+    Clay:['#712e1f','#a84f35','#d88154','#f8bc81'],
+    Ink:['#1f2f42','#334c62','#5c7992','#98adc3'],
+    Oat:['#746449','#ad9467','#dbcaa6','#fff5d7']
+  }
+  function drawing(id,w,h,label,body,tone='Moss') {
+    const stops = hues[tone] || hues.Moss
+    return `<svg class="fit-art" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${id}fold"><stop stop-color="${stops[0]}"/><stop offset=".26" stop-color="${stops[1]}"/><stop offset=".68" stop-color="${stops[2]}"/><stop offset=".85" stop-color="${stops[3]}"/><stop offset="1" stop-color="${stops[1]}"/></linearGradient>
+      <linearGradient id="${id}wall"><stop stop-color="#dfcfae"/><stop offset=".48" stop-color="#fbefd3"/><stop offset="1" stop-color="#e4d7bc"/></linearGradient>
+      <linearGradient id="${id}sky" x2="0" y2="1"><stop stop-color="#95bac9"/><stop offset="1" stop-color="#ffe3a8"/></linearGradient>
+      <pattern id="${id}stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="8" height="8" fill="#fdd587"/><rect width="3" height="8" fill="#ad4a27"/></pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#${id}wall)"/>${body}</svg>`
+  }
+  function outlook(id,x,y,w,h) {
+    return `<g transform="translate(${x} ${y}) scale(${w/240} ${h/150})">
+      <rect x="-3" y="3" width="246" height="154" fill="#69552c" opacity=".22"/>
+      <rect width="240" height="150" fill="#fffbeb"/>
+      <rect x="7" y="6" width="226" height="137" fill="url(#${id}sky)"/>
+      <circle cx="156" cy="37" r="17" fill="#fff7c4"/>
+      <path d="M7 73 Q62 37 132 68 T233 48V143H7Z" fill="#91ae91"/>
+      <path d="M7 81 Q52 49 102 82 T233 64V143H7Z" fill="#538680"/>
+      <path d="M7 96 Q109 73 233 104V143H7Z" fill="#ccb16b"/>
+      ${times(17,i=>`<path fill="${['#37584c','#466b51','#76854d'][i%3]}" d="M${7+12*i} 143l11 -${22+i*29%31} 11 ${22+i*29%31}Z"/>`)}
+      <path d="M66 128V95h42v33" fill="#fff1ce"/><path d="M62 96l25 -17 25 17" fill="#b05a39"/><path fill="#324e45" d="M76 102h8v11h-8zm17 0h7v20h-7z"/>
+      <path d="M7 134Q56 109 119 127T233 123V143H7" fill="#2e5447"/>
+      <path d="M120 3V146M5 70H235" stroke="#fffbea" stroke-width="5"/>
+    </g>`
+  }
+  function cloth(id,x,y,w,h,folds,panels=1) {
+    const step=w/folds
+    return `<g transform="translate(${x} ${y})">
+      <rect width="${w}" height="${h}" fill="#937c50"/>
+      ${times(folds,i=>`<path fill="url(#${id}fold)" d="M${i*step} 0q${step/2} -2 ${step} 0v${h}q-${step/2} 2 -${step} 0Z"/>`)}
+      <path stroke="#fff9cd" opacity=".66" stroke-dasharray="1.5 2" d="M0 ${Math.min(6,h/3)}H${w} M0 ${Math.max(h-6,h*2/3)}H${w}"/>
+      ${times(Math.min(16,panels)-1,i=>`<path d="M${(i+1)*w/panels} 0v${h}" stroke="#211c13" stroke-width="2"/>`)}
+    </g>`
+  }
+  const measureLine = (x1,x2,y) => `<path d="M${x1} ${y}H${x2}M${x1} ${y-6}v12M${x2} ${y-6}v12" stroke="#163d34" stroke-width="1.8"/>`
+  const label = (x,y,t) => `<text x="${x}" y="${y}" text-anchor="middle" fill="#163d34" font-size="17" font-weight="650">${t}</text>`
+
+  const windowDefaults = {width:64, span:72, fromRod:false, extra:4}
+  const spanOf = s => s.fromRod ? s.span : n(s.width + 2*s.extra)
+  function windowChange(s,key) {
+    if (['width','extra'].includes(key) && !s.fromRod && s.width>0 && s.extra!==null) s.span=spanOf(s)
+  }
+  const windowInputs = s =>
+    choose('fromRod','I measured',s.fromRod,[[false,'Window trim'],[true,'Rod between stops']]) +
+    (s.fromRod ? dim(s,'span','Usable rod without decorative ends',1,700) :
+      pair(dim(s,'width','Outside trim width',1),dim(s,'extra','Rod past each side',0,100)))
+
+  const shopDefaults = {...windowDefaults, tone:'Moss', panel:52, pack:2, totalLabel:false, combined:52,
+    fullness:2, split:true, qty:4, pick:'target'}
+  function plan(s) {
+    const span=spanOf(s), panel=s.totalLabel ? s.combined/s.pack : s.panel, target=span*s.fullness
+    const step=s.split ? 2 : 1, ideal=Math.max(1,Math.ceil(target/(panel*step)-1e-11))*step
+    const qty=s.pick==='target' ? ideal : s.qty
+    return {span,panel,target,step,ideal,qty,packs:Math.ceil(qty/s.pack),flat:panel*qty}
+  }
+  function shopChange(s,key) {
+    windowChange(s,key)
+    if (key==='totalLabel' && s.totalLabel) s.combined=s.panel
+    if (key==='totalLabel' && !s.totalLabel) s.panel=s.combined
+    if (s.pick==='target') {
+      const {ideal}=plan(s)
+      if (ideal>0 && ideal<=1000) s.qty=ideal
+    }
+  }
+  function product(s) {
+    return pair(s.totalLabel ? dim(s,'combined','Width on label',1,1000) : dim(s,'panel','Width on label',1,1000),
+      field('pack','Panels per pack',s.pack,'',1,12,1)) +
+      choose('totalLabel','That width describes',s.totalLabel,[[false,'One flat panel'],[true,'The whole pack']]) +
+      hint(`${units(s.pack,'panel')} × ${inch(plan(s).panel)} each = ${inch(plan(s).panel*s.pack)} per pack. Use flat widths before gathering.`)
+  }
+  const foldsInputs = s => (s.kSpan!=null?hint('The kitchen plan opens from the middle. Choose equal sides.'):choose('split','Open the curtains',s.split,[[true,'From the middle'],[false,'To one side']])) +
+     field('fullness','Target flat width ÷ rod span',s.fullness,'×',1,5)
+  const countInput = s => s.pick==='own' ? field('qty','Panels to hang',s.qty,'',1,1000,1) : ''
+  function order(s,p) {
+    const spare=p.packs*s.pack-p.qty
+    return `${units(p.packs,'pack')} · ${s.split ? (p.qty%2 ? 'uneven split' : p.qty/2+' per side') : p.qty+' to one side'}${spare ? ' · '+spare+' spare' : ''}`
+  }
+  const carryPlan = (s,p) => ({span:p.span, panel:p.panel, qty:p.qty})
+  const planIssues = (s,p) => s.split && p.qty%2 ? ['Use an even panel count for equal sides or open to one side.'] : []
+  function widthScene(s,p,q,id) {
+    const ratio=q*p.panel/p.span, clothWidth=196*Math.min(1,ratio), sides=s.split?2:1
+    const count=Math.max(1,Math.min(27,Math.round(5*ratio/sides)))
+    const start=17, end=213, trim=196*(s.fromRod?1:s.width/p.span)
+    return drawing(id,230,161,`${units(q,'panel')} drawn across ${inch(p.span)}${ratio<1?' with uncovered space':''}`,
+      outlook(id,115-trim/2,31,trim,100) +
+      `<path d="M0 143H230V161H0" fill="#b48962"/><path stroke="#faf1d5" stroke-width="7" d="M0 139H230"/>
+       <path d="M9 18H221" stroke="#3d3831" stroke-width="4"/><g fill="#393932"><circle cx="9" cy="18" r="5"/><circle cx="221" cy="18" r="5"/></g>` +
+      cloth(id,start,19,clothWidth/sides,124,count,q/sides) +
+      (s.split?cloth(id,end-clothWidth/2,19,clothWidth/2,124,count,q/2)+
+        `<path d="M115 19V143" stroke="#402e1c" opacity="${ratio>=1?.72:0}"/>`:'') +
+      (ratio<1 ? `<path d="M${start+clothWidth/sides} 149h${196-clothWidth}" stroke="#a63c23" stroke-width="5"/>`:''),s.tone)
+  }
+  const widthVerdict = (s,p,q) => {
+    const flat=q*p.panel
+    if (n(flat)<n(p.span)) return `${inch(p.span-flat)} uncovered even flat`
+    if (n(flat)<n(p.target)) return `Spans the rod · ${inch(p.target-flat)} under target`
+    if (n(flat)===n(p.target)) return 'Exactly on target'
+    return `${inch(flat-p.target)} above target`
+  }
+  function widthAdvice(s,p){
+    const {ideal,step,panel,span,qty}=p
+    const less=qty<ideal?qty:ideal-step
+    if(qty*panel<span)return 'These leave a gap even flat. Choose more fabric.'
+    if(less>0 && less*panel>=span && Math.ceil(less/s.pack)<Math.ceil(ideal/s.pack)){
+      const across=span/(s.split?2:1)
+      return `${units(Math.ceil(less/s.pack),'pack')} still covers flat. Try ${inch(less*panel/(s.split?2:1))} of fabric across ${inch(across)}${s.split?' on one side':''}. If you like those folds, skip the extra pack${Math.ceil(ideal/s.pack)-Math.ceil(less/s.pack)>1?'s':''}.`
+    }
+    return `${widthVerdict(s,p,qty)}. Hang a sample to check the folds, edges and space when open.`
+  }
+  function comparison(s,p) {
+    const other=p.qty!==p.ideal ? p.qty : p.ideal>p.step ? p.ideal-p.step : p.ideal+p.step
+    const opts=[other,p.ideal].sort((a,b)=>a-b)
+    return `<div class="fit-options">${opts.map((q,i)=>{
+      const target=q===p.ideal
+      return set('trial',target?0:q,widthScene(s,p,q,'wf'+i)+
+        `<span class="fit-cap"><b>${units(Math.ceil(q/s.pack),'pack')} · ${(q*p.panel/p.span).toFixed(2)}×</b>
+        <span>${units(q,'panel')} · ${inch(q*p.panel)} flat</span>
+        <span>${widthVerdict(s,p,q)}</span></span>`,p.qty===q)
+    }).join('')}</div>`
+  }
+
+  add('width',{
+    title:'Curtain width', question:'How wide should curtains be compared to the window?',
+    defaults:{...shopDefaults,trial:0},
+    change(s,key) {
+      const previous=s.qty
+      if(key==='trial') {
+        s.pick=s.trial===0?'target':'own'
+        if(s.trial) s.qty=s.trial
+      }
+      shopChange(s,key)
+      if(s.delivered && (previous!==plan(s).qty || key==='qty'))s.checkedLength=false
+    },
+    render(s) {
+      const p=plan(s), {span,flat,panel,qty,target,packs}=p
+      const ratio=(flat/span).toFixed(2), threshold=flat/s.fullness
+      const kitchen=s.kSpan!=null
+      const carry={...carryPlan(s,p),showStack:true}
+      if(kitchen)Object.assign(carry,{kSpan:span,kPanel:panel,kCount:true,kQty:qty,kFull:s.fullness})
+      if(s.stepView)for(const key of ['stepView','listing','delivered','actual','varied','lengths','checkedLength','titleLength','secondLength','twoLengths'])carry[key]=s[key]
+      return {
+        headline:`${units(packs,'pack')} · ${ratio}× the rod width`,
+        sub:`${s.fromRod?inch(span)+' between stops':inch(s.width)+' of trim + '+inch(s.extra)+' each side = '+inch(span)+' of rod'}. Your ${s.fullness}× target is ${inch(target)} flat. ${s.pick==='target'?'The check marks the first option to reach it.':inch(flat)+' selected.'}`,
+        visual:comparison(s,p) + box(`<b>${order(s,p)} · ${inch(panel)} each</b>${hint(widthAdvice(s,p))}`),
+        controls:windowInputs(s)+product(s),
+        detail:foldsInputs(s)+choose('pick','Panel count',s.pick, [['target','Meet my target'],['own','Try my count']])+countInput(s)+
+          box(`<b>${inch(span)} × ${s.fullness} = ${inch(target)} flat</b>${hint(`${s.split?'Divide between two sides and round each up to whole panels.':'Round up to whole panels.'} Then round up to whole packs. ${units(qty,'panel')} reach ${s.fullness}× up to a ${inch(threshold)} span. Both pictures show the curtains drawn, with illustrative folds.`)}`)+
+          hint(`The 4″ extensions and 2× folds are example choices from our ${roomCase} trial. ${source('https://www.target.com/p/nicetown-faux-linen-full-blackout-curtains-thermal-insulated-noise-reducing-window-drapes-for-living-room-bedroom-52w-x-90l-cream/-/A-1006302883','One label')} gives both 52″ per panel and 104″ per pair.`),
+        recipient:'Ask the seller about width',
+        message:`I have ${inch(span)} between the stops. Does the ${inch(s.totalLabel?s.combined:s.panel)} width on the label cover ${s.totalLabel?'the entire pack':'one flat panel'}? I’m counting ${units(s.pack,'panel')} per pack. ${flat<span?`Even laid flat, ${units(qty,'panel')} would leave ${inch(span-flat)} uncovered. What wider size would you suggest for ${inch(target)} total?`:`Would ${units(packs,'pack')} let me hang ${units(qty,'panel')} (${inch(flat)} total, ${ratio}×), ${s.split?qty/2+' on either side':'all to one side'}?`}`,
+        next:kitchen?[['kitchen','Check the kitchen lengths']]:[['size',s.delivered?'Recheck the delivery':s.listing?'Recheck the listing':'Check the lengths'],['rod','Will they stack clear?']],
+        issues:planIssues(s,p),carry
+      }
+    }
+  })
+
+
+  const fit = (length,goal) => n(length-goal)===0 ? 'On target' : length>goal ? `${inch(length-goal)} extra` : `${inch(goal-length)} short`
+  const listingURL='https://www.target.com/p/joydeco-2pk-light-filtering-linen-blend-curtains-with-back-tabs-rod-pocket-52-x-90-loden/-/A-1011023725'
+  const lengthSource='https://www.houzz.com/discussions/2675089/how-to-fix-my-curtain-panel-screw-up'
+  function lengthsScene(s,goal,rows) {
+    const max=Math.max(goal,...rows.map(r=>r[1])), k=152/max, base=20+k*goal
+    const width=280/rows.length
+    const body=`<path d="M0 0H340V200H0Z" fill="#eddfc1"/>
+      <path d="M10 19H330" stroke="#3f3426" stroke-width="5"/>
+      <g fill="#96743d"><circle cx="10" cy="19" r="6"/><circle cx="330" cy="19" r="6"/></g>
+      ${rows.map(([,length],i)=>{
+        const x=35+i*width, w=width-10, y=20+k*length
+        return cloth('stock',x,20,w,k*length,Math.max(3,Math.round(w/18))) +
+         (length>goal?`<rect x="${x}" y="${base}" width="${w}" height="${y-base}" fill="url(#stockstripe)"/>`:
+          `<rect x="${x}" y="${y}" width="${w}" height="${base-y}" fill="#fdfbf5" stroke="#b78c5e" stroke-dasharray="3 3"/>`)
+      }).join('')}
+      <path d="M14 ${base}H326" stroke="white" stroke-width="4"/><path d="M14 ${base}H326" stroke="#1d4138" stroke-dasharray="5 3" stroke-width="2"/>`
+    return drawing('stock',340,185,`Top edges aligned. Dashed line at ${inch(goal)}. ${rows.map(([name,x])=>name+' '+fit(x,goal)).join('. ')}`,body,s.tone)+
+      `<div class="fit-key">${rows.map(([name,length])=>`<div>${name}<b>${inch(length)}</b>${fit(length,goal)}</div>`).join('')}</div>` +
+      hint(`Dashed line · ${inch(goal)} from the fabric top. Stripes show extra length.`)
+  }
+  function delivery(s,p,goal,measurements) {
+    const groups=[...new Set(measurements)].sort((a,b)=>a-b).map(length=>[measurements.filter(x=>x===length).length,length])
+    const tooShort=groups.filter(([,x])=>x<goal), extra=groups.filter(([,x])=>x>goal)
+    const summary=groups.map(([q,x])=>`${q} at ${inch(x)}`).join(', ')
+    const basics=`I measured ${units(p.qty,'panel')} from fabric top to hem (${summary}). They’re ${inch(p.panel)} wide each.`
+    if(tooShort.length) return {
+      headline:`${inch(goal-groups[0][1])} short at worst`,
+      sub:`Keep the set unaltered. You need ${inch(goal)} from fabric top to hem.`,
+      recipient:'Ask the seller for an exchange',
+      message:`${basics} I need ${inch(goal)} finished. These came ${s.pack} per pack. Can I exchange ${tooShort.map(([q,x])=>q+' at '+inch(x)).join(', ')} or should I return the whole set?${extra.length?' Can the long panels go back too?':''} I’ll leave everything unaltered.`
+    }
+    if(extra.length) {
+      const count=extra.reduce((a,[q])=>a+q,0)
+      return {
+        headline:groups.length===1 ? `${inch(extra[0][1]-goal)} extra per panel` : `Shorten ${count} of ${p.qty} panels`,
+        sub:`Aim for ${inch(goal)} finished. Pin each panel in place before agreeing to a cut.`,
+        recipient:'Ask for a hemming quote',
+        message:`${basics} Could you quote shortening ${extra.map(([q,x])=>`${units(q,'panel')} from ${inch(x)} by ${inch(x-goal)}`).join(' and ')} to ${inch(goal)} finished? That’s ${inch(count*p.panel)} of bottom edge. Let’s check each hanging length, the lining and the hem finish before cutting.`,
+        next:extra.length===1 ? [['hem',`Maker’s estimate for ${units(count,'panel')}`]] : [],
+        ...(extra.length===1?{carry:{...carryPlan(s,p),qty:count,actual:extra[0][1],pick:'own'}}:{})
+      }
+    }
+    return {
+      headline:`All ${p.qty} match ${inch(goal)}`,
+      sub:'No shortening expected. Hang one at the intended height first.',
+      recipient:'Send the fitting plan',
+      message:`${basics} Let’s hang one with the top at ${inch(s.drop)} above the floor and check both ends and the middle. We’re aiming for ${finish(s.gap)} on a ${inch(p.span)} span.`
+    }
+  }
+  function finish(gap) {
+    return gap>0?inch(gap)+' above the floor':gap<0?inch(-gap)+' on the floor':'a hem just touching the floor'
+  }
+  add('size',{
+    title:'Curtain size', question:'What size curtains do I need?',
+    defaults:{...shopDefaults, stepView:'find', drop:90, gap:0, titleLength:90, secondLength:96, twoLengths:true,
+      listing:false, delivered:false, actual:96, varied:false, lengths:'', checkedLength:false},
+    change(s,key) {
+      const previousCount=s.qty
+      shopChange(s,key)
+      if(key==='stepView'){
+        s.delivered=s.stepView==='arrived'
+        s.listing=s.stepView==='listing'
+      }
+      if((key==='stepView'||key==='delivered') && s.delivered){
+        s.qty=plan(s).qty
+        s.pick='own'
+      }
+      if(key==='actual') s.checkedLength=true
+      if(key==='qty'||key==='varied'||s.qty!==previousCount) s.checkedLength=false
+    },
+    render(s) {
+      const p=plan(s), {qty,panel,flat,span,packs,target}=p
+      const goal=n(s.drop-s.gap), issues=planIssues(s,p)
+      if(goal<=0) issues.push('Leave a smaller floor gap than the distance down from the top.')
+      if(n(flat)<n(span)) issues.push(`These panels leave ${inch(span-flat)} uncovered even flat. Increase the count.`)
+      const listed=[['Selected size',s.titleLength]]
+      if(s.twoLengths) listed.push(['Details',s.secondLength])
+      const conflict=s.twoLengths && s.titleLength!==s.secondLength
+      const measured=s.varied?s.lengths.trim().split(/\s*,\s*|\s+/).map(Number):
+        Number.isInteger(qty)&&qty>0&&qty<=1000 ? Array(qty).fill(s.actual) : []
+      const pending=s.delivered && !s.varied && !s.checkedLength
+      const valid=qty>0 && measured.length===qty && measured.every(x=>x>0 && x<=500)
+      if(pending) issues.push('Measure each hanging panel. Enter a length or confirm the example measurement.')
+      if(s.delivered&&!valid) issues.push(`Enter ${qty} positive lengths up to 500″, one for each hanging panel.`)
+      const unique=[...new Set(measured)].sort((a,b)=>a-b)
+      const rows=!s.delivered?listed:unique.length===1?[['Measured',unique[0]]]:[['Shortest',unique[0]],['Longest',unique.at(-1)]]
+      const sample=`${units(qty,'panel')}, ${inch(panel)} wide each · ${order(s,p)}`
+      const answer=pending || (s.delivered&&!valid) ? {
+        headline:'Measure what arrived',
+        sub:`Check ${units(qty,'panel')} against ${inch(goal)} from the very top of the fabric to the hem.`,
+        recipient:'Check the delivery', message:''
+      } : s.delivered ? delivery(s,p,goal,measured) : !s.listing ? {
+        headline:`${units(qty,'panel')} · ${inch(panel)} × ${inch(goal)} each`,
+        sub:`${order(s,p)}. For ${s.fullness}× folds across ${inch(span)}, aim for ${inch(target/qty)} per panel. ${inch(panel)} is the size being tried.`,
+        recipient:'Shopping list',
+        message:`Look for ${units(qty,'panel')} measuring ${inch(panel)} wide laid flat by ${inch(goal)} from fabric top to hem. ${units(packs,'pack')} if sold ${s.pack} per pack. ${inch(target/qty)} wide per panel would give ${s.fullness}× folds. Confirm the finished length and width per panel. ${inch(span)} between rod stops. Fabric starts ${inch(s.drop)} above the floor for ${finish(s.gap)}.`
+      } : {
+        headline:`${units(qty,'panel')} · ${inch(panel)} × ${inch(goal)} finished`,
+        sub:`${order(s,p)}. ${conflict?'Two lengths listed. Ask before ordering.':fit(s.titleLength,goal)+' at the listed length.'}`,
+        recipient:'Ask the seller before ordering',
+        message:`${conflict?`The selected size says ${inch(s.titleLength)} long but the details say ${inch(s.secondLength)}. `:''}Could you confirm the finished length from the top edge of the fabric to the hem${conflict?'':' for the '+inch(s.titleLength)+' option'}? I need ${inch(goal)} finished. Does each pack contain ${units(s.pack,'panel')} at ${inch(panel)} wide each laid flat? I’m planning on ${units(packs,'pack')} to hang ${units(qty,'panel')} across ${inch(span)}.`
+      }
+      return {
+        visual: choose('stepView','Where are you?',s.delivered?'arrived':s.listing?'listing':'find',[['find','Find my size'],['listing','Check listing'],['arrived','After delivery']])+(!s.delivered&&!s.listing ? widthScene(s,p,qty,'needed')+hint('Start at the top edge of the hanging fabric. Check how the heading sits on your rod.') : (
+          (goal>0 && (!s.delivered || valid)?lengthsScene(s,goal,pending?[['Target',goal]]:rows):'')+
+          (s.delivered ? choose('varied','Actual measurements',s.varied,[[false,'All the same'],[true,'Enter each one']])+
+             (s.varied ? `<label class="fit-list">${qty} hanging lengths in inches, separated by commas<input data-field="lengths" value="${esc(s.lengths)}" placeholder="90, 96, 84, 90"></label>${valid?hint(measured.map((v,i)=>'Panel '+(i+1)+' · '+inch(v)+' '+fit(v,goal)).join(' / ')):''}` :
+               dim(s,'actual',pending?'Example length · enter yours':'Each panel, fabric top to hem',1) +
+               (pending?set('checkedLength',true,`I measured ${inch(s.actual)} on each panel`):''))
+            : pair(dim(s,'titleLength','Selected length',1),s.twoLengths?dim(s,'secondLength','Details say',1):'')+
+              choose('twoLengths','Listing shows',s.twoLengths,[[false,'One length'],[true,'Two lengths']]))+
+          hint(s.delivered?`Check each piece. ${source(lengthSource,'One shopper')} found an 84″ panel in a box marked 96″.`:`Our ${source(listingURL,'Joydeco example')} had 90″ and 96″ on one listing. Neither is a measured length.`))),
+        controls:windowInputs(s)+pair(dim(s,'drop','Fabric top to floor',1),dim(s,'gap','Floor gap',-24,100))+
+          hint(`${inch(s.drop)} − (${inch(s.gap)}) = ${inch(goal)} finished. Negative gaps leave fabric on the floor.`),
+        detail:(s.listing||s.delivered||s.totalLabel?product(s):pair(dim(s,'panel','Try a flat panel width',1,1000),field('pack','Panels per pack',s.pack,'',1,12,1)))+foldsInputs(s)+choose('pick','Panel count',s.pick,[['target','Meet my target'],['own','Try my count']])+countInput(s)+
+          box(`<b>${sample}</b>${hint(`${inch(span)} × ${s.fullness} calls for ${inch(target)} flat. ${inch(flat)} gives ${(flat/span).toFixed(2)}×. ${widthVerdict(s,p,qty)}.`)}`),
+        next:[['width','Compare panel counts'],['measure','Where do I start the tape?']],issues,carry:{...carryPlan(s,p),...(s.delivered&&valid&&!pending&&unique.length===1?{actual:unique[0],fitMode:'both'}:{})},
+        ...answer
+      }
+    }
+  })
+
+
+  function rodScene(s,p) {
+    const {span,left,right,lGap,rGap}=p
+    const l=Math.max(s.wallL,left+s.tipL), r=Math.max(s.wallR,right+s.tipR)
+    const scale=340/(l+r+s.width), x=30+l*scale, y=x+s.width*scale
+    const edge=x-s.wallL*scale, far=y+s.wallR*scale
+    const start=x-left*scale, end=y+right*scale
+    const obstacle=(a,b)=>`<rect x="${a}" y="42" width="${b-a}" height="159" fill="#a99277"/>
+      ${times(7,i=>`<path d="M${a} ${42+i*25}H${b}m-${(b-a)*(i%2?.3:.7)} 0v25" stroke="#eee1cb" stroke-width="2"/>`)}`
+    const tip=(x,w,clear)=>`<g transform="translate(${x} 71) scale(${w} 1)" fill="${clear<0?'#a33c20':'#564326'}"><rect width=".6" height="5" y="-2.5"/><ellipse rx=".4" ry="7" cx=".6"/><ellipse rx=".24" ry="2" cx=".6" cy="-3" fill="#ac905f"/></g>`
+    const bundleWidth=Math.min(span,s.stack)*scale
+    const bundles=s.showStack?stackSides(s).map(side=>cloth('rail',side==='left'?start:end-bundleWidth,77,bundleWidth,122,5)).join(''):''
+    return drawing('rail',400,200,`Rod between stops ${inch(span)}. Left gap ${inch(lGap)}, right gap ${inch(rGap)}.${s.showStack?' Curtains gathered on the '+stackSides(s).join(' and ')+'.':''}`,
+      outlook('rail',x,101,y-x,160) + obstacle(0,edge)+obstacle(far,400) +
+      `<path d="M${x} 50V146M${y} 50V146" stroke="#785438" stroke-width="2" stroke-dasharray="4 3"/>
+       ${label(200,24,inch(span)+' usable')}${measureLine(start,end,38)}
+       <path d="M${start} 71H${end}M${start} 64v15M${end} 64v15" stroke="#3e3a2d" stroke-width="5"/>
+       ${tip(start,-s.tipL*scale,lGap)}${tip(end,s.tipR*scale,rGap)}
+       <path d="M${start} 87H${x}M${y} 87H${end}" stroke="#b1572e" stroke-width="5"/>
+       ${bundles}
+       <rect x="124" y="124" width="152" height="29" rx="5" fill="#fffcf1"/>
+       ${label(200,144,inch(s.width)+' trim')}`)
+  }
+  const direction = x=>x===0?'centered':inch(Math.abs(x))+(x>0?' right of center':' left of center')
+  const stackSides = s=>s.split?['left','right']:[s.stackRight?'right':'left']
+  const reach = x=>x<0?inch(-x)+' inside trim':inch(x)+' past trim'
+  const free = x=>x<0?inch(-x)+' too long':x===0?'No wiggle room':inch(x)+' clear'
+  add('rod',{
+    title:'Curtain rod width', question:'How wide should I hang my curtain rod?',
+    defaults:{...windowDefaults,wallL:6,wallR:10,tipL:1,tipR:1,shift:0,stack:6,showStack:false,
+      tipMeasure:false,overall:74,split:true,stackRight:false},
+    change:windowChange,
+    render(s) {
+      const tips=s.tipL+s.tipR, usable=s.fromRod && s.tipMeasure ? n(s.overall-tips):spanOf(s)
+      const span=Math.max(0,usable), ext=(span-s.width)/2, left=n(ext-s.shift), right=n(ext+s.shift)
+      const lGap=n(s.wallL-left-s.tipL), rGap=n(s.wallR-right-s.tipR)
+      const shiftMin=n(Math.max(-ext,ext+s.tipL-s.wallL)), shiftMax=n(Math.min(ext,s.wallR-s.tipR-ext))
+      const balanced=(s.wallR-s.tipR-s.wallL+s.tipL)/2
+      const shift=n(Math.min(shiftMax,Math.max(shiftMin,balanced)))
+      const fits=lGap>=0 && rGap>=0 && left>=0 && right>=0
+      const clearanceLeft=fits?lGap:n(s.wallL-ext+shift-s.tipL)
+      const clearanceRight=fits?rGap:n(s.wallR-ext-shift-s.tipR)
+      const tightEnd=clearanceLeft===0?clearanceRight===0?'both ends':'the left end':clearanceRight===0?'the right end':''
+      const zero=tightEnd?` This leaves no room to install ${tightEnd}. ${shiftMin<shiftMax&&fits?'Try '+direction(shift)+' for more clearance.':'Try shorter ends'+(span>s.width?' or a shorter rod':'')+'.'}`:''
+      const limit=n(Math.min(s.wallL-s.tipL,s.wallR-s.tipR))
+      const fix=span<s.width?`Add ${inch(s.width-span)} of usable rod just to reach both trim edges.`:
+        shiftMin<=shiftMax?`Move the rod to ${direction(shift)} to reach both edges and fit between obstacles.${zero}`:
+          limit<0?'One end alone exceeds the wall space. Try a shorter end cap.':
+          `A centered rod can extend at most ${inch(limit)} per side (${inch(s.width+2*limit)} usable) with these ends.`
+      const note=fits?`${inch(span+tips)} tip to tip. Check bracket access with the ends in place.${zero}`:fix
+      const sides=`Left end ${free(lGap).toLowerCase()}. Right end ${free(rGap).toLowerCase()}.`
+      const stacks=stackSides(s)
+      const gathered=s.stack*stacks.length>span?(s.split?'The two bundles exceed the rod span.':'The bundle exceeds the rod span.'):
+        stacks.map(side=>`The ${inch(s.stack)} bundle on the ${side} reaches ${inch(Math.max(0,s.stack-(side==='left'?left:right)))} inside the trim.`).join(' ')
+      return {
+        headline:usable<=0?'Check the end lengths':!fits?'This position won’t work':(!lGap||!rGap)?'No clearance at the end':`${inch(span)} between stops`,
+        sub:`${inch(span+tips)} tip to tip. The stops are where the fabric ends. ${sides}`,
+        visual:rodScene(s,{span,left,right,lGap,rGap})+
+          `<div class="fit-key"><div>Left stop<b>${reach(left)}</b>${free(lGap)}</div><div>Right stop<b>${reach(right)}</b>${free(rGap)}</div></div>`+
+          choose('showStack','At the stops',s.showStack,[[false,'Rod only'],[true,'Curtains open']])+
+          (s.showStack?choose('split','When open',s.split,[[true,'Both sides'],[false,'One side']])+
+            (s.split?'':choose('stackRight','Gather on the',s.stackRight,[[false,'Left'],[true,'Right']]))+
+            dim(s,'stack',s.split?'Gathered width per side':'All panels gathered together',0,300)+
+            hint(`Slide ${s.split?'one side':'all panels'} open and measure. ${gathered} Check the distance to the glass.`):'')+
+          box(note+((!fits||tightEnd)&&shiftMin<=shiftMax&&shift!==s.shift?set('shift',shift,'Try '+direction(shift)):'')),
+        controls:choose('fromRod','Start with',s.fromRod,[[false,'Window'],[true,'A rod']])+
+          (s.fromRod?choose('tipMeasure','Measured rod',s.tipMeasure,[[false,'Between stops'],[true,'Tip to tip']]):'')+
+          pair(dim(s,'width','Outside trim width',1),s.fromRod?s.tipMeasure?dim(s,'overall','Including ends',1,800):dim(s,'span','Between stops',1,700):dim(s,'extra','Rod past each side',0,100))+
+          pair(dim(s,'wallL','Wall left of trim'),dim(s,'wallR','Wall right of trim'))+box(`<b>${sides}</b> ${note}`)+
+          pair(dim(s,'tipL','Left end, stop to tip',0,50),dim(s,'tipR','Right end, stop to tip',0,50)),
+        detail:dim(s,'shift','Shift from center (positive = right)',-350,350)+
+          hint('Measure wall space at rod height to the closest obstacle on each side. Include collars and decorative finials beyond the stops.')+
+          hint(`For a centered rod, half the spare width goes to each side. ${inch(span)} usable + ${inch(tips)} in ends = ${inch(span+tips)} overall. The 6″ left wall comes from ${source('https://www.houzz.com/discussions/2451095/drapery-drama-final-chapter-happy-ending-pics-thanks-to-all','one stonework example')}. Other clearances and stack widths are trial values.`),
+        message:`My window measures ${inch(s.width)} across the outside trim. I have ${inch(s.wallL)} clear on the left and ${inch(s.wallR)} on the right. The rod has ${inch(span)} between stops, plus ${inch(s.tipL)} left and ${inch(s.tipR)} right for the ends. Placed ${direction(s.shift)}, it gives ${reach(left)} left and ${reach(right)} right. ${sides} ${s.showStack&&fits?`${gathered} Can you check how much glass stays clear? `:''}${fits?'Can you check the bracket and stack clearance before drilling?'+zero:fix+' Can you check the alternatives before drilling?'}`,
+        recipient:'Check the layout with the installer',
+        issues:usable<=0?['The ends must be shorter than the entire rod.']:[],
+        next:fits?[['width','Compare fabric widths']]:[['measure','Check the trim measurement']],
+        carry:{span,fromRod:fits}
+      }
+    }
+  })
+
+
+  function tape(x,y,length,vertical) {
+    return `<g transform="translate(${x} ${y}) rotate(${vertical?90:0})">
+      <rect width="${length}" height="15" fill="#fcca52" stroke="#8e6927"/>
+      <path d="${times(Math.ceil(length/4),i=>`M${i*4} 0v${i%4===0?9:4}`)}" stroke="#674b25"/>
+      <path d="M0 -5V20M${length} -5V20" stroke="#ab4021" stroke-width="3"/>
+    </g>`
+  }
+  function tapeScene(s,span,drop) {
+    const trim=s.fromRod?span*.84:s.width
+    const k=260/span, start=40, end=300, x=170-k*trim/2
+    const y=s.byParts?54+198*s.rise/drop:84
+    const h=s.byParts?198*s.trimHeight/drop:107
+    const taped=s.fromRod?span:trim
+    return drawing('measure',400,290,`Tape across ${s.fromRod?'the rod between the stops':'the outside trim'}. Second tape down from fabric top to floor.`,
+      `<path d="M0 235H400V252H0" fill="#fff4d3"/><path d="M0 252H400V290H0Z" fill="#bd9369"/>
+      <path d="M0 252H400M0 271H400M40 252L12 290M154 252L145 290M263 252L272 290M365 252L394 290" stroke="#825a3c" opacity=".55"/>
+      ${outlook('measure',x,y,k*trim,h)}
+      <path d="M26 54H314M40 46V63M300 46V63" stroke="#493722" stroke-width="5"/>
+      <circle cx="24" cy="54" r="7" fill="#533820"/><circle cx="316" cy="54" r="7" fill="#533820"/>
+      <path d="M40 54H366M300 252H366" stroke="#864123" stroke-dasharray="4 3"/>
+      ${measureLine(s.fromRod?start:x,s.fromRod?end:340-x,35)}
+      ${label(170,23,inch(taped)+(s.fromRod?' between stops':' across trim'))}
+      ${tape(s.fromRod?start:x,s.fromRod?47:y,k*taped,false)}
+      ${tape(352,54,198,true)}
+      <g transform="translate(374 153) rotate(-90)">${label(0,5,s.checkEnds?inch(s.rightDrop)+' right':inch(drop)+' top to floor')}</g>
+      <rect x="92" y="258" width="156" height="25" fill="#fff4d5" rx="4"/>
+      ${label(170,277,'Floor')}`)
+  }
+  add('measure',{
+    title:'Measure for curtains', question:'How do I measure for curtains?',
+    defaults:{...windowDefaults, drop:90, gap:0, byParts:false, rise:6, trimHeight:48, sill:36,
+      ceiling:12, reserve:2, checkEnds:false, leftDrop:90, rightDrop:90, projected:false},
+    change(s,key) {
+      windowChange(s,key)
+      if(key==='projected'&&s.projected){
+        const rise=n(s.ceiling-s.reserve), delta=n(s.rise-rise)
+        s.rise=rise
+        s.drop=n(rise+s.trimHeight+s.sill)
+        if(s.checkEnds){
+          s.leftDrop=n(s.leftDrop-delta)
+          s.rightDrop=n(s.rightDrop-delta)
+        }
+      }
+    },
+    render(s) {
+      const span=spanOf(s), center=s.byParts?n(s.rise+s.trimHeight+s.sill):s.drop
+      const readings=s.checkEnds?[s.leftDrop,center,s.rightDrop]:[center]
+      const drop=Math.min(...readings), goal=n(drop-s.gap), spread=n(Math.max(...readings)-drop)
+      const room=n(s.ceiling-s.reserve)
+      const tight=s.byParts && s.rise>room
+      const canLower=room>=0&&n(drop-(s.rise-room))>=1
+      const recheck=s.projected?'Projected from the lower mark. Remeasure before ordering. ':''
+      const ceiling=tight?room<0?'Hardware alone needs more room above the trim.':`Keep the fabric top within ${inch(room)} above the trim. Lower the mark by ${inch(s.rise-room)} and measure again.`:''
+      const wide=s.fromRod?`${inch(span)} between the stops, excluding the decorative ends`:`${inch(s.width)} outside the trim plus ${inch(s.extra)} each side for ${inch(span)} between stops`
+      const tall=s.checkEnds?`${readings.map(inch).join(' / ')} from left to right`:`${inch(center)} at the center`
+      return {
+        headline:tight?'Lower the top mark':s.checkEnds?inch(goal)+' finished at the shortest drop':s.fromRod?'Measure between the stops':'Start at the outer trim edges',
+        sub:tight?ceiling:`${recheck}${s.fromRod?'':inch(s.width)+' + '+inch(s.extra)+' on each side = '}${inch(span)} usable rod · ${inch(goal)} finished for ${finish(s.gap)}.`,
+        visual:tapeScene(s,span,center)+(s.checkEnds?`<div class="fit-key readings">${readings.map((value,i)=>`<div>${['Left','Center','Right'][i]}<b>${inch(value)}</b>${finish(n(value-goal))}</div>`).join('')}</div>`:'')+
+          hint(s.fromRod?'Hook the tape where the fabric stops. Leave off both decorative ends.':'Hook one outside edge of the frame and read the opposite outside edge. Add the rod extensions separately.')+
+          box(`<b>${inch(span)} across · ${inch(goal)} finished</b>${hint(`Mark the top of the fabric (shown at rod level). Check it on the actual rings or tabs. Measure straight down to the floor. ${s.checkEnds?`Use the shortest drop, ${inch(drop)}, to allow ${finish(s.gap)} there. ${spread?`At the deepest point expect ${finish(n(s.gap+spread))}.`:'All three readings agree.'}`:'Repeat on both sides before ordering.'}`)}`),
+        controls:windowInputs(s)+choose('byParts','Height to the fabric top',s.byParts,[[false,'Top to floor'],[true,'Build from sill']])+
+          (s.byParts?pair(dim(s,'sill','Floor to sill'),dim(s,'trimHeight','Sill to top of trim',1),dim(s,'rise','Trim to fabric top',0,100),dim(s,'gap','Floor gap',-24,100))+
+            hint(`${inch(s.sill)} + ${inch(s.trimHeight)} + ${inch(s.rise)} = ${inch(center)} at the center.`):
+            pair(dim(s,'drop','Top to floor, center',1),dim(s,'gap','Floor gap',-24,100)))+
+          choose('checkEnds','Where did you measure down?',s.checkEnds,[[false,'Center'],[true,'All three points']])+
+          (s.checkEnds?pair(dim(s,'leftDrop','Left top to floor',1),dim(s,'rightDrop','Right top to floor',1)):'')+
+          (s.projected?box(recheck+set('projected',false,'I remeasured at this height')):''),
+        detail:(s.byParts?pair(dim(s,'ceiling','Trim to ceiling'),dim(s,'reserve','Kit above fabric top'))+
+          hint('Use your bracket dimensions. The 2″ reserve is a trial allowance.')+(tight?box(ceiling+(canLower?set('projected',true,'Lower the mark'):room>=0?' Check your shortest measurement first.':'')):''):'')+
+          hint(`Shortest top to floor ${inch(drop)} less ${inch(s.gap)} gap gives ${inch(goal)} of cloth. Enter a negative gap for a puddle. The 4″ extensions and sill example come from our ${roomCase} trial.`),
+        message:`Could you check these outside-mount measurements with me? I have ${wide}. ${s.projected?'I project '+tall+' from the lowered fabric top to the floor. Please remeasure at this height before ordering.':'From the top edge of the hanging fabric to the floor I get '+tall+'.'} ${tight?ceiling:`I’m aiming for ${inch(goal)} from fabric top to hem for ${finish(s.gap)} at the shortest drop. ${s.checkEnds?'From left to right that leaves '+readings.map(v=>finish(n(v-goal))).join(', ')+'. ':''}Please check both ends and the bracket space before we order.`}`,
+        issues:goal<=0?['The floor gap must be smaller than the shortest drop.']:[],
+        recipient:'Share the tape readings',next:tight?[]:[['size','Find panels for this window'],['rod','Check how far to extend the rod'],['eye','Where does an eyelet sit?']],
+        carry:{span,drop}
+      }
+    }
+  })
+})()
+</script>
+<script>
+(() => {
+  const { add, field, choose, escape: esc, dollars } = window.Curtains
+  const count = (n, unit) => `${n} ${unit}${n === 1 ? '' : 's'}`
+  const cents = x => Math.round(x * 100 + 1e-7)
+  const money = c => (c < 0 ? '−' : '') + dollars(Math.abs(c) / 100)
+  const round = n => Math.round(n * 100) / 100
+  const inch = n => +n.toFixed(10)+'″'
+  const duration = n => [n >= 60 ? Math.floor(n / 60) + ' h' : '', n % 60 || !n ? round(n % 60) + ' min' : ''].filter(Boolean).join(' ')
+  const times = (n, draw) => Array.from({length:Math.min(n,100)}, (_,i) => draw(i)).join('')
+  const grid = (...items) => `<div class="fields">${items.join('')}</div>`
+  const hint = text => `<p class="hint">${text}</p>`
+  const card = (title, html) => `<section class="workshop"><h3>${title}</h3>${html}</section>`
+  const row = (what, value) => `<div class="trade-row"><span>${what}</span><b>${value}</b></div>`
+  const forms = s => ({
+    f: (k,t,u='in',min=0,max=600,step) => field(k,t,s[k],u,min,max,step),
+    cost: (k,t) => field(k,t,s[k],'$',0,100000,0.01),
+    mins: (k,t) => field(k,t,s[k],'min',0,6000),
+    pick: (k,t,...options) => choose(k,t,s[k],options),
+    word: (k,t) => `<label class="trade-word">${t}<input type="text" maxlength="100" data-field="${k}" value="${esc(s[k])}"></label>`
+  })
+  const base = {
+    buyer:'client', pace:'first', stage:'new', offer:60, previous:1, agreed:50, mode:'paid',
+    rate:30, flat:0, fee:0, reserve:0, otherCost:0, minimum:0, doneHours:3, deadline:'',
+    available:8, schedule:false, repeatJobs:false, weekly:1, weeks:46, accept:false
+  }
+  // All balances are in cents. Round only at the individual line and fee boundaries.
+  function ledger(s, job, n) {
+    const {work, costs} = job.parts(n)
+    const minutes = s.stage === 'done' ? [['My recorded time',60*s.doneHours]] : work
+    const lines = minutes.map(([name,time]) => [name,round(time),cents(time*s.rate/60)])
+    const expenses = [...costs,['Other costs',s.otherCost]].map(([name,cost]) => [name,cents(cost)])
+    const outlay = expenses.reduce((sum,x) => sum+x[1],0)
+    const time = round(lines.reduce((sum,x) => sum+x[1],0))
+    const labor = lines.reduce((sum,x) => sum+x[2],0)
+    const floor = Math.max(0, cents(s.minimum)-labor-outlay)
+    const gross = net => net ? Math.ceil((net+cents(s.flat))/(1-s.fee/100)-1e-7) : 0
+    const target = gross(labor+outlay+floor)
+    const quote = s.mode === 'gift' ? 0 : s.mode === 'cost' ? gross(outlay) : target
+    const pay = price => {
+      const fee = price ? cents(s.flat)+Math.round(price*s.fee/100) : 0
+      const left = price-fee-outlay
+      const save = Math.max(0,Math.round(left*s.reserve/100))
+      const take = left-save
+      return {fee,left,save,take, hourly:time ? money(Math.round(take*60/time))+'/h' : 'No time entered'}
+    }
+    return {lines,expenses,outlay,time,labor,floor,target,quote,pay}
+  }
+  function estimate(s, job) {
+    const {cost, pick, f, word} = forms(s)
+    const {n,unit,bad} = job
+    const done = s.stage === 'done', checking = s.stage === 'bid', changed = s.stage === 'more'
+    const family = s.buyer === 'family', personal = s.buyer !== 'client'
+    const full = ledger(s,job,n)
+    const old = changed && s.previous < n ? ledger(s,job,s.previous) : null
+    const delta = old ? full.quote-old.quote : 0
+    const ask = old ? cents(s.agreed)+delta : full.quote
+    const offered = cents(s.offer)
+    const accepting = checking && s.accept
+    const price = accepting ? offered : ask
+    const pay = full.pay(price), bid = full.pay(offered)
+    const small = checking && offered < ask
+    let fits = 0
+    if (small) for (let i=Math.min(n-1,100);i>0;i--) if (ledger(s,job,i).quote<=offered) {fits=i;break}
+    const option = fits ? `I could do just ${count(fits,unit)} for ${money(ledger(s,job,fits).quote)} instead.${job.smaller?job.smaller(fits):''}` : ''
+    const delayed = !done && s.schedule && full.time > 60*s.available
+    const period = s.deadline.trim()
+    const timing = done ? '' : delayed ? `I can’t fit this in${period?' by '+period:''}. Would a later date work?` :
+      s.schedule && period ? `Could we aim for ${period} once we confirm the details?` : 'When do you need it?'
+    const greet = family ? 'Happy to help with this. ' : personal ? 'Thanks for thinking of me! ' : ''
+    const scope = job.scope
+    const extras = job.extra || ''
+    let message
+    if (bad) message = bad.message
+    else if (done) {
+      const bill = s.mode==='gift' ? 'It’s my gift to you. Nothing to pay.' :
+        s.mode==='cost' ? `Could you cover ${money(price)} in expenses? The time is my gift.` :
+        `Would ${money(price)} work for you? ${full.outlay?money(full.outlay)+' covers supplies and expenses. ':''}${money(price-full.outlay)} covers the work${payOrNothing(pay.fee)}.`
+      message = `${personal?'Thanks for thinking of me! ':''}The work is finished. ${scope} ${job.receipt || ''}\n${bill}`
+    } else {
+      const lead = accepting ? `Your offer of ${money(price)} would work for the scope below.` :
+        old ? `For ${n-s.previous===1?'one more '+unit:'the extra '+count(n-s.previous,unit)}, I’d add ${money(delta)} to our ${money(cents(s.agreed))} agreement. That makes ${money(price)} total.` :
+        s.mode==='gift' ? 'I’d love to do this as a gift. Nothing to pay.' :
+        s.mode==='cost' ? `I’ll give you my time. ${money(price)} covers my expenses${payOrNothing(pay.fee)}.` :
+        small ? `Thanks for offering ${money(offered)}. I’d need ${money(ask)} for the full job.` :
+        `My estimate is ${money(price)} total.`
+      message = `${greet}${lead}\n${scope} ${extras}\n${!accepting && option ? option+'\n' : ''}${s.pace==='first'?job.trial:job.check} ${timing}`
+    }
+    const priceControls = pick('stage','What’s happening?', ['new','Quote'],['bid','Check an offer'],['more','Adding more'],['done','Finished']) +
+      (checking ? cost('offer','Their offer for everything') + pick('accept','Draft my reply at', [false,'My price'],[true,'Their offer']) : '') +
+      (changed ? grid(f('previous','Original '+unit+'s','',1,100,1),cost('agreed','Agreed total')) + hint('Only added units are repriced. Keep the same scope. If the original work changes, choose Quote to price the whole job again.') : '') +
+      (done ? f('doneHours','Hours worked, including setup and travel','h',0.01,5000) : '') +
+      pick('buyer','Who asked?', ['family','Family'],['friend','Friend or neighbor'],['client','Customer']) +
+      (!changed && !checking ? pick('mode','What to charge', ['paid','Full price'],['cost','Costs only'],['gift','Gift']) : '') +
+      (!done ? pick('pace','My experience', ['first','First time'],['pro','I do this regularly']) : '')
+    const warning = small ? `${money(ask-offered)} below your price. ${option || `One ${unit} alone comes to ${money(ledger(s,job,1).quote)}.`}` :
+      checking ? `The offer covers your price with ${money(offered-ask)} to spare.` : ''
+    const answer = bad ? bad.head : `${money(price)} for ${count(n,unit)}`
+    const sub = bad ? bad.sub : checking ? `Their ${money(offered)} leaves ${bid.hourly} · your ${money(ask)} leaves ${full.pay(ask).hourly}.${s.reserve?' After reserve.':''}` :
+      `${job.short} · ${duration(full.time)} · ${money(Math.round(price/n))}/${unit} on average. ${pay.hourly} left${s.reserve?' after reserve':' before tax'}.`
+    const rates = grid(cost('otherCost','Other job costs'),...(job.unit==='window'?[]:[cost('minimum','Job minimum before fees')]),f('fee','Payment fee','%',0,75),cost('flat','One flat payment fee'),f('reserve','My tax reserve','%',0,100))
+    const summary = row('Total work',duration(full.time)) +
+      full.lines.map(([name,time,value]) => row(name+' · '+duration(time),money(value))).join('') +
+      full.expenses.filter(x=>x[1]).map(([name,value])=>row(name,money(value))).join('') +
+      (full.floor?row('Up to minimum',money(full.floor)):'') +
+      (full.target>full.labor+full.outlay+full.floor ? row('To cover payment fees',money(full.target-full.labor-full.outlay-full.floor)) : '') +
+      row('Full price',money(full.target)) +
+      (old ? row('Previous scope at these rates',money(old.quote)) + row('Agreed price + addition',`${money(cents(s.agreed))} + ${money(delta)}`) : '') +
+      (price !== full.target ? row(price<full.target?'Below full price':'Above full price',money(Math.abs(price-full.target))) : '')
+    const result = row(accepting?'Offer in reply':'In my reply', money(price)) +
+      row('Costs + payment fee',`${money(full.outlay)} + ${money(pay.fee)}`) +
+      (s.reserve ? row('My reserve',money(pay.save)) : '') +
+      row(pay.take<0?'I cover the loss':'Left for me',`${money(pay.take)} · ${pay.hourly}`) +
+      (pay.take<0 ? hint('This leaves some of the bills on you, even before counting your time.') : '') +
+      pick('repeatJobs','Repeat this job?', [false,'Once'],[true,'Every week']) +
+      (s.repeatJobs ? grid(f('weekly','Jobs per week','',1,100,1),f('weeks','Working weeks','',1,52,1)) +
+        row('Week · '+duration(full.time*s.weekly),money(pay.take*s.weekly)) + row('Year · '+s.weeks+' weeks',money(pay.take*s.weekly*s.weeks)) +
+        (full.time*s.weekly>10080?hint('That work exceeds the total hours in a week.'):'') : '')
+    const timetable = done ? '' : pick('schedule','Do they have a deadline?', [false,'Ask first'],[true,'Check a date']) +
+      (s.schedule ? grid(word('deadline','Requested finish'),f('available','Hours I can spare','h',0,5000)) +
+        hint(delayed ? `Short by ${duration(full.time-60*s.available)}. Ask to move the date before agreeing.` :
+          `${duration(60*s.available-full.time)} to spare if everything is ready.`) : '')
+    const caution = checking ? warning : changed && old ? `Add ${money(delta)} for the extra ${count(n-s.previous,unit)}.` :
+      s.mode!=='paid' ? `You’re giving ${money(full.target-price)} off the full price and ${duration(full.time)} of your time.` :
+      done ? 'No price agreed yet. Replace the sample hours and expenses with your actual totals.' :
+      s.useTrial ? 'Based on your timed sample. Check the width, lining and stitching match the other panels.' :
+      s.pace==='first' ? job.tip : job.proTip || 'Set the minutes from a similar job you’ve finished.'
+    return {
+      headline:answer, summary:old?money(delta)+' extra · '+money(price)+' total':answer, sub, visual:job.visual,
+      controls:job.controls + (bad ? '' : priceControls),
+      detail:bad ? '' : card('Time and materials',hint(done?'Use your receipts and actual hours.':'The starting minutes are a sample budget for each step. Use your pace.') + job.inputs + timetable) +
+        card('What this pays',hint(`Your hourly goal is ${money(cents(s.rate))} before tax. Include overhead in other costs. Set your own reserve for taxes.`) + rates + summary + result),
+      recipient:bad ? 'Ask before quoting' : done ? 'Payment note' : checking && !accepting && small ? 'Counteroffer' : (personal?'Text to '+(family?'family':'a friend or neighbor'):'Customer estimate'),
+      message:message.trim().replace(/ +\n/g,'\n'), note:bad?'':caution, next:job.next, carry:job.carry,
+      issues:[...(job.issues || []),...(!bad && changed && !old ? ['Enter fewer original units than the new total.'] : [])]
+    }
+  }
+  function payOrNothing(fee) {return fee ? ' and the payment fee' : ''}
+  function change(s,k) {
+    if(k==='trialMinutes')s.trialSet=true
+    if(s.trialSet && ['panel','hand','lined'].includes(k))s.trialSet=false
+    if(k==='stage') {
+      if (s.stage==='bid'||s.stage==='more') s.mode='paid'
+      s.accept=false
+    }
+  }
+
+
+  const textile = `<pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M1 0v6M4 0v6M0 3h6" stroke="#fff" stroke-width=".8" opacity=".2"/>
+      <path d="M0 0h6" stroke="#142b26" stroke-width=".6" opacity=".25"/></pattern>`
+  function board(name,art,caption,tools) {
+    return `<div class="work-board"><svg viewBox="0 0 460 220" role="img" aria-label="${esc(name)}" xmlns="http://www.w3.org/2000/svg">
+      <defs>${textile}</defs>${art}</svg><div class="trade-caption">${caption}</div>${tools}</div>`
+  }
+  function hemBoard(s,diff,finish) {
+    const {pick} = forms(s)
+    const distance = Math.min(85,28+Math.abs(diff)*5)
+    const old = diff>=0 ? 190 : 190-distance
+    const target = diff>0 ? 190-distance : 190
+    const fill = '#347260'
+    const status = diff>0 ? 'Lift '+inch(diff) : diff<0 ? inch(-diff)+' short' : 'Same edge'
+    return board(`${inch(s.actual)} to ${inch(finish)}. ${status}.`,`
+      <path d="M0 0H460V220H0Z" fill="#e9e2cf"/>
+      <path d="M0 55H460M0 110H460M0 165H460" stroke="#b69f7b" opacity=".25"/>
+      <rect x="33" y="-4" width="238" height="${old+11}" fill="#826d51" opacity=".17"/>
+      <rect x="28" y="-4" width="238" height="${old+4}" fill="${fill}"/>
+      <rect x="28" y="-4" width="238" height="${old+4}" fill="url(#weave)"/>
+      <path d="M37 0V${old-10}H257V0" stroke="#d0e1d5" fill="none" stroke-dasharray="5 3"/>
+      ${s.lined ? `<path d="M50 0H248V${old-18}H50Z" fill="#f9efdb"/><path d="M55 0V${old-23}H243V0" fill="none" stroke="#a3875f" stroke-dasharray="4 3"/>` : ''}
+      ${diff>0 ? `<rect x="28" y="${target}" width="238" height="${distance}" fill="#e4aa73" opacity=".45"/>
+      <path d="M28 ${target}H266" stroke="#ffdf8c" stroke-width="3"/>
+      ${times(3,i=>`<g transform="translate(${62+i*75} ${target}) rotate(28)"><path d="M0 -17V18" stroke="${s.lined?'#8f6b36':'#f4f4ed'}" stroke-width="2.5"/><circle cy="-17" r="5.5" fill="#9e3921" stroke="#fff8e6"/></g>`)}`:''}
+      <path d="M28 ${target}H298M266 ${old}H298" stroke="#a45131" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M289 ${target}V${old}" stroke="#a45131" stroke-width="2"/>
+      <path d="M291 0h169v30H291Z" fill="#e4b651"/>
+      ${times(29,i=>`<path d="M${292+i*6} 0v${i%4?9:19}" stroke="#78522a"/>`)}
+      <text x="312" y="60" font-weight="600">${inch(s.actual)} now</text>
+      <text x="312" y="85">${inch(finish)} goal</text>
+      <text x="312" y="156" font-weight="700" fill="#873b23">${status}</text>
+      <rect x="63" y="17" width="166" height="36" rx="4" fill="#fffdf1"/>
+      <text x="146" y="41" text-anchor="middle">${inch(s.panel)} wide</text>`,
+      diff>0 ? `${count(s.qty,'panel')} · ${inch(s.panel*s.qty)} of bottom edge${s.lined?' plus lining':''}. Pin the new edge. Leave room for the fold before cutting.` :
+      'Check both sides of each hanging panel before making a change.',
+      pick('lined','Layers to shorten',[false,'Fabric only'],[true,'Fabric + lining']))
+  }
+  add('hem',{
+    title:'Hemming', question:'How much should I charge to hem curtains?', change,
+    defaults:{...base,buyer:'family',qty:4,panel:52,drop:90,gap:0,actual:96,lined:false,hand:false,
+      useTrial:false,trialMinutes:30,trialSet:false,ownerPress:false,setup:10,pin:6,seam:10,press:4,lining:9,blind:24,thread:2},
+    render(s) {
+      const {f,pick,mins,cost}=forms(s)
+      const finish = s.drop-s.gap, diff = +(s.actual-finish).toFixed(10)
+      const edges = s.lined?'fabric and lining':'fabric only'
+      const method = s.hand?'hand stitching':'machine stitching'
+      const goal = `${inch(finish)} from fabric top to bottom`
+      const bad = finish<=0 ? {head:'Check the finished length',sub:'The gap has to be smaller than the drop.',message:'Can you measure from the fabric top to the desired hem?'} :
+        diff<=0 ? {
+          head:diff ? inch(-diff)+' too short' : 'No hemming needed',
+          sub:`${inch(s.actual)} now · ${goal}.`,
+          message:diff ? `These panels measure ${inch(s.actual)}, which is ${inch(-diff)} short of our ${inch(finish)} target. Can we check for a longer size before I alter anything?` :
+            `The panels measure ${inch(s.actual)}, right at our target. Let’s hang them and check both corners of each before paying for hemming.`
+        } : null
+      const trialIssue = bad||s.stage==='done'||!s.useTrial ? '' :
+        !s.trialSet||s.trialMinutes<=0 ? `Time one ${inch(s.panel)} panel with ${method}, ${edges}. Include marking and pressing.` :
+        s.ownerPress&&s.press>=s.trialMinutes ? 'Minutes saved must be less than the time for one complete panel.' : ''
+      const result = estimate(s,{
+        n:s.qty,unit:'panel',bad,short:`${inch(diff)} shorter · ${edges}`,
+        visual:hemBoard(s,diff,finish),
+        controls:grid(f('qty','Individual panels','',1,100,1),f('panel','Flat width each','in',1),
+          f('actual','Measured length','in',1), f('drop','Top to floor','in',1),f('gap','Gap above floor','in',-24,120),bad?'':cost('rate','Pay goal per hour'))+
+          hint(`${s.qty%2===0?count(s.qty/2,'pair')+' · ':''}${goal}. Use a negative gap for fabric on the floor.`) +
+          (bad?'':pick('hand','New hem',[false,'Machine sewn'],[true,'By hand']))+
+          (bad||s.stage==='done'?'':pick('useTrial','Time per panel',[false,'Estimate steps'],[true,'I timed one'])+
+            (s.useTrial?mins('trialMinutes','One complete panel')+(s.trialSet||s.trialMinutes<=0?'':pick('trialSet',`Does your time cover ${inch(s.panel)}, ${method}, ${edges}?`, [true,'Yes, use '+s.trialMinutes+' minutes'])):'')+
+            pick('ownerPress','Final pressing',[false,'I do it'],[true,'They do it'])+
+            (s.ownerPress?mins('press','Minutes saved per panel'):'')),
+        issues:trialIssue?[trialIssue]:[],
+        inputs:(s.stage==='done'?'':(s.useTrial?mins('setup','Batch setup')+hint('Use a panel of this width, lining and finish. Include marking and pressing, leaving out batch setup.'):grid(mins('setup','Batch setup'),mins('pin','Mark each panel'),s.hand?mins('blind','Hand sew per 52″'):mins('seam','Machine sew per 52″'),
+          s.lined?mins('lining','Lining hem per 52″'):'',s.ownerPress?'':mins('press','Press each panel'))))+cost('thread','Thread and supplies, whole batch'),
+        parts:n=>({
+          work:s.useTrial?[['Batch setup',s.setup],['Timed panels',n*Math.max(0,s.trialMinutes-(s.ownerPress?s.press:0))]]:[['Batch setup',s.setup],['Mark and press',n*(s.pin+(s.ownerPress?0:s.press))],[s.hand?'Hand sewing':'Machine sewing',n*s.panel/52*(s.hand?s.blind:s.seam)],
+            ...(s.lined?[['Lining hems',n*s.panel/52*s.lining]]:[])],
+          costs:[['Supplies',s.thread]]
+        }),
+        scope:`${count(s.qty,'panel')}, ${s.qty===1?'':'each '}${inch(s.panel)} wide, shortened from ${inch(s.actual)} to ${inch(finish)} measured from the fabric top. That includes ${method}${s.ownerPress?'':' and pressing'}, ${edges}.${s.ownerPress?' You’ll handle the final pressing.':''}`,
+        extra:'Drop-off and pickup on your end.',
+        trial:s.qty===1?'Could you mark the length you want while it’s hanging?':'Could you mark each length while they’re hanging? I’ll show you the first finished panel before I do the rest.',
+        check:'Please confirm the pinned lengths on every panel before I cut.',
+        tip:'Time one panel from marking to pressing. Set your hourly goal.',
+        carry:{fitMode:'both',actual:s.actual},next:[['gap','Check the floor gap'],['sew','Quote new panels']]
+      })
+      if(trialIssue)return {...result,headline:'Check the time per panel',summary:'Check the time per panel',
+        sub:trialIssue,note:'',detail:'',message:''}
+      return result
+    }
+  })
+
+
+  function windowBoard(s) {
+    const shown = Math.min(4,s.windows)
+    const hardware = s.service!=='cloth', fabric = s.service!=='rod'
+    const pane = i => `<g transform="translate(${230+(i-(shown-1)/2)*(shown>3?111:149)} ${shown>3?24:0}) scale(${shown>3?.78:1})">
+      <rect x="-55" y="58" width="110" height="120" fill="#fffbee"/>
+      <rect x="-48" y="64" width="96" height="107" fill="#a8cccd"/>
+      <path d="M-48 150Q-32 115 -10 136Q26 91 48 125V171H-48Z" fill="#749890" opacity=".45"/>
+      <path d="M0 64V171M-48 116H48" stroke="#fffbee" stroke-width="5"/>
+      <path d="M-60 178H60" stroke="#fffbee" stroke-width="7"/>
+      <path d="M-62 39H62" stroke="${hardware?'#653827':'#807d72'}" stroke-width="5" stroke-linecap="round"/>
+      ${hardware?times(s.mounts,j=>`<path d="M${-55+110*j/(s.mounts-1)} 22v17" stroke="#653827" stroke-width="3"/>
+        <circle cx="${-55+110*j/(s.mounts-1)}" cy="22" r="5.5" fill="#b95933" stroke="#fffbed"/>`):''}
+      ${fabric?times(s.each,j=>{
+        const w=Math.min(40,108/s.each)
+        const x=j%2?56-w*(1+Math.floor(j/2)):-56+w*Math.floor(j/2)
+        return `<g transform="translate(${x} 40)"><path d="M0 0h${w}v151H0Z" fill="url(#folds)" stroke="#e0bb90" stroke-width=".5"/><path d="M0 145h${w}" stroke="#6d3f27" stroke-width=".75"/></g>`
+      }):''}
+    </g>`
+    const status = [hardware?count(s.windows,'rod')+' · '+count(s.windows*s.mounts,'bracket'):'Rods in place',fabric?count(s.windows*s.each,'panel'):'No fabric'].join(' · ')
+    return board(status,`
+      <defs><linearGradient id="folds"><stop stop-color="#75432c"/><stop offset=".18" stop-color="#c79161"/><stop offset=".36" stop-color="#a45836"/><stop offset=".65" stop-color="#ebad74"/><stop offset=".85" stop-color="#d08354"/><stop offset="1" stop-color="#854423"/></linearGradient></defs>
+      <path d="M0 0H460V220H0Z" fill="#e8e1ce"/><path d="M0 205H460" stroke="#d2b998" stroke-width="30"/>
+      <path d="M0 188H460" stroke="#fff8e9" stroke-width="8"/>
+      ${times(shown,pane)}`,
+      `${s.windows>shown?'First 4 shown · ':''}${status} in total.`,
+      forms(s).pick('service','What goes up?', ['cloth','Panels only'],['both','Rods + panels'],['rod','Rods only']))
+  }
+  add('hang',{
+    title:'Hanging curtains',question:'How much should I charge to hang curtains?',change,
+    defaults:{...base,pace:'pro',windows:3,each:2,mounts:2,service:'both',wall:'drywall',access:'clear',
+      provided:true,hardware:36,measure:15,fix:12,hardWall:15,high:20,hang:8,trip:30,travel:8,clear:10,helper:0},
+    render(s) {
+      const {f,pick,mins,cost}=forms(s)
+      const rods=s.service!=='cloth', panels=s.service!=='rod'
+      const high=s.access==='difficult', hard=rods&&s.wall==='masonry'
+      const kit=rods&&!s.provided
+      const hardware = count(s.windows,'rod')+' with '+count(s.mounts,'bracket')+' each'
+      const fabric = count(s.windows*s.each,'panel')
+      const scope=[rods?hardware:'',panels?fabric+' on '+(rods?'those rods':'existing rods'):''].filter(Boolean).join(' and ')
+      const wall=rods?(s.wall==='unverified wall'?'Wall type to confirm':s.wall==='drywall'?'Drywall':'Masonry'):''
+      const method=rods?'mounts':'panels'
+      const access=high?'high or obstructed access':'clear access'
+      return estimate(s,{
+        n:s.windows,unit:'window',
+        visual:windowBoard(s),
+        short:`${rods?(kit?'Kits included':'Their rod kits'):'Existing rods'}${panels?' · their curtains':''}`,
+        controls:grid(f('windows','Windows','',1,100,1),panels?f('each','Panels per window','',1,100,1):'',
+          rods?f('mounts','Brackets per rod','',2,12,1):'',cost('rate','Pay goal per hour')) +
+          (rods?pick('provided','Who supplies the rod kits?', [true,'They do'],[false,'I do'])+
+            pick('wall','Wall at the mounts', ['drywall','Drywall'],['masonry','Masonry'],['unverified wall','Unsure']):'')+
+          cost('minimum','Minimum visit price before fees')+pick('access','Access at each window',['clear','Clear'],['difficult','High or obstructed']),
+        inputs:(s.stage==='done'?'':grid(mins('trip','Round trip'),mins('clear','Unpack and clean up'),
+          rods?mins('measure','Lay out each rod'):'',rods?mins('fix','Fit each bracket'):'',
+          hard?mins('hardWall','Extra per masonry rod'):'',panels?mins('hang','Hang each panel'):'',
+          high?mins('high','Extra per window'):''))+
+          grid(cost('travel','Travel and parking'),kit?cost('hardware','Kit per window'):'',cost('helper','Helper and equipment'))+
+          hint('One visit, one rod per window. Check bracket count against the actual kit. Use separate estimates for different wall types.'),
+        parts:n=>({
+          work:[['Drive, unpack and tidy',s.trip+s.clear],...(rods?[['Layout',n*s.measure],['Brackets',n*s.mounts*s.fix]]:[]),
+            ...(hard?[['Masonry time',n*s.hardWall]]:[]),...(panels?[['Hang panels',n*s.each*s.hang]]:[]),...(high?[['Access time',n*s.high]]:[])],
+          costs:[['Travel',s.travel],['Helper and equipment',s.helper],['Rod kits',kit?n*s.hardware:0]]
+        }),
+        scope:`One visit for ${count(s.windows,'window')} to fit ${scope}. ${wall?wall+' with '+access:'I’m allowing for '+access}.`,
+        proTip:'One round trip. Replace the sample drive time and pay goal.',
+        receipt:kit?'My total includes the rod kits.':'',
+        extra:[rods?(kit?'My price includes the rod kits.':'You supply the complete rod kits.'):'No new holes or hardware.',panels?'You supply the curtains.':'No panels hung.','No removal, wall repair or hemming.'].join(' '),
+        trial:`Could you send photos of the ${method} and each window, including the height? I’ll check ${rods?'the wall, hardware and ':''}access before confirming.`,
+        check:`Please send photos and heights so I can confirm ${rods?'the wall, hardware and ':''}access. I’ll check with you before any extras.`,
+        tip:'Time one window from start to finish. Count travel once and confirm access before booking.',
+        next:[['rod','Plan one rod'],['measure','Get window measurements']]
+      })
+    }
+  })
+
+
+  function lay(s) {
+    const length = s.drop-s.gap
+    const usable = s.roll - s.join
+    const widths = usable>0 ? Math.max(1,Math.ceil((s.panel+s.sides-s.join)/usable-1e-9)) : 0
+    const blank = Math.max(0,length+s.turn)
+    const cut = s.repeat ? Math.ceil(blank/s.repeat-1e-9)*s.repeat : blank
+    const quarterYards = (drops, inches) => Math.ceil(drops*inches/9-1e-9)/4
+    const cloth = n=>quarterYards(n*widths,cut)
+    const backing = n=>s.lined?quarterYards(n*widths,blank):0
+    return {length,widths,blank,cut,cloth,backing}
+  }
+  function rollBoard(s,plan) {
+    const {widths,cut,cloth,backing,length,blank} = plan
+    const drops = widths*s.qty
+    const shown = Math.min(6,drops)
+    const w = 315/Math.max(1,shown)
+    const label = `${count(drops,'strip')} × ${inch(cut)} before rounding up`
+    return board(label,`
+      <defs><pattern id="print" width="40" height="44" patternUnits="userSpaceOnUse">
+        <path d="M9 44Q31 26 13 0" stroke="#f6e6bc" fill="none" stroke-width="1.5"/>
+        <path d="M19 20Q38 17 35 1Q20 3 19 20M18 29Q0 25 3 11Q18 15 18 29" fill="#c4ceac"/>
+        <circle cx="28" cy="33" r="4" fill="#edac6c"/></pattern>
+      <linearGradient id="bolt"><stop stop-color="#263e4e"/><stop offset=".5" stop-color="#70989c"/><stop offset="1" stop-color="#2e4656"/></linearGradient></defs>
+      <rect width="460" height="220" fill="#eddfc7"/>
+      ${times(16,i=>`<path d="M0 ${10+i*14}h460" stroke="#ceb997" opacity=".4"/>`)}
+      <rect x="43" y="22" width="38" height="174" rx="10" fill="url(#bolt)"/>
+      <ellipse cx="62" cy="22" rx="19" ry="10" fill="#ced8cd"/><ellipse cx="62" cy="22" rx="10" ry="5" fill="#283b42"/>
+      ${times(shown,i=>`<g transform="translate(${88+i*w} 32)">
+        ${s.lined?`<rect x="6" y="8" width="${w-8}" height="152" fill="#fffdf2" stroke="#d3bea1"/>`:''}
+        <rect width="${w-8}" height="152" fill="#315967"/>
+        <rect width="${w-8}" height="152" fill="${s.repeat?'url(#print)':'url(#weave)'}"/>
+        <path d="M0 12h${w-8}M0 136h${w-8}" stroke="#efe5b8" stroke-dasharray="6 4"/>
+      </g>`)}
+      <path d="M416 32h10v152h-10" fill="none" stroke="#85512d" stroke-width="2"/>
+      <text x="447" y="108" transform="rotate(-90 447 108)" text-anchor="middle">${inch(cut)} each</text>`,
+      `${shown<drops?'First 6 strips shown. ':''}${inch(length)} finished + ${inch(s.turn)} for top and hem${s.repeat?' and '+inch(cut-blank)+' for the repeat':''}. ${count(widths,'width')} per panel · ${cloth(s.qty)} yd fabric${s.lined?' + '+backing(s.qty)+' yd lining':''}.`,
+      forms(s).pick('lined','Construction', [false,'Single layer'],[true,'Add lining']))
+  }
+  add('sew',{
+    title:'Sewing curtains',question:'How much should I charge for sewing curtains?',change,
+    defaults:{...base,qty:4,panel:52,drop:90,gap:0,roll:54,join:1,sides:2,turn:12,repeat:0,lined:false,
+      supplied:true,yard:16,liningYard:8,style:'pocket',notions:2,prep:20,cut:15,edge:45,pocket:20,
+      tape:35,back:35,sewJoin:10},
+    render(s) {
+      const {f,pick,mins,cost}=forms(s)
+      const plan=lay(s)
+      const {widths,cut,blank,cloth,backing,length}=plan
+      const pocket=s.style==='pocket'
+      const header=pocket?'rod pocket':'pleat tape'
+      const amount=n=>`${cloth(n)} yd of face fabric${s.lined?' and '+backing(n)+' yd of lining':''}`
+      const joins=widths-1
+      const issues=[]
+      if (length<=0) issues.push('The gap must be smaller than the top-to-floor distance.')
+      if (!widths) issues.push('A seam cannot use the whole roll width.')
+      return estimate(s,{
+        n:s.qty,unit:'panel',issues,
+        visual:rollBoard(s,plan),
+        short:`${s.lined?'Lined':'Unlined'} · ${header} · ${s.supplied?'their cloth':'cloth included'}`,
+        controls:grid(f('qty','Panels','',1,100,1),f('panel','Flat finished width','in',1),
+          f('drop','Fabric top to floor','in',1),f('gap','Gap above floor','in',-24,120), f('roll','Usable roll width','in',2,300),cost('rate','Pay goal per hour'))+
+          (widths>1&&s.roll-s.sides>=1?`<button type="button" data-set="panel" data-value="${+(s.roll-s.sides).toFixed(10)}">Try ${inch(s.roll-s.sides)} to avoid a seam</button>`:'')+hint(`${inch(length)} finished length. Enter width before gathering and a negative gap for fabric on the floor.`)+
+          pick('style','Heading',['pocket','Rod pocket'],['tape','Pleat tape'])+
+          pick('supplied','Who supplies the cloth?', [true,'They do'],[false,'I do']),
+        inputs:grid(f('sides','Both side turns','in',0,48),f('turn','Top + hem allowance','in',0,72),
+          f('join','Width lost per join','in',0,12),f('repeat','Vertical repeat','in',0,150))+
+          hint(`${inch(s.panel)} flat + ${inch(s.sides)} for the sides needs ${count(widths,'width')} per panel${joins>0?' with '+count(joins,'join'):''}. ${inch(length)} + ${inch(s.turn)} gives ${inch(blank)}${s.repeat?', rounded to '+inch(cut)+' for repeat matching':''}.`)+
+          row(`${widths*s.qty} × ${inch(cut)} face`,cloth(s.qty)+' yd')+
+          (s.lined?row(`${widths*s.qty} × ${inch(blank)} lining`,backing(s.qty)+' yd'):'')+
+          hint('Cloth budget in quarter yards. Each strip gets a full width. Lining uses the same width and allowance. Check shrinkage, motif placement and heading depth before ordering.')+
+          grid(s.supplied?'':cost('yard','Face per yard'),!s.supplied&&s.lined?cost('liningYard','Lining per yard'):'',cost('notions','Thread and trim per panel'))+
+          (s.stage==='done'?'':grid(mins('prep','Batch setup'),mins('cut','Cut each face strip'),mins('edge','Sides and hem per panel'),
+            pocket?mins('pocket','Pocket per panel'):mins('tape','Tape per panel'),joins>0?mins('sewJoin','Seam per join'):'',
+            s.lined?mins('back','Fit lining per strip'):'')),
+        parts:n=>({
+          work:[['Setup',s.prep],['Cutting',n*widths*s.cut],['Edges',n*s.edge],[pocket?'Pockets':'Pleat tape',n*(pocket?s.pocket:s.tape)],
+            ...(joins>0?[['Face joins',n*joins*s.sewJoin]]:[]),...(s.lined?[['Lining',n*widths*s.back]]:[])],
+          costs:[['Thread and trim',n*s.notions],['Face fabric',s.supplied?0:cloth(n)*s.yard],['Lining',s.supplied?0:backing(n)*s.liningYard]]
+        }),
+        smaller:n=>` For that quantity, allow about ${amount(n)}.`,
+        receipt:s.supplied?'You provided the cloth.':'The total includes cloth and trim.',
+        scope:`${count(s.qty,'panel')} with ${pocket?(s.qty===1?'a rod pocket':'rod pockets'):header}, ${s.lined?'lined':'unlined'}, each ${inch(s.panel)} wide laid flat by ${inch(length)} long${joins>0?', '+count(joins,'face seam')+' each':''}.`,
+        extra:`${s.supplied?'You supply':'I include'} the cloth (about ${amount(s.qty)} at ${inch(s.roll)} usable width). Sewing and trim included. Pickup only, no installation.`,
+        trial:'Can we confirm the fabric and heading on a sample together before I commit?',
+        check:'Please confirm the lengths, heading and pattern match before cutting.',
+        tip:'Time one panel separately from setup. Set your hourly goal.',
+        carry:{windows:1,each:s.qty,pick:'own',split:s.qty%2===0},next:[['width','Check gathered width'],['hang','Quote for one window']]
+      })
+    }
+  })
+})()
+</script>
+<script>
+(() => {
+  'use strict'
+  const {add,field,choose,escape:esc,inch} = window.Curtains
+  const tidy = x => +x.toFixed(6)
+  const many = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('')
+  const grid = (...a) => '<div class="fields">'+a.join('')+'</div>'
+  const hint = x => '<p class="hint">'+x+'</p>'
+  const sum = (bold,text) => '<section class="box len-calcs"><strong>'+bold+'</strong><p>'+text+'</p></section>'
+  const count = n => n+' panel'+(n===1?'':'s')
+  const size = (q,w) => count(q)+', '+inch(w)+' wide each'
+  const ops = s => ({
+    pick:(k,t,...a) => choose(k,t,s[k],a),
+    f:(k,t,min=0,max=500) => field(k,t,s[k],'in',min,max),
+    amount:(k,t) => field(k,t,s[k],'',1,1000,1),
+    ratio:k => field(k,'Flat width ÷ span',s[k],'×',1,5)
+  })
+  const off = x => x===0?'just touching the floor':x>0?inch(x)+' above the floor':inch(-x)+' extra on the floor'
+  const minus = x => (x>=0?' − ':' + ')+inch(Math.abs(x))
+  const frame = (w,h,alt,art,caption,extra='') => `<div class="len-frame"><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(alt)}">${art}</svg>${extra}<figcaption>${caption}</figcaption></figure></div>`
+  const grad = (name,colors,vertical=false) => `<linearGradient id="${name}" ${vertical?'x2="0" y2="1"':''}>${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`
+  const palette = {
+    Moss:['#25463c','#426149','#718f63','#a7ba87','#68865c','#2e5749'],
+    Clay:['#692e21','#ad5738','#d48355','#f3b78c','#cb6a47','#843022'],
+    Ink:['#233044','#38536a','#5d84a0','#9bbed1','#587690','#24344d'],
+    Oat:['#92754b','#baa06e','#e3ca96','#fff8d5','#ddc795','#927e55']
+  }
+  const measure = (x,y,z,color='#183a32') => `<path d="M${x} ${y}V${z}M${x-7} ${y}h14M${x-7} ${z}h14" fill="none" stroke="${color}" stroke-width="2.4"/>`
+  const batch = (amount,f) => grid(amount('qty','Panels'),f('panel','Flat width each',1))
+  const floorInputs = f => f('gap','Desired gap above floor',-24,120)+hint('Use 0 to touch or a minus sign for fabric resting on the floor.')
+  const floorChoices = s => `<div class="len-set">${[[.5,'Sweep','½″ clear'],[0,'Touch','At floor'],[-2,'Pool','2″ extra']].map(([v,label,desc])=>
+    `<button type="button" data-set="gap" data-value="${v}" aria-pressed="${s.gap===v}">
+      <svg aria-hidden="true" viewBox="0 0 80 30"><path d="M0 25h80v5H0" fill="#cc9f76"/>
+      <path d="M17 0H52${v<0?'Q49 16 70 24Q44 29 15 24L17 0':`V${25-v*16}H17Z`}" fill="#4b7154"/>
+      <path d="M25 0${v<0?'Q22 18 38 23':`V${24-v*16}`}M41 0${v<0?'Q40 17 53 22':`V${24-v*16}`}" fill="none" stroke="#86a572" stroke-width="7"/></svg>
+      <b>${label}</b><span>${desc}</span></button>`).join('')}</div>`
+  function floorArt(s,gap,check,limit) {
+    const scale=Math.min(42,102/Math.max(1,Math.abs(gap),Math.abs(s.gap)))
+    const y=183-Math.max(gap,0)*scale, fold=Math.max(-gap,0)*scale
+    const target=183-s.gap*scale
+    const cloth = many(6,i=>{
+      const x=29+i*47, d=fold*(.16+.13*i), m=y-fold*(.13+i%3*.09)
+      const curl=fold ? `Q${x+47} ${m+15} ${x+53+d} ${y+fold*.12}q-20 ${fold*.17} -56 0Q${x-3} ${y-3} ${x} ${m}` : `Q${x+27} ${y-2} ${x-1} ${y}`
+      return `<path d="M${x+5} -3h46L${x+48} ${m}${curl}Z" fill="url(#lCloth)"/>
+        <path d="M${x+3} ${m-22}q23 -2 44 0" stroke="#fff8cc" stroke-opacity=".81" stroke-dasharray="2.5 2" fill="none"/>`
+    })
+    const label=limit?'At limit':check?'Now':'Goal'
+    const touch = gap===0?'Touches':inch(Math.abs(gap))
+    return frame(470,250,`${label}, ${off(gap)}.`,`
+      <defs>${grad('lWall',['#c5ae8c','#fff2d8','#eedbb7'])}${grad('lFloor',['#9c6c48','#d09c6a','#edc38a'],true)}${grad('lCloth',palette[s.tone]||palette.Moss)}
+        <pattern id="lThread" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 1H5M2 0V4" stroke="#fffbe9" opacity=".14" stroke-width=".6"/></pattern>
+      </defs>
+      <rect width="470" height="183" fill="url(#lWall)"/>
+      <path d="M0 112H470V183H0Z" fill="#f8ead0"/><path stroke="#b79b76" stroke-width="4" d="M0 113H470M0 175H470"/>
+      <path stroke="#fffbee" stroke-width="5" d="M0 118H470M0 123H470"/>
+      <path d="M0 183H470V260H0Z" fill="url(#lFloor)"/>
+      <path stroke="#82542e" stroke-opacity=".62" fill="none" d="M0 183H470M0 201H470M0 235H470M75 183l-23 18M240 201l10 34M356 183l38 18M130 235l-16 15M390 235l33 15"/>
+      ${many(14,i=>`<path stroke="#734b2b" opacity=".25" fill="none" d="M${i*39-41} ${192+i%5*12}q25 ${i%2?2:-2} 61 0"/>`)}
+      <ellipse cx="${174+fold*.37}" cy="188" rx="${146+fold*.34}" ry="8" fill="#3b2715" opacity=".24"/>
+      ${cloth}
+      <path fill="url(#lThread)" d="M36 0H315L309 ${y-2}H30Z"/>
+      ${gap>0?`<path stroke="#183a32" stroke-dasharray="5 3" d="M307 ${y}H345"/>${measure(345,y,183)}`:''}
+      <rect x="324" y="13" width="134" height="64" rx="11" fill="#fffaf0"/>
+      <g fill="#183a32" text-anchor="middle"><text x="391" y="38" font-size="17">${label}${gap<0?' · extra':gap>0?' · clear':''}</text><text x="391" y="63" font-size="23" font-weight="650">${touch}</text></g>
+      ${check&&gap!==s.gap&&s.gap>=0?`<path d="M7 ${target}H463" stroke="white" stroke-width="4"/><path d="M7 ${target}H463" stroke="#a45131" stroke-width="3" stroke-dasharray="7 4"/>`:''}
+      `,check&&gap!==s.gap?`<b>${s.gap>=0?'Dashed line':'Aim'}</b> · ${off(s.gap)}. ${gap<s.gap?'Bring the hem up':'Bring the hem down'} ${inch(Math.abs(gap-s.gap))}.`:
+        gap<0?'The extra length folds onto the floor. Pin it up to try a cleaner sweep.':gap===0?'The hem meets the floor at its highest point. A rug in its path will catch it.':'Measure above the rug if the curtain crosses one. Leave enough room for your broom or vacuum.')
+  }
+  add('gap',{
+    title:'Floor clearance',question:'How far off the ground should curtains be?',
+    defaults:{drop:90,actual:96,gap:0,tone:'Moss',qty:4,panel:52,fitMode:'length',limitTop:false,lowest:84,highest:94,uneven:false,fall:0.5,lined:false},
+    render(s) {
+      const {pick,f,amount}=ops(s)
+      const own=s.fitMode==='height', check=s.fitMode==='both'
+      const mark=tidy(s.actual+s.gap), top=own?mark:s.drop
+      const target=tidy(top-s.gap), now=tidy(top-s.actual), diff=tidy(s.actual-target)
+      const issues=[]
+      if(target<=0||top<=0) issues.push('Choose a positive finished length and a fabric top above the floor.')
+      if(own&&s.limitTop&&s.lowest>s.highest) issues.push('The lowest fabric position has to be at or below the highest.')
+      const outside=own&&s.limitTop&&(mark<s.lowest||mark>s.highest)
+      const edge=mark<s.lowest?s.lowest:s.highest, alt=tidy(edge-s.gap)
+      const item=size(s.qty,s.panel)
+      const whenLow=s.uneven&&s.fall?` At the low spot the hem would be ${off(tidy(s.gap+s.fall))}.`:''
+      const aim=`I want the hem ${off(s.gap)} at the highest spot.${whenLow}`
+      let headline=s.gap===0?'Touch the floor or leave a gap?':s.gap>0?inch(s.gap)+' off the floor':inch(-s.gap)+' pooled on the floor'
+      let sub=s.gap===0?`At ${inch(top)} high, ${inch(target)} panels just touch. Try ½″ clear to sweep, or 2″ extra to pool.`:
+        `With the fabric starting ${inch(top)} up, choose ${inch(target)} panels. ${s.gap>0?'Allow room to sweep under the edge.':'Lift the pool to clean underneath.'}`
+      let recipient='Ask the seller about finished length'
+      let message=`I’m looking for ${item}, ${inch(target)} long from the very top of the fabric to the hem. ${aim} Does your listed length include the whole heading, and what variation should I expect between panels?`
+      if (own) {
+        headline=`Set the fabric top at ${inch(mark)}`
+        sub=`${inch(s.actual)} panels · ${off(s.gap)}. Check where the hardware puts the fabric before marking the wall.`
+        recipient='Check the height with the installer'
+        message=`I have ${item}, measuring ${inch(s.actual)} top to hem. ${aim} Can we hold one up with the actual hardware and check that the fabric starts ${inch(mark)} above that spot before drilling?`
+        if (outside) {
+          headline=`${inch(Math.abs(mark-edge))} too ${mark>s.highest?'high':'low'} to mount`
+          sub=`The top would need to be at ${inch(mark)}. At ${inch(edge)} the hem would be ${off(tidy(edge-s.actual))}.`
+          message=`I have ${item}, measuring ${inch(s.actual)} top to hem. ${aim} The available fabric top is ${inch(s.lowest)} to ${inch(s.highest)}, but I’d need ${inch(mark)}. Could we check ${inch(edge)} with one hanging panel ${alt>0?`and a finished length of ${inch(alt)}`:'and choose another gap'}?`
+        }
+      } else if(check) {
+        headline=diff>0?`${inch(diff)} to take up per panel`:diff<0?`${inch(-diff)} short of your target`:'The length matches'
+        sub=`At ${inch(top)}, your ${inch(s.actual)} panels sit ${off(now)}.`
+        recipient=diff>0?'Ask for a hemming quote':diff<0?'Ask about an exchange':'Check the fit together'
+        const request=diff>0?`Could you quote shortening ${item}, from ${inch(s.actual)} to ${inch(target)} (${inch(diff)} per panel), ${s.lined?'including the lining':'unlined'}? I can pin each length while hanging. Can you match the hem finish?`:
+          diff<0?`I have ${item}, measuring ${inch(s.actual)} from fabric top to hem. They are ${inch(-diff)} short. Can I exchange them for ${inch(target)} panels in the same width?`:
+          `I measured ${item}, at ${inch(target)} from the fabric top. Can we hang one at ${inch(top)} and check both edges and the whole sweep before we put up the rest?`
+        message=request+' '+aim
+      }
+      const calc=own?`${inch(s.actual)}${minus(-s.gap)} = ${inch(mark)} to the fabric top`:`${inch(top)}${minus(s.gap)} = ${inch(target)} finished`
+      const options=pick('fitMode','What do you have?', ['length','Fixed height'],['height','Panels only'],['both','Both'])
+      return {
+        headline:issues.length?'Check the fabric height':headline,sub:issues[0]||sub,issues,recipient,message,
+        visual:floorArt(s,outside?tidy(edge-s.actual):check?now:s.gap,check||outside,outside)+floorChoices(s)+hint('Try a finish. The close-up magnifies small gaps.'),
+        controls:options+grid(own?'':f('drop','Fabric top to floor',1),s.fitMode==='length'?'':f('actual','Measured panel length',1),check?'':f('gap','Desired floor gap',-24,120))+
+          (check?floorInputs(f):hint('A minus sign adds fabric on the floor. Try ½″ for easy sweeping or 0 for a tailored edge.'))+
+          (own?pick('limitTop','Check the space above the window?', [false,'Try freely'],[true,'Set limits'])+
+            (s.limitTop?grid(f('lowest','Lowest fabric top',1),f('highest','Highest fabric top',1)):''):''),
+        detail:sum(calc,outside?(alt>0?`At ${inch(edge)}, use ${inch(alt)} panels for that finish. ${alt<s.actual?'Pin up '+inch(s.actual-alt)+' to try it.':'Look for a longer panel.'}`:'Reduce the gap to fit this space.'):
+          check&&mark>0&&diff?`If the mount can move, ${diff>0?'raise':'lower'} the fabric top by ${inch(Math.abs(diff))} to ${inch(mark)} instead. Check the trim and ceiling first.`:
+            'Hold up the actual heading. Mark the top edge of the cloth, then measure to the bracket holes.')+
+          hint('Measure left, center and right along the whole path. Use the shortest distance to the floor or rug.')+
+          pick('uneven','Does the floor dip?', [false,'Level'],[true,'Check a dip'])+
+          (s.uneven?f('fall','Difference between the longest and shortest drops')+hint('With a level hem, at the lowest spot you’ll see it '+off(tidy(s.gap+s.fall))+'.'):'')+
+          batch(amount,f)+(check&&diff>0?pick('lined','Layers to shorten',[false,'Unlined'],[true,'Lined']):''),
+        next:check&&diff>0?[['hem','Try the maker’s estimate'],['size','Compare a replacement']]:[['eye','Check an eyelet heading'],['size','Find panels for this drop']],
+        carry:{drop:outside?edge:top,pick:'own',actual:s.actual,split:s.split!==false&&s.qty%2===0}
+      }
+    }
+  })
+  function eyeArt(s,full,inside,blocked) {
+    const id=s.rings?s.hole:1.5, od=s.rings?s.poleWidth:1
+    const px=164/Math.max(.1,s.lip+Math.max(id,od)), x=142, top=35
+    const y=top+s.lip*px, r=id*px/2, rod=od*px/2, rim=Math.min(r*.24,s.lip*px*.75)
+    const active=s.start, a=active!=='rim', b=active!=='top'
+    const chip=(on,label,value)=>`<div class="${on?'len-active':''}"><b>${inch(value)}</b>${label}</div>`
+    return frame(460,242,`Fabric top ${inch(s.lip)} above the top inside edge of the eyelet. ${blocked?'The pole does not clear the hole.':''}`,`
+      <defs>
+        ${grad('lEye',palette[s.tone]||palette.Moss)}
+        ${grad('lBrass',['#80562d','#efc775','#996333','#fcdb92','#905c23'])}
+        ${grad('lRod',['#1e2e2e','#967961','#55402f','#282524'])}
+        <pattern id="lFolds" patternUnits="userSpaceOnUse" width="87" height="242" x="18"><rect width="87" height="242" fill="url(#lEye)"/><path d="M54 0V250" stroke="#fffae0" opacity=".19"/></pattern>
+      </defs>
+      <rect width="460" height="242" fill="#f3e6ce"/>
+      <path d="M17 43H275V250H17" fill="#785d3d" opacity=".23"/>
+      <path d="M10 35H267V247H10Z" fill="url(#lFolds)"/>
+      <path d="M10 42H267M10 220H267M10 224H267" stroke="#fbf1ce" stroke-dasharray="2 2" opacity=".74"/>
+      <circle cx="${x}" cy="${y+r}" r="${r+rim}" fill="url(#lBrass)" stroke="#6b4e2e" stroke-width="1.2"/>
+      <circle cx="${x}" cy="${y+r}" r="${r}" fill="#f8edd7" stroke="#8a6339" />
+      <circle cx="${x}" cy="${y+rod}" r="${rod}" fill="url(#lRod)" stroke="${blocked?'#b43719':'#493e34'}" stroke-width="${blocked?4:1}"/>
+      ${blocked?`<circle cx="${x}" cy="${y+r}" r="${r}" fill="none" stroke="#ffcc77" stroke-width="3" stroke-dasharray="5 3"/>`:''}
+      ${measure(38,top,y,'#fff3cd')}
+      <path d="M45 35H276L292 25H439" stroke="${a?'#163f31':'#9f8464'}" stroke-width="${a?2.5:1.5}" fill="none"/>
+      <path d="M142 ${y}H274L292 ${Math.max(65,y)}H439" stroke="white" stroke-width="5" fill="none"/>
+      <path d="M142 ${y}H274L292 ${Math.max(65,y)}H439" stroke="${b?'#963f21':'#9f8464'}" stroke-width="${b?2.5:1.5}" fill="none"/>
+      <circle cx="142" cy="35" r="5" fill="#ffec8b" stroke="#163f31"/><circle cx="142" cy="${y}" r="5" fill="#ffec8b" stroke="#963f21"/>
+      <g font-weight="650" font-size="18"><text x="293" y="20" fill="#163f31">A  Fabric top</text><text x="293" y="${Math.max(65,y)+21}" fill="#863b22">B  Inside top</text></g>
+      `,
+      `A is ${inch(s.lip)} above B. ${blocked?'There is no sliding clearance in this end view.':'The dark circle is the pole seen end-on. It touches the upper inside rim at B.'}`,
+      `<div class="len-pair">${chip(a,'A  ·  Whole panel',full)}${chip(b,'B  ·  Below pole top',inside)}</div>`)
+  }
+  add('eye',{
+    title:'Eyelet curtains',question:'What size eyelet curtains do I need?',
+    defaults:{pole:89,lip:1,drop:90,tape:'pole',gap:0,start:'ask',compare:false,eyeLabel:90,
+      rings:false,hole:1.5,poleWidth:1,span:72,panel:52,qty:4,pick:'target',fullness:2,split:true,tone:'Moss'},
+    enter(s,v) {
+      if(v.drop!=null){s.tape='fabric';s.pole=tidy(v.drop-s.lip)}
+      if(v.qty!=null&&v.pick==null)s.pick='own'
+    },
+    change(s,k) {
+      if(['pole','drop','lip','tape'].includes(k)){
+        const keepPole=k==='tape'?s.tape==='fabric':s.tape==='pole'
+        if(keepPole) s.drop=tidy(s.pole+s.lip)
+        else s.pole=tidy(s.drop-s.lip)
+      }
+      if(k==='pick'&&s.pick==='own')s.qty=Math.min(1000,ideal(s.span,s.panel,s.fullness,s.split))
+    },
+    render(s) {
+      const {f,pick,amount,ratio}=ops(s)
+      const pole=s.tape==='pole'?s.pole:tidy(s.drop-s.lip), drop=tidy(pole+s.lip)
+      const full=tidy(drop-s.gap), inside=tidy(pole-s.gap)
+      const auto=ideal(s.span,s.panel,s.fullness,s.split), qty=s.pick==='own'?s.qty:auto
+      const flat=s.panel*qty, need=tidy(s.fullness*s.span), item=size(qty,s.panel)
+      const known=s.start!=='ask', fromRim=s.start==='rim', goal=fromRim?inside:full
+      const blocked=s.rings&&s.hole<=s.poleWidth
+      const fits=val=>val===goal?'Matches':inch(Math.abs(val-goal))+(val>goal?' extra':' short')
+      const match=val=>off(tidy(val-s.eyeLabel))
+      const issues=[]
+      if(inside<=0||pole<=0) issues.push('The support point must be above both the floor and the hem. Check the gap and heading.')
+      if(s.split&&qty%2)issues.push('Use an even number of panels for equal sides or draw to one side.')
+      const headline=issues.length?'Check your measurements':blocked?'Choose a larger opening':known?`${inch(goal)} from ${fromRim?'the inside rim':'the fabric top'}`:`${inch(full)} overall · ${inch(inside)} from the ring`
+      const sub=issues[0]||(blocked?`The ${inch(s.poleWidth)} pole needs room to move inside the ${inch(s.hole)} opening.`:
+        `${item} · ${(flat/s.span).toFixed(2)}× across your pole. ${known?'Use this length only if the seller measures that way.':'Check which length the seller lists.'}`)
+      const reference=fromRim?'the top inside the eyelet':'the fabric top'
+      const question=!known?'Which of those two measurements is your listed length?':
+        !s.compare?`Can you supply ${inch(goal)} measured from ${reference} to the hem?`:
+        `Measured from ${reference} to the hem, ${s.eyeLabel===goal?'that would match my target.':`it’s ${inch(Math.abs(s.eyeLabel-goal))} too ${s.eyeLabel>goal?'long':'short'}. Do you offer ${inch(goal)}?`}`
+      const widthAsk=flat<need?`I’m considering ${item}. ${flat>=s.span?`They span ${inch(s.span)} flat with ${(flat/s.span).toFixed(2)}× folds.`:`They fall ${inch(s.span-flat)} short of the rod.`} Would ${count(auto)} give ${s.fullness}× folds or more?`:`Would ${count(qty)} at ${inch(s.panel)} wide each gather across ${inch(s.span)} between the stops?`
+      const diameter=blocked?`A ${inch(s.hole)} inside opening won’t slide on my ${inch(s.poleWidth)} pole. Do you offer a larger compatible eyelet?`:
+        s.rings?`Will your ${inch(s.hole)} inside opening glide over my ${inch(s.poleWidth)} pole, including its joint?`:'What pole diameter do your eyelets take?'
+      const label=s.compare?(known?`The ${inch(s.eyeLabel)} label ${s.eyeLabel===goal?'matches my target':'would leave the hem '+match(fromRim?pole:drop)}.`:
+        `A ${inch(s.eyeLabel)} label would put the hem ${match(drop)} from A or ${match(pole)} from B.`):''
+      const widthMemo=`${inch(s.span)} × ${s.fullness} = ${inch(need)} flat. Round up to ${count(auto)}${s.split?' for equal sides':''}. ${flat<need?`${flat>=s.span?'Covers flat with fewer folds.':'Too narrow even flat.'} ${inch(need-flat)} below the fold target.`:`Try the ${inch(flat)} of fabric gathered and stacked before ordering.`}`
+      return {
+        headline,sub,issues,note:label,
+        visual:eyeArt(s,full,inside,blocked)+pick('start','Where does the seller start?', ['ask','Unsure'],['top','A · Fabric top'],['rim','B · Inside top']),
+        controls:pick('tape','My tape starts at', ['pole','Pole top'],['fabric','Fabric top'])+
+          grid(s.tape==='pole'?f('pole','Pole top to floor',1):f('drop','Fabric top to floor',1),f('lip','A to B above pole',.01,20))+
+          hint('Measure straight up from the top inside edge of the opening to the fabric edge. The 1″ example varies by panel.')+
+          floorInputs(f)+pick('compare','Have a listed length?', [false,'Find my size'],[true,'Try a label'])+
+          (s.compare?f('eyeLabel','Length on the label',1)+hint(known?fits(s.eyeLabel)+' against your target.':'The seller’s starting point changes where this panel ends.'):''),
+        detail:sum(`${inch(pole)} + ${inch(s.lip)}${minus(s.gap)} = ${inch(full)} overall`,`B starts at the pole top. ${inch(pole)}${minus(s.gap)} = ${inch(inside)} from there. Leave space for ${inch(s.lip)} of cloth above the pole.`)+
+          pick('rings','Check the opening', [false,'Ask for diameters'],[true,'I have them'])+
+          (s.rings?grid(f('poleWidth','Widest pole diameter',.01,12),f('hole','Inside diameter',.01,12))+
+            hint(blocked?'The opening needs to be wider than the pole.':inch(s.hole-s.poleWidth)+' diameter to spare. Check sliding clearance with the maker and try the joint.') : hint('The drawing uses a sample 1″ pole and 1½″ opening. Measure the pole at the widest part the rings cross.'))+
+          grid(f('span','Pole between stops',1,700),f('panel','One flat width',1))+
+          pick('split','Draw',[true,'Equal sides'],[false,'One side'])+
+          pick('pick','How many panels?', ['target','Meet my target'],['own','Try my count'])+
+          grid(ratio('fullness'),s.pick==='own'?amount('qty','Panel count'):'')+
+          sum(widthMemo,'2× is the sample fold depth from our <a href="https://curtaincalc.com/curtain-size-calculator/" target="_blank" rel="noopener">Curtain Calc</a> trial. Use the seller’s ratio for this heading.'),
+        recipient:'Ask the seller about eyelets',
+        message:`${blocked?diameter+' ':''}My pole top is ${inch(pole)} above the floor. I want the hem ${off(s.gap)}. With ${inch(s.lip)} of fabric above the opening, I need ${inch(full)} from fabric top to hem, or ${inch(inside)} from the top inside the eyelet. ${s.compare?'The label says '+inch(s.eyeLabel)+'. ':''}${question}${s.pick==='own'||s.span!==72||s.panel!==52?' '+widthAsk:''}${blocked?'':' '+diameter}`,
+        carry:{drop,qty,fromRod:true,pick:'own',...(s.compare&&known?{actual:tidy(s.eyeLabel+(fromRim?s.lip:0))}:{})},next:[['width','Check the packs'],['gap','Compare floor finishes']]
+      }
+    }
+  })
+  function ideal(span,panel,ratio,split=true) {
+    const step=split?2:1
+    return Math.ceil(tidy(span*ratio/panel/step))*step
+  }
+  function tag(x,y,label,color='#163f31') {
+    const w=Math.max(56,label.length*12+12)
+    return `<rect x="${x-w/2}" y="${y-17}" width="${w}" height="31" rx="8" fill="#fffbed"/>
+      <text x="${x}" y="${y+5}" font-size="19" font-weight="650" text-anchor="middle" fill="${color}">${label}</text>`
+  }
+  function kitchenArt(s,top,stop,goal,qty) {
+    const sink=s.kBase==='sink', unsure=sink&&s.kPath==='test'
+    const scale=192/Math.max(1,top,s.kHeight,sink?s.kRise:0), base=225
+    const y=base-top*scale, above=base-s.kHeight*scale
+    const sill=base-stop*scale, end=y+Math.max(0,goal)*scale
+    const width=Math.min(302,Math.max(148,s.kSpan*scale*1.48)), a=238-width/2,b=238+width/2
+    const maxCloth=width*Math.min(1,qty*s.kPanel/s.kSpan)/2
+    const one=s.kOpen?Math.min(width*.175,maxCloth*.7):maxCloth
+    const tapHeight=sink?s.kRise*scale:0
+    const plaid=(x,dir)=>`<g transform="translate(${x} ${y}) scale(${dir} 1)">
+      <rect width="${one}" height="${end-y}" fill="url(#lCheck)"/>
+      ${many(Math.min(14,qty*2.5|0),i=>{
+        const f=one/Math.min(14,qty*2.5|0)
+        return `<rect x="${f*i}" width="${f}" height="${end-y}" fill="url(#lGather)" opacity=".39"/>`
+      })}
+      <path fill="none" stroke="#77361e" stroke-dasharray="2.5 2" d="M0 ${Math.min(7,(end-y)/4)}H${one}M0 ${Math.max(0,end-y-6)}H${one}"/>
+      <path stroke="#823923" d="M${one} 0V${end-y}"/>
+      ${many(Math.min(18,qty/2-1),i=>`<path stroke="#6f311b" stroke-width="1.5" d="M${one*(i+1)/(qty/2)} 0V${end-y}"/>`)}
+    </g>`
+    const trial=s.kTry?y+s.kStock*scale:null
+    const faucet=sink?`
+      <path fill="none" stroke="#886131" stroke-width="12" d="M289 264V${base-tapHeight+27}q0 -21 -22 -21t-22 21v7"/>
+      <path fill="none" stroke="#eabe76" stroke-width="7" d="M290 264V${base-tapHeight+27}q0 -21 -22 -21t-22 21v7"/>
+      <path fill="none" stroke="#ffdf96" stroke-width="1.8" d="M292 257V${base-tapHeight+27}q0 -21 -22 -21"/>
+      <path d="M279 263h20v4h-20ZM237 ${base-tapHeight+30}h16v6h-16Z" fill="#946736"/>
+      <path d="M311 265v-14h22v4h-17v10M196 265v-14h-22v4h17v10" fill="#af8147"/>
+      <ellipse cx="256" cy="282" rx="115" ry="11" fill="#4e7367"/><ellipse cx="256" cy="285" rx="101" ry="7" fill="#729184"/>`:''
+    const caption=goal<=0?'There is no room between this heading and the clearance line. Try a higher top.':
+      unsure?'Test the tap first. The drawing allows for its full height.':
+      `<b>${inch(top)} to the ${sink?'counter':'sill'}</b> · ${inch(stop+s.kGap)} clear at the target hem. ${s.kTry?(s.kStock<=top?inch(top-s.kStock)+' clear under the trial panel.':inch(s.kStock-top)+' below the '+(sink?'counter':'sill')+' in the trial.'):''}`
+    return frame(470,313,`Kitchen window. ${inch(top)} from fabric top to ${sink?'counter':'sill'}. ${goal>0?inch(goal)+' panel.':'No room.'}`,`
+      <defs>
+        <pattern id="lTile" width="62" height="32" patternUnits="userSpaceOnUse"><rect width="62" height="32" fill="#fff7e3"/><rect width="60" height="30" rx="3" fill="#a6bda7"/><path d="M3 2h54" stroke="#eff4d6"/></pattern>
+        <pattern id="lCheck" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff1d2"/><path d="M0 0H7V14H0Z" fill="#ca4925" opacity=".49"/><path d="M0 0H14V7H0Z" fill="#c44925" opacity=".49"/></pattern>
+        ${grad('lSky',['#7fb6c0','#fff1be'],true)}${grad('lGather',['#42281c','#f3c392','#fffbdd','#fff3cc','#703a29'])}
+      </defs>
+      <path fill="url(#lTile)" d="M0 0H470V290H0Z"/>
+      <g transform="translate(${a} ${above}) scale(${width/300} ${(base-above)/182})">
+        <rect x="-7" y="-9" width="314" height="191" rx="2" fill="#fff6da"/>
+        <rect width="300" height="182" fill="url(#lSky)"/>
+        <circle cx="199" cy="32" r="19" fill="#fff4b3"/>
+        <path d="M0 92Q76 32 142 79T300 49V182H0Z" fill="#92a27a"/>
+        <path d="M0 57Q68 96 110 89Q178 58 300 107V182H0Z" fill="#65845e"/>
+        <path d="M91 144V95h46v49" fill="#fff1be"/><path d="M81 96l33 -25 32 25" fill="#a95134"/>
+        <path d="M0 149Q107 76 300 129V182H0" fill="#d9ba6b"/>
+        <path d="M0 91H300M150 0V182" stroke-width="6" stroke="#fff8dc"/>
+        <path d="M0 176H300" stroke-width="13" stroke="#fff8dc"/>
+      </g>
+      <path d="M${a-13} ${base}H${b+13}" stroke="#786143" stroke-width="5"/>
+      <path d="M${a-16} ${y+3}H${b+16}" stroke="#594326" stroke-width="5" stroke-linecap="round"/>
+      ${goal>0?plaid(a,1)+plaid(b,-1):''}
+      <path fill="#ffefd2" d="M0 225H470V297H0Z"/><path fill="#345f55" d="M0 298H470V313H0Z"/>
+      <path d="M0 239H470M0 288H470" opacity=".3" stroke="#be9860" stroke-width="2"/>
+      <g transform="translate(44 255) scale(.8)">
+        ${many(8,i=>`<path transform="rotate(${i*16-60})" fill="${['#345b3e','#607b44','#28503e'][i%3]}" d="M0 0Q-13 -26 0 ${-34-i*17%22}Q11 -28 0 0"/>`)}
+        <path d="M-22 -2h44l-6 31h-32Z" fill="#b46236"/><path d="M-24 -4h48v8h-48Z" fill="#d58d53"/>
+      </g>
+      ${faucet}
+      ${goal>0?measure(a-26,y,end)+tag(Math.max(46,a-44),(y+end)/2,inch(goal)):''}
+      ${stop>0?`<path d="M221 ${sill}H423" stroke="#883d25" stroke-width="2.4" stroke-dasharray="6 3"/>${measure(420,sill,base,'#883d25')}${tag(421,sill-22,inch(stop),'#883d25')}`:''}
+      ${s.kTry?`<path d="M${a} ${Math.min(trial,301)}H${b}" stroke="#fffae3" stroke-width="5"/><path d="M${a} ${Math.min(trial,301)}H${b}" stroke="#173f5a" stroke-width="3" stroke-dasharray="8 3"/>`:''}
+      `,caption+(s.kTry?` Navy line · ${inch(s.kStock)} trial${trial>301?' continues below the picture':''}.`:''))
+  }
+  add('kitchen',{
+    title:'Kitchen curtains',question:'How do I measure for kitchen curtains?',
+    defaults:{kBase:'sink',kPath:'test',kHeight:42,kTier:false,kTop:21,kSet:false,kRise:10,kGap:1,kSpan:36,kPanel:36,kFull:2,kCount:false,kQty:2,kTry:false,kStock:36,kOpen:true},
+    change(s,k) {
+      if(k==='kTop')s.kSet=true
+      if(k==='kHeight'&&!s.kSet)s.kTop=tidy(s.kHeight/2)
+    },
+    render(s) {
+      const {f,pick,ratio}=ops(s)
+      const sink=s.kBase==='sink', test=sink&&s.kPath==='test', path=sink&&s.kPath!=='clear'
+      const base=sink?'counter':'sill', stop=path?s.kRise:0
+      const top=s.kTier?s.kTop:s.kHeight, bottom=tidy(stop+s.kGap), goal=tidy(top-bottom)
+      const full=tidy(top-s.kGap), raised=tidy(top-s.kRise-s.kGap)
+      const trial=tidy(s.kStock+bottom), delta=tidy(s.kStock-goal), lack=tidy(s.kStock+stop-top)
+      const best=ideal(s.kSpan,s.kPanel,s.kFull)
+      const qty=s.kCount?s.kQty:best, item=size(qty,s.kPanel)
+      const flat=tidy(qty*s.kPanel), needed=tidy(s.kSpan*s.kFull)
+      const mismatch=flat<s.kSpan?inch(s.kSpan-flat)+' uncovered even flat':flat<needed?inch(needed-flat)+' under the fold target':''
+      const issues=[]
+      if(qty%2)issues.push('Choose an even number of panels for equal sides.')
+      if(s.kTier&&s.kTop>=s.kHeight)issues.push('Choose a café top below the full height, or choose Window top.')
+      if(goal<=0&&!test)issues.push('The hem would be at or above the fabric top. Raise the top, reduce the gap or choose another position.')
+      if(full<=0&&test)issues.push('Even with the tap clear, there is no room for cloth. Check the height and gap.')
+      const thing=path?'tap or handle':base
+      const trialText=delta===0?'matches the target':delta<0?`leaves ${inch(-delta)} more open than planned`:
+        lack>0?`extends ${inch(lack)} below the ${thing}`:lack===0?`touches the ${thing}`:`leaves only ${inch(-lack)} above the ${thing}`
+      const stock=s.kTry?`A ${inch(s.kStock)} panel ${trialText}${test?' if the tap crosses the fabric':''}.`:''
+      const headline=issues.length?'Check the kitchen measurements':test?(raised>0?`${inch(raised)} over the tap or ${inch(full)} behind it`:'Check the tap before buying'):
+        s.kTry&&delta!==0?(delta>0?inch(delta)+' longer than planned':inch(-delta)+' shorter than planned'):
+        `${inch(goal)} from fabric top to hem`
+      const sub=issues[0]||(test?`Hang a paper strip where the curtain will fall. Swing the tap and work the handles. Do they touch?`:
+        `${item} · ${inch(goal)} long. ${stock||inch(s.kGap)+' above the '+thing+'.'}`)
+      const plan=`${inch(top)} from the fabric top to the ${base}, with ${inch(s.kGap)} of clearance above the ${thing}.`
+      const order=mismatch?`${count(best)} at ${inch(s.kPanel)} wide each for ${inch(s.kSpan)} between stops. My plan for ${count(qty)} comes up short.`:`${item}, to gather across ${inch(s.kSpan)} between the rod stops.`
+      const message=test?`Could you hold a paper strip at the intended curtain line, ${inch(top)} above the counter, and move the faucet and handles through their full travel? If they clear the fabric, I’m aiming for ${inch(full)} panels. If they catch, please measure the highest point in the way from the counter. At ${inch(s.kRise)}, ${raised>0?'we’d need '+inch(raised)+' panels':'we need a higher top'}. I’d like ${inch(s.kGap)} clear. ${stock}`:
+        `For the kitchen I need ${order} I’m planning for ${plan} Can you supply ${s.kTier?'café tiers':'curtains'} measuring ${inch(goal)} from fabric top to hem, including the pocket and any fabric above it? ${stock} Can you confirm the width per panel and how many panels come in the pack?`.replace(/ +/g,' ')
+      return {
+        headline,sub,issues,message:message.trim(),note:mismatch?mismatch+'. Try '+count(best)+'.':'',recipient:test?'Ask for a check at the sink':'Ask the seller about kitchen panels',
+        visual:kitchenArt(s,top,stop,goal,qty)+pick('kOpen','Try the panels', [true,'Open'],[false,'Drawn'])+
+          pick('kTier','Start at the top or partway down?', [false,'Window top'],[true,'Café · lower part']),
+        controls:pick('kBase','What’s below the window?', ['sink','Sink'],['sill','Sill only'])+
+          (sink?pick('kPath','Do the tap or handles enter the fabric’s path?', ['test','Unsure'],['cross','Yes'],['clear','No']):'')+
+          hint('Slide the pocket onto the rod first. Start at the very top of the cloth, including any ruffle. Ask the seller where their tape starts.')+grid(f('kHeight','Full fabric top to '+base,1),f('kGap','Gap above '+(test?'obstacle':thing),0,96))+
+          (s.kTier?f('kTop','Café fabric top to '+base,.01)+hint('Try a strip across the glass at this height. Check your sightline from outside. Start halfway up, then adjust it here.'):'')+
+          (path?f('kRise','Highest point in the way above counter',.01,240):'')+
+          sum(test?`${inch(full)} if the tap stays clear`:inch(top)+(path?' − '+inch(stop):'')+' − '+inch(s.kGap)+' = '+inch(goal),
+            test?(goal>0?`${inch(top)} − ${inch(stop)} for the tap − ${inch(s.kGap)} gap = ${inch(goal)} if it crosses the fabric.`:'There’s no room above that tap in this position. Try the full height or a different mounting line.'):
+              'Measure straight down at both ends and in the middle. Use the shortest drop. Slide a paper strip along the whole rod to check the path.')+
+          pick('kTry','Check a ready-made length?', [false,'Find a size'],[true,'Try a panel'])+
+          (s.kTry?f('kStock','Finished panel length',1)+sum(stock,`This panel would need the fabric top ${inch(trial)} above the ${base}${test?' if it crosses the tap, or '+inch(s.kStock+s.kGap)+' if clear':''}. ${trial>s.kHeight?'That’s higher than the top of this window. Look for a shorter panel or plan a hem.':''}`):''),
+        detail:grid(f('kSpan','Kitchen rod between stops',1),f('kPanel','One flat panel width',1))+
+          pick('kCount','Panels for this window',[false,'Meet my target'],[true,'Check a pair or more'])+
+          grid(ratio('kFull'),s.kCount?field('kQty','Panels in hand',s.kQty,'',2,1000,2):'')+
+          sum(`${count(qty)} · ${inch(flat)} flat`,`${inch(s.kSpan)} × ${s.kFull} = ${inch(needed)} flat. Round up to ${count(best)} at ${inch(s.kPanel)} each, ${best/2} per side. 2× is an example for soft folds.`)+
+          hint(sink?'The sample leaves 1″ to keep the hem off a wet surface. Check splash marks after using your sink.':'The sample leaves 1″ above the sill to make wiping it down easier.'),
+        next:[['width','Check kitchen pack widths']],carry:{span:s.kSpan,fromRod:true,panel:s.kPanel,qty,pick:'own',fullness:s.kFull,split:true}
+      }
+    }
+  })
+})()
+</script>
+<script>
+(() => {
+  const {add,field,choose,escape:esc,inch}=window.Curtains
+  const samples={Moss:'#657b53',Clay:'#b96140',Ink:'#3c566e',Oat:'#dbc293',Rose:'#bb7982',Mist:'#9faeae'}
+  const fabric=s=>samples[s.tone]||s.dye
+  const rgb=color=>[1,3,5].map(i=>parseInt(color.slice(i,i+2),16))
+  const mix=(hex,target,p)=>'rgb('+rgb(hex).map((v,i)=>Math.round(v*(1-p)+rgb(target)[i]*p)).join(',')+')'
+  const lightness=hex=>rgb(hex).reduce((sum,v,i)=>sum+[.213,.715,.072][i]*v,0)
+  const weight=(a,b)=>Math.abs(lightness(a)-lightness(b))
+  const each=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+  function scene({uid='one',paint='#eedabc',sofa='#aa6845',cloth='#657b53',night=false,glass=60,span=72,stack=10,closed=false,sheer=false,lined=false,show=false}){
+    const unit=268/Math.max(glass,span), w=unit*glass, r=unit*span, v=Math.min(r/2,stack*unit)
+    const edge=210-w/2, rod=210-r/2, drape=closed?r/2:v, uncovered=Math.max(0,Math.min(w,r-2*v))
+    const tint=night?'#342344':'#fff8d3'
+    const shade=(hex,d)=>mix(hex,tint,d)
+    const pleats=(start,end)=>each(8,i=>{
+      const z=(end-start)/8
+      return `<path d="M${start+i*z} 36h${z+.04}v166q${-z/2} 3 ${-z-.04} 0Z" fill="url(#${uid}fold)"/>`
+    })
+    return `<svg class="drawing" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="${closed?'Drawn':'Open'} curtains ${night?'at dusk':'in daylight'}" viewBox="0 0 420 240">
+    <defs>
+      <linearGradient id="${uid}fold"><stop stop-color="${mix(cloth,'#261a27',.55)}"/><stop offset=".3" stop-color="${shade(cloth,.36)}"/><stop offset=".55" stop-color="${cloth}"/><stop offset="1" stop-color="${mix(cloth,'#291827',.45)}"/></linearGradient>
+      <linearGradient id="${uid}sky" x2="0" y2="1"><stop stop-color="${night?'#243954':'#8ab3ba'}"/><stop offset="1" stop-color="${night?'#b08480':'#fcf2cb'}"/></linearGradient>
+      <clipPath id="${uid}view"><rect x="${edge}" y="49" width="${w}" height="121"/></clipPath>
+    </defs>
+    <path fill="${shade(paint,night?.38:.06)}" d="M0 0H420V210H0Z"/><path fill="#fff9e8" d="M0 188H420V199H0Z"/>
+    <path fill="#bb855d" d="M0 199H420V240H0Z"/><path d="M0 213h420M0 231h420${each(9,i=>'M'+(10+i*50)+' 199l'+((i-4)*7)+' 41')}" stroke="#926241" fill="none"/>
+    <rect x="${edge-6}" y="43" width="${w+12}" height="134" fill="#fff9e8"/>
+    <g clip-path="url(#${uid}view)">
+     <path fill="url(#${uid}sky)" d="M0 40h420v145H0Z"/>
+     <circle cx="${210+w*.16}" cy="80" r="15" fill="#fff7cd"/>
+     <path d="M15 97L123 61L240 140L345 80L410 103V180H0Z" fill="#668e7e"/>
+     <path d="M0 158Q170 90 205 120T420 100V220H0Z" fill="#b0aa62"/>
+     <path d="M195 147V119L212 103L230 119V147" fill="#fae3b8"/><path d="M189 120L212 101L236 120Z" fill="#ad4f37"/>
+     <path d="M206 126H214V143H206Z" fill="${night?'#fff399':'#443936'}"/>
+     ${each(34,i=>`<path d="M${40+10*i} 173l10 -${25+16*Math.sin(i)+Math.abs(i-17)*1.6} 10 ${25+16*Math.sin(i)+Math.abs(i-17)*1.6}Z" fill="${i%2?'#315547':'#50714e'}"/>`)}
+     ${night?'<rect x="0" y="40" width="420" height="144" fill="#151932" opacity=".41"/>':''}
+     <path stroke="#fff8e2" stroke-width="4" d="M210 41V181M12 109H419"/>
+    </g>
+    <path d="M${rod-4} 35h${r+8}" stroke="#443e33" stroke-width="4" stroke-linecap="round"/>
+    <g opacity="${lined?1:sheer?.55:.84}">${pleats(rod,rod+drape)}${pleats(rod+r-drape,rod+r)}</g>
+    ${!closed&&sheer&&lined?`<rect x="${rod+drape}" y="36" width="${Math.max(0,r-2*drape)}" height="165" fill="#fffaf2" opacity=".62"/>`:''}${show&&!closed&&uncovered>0?`<path d="M${210-uncovered/2} 20h${uncovered}m0 -4v8m-${uncovered} 0v-8" stroke="#183a32" stroke-width="1.8"/><rect x="170" y="4" width="80" height="25" rx="8" fill="#faf8ef"/><text x="210" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#183a32">${inch(uncovered/unit)}</text>`:''}
+    <ellipse cx="340" cy="216" rx="124" ry="17" fill="#3a2826" opacity=".21"/>
+    <g fill="${sofa}"><rect x="282" y="157" width="150" height="59" rx="15"/><path d="M286 199h134v20H286Z"/>
+    <rect x="291" y="157" width="72" height="40" rx="10" fill="${shade(sofa,.18)}"/>
+    <rect x="366" y="157" width="80" height="40" rx="10" fill="${shade(sofa,.18)}"/>
+    <rect x="281" y="191" width="140" height="16" rx="6" fill="${shade(sofa,.33)}"/>
+    <rect x="268" y="179" width="21" height="41" rx="7"/>
+    <path d="M292 223H281V216H292ZM414 223H403V216H414Z" fill="#583f36"/>
+    <path d="M310 188q5 -30 -6 -35l38 -7 -3 38Z" fill="#f7dfbc"/></g>
+    <path d="M50 205V121" stroke="#7c543b" stroke-width="3"/><ellipse cx="50" cy="206" rx="19" ry="4" fill="#6f503f"/>
+    ${night?'<path d="M30 124L6 200H116L70 124Z" fill="#ffdb7d" opacity=".4"/>':''}
+    <path d="M26 131l10 -34h28l10 34Z" fill="${night?'#ffedaf':'#eca35d'}"/>
+    </svg>`
+  }
+  window.Curtains.scene=scene
+  const options=(key,value,values)=>values.map(([v,t,color])=>`<button type="button" data-set="${key}" data-value="${v}" aria-pressed="${v===value}"><i style="background:${color}"></i>${t}</button>`).join('')
+  const chipInput=(key,label,hex)=>`<label class="tint"><input type="color" value="${esc(hex)}" data-field="${key}">${label}<small>${esc(hex)}</small></label>`
+  const clothChoices=s=>`<div class="swatches">${options('tone',s.tone,Object.entries(samples).map(([v,c])=>[v,v,c]))}</div>`
+  const sceneDefaults={tone:'Moss',paint:'#e7d8bd',sofa:'#b47050',dye:'#8e7480',night:false}
+  const name=(key,dye)=>key==='Custom'?'custom '+dye:key
+  add('color',{
+    title:'Curtain colors', question:'How do I choose a curtain color?',
+    defaults:{...sceneDefaults,swap:false,other:'Oat',otherDye:'#dbc293',lining:'light',style:'quiet',closed:true,layer:'lined'},
+    change(s,k){
+      if(k==='dye')s.tone='Custom'
+      if(k==='lining')s.layer=s.lining==='none'?'plain':s.layer==='double'?'double':'lined'
+      if(k==='other')s.otherDye=s.dye
+      if(k==='swap'){const t=s.tone,d=s.dye;s.tone=s.other;s.dye=s.otherDye;s.other=t;s.otherDye=d}
+    },
+    render(s){
+      const a=fabric(s),b=samples[s.other]||s.otherDye
+      const target=s.style==='sofa'?s.sofa:s.paint
+      const distance=c=>s.style==='sofa'?Math.hypot(...rgb(target).map((v,i)=>rgb(c)[i]-v)):weight(c,target)
+      const aa=distance(a),bb=distance(b),same=a===b
+      const active=name(s.tone,s.dye),other=name(s.other,s.otherDye)
+      const preferred=(s.style==='bold'?aa>bb:aa<bb)?active:other
+      const why=s.style==='sofa'?'is closer to your sofa color':s.style==='quiet'?'is closer to the wall’s brightness':'stands out against the wall'
+      const headline=same?'Choose a second fabric':Math.abs(aa-bb)<3?'Almost a tie in this palette':preferred+' '+why
+      const renderOne=(uid,cloth,caption)=>`<figure>${scene({...s,uid,cloth,lined:s.lining==='dark',sheer:s.layer==='sheer'}).replace('viewBox="0 0 420 240"', 'viewBox="36 0 352 240" preserveAspectRatio="xMidYMid slice"')}<figcaption>${esc(caption)}</figcaption></figure>`
+      return {
+        headline,sub:'Try a color on the left. Keep a favorite on the right to compare the two.',
+        visual:`<div class="swatch-pair">${renderOne('a',a,active)}${renderOne('b',b,other)}</div>`+
+          clothChoices(s)+`<div class="pin-row"><button data-set="swap" data-value="${!s.swap}" type="button">Swap sides</button><button type="button" data-set="other" data-value="${s.tone}" aria-pressed="false">Keep ${esc(active)} on right →</button></div>`+
+          choose('night','Light in the room',s.night,[[false,'Daylight'],[true,'Lamps on']]),
+        controls:choose('style','I want the fabric to…',s.style,[['quiet','Blend with wall'],['bold','Stand out'],['sofa','Echo sofa']])+
+          `<div><strong>Wall color</strong><div class="swatches walls">${options('paint',s.paint,[['#e7d8bd','Sand','#e7d8bd'],['#8d9e87','Sage','#8d9e87'],['#b2807a','Rose','#b2807a'],['#ecece6','White','#ecece6']])}</div></div>
+           <div class="room-pickers">${chipInput('paint','My wall',s.paint)}${chipInput('sofa','My sofa',s.sofa)}${chipInput('dye','Custom left',s.dye)}</div>`+
+          choose('closed','See the folds',s.closed,[[true,'Drawn'],[false,'Open']])+choose('lining','Sample backing',s.lining,[['light','Light filtering'],['dark','Room darkening'],['none','Unlined']]),
+        detail:`<div class="box"><h3>Bring two samples home</h3><p>Hold them vertically against the wall, then fold each one beside the sofa. Check again with the lamps on. Mark the one you like on the right.</p></div><p class="hint">${s.style==='sofa'?'The closer red, green and blue values win.':'The comparison uses the difference in lightness between each flat swatch and your wall. Hue can still make a strong contrast.'} The lighting view is a sketch. Real fabric can change under your bulbs.</p>`,
+        message:`Can I get ${same?active:active+' and '+other} swatches in the curtain fabric${s.lining==='light'?' with light-filtering lining':s.lining==='dark'?' with room-darkening lining':' without lining'}? I want to ${s.style==='quiet'?'keep the wall and curtains close in lightness':s.style==='bold'?'make the curtains stand out against the wall':'pick up the sofa color'}. I’ll compare the folds against my ${({'#ecece6':'white','#8d9e87':'sage','#b2807a':'rose','#e7d8bd':'sand'})[s.paint]||s.paint} wall in daylight and under my lamps before I order.${[active,other].some(x=>x.includes('custom'))?' My custom color is a reference. Which samples are close?':''}`,
+        recipient:'Ask for swatches',carry:{backing:s.lining,lined:s.lining!=='none',evening:s.night},next:[['living','Try '+active+' in the room']]
+      }
+    }
+  })
+add('living',{
+    title:'Living room',question:'How do I choose curtains for my living room?',
+    defaults:{...sceneDefaults,glass:60,width:64,span:72,stack:10,evening:false,layer:'plain',goal:'view',backing:''},
+    change(s,key){
+      if(key==='goal')s.evening=s.goal==='privacy'
+      if(key==='layer')s.backing=''
+    },
+    render(s){
+      const {glass,width,span,stack}=s, ends=(span-glass)/2
+      const clear=Math.min(glass,Math.max(0,span-stack*2))
+      const required=glass+stack*2
+      const clash=width<glass||span<glass||2*stack>span
+      const issues=clash?[width<glass?'Outside trim must include all the glass.':span<glass?'The rod ends inside the glass. Try a longer span before choosing fabric.':'Those two open bundles overlap. Check the stack width or use a longer rod.']:[]
+      const lined=['lined','double'].includes(s.layer)
+      const backing=s.backing||(lined?'light':'none')
+      const light=s.layer==='sheer', request=s.layer==='double'?'sheers with a separate privacy layer':light?'a sheer pair':s.layer==='lined'?(s.backing==='dark'?'curtains with room-darkening lining':s.backing==='light'?'curtains with light-filtering lining':'lined curtains'):'an unlined pair'
+      const answer=clear===glass?s.layer==='double'?'Only the sheer covers the glass':'The full view stays open':inch(glass-clear)+' of glass behind fabric'
+      const privacy=light?'Try a second layer for privacy':s.layer==='lined'?'Check the edges after dark':s.layer==='double'?'Close the second layer at dusk':'Try a backlit sample first'
+      const front=s.evening
+      const reason=s.layer==='double'?'By day, draw the sheer. At night, close both and check silhouettes from outside. Measure both open layers together.':s.layer==='lined'?'A lining may reduce silhouettes. Check the sample with the lamps on and watch for gaps at the edges.':light?'Try a sheer for soft light. With the room lit, check what someone outside can see.':'Hang a sample with the lights on. Have someone outside look for a silhouette and check the center and edges.'
+      return {
+        headline:clash?'Check the measurements':front?privacy:answer,
+        sub:clash?issues[0]:front?reason:`${inch(clear)} of ${inch(glass)} stays visible with a ${inch(stack)} bundle on each side. ${clear<glass?'Try a wider rod or a smaller stack.':'Check the space for the decorative ends.'}`,
+        visual:choose('evening','Preview',front,[[false,'Open by day'],[true,'Closed at night']])+
+          `<figure class="room-view">${scene({...s,uid:'living',night:front,closed:front,cloth:fabric(s),show:!clash,sheer:light||(!front&&s.layer==='double'),lined:s.layer==='lined'||s.layer==='double'})}<figcaption>${front?'Closed · '+request+' · illustrative light only':clash?'Open · check dimensions':`<div class="view-scale"><span style="width:${100*clear/glass}%"></span></div>${s.layer==='double'?'Sheer drawn · outer pair open. ':''}${inch(ends)} outside the glass per side. ${inch((glass-clear)/2)} covered on each edge.`}</figcaption></figure>`+
+          choose('goal','My priority',s.goal,[['view','Keep the view'],['privacy','Privacy after dark']])+
+          choose('layer','Fabric to test',s.layer,[['sheer','Sheer'],['plain','Unlined'],['lined','Lined'],['double','Two layers']]),
+        controls:`<div class="fields">${field('glass','Glass only',glass,'in',1,500)}${field('width','Including trim',width,'in',1,500)}${field('span','Rod between stops',span,'in',1,700)}${field('stack','Each open bundle',stack,'in',0,300)}</div>
+         <p class="hint">Center the rod. Slide the fabric open and measure how much rod one side takes up. Get this width for the actual heading and lining.</p>
+         <div class="box"><h3>${inch(required)} for clear glass</h3>${inch(glass)} of glass plus ${inch(2*stack)} of folds. ${span<required?'Add '+inch((required-span)/2)+' on each side if there’s space.':span>required?'You have '+inch((span-required)/2)+' spare per side.':'That leaves no spare space.'} Check the ends against nearby walls.${!clash&&required!==span&&required<=700?`<button data-set="span" data-value="${required}" type="button">Try ${inch(required)} between stops</button>`:''}</div>`,
+        detail:`<h3>Try another fabric</h3>${clothChoices(s)}<p class="hint">The sketch assumes matching stacks and a centered rod. A different lining or header can change the bundle. Check vents, window units and door swings before ordering.</p>`,
+        note:front?answer+(clear===glass?'.':' when open.'):reason,
+        recipient:'Ask about the fabric',
+        message:`I’m considering ${request} in ${name(s.tone,s.dye)} for my living room. ${inch(glass)} of glass and ${inch(span)} between stops leave ${inch(ends)} per side for the open curtains. ${front?'I’d like to check a sample for silhouettes and gaps with the lights on after dark.':`I’m allowing ${inch(stack)} per side for folds. That would ${clear<glass?'cover '+inch((glass-clear)/2)+' of glass on each side':'leave the glass clear of the bundles'}.`} ${s.goal==='privacy'?'Which fabric would give privacy at night while letting in daylight?':'Which heading would keep the view open?'} How wide is one side when pushed fully open, including the heading?`,
+        issues,carry:{fromRod:true,showStack:true,night:s.evening,lined,lining:backing},
+        next:[['rod','Check wall space'],['color','Compare colors'],['width','Find the panel count']]
+      }
+    }
+  })
+})()
+</script>
+<script>
+(() => {
+  const {jobs,escape:esc,signature,restore,parse,transfer}=window.Curtains
+  const $=id=>document.getElementById(id), all=(q,root=document)=>[...root.querySelectorAll(q)]
+  const href=hash=>new URL('#'+hash,location.href).href
+  const controls=()=>all('[data-field]')
+  let estimate=null
+  let id,spec,s,edited,custom='',prev='',draft='',invalid=new Map(),result,ready=false,stamp=''
+  const text=(k,value)=>$(k).textContent=value||''
+  const hide=(k,yes)=>$(k).hidden=!!yes
+  const resize=()=>{const a=$('message');a.style.height='auto';a.style.height=(a.scrollHeight+6)+'px'}
+  function start(hash,record){
+    const read=restore(hash || 'width')
+    const state=read||restore('width')
+    id=state.id; spec=jobs.get(id); s=state.s; edited=new Set(state.entered)
+    estimate=id==='gap' && typeof record?.estimate==='string' ? restore(record.estimate):null
+    if(estimate?.id!=='hem')estimate=null
+    invalid.clear(); custom=record?.draft||''; prev=record?.previous||''; draft=''
+    document.body.dataset.job=id
+    document.title=spec.question
+    text('label',spec.title)
+    hide('warning',read)
+    text('warning',read?'':'This plan could not be read. Showing an example.')
+    try{render()}catch(e){
+      if(!hash || hash===id)throw e
+      start(id);hide('warning',false);text('warning','This plan needs new measurements. Check the example before using it.')
+    }
+    window.scrollTo(0,0)
+  }
+  // Leave a focused input in place while a decimal or a sentence is being typed.
+  function update(part,markup,active) {
+    const host=$(part)
+    if(host._markup===markup)return
+    host._markup=markup
+    const temp=document.createElement('template')
+    temp.innerHTML=markup||''
+    const next=temp.content
+    if(active && host.contains(active)){
+      const key=active.dataset.field
+      const fresh=all('[data-field]',next).find(el=>el.dataset.field===key)
+      if(fresh){
+        const anchor=active.getBoundingClientRect().top
+        const old=active.closest('label')||active
+        const field=fresh.closest('label')||fresh
+        if(old.parentNode===host && field.parentNode===next && old.tagName===field.tagName){
+          while(old.previousSibling)old.previousSibling.remove()
+          while(old.nextSibling)old.nextSibling.remove()
+          while(field.previousSibling)old.before(next.firstChild)
+          while(field.nextSibling)old.after(next.lastChild)
+          window.scrollBy(0,active.getBoundingClientRect().top-anchor)
+          return
+        }
+        fresh.replaceWith(active)
+      }
+    }
+    host.replaceChildren(next)
+  }
+  function invalidEntry(el) {
+    const name=el.getAttribute('aria-label')
+    const why=el.validity.stepMismatch?`Use steps of ${el.step} for “${name}”.`:`Enter a number from ${el.min} to ${el.max} for “${name}”.`
+    return {raw:el.value,why}
+  }
+  function render(active=null) {
+    const r=result=spec.render({...s})
+    const pos=active?.getBoundingClientRect().top
+    const open=all('details').filter(d=>d.open).map(d=>d.querySelector('summary')?.textContent)
+    update('visual',r.visual,active); update('controls',r.controls,active); update('detail',r.detail,active)
+    for(const d of all('details'))if(open.includes(d.querySelector('summary')?.textContent))d.open=true
+    const fields=controls()
+    for(const k of invalid.keys())if(!fields.some(e=>e.dataset.field===k))invalid.delete(k)
+    for(const el of fields){
+      const key=el.dataset.field
+      if(el!==active)el.value=invalid.get(key)?.raw??s[key]??''
+      if(!el.validity.valid&&!invalid.has(key))invalid.set(key,invalidEntry(el))
+      const error=invalid.get(key)
+      el.setAttribute('aria-invalid',String(!!error))
+      const label=el.closest('label')
+      label?.querySelector('.invalid')?.remove()
+      if(error&&label){
+        const prompt=document.createElement('span')
+        prompt.className='invalid';prompt.textContent=error.why;label.append(prompt)
+      }
+    }
+    const wrong=invalid.size>0, issues=[...invalid.values()].map(v=>v.why).concat(r.issues||[])
+    ready=!issues.length
+    text('headline',wrong?'Check your entry':r.headline)
+    text('sub',wrong?issues[0]:r.sub)
+    const paid=['hem','hang','sew'].includes(id)
+    text('state',paid?(edited.has('rate')?'Your hourly goal':'Example goal')+' · '+window.Curtains.dollars(s.rate)+'/h USD':(edited.size?'Your comparison':'Editable example')+(id==='color'?'':' · inches'))
+    text('share',paid?'The link includes your costs and pay goal. Send just the message to someone else.':'Includes your choices and measurements. Use the saved file to keep a handwritten note as well.')
+    if(estimate)text('share','The file also keeps your hemming estimate and costs. The link contains only the fit plan.')
+    text('summary',(wrong?issues[0]:r.summary||r.headline)+' ↑')
+    text('copy',r.recipient==='Shopping list'?'Copy list':'Copy message')
+    text('note',wrong?'':r.note)
+    text('issues',issues.join(' '))
+    document.body.classList.toggle('pending',wrong)
+    hide('reply',!ready); hide('next',!ready)
+    if(custom && draft && draft!==r.message){prev=custom;custom=''}
+    draft=r.message
+    text('recipient',r.recipient)
+    text('sample',edited.size?'Draft':'Example')
+    $('message').value=ready?(custom||draft):''
+    $('prior').querySelector('blockquote').textContent=prev
+    hide('prior',!prev); hide('resetText',!custom)
+    text('sent','')
+    const examples=fields.filter(el=>{const key=el.dataset.field;return !edited.has(key) && s[key]===spec.defaults[key]&&el.type==='number'})
+    const named=examples.map(el=>esc(el.getAttribute('aria-label').split(' (')[0]+' '+el.value))
+    $('exampleList').innerHTML=named.length?`<details><summary>Still using examples · ${named.slice(0,2).join(' · ')}${named.length>2?' +'+(named.length-2):''}</summary><p>${named.join(' · ')}</p></details>`:''
+    const jump=document.querySelector('.jump')
+    jump.textContent=ready?r.recipient+' ↓':'Check entries ↓'
+    $('next').innerHTML=ready?(r.next||[]).filter(([to])=>jobs.has(to)).map(([to,label])=>
+      estimate&&to==='hem'?'<button data-resume>Update my hemming estimate →</button>':
+      `<a data-route="${to}" href="#${esc(transfer(to,s,r.carry,[...edited]))}">${esc(label)} →</a>`).join(''):''
+    resize()
+    if(active?.isConnected) {
+      if(document.activeElement!==active)active.focus({preventScroll:true})
+      window.scrollBy(0,active.getBoundingClientRect().top-pos)
+    }
+    stamp=signature(id,s,[...edited])
+    if(location.hash.slice(1)!==stamp||history.state?.estimate!==estimateKey()) {
+      try{ history.replaceState({estimate:estimateKey()},'','#'+stamp) }catch{}
+    }
+  }
+  function estimateKey(){
+    return estimate?signature('hem',estimate.s,estimate.entered):undefined
+  }
+  $('next').onclick=e=>{
+    const el=e.target.closest('a,button')
+    if(!ready||!el)return
+    const checking=id==='hem'&&el.dataset.route==='gap'
+    const resuming=estimate&&el.hasAttribute('data-resume')
+    if(!checking&&!resuming)return
+    e.preventDefault()
+    const hash=checking?el.hash:'#'+transfer('hem',s,result.carry,[...edited],estimate)
+    const state=checking?{estimate:stamp}:null
+    try {history.pushState(state,'',hash)}catch{}
+    start(hash,state)
+  }
+  function change(key,value,active){
+    if(!Object.hasOwn(s,key))return
+    s[key]=value; edited.add(key);invalid.delete(key)
+    spec.change?.(s,key)
+    render(active)
+  }
+  document.addEventListener('input',e=>{
+    const el=e.target,key=el.dataset.field
+    if(!key)return
+    if(!el.validity.valid){
+      invalid.set(key,invalidEntry(el))
+      render(el);return
+    }
+    change(key,parse(spec.defaults[key],el.value),el)
+  })
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-set]')
+    if(!b)return
+    const {set:key,value}=b.dataset, pos=b.getBoundingClientRect().top
+    change(key,parse(spec.defaults[key],value))
+    const replacement=all('button[data-set]').find(el=>el.dataset.set===key && el.dataset.value===value)
+    if(replacement){
+      replacement.focus({preventScroll:true})
+      const y=replacement.getBoundingClientRect().top
+      if(y<0||y>innerHeight-40||Math.abs(y-pos)>110)window.scrollBy(0,y-pos)
+    }
+  })
+  $('destinations').innerHTML=[...jobs].map(([route,item])=>`<a href="#${route}">${esc(item.title)}</a>`).join('')
+  $('destinations').onclick=()=>$('pick').close()
+  $('menu').onclick=()=>$('pick').showModal()
+  $('back').onclick=()=>window.scrollTo(0,0)
+  $('reset').onclick=()=>{if(!edited.size&&!custom&&!invalid.size||confirm('Replace this plan with the starting example?'))start(id)}
+  document.querySelector('.jump').onclick=()=>{
+    const dest=ready?$('reply'):document.querySelector('input[aria-invalid=true]')||$('issues')
+    dest.scrollIntoView({block:'center'});dest.focus({preventScroll:true})
+  }
+  $('message').oninput=e=>{custom=e.target.value;hide('resetText',false);resize();text('sent','')}
+  $('resetText').onclick=()=>{custom='';prev='';render()}
+  async function copy(el,status){
+    try{await navigator.clipboard.writeText(el.value);text(status,'Copied.')}
+    catch{el.focus();el.select();text(status,'Selected. Use Copy on this device.')}
+  }
+  $('copy').onclick=()=>copy($('message'),'sent')
+  $('link').onclick=()=>copy($('permalink'),'fileStatus')
+  $('save').onclick=$('keep').onclick=()=>{
+    $('permalink').value=href(stamp);text('fileStatus','')
+    hide('valid',!ready);hide('incomplete',ready);$('file').showModal()
+  }
+  $('print').onclick=()=>{$('file').close();window.print()}
+  $('download').onclick=()=>{
+    const data={plan:stamp,draft:custom,previous:prev,estimate:estimateKey()}
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+    a.download='curtains-'+id+'.json';a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+    text('fileStatus','Open this .json file here to continue.')
+  }
+  $('load').onchange=async e=>{
+    const file=e.target.files[0]
+    e.target.value=''
+    if(!file)return
+    try{
+      if(file.size>150000)throw Error()
+      const data=JSON.parse(await file.text())
+      if(typeof data.plan!=='string'||!restore(data.plan)||typeof data.draft!=='string'||typeof data.previous!=='string')throw Error()
+      start(data.plan,data);$('file').close()
+    }catch{text('fileStatus','Choose a .json plan saved here.')}
+  }
+  window.addEventListener('hashchange',()=>start(location.hash,history.state))
+  window.addEventListener('resize',resize)
+  const follow=()=>{hide('follow',innerWidth>=800||$('intro').getBoundingClientRect().bottom>0||$('reply').getBoundingClientRect().top<110)}
+  $('summary').onclick=$('back').onclick
+  window.addEventListener('scroll',follow,{passive:true})
+  window.addEventListener('resize',follow)
+  document.querySelector('main').hidden=false
+  start(location.hash,history.state)
+  $('loading').remove()
+  follow()
+})()
+</script>
+</body></html>

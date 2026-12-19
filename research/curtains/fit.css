@@ -1,0 +1,24 @@
+.fit-art{display:block;width:100%;height:auto;border-radius:14px}
+.fit-options,.fit-key{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));font-variant-numeric:tabular-nums}
+.fit-options button{display:flex;flex-direction:column;position:relative;align-items:stretch;justify-content:flex-start;padding:0;box-shadow:none;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fffdf6;color:var(--ink);text-align:left}
+.fit-options .fit-art{border-radius:0}
+.fit-options button:hover,.fit-options button[aria-pressed=true]{border-color:var(--green)}
+.fit-options button[aria-pressed=true]{background:#e3eddd;color:var(--ink)}
+.fit-options button[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;border-radius:50%;background:var(--green);color:white;border:2px solid #fffdf6;line-height:22px;width:22px;text-align:center;font-weight:bold}
+.fit-cap,.fit-key div{display:grid;gap:5px;padding:10px;font-size:.89rem;line-height:1.3}
+.fit-cap b,.fit-key b{font-size:1rem;font-weight:650}
+.fit-cap span{font-weight:450}
+.fit-key{background:#eee6d3;border-radius:12px;grid-template-columns:repeat(auto-fit,minmax(45%,1fr));text-align:center;gap:1px}
+.fit-key div+div{border-left:1px dashed #ae9675}
+.fit-key b{font-family:Georgia,serif;font-size:1.2rem;font-weight:500}
+.fit-box button{display:block;margin-top:10px;background:var(--green);color:white;border-radius:9px;padding:9px;border:none}
+.fit-list{display:grid;gap:6px}
+.fit-list input{min-width:0;color:var(--ink);background:white;border-radius:10px;border:1px solid var(--line);padding:11px;font:inherit}
+.fit-box p{margin:5px 0 0}
+@media(max-width:400px){.fit-cap{padding:8px;font-size:.82rem}.fit-options{gap:6px}.fit-cap b{font-size:.92rem}}
+
+:is([data-job="width"],[data-job="size"],[data-job="measure"],[data-job="rod"]) #visual{display:grid;grid-template-columns:100%;gap:12px}
+:is([data-job="width"],[data-job="size"],[data-job="measure"],[data-job="rod"]) #controls{margin-top:12px}
+
+
+.fit-key.readings{grid-template-columns:repeat(3,minmax(0,1fr));font-size:.82rem}.fit-key.readings div{padding:8px 4px}

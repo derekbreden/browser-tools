@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curtain plans</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="fit.css">
+<link rel="stylesheet" href="trade.css">
+<link rel="stylesheet" href="lengths.css">
+<link rel="stylesheet" href="rooms.css">
+<body>
+<p id="loading">Opening the curtain planner… <button onclick="location.reload()">Reload</button></p><main hidden>
+  <header><button id="menu" aria-haspopup="dialog"><svg width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 3h26M4 3v20h6l-2-8q5-4 5-12m11 0v20h-6l2-8q-5-4-5-12M4 15h4m12 0h4"/></svg><span id="label"></span>⌄</button>
+  <button id="keep">Save / open</button></header>
+  <p id="warning" role="alert" hidden></p>
+  <div id="follow" hidden><button id="summary"></button></div>
+  <section id="work">
+    <div id="intro">
+      <div id="state" class="eyebrow"></div>
+      <div aria-live="polite" aria-atomic="true"><h1 id="headline"></h1><p id="sub"></p></div>
+    </div>
+    <div id="art"><div id="visual"></div><div id="note"></div><button class="jump" type="button">Review message ↓</button></div>
+    <div id="panel"><div id="controls"></div><div id="detail"></div></div>
+  </section>
+  <div id="issues" role="alert"></div>
+  <section id="reply" tabindex="-1">
+    <div class="line"><h2 id="recipient"></h2><span id="sample"></span></div>
+    <div id="exampleList"></div>
+    <textarea spellcheck="true" id="message" aria-labelledby="recipient"></textarea>
+    <div id="prior" hidden><p>Your earlier wording is here to compare. The new figures are above.</p><blockquote></blockquote></div>
+    <div class="line"><button class="primary" id="copy">Copy message</button><button id="resetText" hidden>Use calculated draft</button><button id="save">Keep this plan</button></div>
+    <span role="status" id="sent"></span>
+  </section>
+  <nav id="next"></nav><footer><button id="reset">Start over</button><button id="back">Back to the top ↑</button></footer>
+</main>
+<dialog id="pick"><form method="dialog"><h2>Curtain plans</h2><button>Close</button></form><nav id="destinations"></nav></dialog>
+<dialog id="file"><form method="dialog"><h2>Keep a copy</h2><button>Close</button></form>
+<div id="valid">
+<p>Save your inputs and draft together on this device. Open the file here when the job changes.</p>
+<button class="primary" id="download">Save plan ↓</button> <button id="print">Print</button>
+<div class="box"><label for="permalink">Link with inputs only</label>
+<p class="hint" id="share"></p><input id="permalink" readonly>
+<button id="link">Copy link</button></div></div>
+<p id="incomplete" hidden>Finish the marked fields to save this plan.</p>
+<label class="openFile">Open a saved plan<input id="load" type="file" accept=".json,application/json"></label><p role="status" id="fileStatus"></p></dialog>
+<noscript>Turn on JavaScript to use this planner.</noscript>
+
+<script src="core.js"></script>
+<script src="fit.js"></script>
+<script src="trade.js"></script>
+<script src="lengths.js"></script>
+<script src="rooms.js"></script>
+<script src="studio.js"></script>
+</body></html>
