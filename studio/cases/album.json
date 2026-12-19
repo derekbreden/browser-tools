@@ -1,0 +1,135 @@
+{
+  "id": "album",
+  "title": "Family photos",
+  "brand": "At the Album",
+  "host": "atthealbum.example",
+  "archive": "album",
+  "first": "group",
+  "checkpoint": "1fddf4de68ff8396741a0b82b687d353306847fe",
+  "revision": "61aec15c5322fdaf06c50b54ec8191f87e65f919",
+  "paths": [
+    "research/album/index.html",
+    "research/album/editor.js",
+    "research/album/editor.css",
+    "research/album/ads.js",
+    "research/album/searches.js",
+    "research/album/prints.js"
+  ],
+  "studies": [
+    "research/album/letter.html",
+    "research/album/proof.html",
+    "research/album/review.html",
+    "research/album/outputs",
+    "research/index.html",
+    "research/rounds/2026-12-19-0158.json",
+    "research/start.html",
+    "research/start.js",
+    "research/start.css",
+    "research/curtains",
+    "research/dinner",
+    "research/atelier",
+    "research/charge/first-screens/designed",
+    "bars/top-of-the-pole"
+  ],
+  "source": "research/index.html#discoveries/2026-12-19-0158",
+  "experiments": {
+    "group": {
+      "views": {
+        "The print": "research/album/proof.html#{id}",
+        "Postcard": "research/album/letter.html#{id}"
+      },
+      "question": "Can the first tap on a face put a name in the right place?",
+      "preserve": "Keep every face visible. Attach a number to the person and a name to that number. Return with the source and uncertainty intact.",
+      "risk": "A second name for a second person can look like a dispute about the first. A dispute can disappear if the last speaker wins.",
+      "decision": "Use the writable print for the group. Its key is also the editor. Keep the checkpoint for the person’s own photo. The postcard helps after someone asks for help. Both alternatives use fixed examples.",
+      "retry": "Enter two names in succession, save and reopen. Give only the question to a relative. Try a crowded print and a hand-drawn outline next.",
+      "evidence": "research/album/review.html#{id}"
+    },
+    "photos": {
+      "views": {
+        "The print": "research/album/proof.html#{id}",
+        "Postcard": "research/album/letter.html#{id}"
+      },
+      "question": "Can I correct a guess tomorrow without starting over?",
+      "preserve": "Keep the labeled picture separate from the editable file. Changing the guess must leave the other face alone.",
+      "risk": "A downloaded image looks like a way back into the editor. Two separate uploads could prompt the same short reply.",
+      "decision": "Keep the checkpoint for personal photos. It previews a flat copy and saves a second, editable file. The print reduces the distance to the first edit but handles only the samples.",
+      "retry": "Choose two pictures separately. Ask about number 1 in each. Compare the codes, then reopen one editable file. Try a reply containing only “1”.",
+      "evidence": "research/album/review.html#{id}"
+    },
+    "pictures": {
+      "views": {
+        "The print": "research/album/proof.html#{id}",
+        "Postcard": "research/album/letter.html#{id}"
+      },
+      "question": "Can I label one person and ask about the other?",
+      "preserve": "Keep the scene and face together, even in a reply that comes back alone. Leave existing names, sources and doubts out of the question.",
+      "risk": "A close-up without context can make two different people look like the same person. Someone who knows both names may never need a question.",
+      "decision": "Use the postcard for a one-person question. The full picture beside the portrait makes the target clear. Keep labeling first. The wording alone cannot justify a separate product.",
+      "retry": "Name the person with the flower. Ask about the person in glasses. Add a new guess for that person. The private record should change while the question stays put.",
+      "evidence": "research/album/review.html#{id}"
+    }
+  },
+  "replays": {
+    "group": [
+      [
+        "Disagreement at the pier",
+        "Lee thinks P1 might be Jo. Pat says Nell. Keep both answers. Ask about P1 without supplying either name.",
+        {
+          "Checkpoint": "research/album/index.html?case=conflict#{id}",
+          "The print": "research/album/proof.html?case=conflict#{id}",
+          "Postcard": "research/album/letter.html?case=conflict#{id}"
+        }
+      ],
+      [
+        "Same guesses, different picture",
+        "Move both answers to Garden 1. Ask about the glasses. A reply to the old question must still belong to the pier.",
+        {
+          "Checkpoint": "research/album/index.html?case=move#{id}",
+          "The print": "research/album/proof.html?case=move#{id}",
+          "Postcard": "research/album/letter.html?case=move#{id}"
+        }
+      ]
+    ],
+    "photos": [
+      [
+        "Disagreement at the pier",
+        "Lee thinks P1 might be Jo. Pat says Nell. Keep both answers. Ask about P1 without supplying either name.",
+        {
+          "Checkpoint": "research/album/index.html?case=conflict#{id}",
+          "The print": "research/album/proof.html?case=conflict#{id}",
+          "Postcard": "research/album/letter.html?case=conflict#{id}"
+        }
+      ],
+      [
+        "Same guesses, different picture",
+        "Move both answers to Garden 1. Ask about the glasses. A reply to the old question must still belong to the pier.",
+        {
+          "Checkpoint": "research/album/index.html?case=move#{id}",
+          "The print": "research/album/proof.html?case=move#{id}",
+          "Postcard": "research/album/letter.html?case=move#{id}"
+        }
+      ]
+    ],
+    "pictures": [
+      [
+        "Disagreement at the pier",
+        "Lee thinks P1 might be Jo. Pat says Nell. Keep both answers. Ask about P1 without supplying either name.",
+        {
+          "Checkpoint": "research/album/index.html?case=conflict#{id}",
+          "The print": "research/album/proof.html?case=conflict#{id}",
+          "Postcard": "research/album/letter.html?case=conflict#{id}"
+        }
+      ],
+      [
+        "Same guesses, different picture",
+        "Move both answers to Garden 1. Ask about the glasses. A reply to the old question must still belong to the pier.",
+        {
+          "Checkpoint": "research/album/index.html?case=move#{id}",
+          "The print": "research/album/proof.html?case=move#{id}",
+          "Postcard": "research/album/letter.html?case=move#{id}"
+        }
+      ]
+    ]
+  }
+}

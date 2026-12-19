@@ -7,5 +7,9 @@
     "repo": "../howmuchshouldichargefor.com",
     "file": "research/studio/pricing.json",
     "revision": "4d416dc13effca36ff642557bd06ca8bdf49668e"
+  },
+  {
+    "repo": ".",
+    "file": "studio/cases/album.json"
   }
 ]
