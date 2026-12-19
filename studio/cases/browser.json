@@ -165,6 +165,23 @@
               "Checkpoint": "?%7B%22values%22%3A%7B%22heads%22%3A21%2C%22surface%22%3A%22plates%22%2C%22solo%22%3Afalse%2C%22send%22%3A%22chat%22%2C%22who2%22%3A%22Maya%22%2C%22who4%22%3A%22Me%22%2C%22agreed2%22%3A%22%5B%5C%22maya%5C%22%2C%5C%22cheddar%5C%22%2C20%2C2%5D%22%7D%7D"
             }
           ]
+        ],
+        "host": [
+          [
+            "Dinner for 13",
+            "A pie cuts into six slices. Can I tell how many pies to ask for?",
+            {
+              "*": "?%7B%22values%22%3A%7B%22heads%22%3A13%2C%22request%22%3A%22plan%22%7D%7D",
+              "Portions": "?%7B%22values%22%3A%7B%22heads%22%3A13%2C%22request%22%3A%22plan%22%2C%22editDish%22%3A5%2C%22yield5%22%3A6%7D%7D"
+            }
+          ],
+          [
+            "Two chairs missing",
+            "Ten guests and eight chairs. Check what someone still needs to borrow.",
+            {
+              "*": "?%7B%22values%22%3A%7B%22heads%22%3A10%2C%22chairs%22%3A8%2C%22counted%22%3Atrue%2C%22request%22%3A%22gear%22%7D%7D"
+            }
+          ]
         ]
       },
       "experiments": {
@@ -183,15 +200,16 @@
         },
         "host": {
           "views": {
-            "Inventory": "research/dinner/refined.html#host"
+            "Inventory": "research/dinner/refined.html#host",
+            "Portions": "research/dinner/portions.html#host"
           },
-          "question": "What have I actually counted?",
+          "question": "When I change the guest count, what changes besides the chairs?",
           "preserve": "Keep all the people visible before the host checks the cupboards.",
-          "risk": "A furnished table can make an unchecked supply look confirmed.",
-          "decision": "Use place cards until someone counts. Check the picture with a host who is still looking for chairs.",
-          "retry": "Count fewer chairs than guests. Do the gaps and borrowing request agree?",
+          "risk": "The turkey estimate depends on both recipe figures. A guest agreeing to bring pie may not have agreed to bring three.",
+          "decision": "Lead with editable portions. Put seats and supplies beside the checklist on phones. Leave pounds open until the host brings a recipe. Keep the inventory comparison to see what the food-first opening pushes down.",
+          "retry": "Start at thirteen guests and six slices per pie. Does the person asking for three pies see that the person bringing dessert still needs to confirm the quantity?",
           "evidence": "research/dinner/review.html#host",
-          "entry": "Inventory"
+          "entry": "Portions"
         },
         "thanksgiving": {
           "views": {
@@ -233,6 +251,11 @@
   "revision": "a52a558c30d35a4471e557883d4724df55479261",
   "copies": {
     "research/dinner/refined.html": "research/dinner/index.html",
-    "research/curtains/refined.html": "research/curtains/index.html"
+    "research/curtains/refined.html": "research/curtains/index.html",
+    "research/dinner/portions.html": {
+      "path": "research/dinner/index.html",
+      "revision": "1977b0429f850c45da366f05192f89510cbfd3e1",
+      "working": true
+    }
   }
 }

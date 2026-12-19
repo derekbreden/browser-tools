@@ -87,7 +87,7 @@
     "change": "Open “Count what I have” and confirm the sample counts. Two places get plus signs. The host needs two chairs, table space for two and a serving spoon.",
     "leave": "Enter Jill and Tuesday, choose “Add 2 chairs” and save the full checklist. Reopen it. The host still needs pickup and return reminders. Only table space and a spoon remain to borrow.",
     "swap": "Use the Thanksgiving menu and timeline ad. The checklist knows which dishes need spoons, but can’t say when the turkey goes in.",
-    "next": "Try numbered place cards in place of the fully set table. Ask how many seats are ready before and after checking inventory. Can someone using a screen reader also tell when the answer becomes eight?",
+    "next": "Give a host the guest count but withhold the recipe. Check what gets onto the shopping list. Add a recipe yield and weight, save, then reopen with three more guests.",
     "observations": [
       [
         "From the ad",
@@ -100,6 +100,18 @@
       [
         "On a wide screen",
         "A third AI reader saw the equipment totals, then wondered whether dishes missing from “Still open” were real commitments. The proposed menu needs to show who has actually said yes."
+      ],
+      [
+        "Fresh readings of Portions",
+        "An AI reader arriving through the ad found Seats & supplies and expected to see missing chairs. Both a search-only phone reader and a wide-screen reader wanted a turkey weight. A headcount alone leaves that purchase open."
+      ],
+      [
+        "Working check",
+        "For 13 guests, changing from eight to six slices per pie changes two pies to three. A recipe using 12 lb for 10 gives an estimate of 15.6 lb. Both survive reopening. Each trial uses example inputs."
+      ],
+      [
+        "Open question",
+        "Try a host with no recipe in hand. Do they still see how to get a weight and who must confirm the pies? The recipe fields have a working check. Human use and voluntary return remain unmeasured."
       ]
     ]
   },

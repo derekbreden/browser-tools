@@ -164,9 +164,10 @@ def build(out, working=False):
                 raise ValueError(f"Keep the checkpoint intact: {target}")
             dest.parent.mkdir(parents=True, exist_ok=True)
             revision = pack["revision"]
+            read_working = working and isinstance(src, dict) and src.get("working")
             if isinstance(src, dict):
                 revision, src = src["revision"], src["path"]
-            content = (repo / src).read_bytes() if working else subprocess.check_output(
+            content = (repo / src).read_bytes() if read_working else subprocess.check_output(
                 ["git", "-C", repo, "show", revision + ":" + src])
             dest.write_bytes(content)
         if pack["id"] == "pricing":
@@ -184,7 +185,8 @@ def build(out, working=False):
                         version = pack["checkpoint"] if not i else group["revision"]
                         if isinstance(copy,dict):
                             version = copy["revision"]
-                        row["revisions"].append(version if not (working and i) else "working")
+                        provisional = working and i and (copy is None or (isinstance(copy, dict) and copy.get("working")))
+                        row["revisions"].append("working" if provisional else version)
             groups.append(group)
     if len({f["id"] for f in groups}) != len(groups):
         raise ValueError("Family ids must be unique across projects")

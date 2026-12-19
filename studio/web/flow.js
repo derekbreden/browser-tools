@@ -16,6 +16,7 @@ function flow(id,route,part,number){
  document.title=(part?r.words:t.title)+' · Search to landing'
  if(part==='method')return method(f,r,nav,Number(number)||0)
  if(part==='case')return termCase(f,r,nav)
+ if(part==='proof')return proof(f,r,number)
  const groups=Object.entries(t.groups)
  const left=Object.entries(t.outside)
  const total=Object.keys(t.sources).length
@@ -33,7 +34,7 @@ function flow(id,route,part,number){
  </div>
  <details class="reason"><summary>Why these belong together &nbsp;·&nbsp; Where to split</summary>
  <div class="columns"><p>${esc(t.shared)}</p><p>${esc(t.split)}</p><p>${esc(t.rival)}</p></div></details>
- <div class="row start"><h2>Take a search through its ad<span class="red">.</span></h2><a href="${root}/case">Trace “${esc(r.words)}” →</a></div>
+ <div class="row start"><h2>Take a search through its ad<span class="red">.</span></h2><a href="${root}/proof">See “${esc(r.words)}” side by side →</a></div>
  <div class="lanes" style="--count:${Math.min(4,lanes.length)}">${lanes.map(([name,why,list])=>`<section>
  <h3>${esc(name)}</h3><p>${esc(why)}</p>
  ${list.map(x=>`<div class="phrase${x===r?' featured':''}"><a href="${esc(x.visits[x.entry])}" target="_blank" rel="noopener">${esc(x.words)} <span>↗</span></a>
@@ -61,7 +62,7 @@ function termCase(f,r,nav){
  const b=r.brief, t=f.theme, key=f.id+'/'+r.id,versions=Object.keys(r.views)
  main.innerHTML=`<div class="wrap study">${nav}${journey(f,r)}
  <div class="casehead"><small>${esc(b.group)} · Team notes</small><h1>${esc(r.words)}</h1>
- <p>${provenance(t,r.words)}</p></div>
+ <div class="row"><p>${provenance(t,r.words)}</p><a href="#flow/${key}/proof">See ad and opening together →</a></div></div>
  <div class="split">
  <section><small>Read the proposed result</small><div class="ad"><article><b>Sponsored</b>${esc(f.brand)}
  <div class="host">${esc(f.host)} › ${esc(r.ad[2].replaceAll('/',' › '))}</div>

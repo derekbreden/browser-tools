@@ -28,7 +28,7 @@
 .start{margin:30px 0 23px}
 .start h2{font-size:clamp(30px,3.1vw,43px)}
 .start a{font-size:15px}
-.lanes,.columns{display:grid;grid-template-columns:repeat(var(--count,3),minmax(0,1fr));gap:3%}
+.lanes,.columns{display:grid;grid-template-columns:repeat(var(--count,3),minmax(0,1fr));gap:22px 3%}
 .lanes section{border-top:2px solid var(--ink);padding:15px 0}
 .lanes h3{font-size:28px}
 .lanes p,.hint,.columns p{font-size:15px;line-height:1.45;color:#475f55}
@@ -91,3 +91,25 @@
 #commission-step{margin-top:15px}
 .gallery{grid-template-columns:repeat(auto-fit,minmax(min(194px,100%),1fr))}
 @media(max-width:660px){.gallery{grid-template-columns:1fr 1fr}}
+
+.proofbar .controls,.proofbar .tools{gap:18px}
+.proofbar select{max-width:min(42vw,530px);text-overflow:ellipsis}
+.proof .frame-top{height:56px;justify-content:space-between;margin:0 2%;flex-wrap:nowrap}
+.proof .frame-top b,.proof .reasoning small{color:#984129}
+.proof .frame-top button,.proof .frame-top a{font-size:13px;font-weight:500}
+.proof .frame-top select{padding:5px 8px;max-width:58%}
+.proof .cut iframe{position:static;width:100%;height:100%;box-shadow:none}
+.cut{height:48%;min-height:235px;box-shadow:0 2px 9px #10231c19}
+.proof .pane:first-child,.proof .reasoning{overflow:auto}
+.proof .reasoning{padding:24px 6px;overflow:auto}
+.proof .reasoning p,.proof li{font-size:16px;line-height:1.42;margin:8px 0 19px}
+.proof .reasoning a{font-size:15px}
+.proof .reasoning ol{padding-left:18px}
+@media(max-width:870px){
+ .bench.proof{display:block;overflow-y:auto;padding:0 5% 30px}
+ .proof .pane{margin:auto}
+ .proof .viewport{width:100%;height:min(193vw,844px);flex:auto}
+ .proof .cut{height:390px}
+ .proofbar select{max-width:65vw}.proofbar .controls,.proofbar .tools{gap:7px}
+ .proofbar .controls select{max-width:38vw}
+}
