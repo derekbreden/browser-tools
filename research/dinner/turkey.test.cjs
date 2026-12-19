@@ -67,3 +67,22 @@ test('A smaller table prompts a review. A different dish gets none of the previo
  size.s.left=true
  assert.deepEqual(visit(size,'goal').s,{...other.s,left7:true})
 })
+
+test('A personal shopping note stays on its own dish through a save, cancel and change of plans',()=>{
+ const draft='Pick up my 16 lb bird at the market on Tuesday. '+ 'x'.repeat(310)
+ const shopper=start('turkey',{eaters:10,left:true,weight:16,others:3,planning:true},{draft})
+ const meal=visit(shopper,'bird')
+ const saved=decode(path('host',meal.s,{related:meal.related}))
+ assert.equal(visit(saved,'size').draft,draft)
+ assert.ok(!message(saved).includes('Tuesday'))
+ assert.ok(!jobs.host.render({...saved.s,request:'invite'}).message.includes('Tuesday'))
+ const trying=visit(saved,'size')
+ trying.draft='Another store'
+ assert.equal(visit(visit(trying,'cancel'),'size').draft,draft)
+ saved.s.dish7='Turkey'
+ assert.equal(visit(saved,'size',7).draft,undefined)
+ const changed=visit(visit(shopper,'goal'),'size')
+ assert.equal(changed.draft,undefined)
+ assert.equal(changed.prior,draft)
+ assert.equal(jobs.host.revise(saved.s,{dish0:'Ham'}).shopNote0,'')
+})

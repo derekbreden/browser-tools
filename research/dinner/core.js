@@ -33,7 +33,7 @@ function make(id,values={}){
  const base=jobs[id].defaults
  const result={...base}
  for(const [k,v] of Object.entries(values)){
-  if(!Object.hasOwn(base,k)||typeof v!==typeof base[k]||typeof v==='number'&&(!Number.isFinite(v)||Math.abs(v)>100000)||typeof v==='string'&&v.length>300)throw Error('Bad field '+k)
+  if(!Object.hasOwn(base,k)||typeof v!==typeof base[k]||typeof v==='number'&&(!Number.isFinite(v)||Math.abs(v)>100000)||typeof v==='string'&&v.length>(/^shop(Note|Prior)[0-8]$/.test(k)?6000:300))throw Error('Bad field '+k)
   result[k]=v
  }
  return result

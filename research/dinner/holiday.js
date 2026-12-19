@@ -130,7 +130,7 @@ function portionRow(s,item,gear){
  <svg aria-hidden="true" viewBox="-65 -65 130 130">${plate(0,0,picture)}</svg>
  <span><b>${esc(dish)}</b><small class="${owner==='open'?'warn':''}">${esc(who)}</small></span>
  <span><strong>${esc(a.total)}</strong><small>${esc(a.basis)}</small></span><i aria-hidden="true">✎</i></button>`
- const size=dish.toLowerCase()==='turkey'?`<button class="bird-link" data-trip="size" data-slot="${i}">${a.check?'Check turkey size':s['weight'+i]?'Check my bird':'Size a whole turkey'} <span>${a.check?'Review count & weight':s['left'+i]?'With leftovers':'People & leftovers'} →</span></button>`:''
+ const size=dish.toLowerCase()==='turkey'?`<button class="bird-link" data-trip="size" data-slot="${i}">${a.check?'Check turkey size':s['weight'+i]?'Check my bird':'Size a whole turkey'} <span>${a.check?'Review count & weight':s['shopNote'+i]||s['shopPrior'+i]?'Shopping note':s['left'+i]?'With leftovers':'People & leftovers'} →</span></button>`:''
  return row+size+(expanded?portionEdit(s,i,item,gear):'')
 }
 function portionEdit(s,i,item,gear){

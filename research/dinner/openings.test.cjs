@@ -106,7 +106,7 @@ test('The opening sizes the meal beside the guest count, before checking equipme
  const dinner=render('host',{heads:17,editDish:5})
  assert.match(dinner.opening,/Slices per pie[\s\S]*id="top-yield5"[^>]*value="8"/)
  assert.match(dinner.opening,/17 × 1 = 17 slices. 3 pies × 8 = 24. 7 extra./)
- assert.match(dinner.message,/Host plan — Turkey · ≈ 17 lb whole for 17 for dinner/)
+ assert.match(dinner.message,/Host plan — Turkey · ≈ 17 lb whole for 17 at dinner/)
  assert.match(dinner.message,/Host plan — Cider · 17 glasses · 3 bottles × 8/)
  assert.match(dinner.message,/Ask for — Rolls · 17 rolls · 3 bags × 8/)
  assert.match(dinner.message,/Ask for — Pie · 17 slices · 3 pies × 8/)

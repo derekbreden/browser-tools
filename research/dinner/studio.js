@@ -35,7 +35,7 @@ function paint(edit=false){
  $('menu').hidden=id==='turkey'
  $('backDinner').hidden=!(id==='turkey'&&s.table)
  $('birdBrand').hidden=!(id==='turkey'&&!s.table)
- $('keep').textContent=id==='turkey'?'Save sizing':'Save plan'
+ $('keep').textContent=id==='turkey'?'Save a copy':'Save plan'
  $('state').textContent=changed?'Your plan · check example values':'Example · make it yours'
  text('headline',headline);text('sub',sub)
  $('visual').innerHTML=art;text('caption',caption)
@@ -52,6 +52,7 @@ function paint(edit=false){
  document.querySelector('.jump').textContent=/list|label|plan|schedule/i.test(recipient)?'Review '+recipient.toLowerCase()+' ↓':'Review message ↓'
  text('recipient',recipient);text('draftLabel',draft!=null?'Your wording':changed?'Draft':'Example draft')
  $('note').value=draft??message??''
+ if(id==='turkey'&&$('show-list')&&draft!=null)$('show-list').textContent='My edited shopping note ↓'
  $('copy').disabled=!$('note').value.trim()
  text('copied','')
  text('copy',/list|label|plan|schedule/i.test(recipient)?'Copy text':'Copy message')
@@ -128,8 +129,11 @@ document.addEventListener('click',e=>{
  if(trip){
   if(trip.dataset.trip!=='cancel'&&invalid()){document.querySelector('input:invalid').reportValidity();return}
   const url=Dinner.bird.trip({id,s,related,draft,prior},trip.dataset.trip,Number(trip.dataset.slot||0))
-  try{history.replaceState(null,'',hash())}catch{}
-  location.hash=url
+  try{
+   history.replaceState(null,'',hash())
+   history.pushState(null,'',url)
+  }catch{location.hash=url;return}
+  open()
   return
  }
  const targetId=e.target.closest('[data-go]')?.dataset.go
@@ -138,6 +142,7 @@ document.addEventListener('click',e=>{
   if(invalid()){document.querySelector('input:invalid').reportValidity();return}
   const key=el.dataset.pick,v=el.getAttribute('value')
   apply(key?{[key]:typeof s[key]==='number'?Number(v):typeof s[key]==='boolean'?v==='true':v}:JSON.parse(el.dataset.set))
+  if(el.id==='plan-more'&&s.planning)document.querySelector('.bird-out').scrollIntoView({block:'nearest'})
  }else if(e.target.closest('a.jump')){
   e.preventDefault()
   const target=blocked?document.querySelector('input:invalid')||$('warning'):$('reply')
@@ -168,6 +173,7 @@ document.addEventListener('keydown',e=>{
 })
 $('note').oninput=()=>{
  draft=$('note').value
+ if($('show-list'))$('show-list').textContent='My edited shopping note ↓'
  $('copy').disabled=!draft.trim()
  text('draftLabel','Your wording');$('resetText').hidden=false;text('copied','');adjust()
 }
