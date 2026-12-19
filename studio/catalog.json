@@ -11,5 +11,10 @@
   {
     "repo": ".",
     "file": "studio/cases/album.json"
+  },
+  {
+    "repo": "../howmuchshouldichargefor.com",
+    "file": "research/print-studio/print.json",
+    "revision": "9364e253908ffb5d8f916a87b7aca83eccebe04a"
   }
 ]

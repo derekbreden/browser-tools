@@ -185,8 +185,15 @@ def build(out, working=False):
             content = (repo / src).read_bytes() if read_working else subprocess.check_output(
                 ["git", "-C", repo, "show", revision + ":" + src])
             dest.write_bytes(content)
-        if pack["id"] == "pricing":
+        if pack.get("host") == "howmuchshouldichargefor.com":
             local_assets(base)
+            if pack.get("compare_live"):
+                comparison = base / "revised"
+                if working:
+                    shutil.copytree(repo / "live", comparison / "live")
+                else:
+                    extract(repo, comparison, pack["revision"], ["live"])
+                local_assets(comparison)
         for f, group in zip(pack.get("families", [pack]), families(base, pack), strict=True):
             if plan := f.get("theme"):
                 intake.attach(group, plan, intake.observations(out, plan))

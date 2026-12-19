@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
@@ -65,7 +66,7 @@ class RoundTests(TestCase):
         pages = openings(self.out)
         counts = {f["id"]: len(f["rows"]) for f in data["families"]}
         self.assertEqual(len(counts), len(data["families"]))
-        for name, minimum in {"curtains": 20, "dinner": 9, "pricing": 10, "coaching": 1}.items():
+        for name, minimum in {"curtains": 20, "dinner": 9, "pricing": 10, "coaching": 1, "print": 3}.items():
             self.assertGreaterEqual(counts[name], minimum)
         self.assertEqual(len(pages), sum(counts.values()))
         versions = {f["id"] + "/" + r["id"]: len(r["views"]) for f in data["families"] for r in f["rows"]}
@@ -94,6 +95,39 @@ class RoundTests(TestCase):
                     for link in links:
                         self.assertNotIn("{id}", link)
                         self.assertTrue((self.out / urlsplit(link).path).is_file(), link)
+
+    def test_pricing_host_assets_open_offline(self):
+        class Assets(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.base = ""
+                self.paths = []
+
+            def handle_starttag(self, tag, attrs):
+                attr = dict(attrs)
+                if tag == "base":
+                    self.base = attr.get("href", "")
+                elif tag == "link" and attr.get("rel") in ("stylesheet", "icon"):
+                    self.paths.append(attr["href"])
+                elif tag in ("img", "script") and "src" in attr:
+                    self.paths.append(attr["src"])
+
+        for group in studio.build(self.out)["families"]:
+            if group["host"] != "howmuchshouldichargefor.com":
+                continue
+            for row in group["rows"]:
+                for entry in row["views"].values():
+                    if "/live/" not in entry:
+                        continue
+                    page = (self.out / entry).resolve()
+                    parser = Assets()
+                    parser.feed(page.read_text())
+                    for link in parser.paths:
+                        if link.startswith("data:"):
+                            continue
+                        asset = (page.parent / parser.base / urlsplit(link).path).resolve()
+                        self.assertTrue(asset.is_relative_to(page.parent) and asset.is_file(),
+                                        f"Missing offline asset {link} in {entry}")
 
     def test_research_starter_preserves_distinct_observations(self):
         dest = self.out / "proposal"
