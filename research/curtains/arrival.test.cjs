@@ -5,8 +5,8 @@ for(const source of ['searches','ads','arrival'])require('./'+source+'.js')
 const {curtainSearches:terms,curtainAds:ads,Curtains:{arrival}}=window
 
 function arrive(hash){
-  const {id,route,s}=restore(hash)
-  const result=simulate(id,s)
+  const {id,route,s,entered}=restore(hash)
+  const result=simulate(id,s,entered)
   const view=arrival(route,s,result)
   return {id,route,s,result,view}
 }
@@ -73,6 +73,38 @@ test('The size target and a stock alternative are separately usable shopping cho
   const exact=simulate('size',s)
   assert.match(exact.message,/2 panels measuring 72″.*1 pack.*give 2× folds/)
   assert.doesNotMatch(exact.message,/52″|alternative/)
+})
+
+test('A copied note leaves untouched drops open, even after saving and reopening the drapes plan',()=>{
+  const {id,s}=restore('measure-b'), entered=new Set(['leftDrop'])
+  s.leftDrop=89
+  const render=()=>simulate(id,s,entered).message
+  const partial=render()
+  assert.match(partial,/left 89″, center still to measure, right still to measure/)
+  assert.doesNotMatch(partial,/90″|72″|aiming for|touching the floor/)
+  const saved=()=>arrive(signature(id,s,[...entered],'measure-b')).result.message
+  assert.equal(saved(),partial)
+
+  entered.add('drop')
+  assert.match(saved(),/left 89″, center 90″, right still to measure/)
+  entered.add('rightDrop')
+  entered.add('span')
+  assert.match(saved(),/72″ between the stops.*89″ \/ 90″ \/ 90″.*aiming for 89″.*touching the floor, 1″ above.*1″ above/)
+})
+
+test('Measuring notes keep the chosen width source and wait for a complete center measurement',()=>{
+  for(const route of ['measure','measure-a','measure-c']){
+    const {id,s}=restore(route)
+    const note=(...fields)=>simulate(id,s,fields).message
+    assert.doesNotMatch(note('width'),/90″|aiming for/)
+    assert.match(note('drop'),/90″ at the center/)
+    assert.doesNotMatch(note('drop'),/64″|72″/)
+    s.fromRod=true
+    assert.doesNotMatch(note('width','drop'),/64″|72″/)
+    s.byParts=true
+    assert.doesNotMatch(note('drop','sill','trimHeight'),/90″|aiming for/)
+    assert.match(note('sill','trimHeight','rise'),/90″ at the center/)
+  }
 })
 
 test('Picking a narrower pack keeps its actual width separate from the fold target',()=>{

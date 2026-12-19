@@ -825,6 +825,36 @@ window.curtainSearches = {
       <rect x="92" y="258" width="156" height="25" fill="#fff4d5" rx="4"/>
       ${label(170,277,'Floor')}`)
   }
+  function tapeNote(s,entered,span,readings,goal,ceiling) {
+    const parts=['Could you check these outside-mount measurements with me?']
+    if(s.fromRod)parts.push(entered.has('span')?
+      `I have ${inch(span)} between the stops, excluding the decorative ends.`:
+      'Please measure between the rod stops, excluding the decorative ends.')
+    else parts.push(entered.has('width')?
+      `I measured ${inch(s.width)} across the outside trim. Allowing ${inch(s.extra)} on each side would give ${inch(span)} between stops.`:
+      'Please measure across the outside edges of the trim.')
+
+    const center=s.byParts?['sill','trimHeight','rise'].every(key=>entered.has(key)):entered.has('drop')
+    const known=s.checkEnds?[entered.has('leftDrop'),center,entered.has('rightDrop')]:[center]
+    if(!known.every(Boolean)){
+      const positions=s.checkEnds?['left','center','right']:['center']
+      const status=positions.map((name,i)=>name+' '+(known[i]?inch(readings[i]):'still to measure'))
+      parts.push((s.projected?'Projected from the lowered mark':'From fabric top to floor')+' — '+status.join(', ')+'.')
+      parts.push(s.projected?'Please remeasure at this height before ordering.':'Please check the missing readings before we choose a length.')
+      return parts.join(' ')
+    }
+
+    const tall=s.checkEnds?`${readings.map(inch).join(' / ')} from left to right`:`${inch(readings[0])} at the center`
+    parts.push(s.projected?`I project ${tall} from the lowered fabric top to the floor. Please remeasure at this height before ordering.`:
+      `From the top edge of the hanging fabric to the floor I get ${tall}.`)
+    if(ceiling)parts.push(ceiling)
+    else {
+      parts.push(`I’m aiming for ${inch(goal)} from fabric top to hem for ${finish(s.gap)} at the shortest drop.`)
+      if(s.checkEnds)parts.push('From left to right that leaves '+readings.map(v=>finish(n(v-goal))).join(', ')+'.')
+      parts.push('Please check both ends and the bracket space before we order.')
+    }
+    return parts.join(' ')
+  }
   add('measure',{
     title:'Measure for curtains', question:'How do I measure for curtains?',
     defaults:{...windowDefaults, drop:90, gap:0, byParts:false, rise:6, trimHeight:48, sill:36,
@@ -841,7 +871,7 @@ window.curtainSearches = {
         }
       }
     },
-    render(s) {
+    render(s,entered=new Set()) {
       const span=spanOf(s), center=s.byParts?n(s.rise+s.trimHeight+s.sill):s.drop
       const readings=s.checkEnds?[s.leftDrop,center,s.rightDrop]:[center]
       const drop=Math.min(...readings), goal=n(drop-s.gap), spread=n(Math.max(...readings)-drop)
@@ -850,8 +880,6 @@ window.curtainSearches = {
       const canLower=room>=0&&n(drop-(s.rise-room))>=1
       const recheck=s.projected?'Projected from the lower mark. Remeasure before ordering. ':''
       const ceiling=tight?room<0?'Hardware alone needs more room above the trim.':`Keep the fabric top within ${inch(room)} above the trim. Lower the mark by ${inch(s.rise-room)} and measure again.`:''
-      const wide=s.fromRod?`${inch(span)} between the stops, excluding the decorative ends`:`${inch(s.width)} outside the trim plus ${inch(s.extra)} each side for ${inch(span)} between stops`
-      const tall=s.checkEnds?`${readings.map(inch).join(' / ')} from left to right`:`${inch(center)} at the center`
       return {
         reading:tight||s.projected||s.checkEnds?{}:{
           headline:goal<=0?'Check your floor gap':inch(span)+' usable rod · '+inch(goal)+' drop',
@@ -872,7 +900,7 @@ window.curtainSearches = {
         detail:(s.byParts?pair(dim(s,'ceiling','Trim to ceiling'),dim(s,'reserve','Kit above fabric top'))+
           hint('Use your bracket dimensions. The 2″ reserve is a trial allowance.')+(tight?box(ceiling+(canLower?set('projected',true,'Lower the mark'):room>=0?' Check your shortest measurement first.':'')):''):'')+
           hint(`Shortest top to floor ${inch(drop)} less ${inch(s.gap)} gap gives ${inch(goal)} of cloth. Enter a negative gap for a puddle. The 4″ extensions and sill example come from our ${roomCase} trial.`),
-        message:`Could you check these outside-mount measurements with me? I have ${wide}. ${s.projected?'I project '+tall+' from the lowered fabric top to the floor. Please remeasure at this height before ordering.':'From the top edge of the hanging fabric to the floor I get '+tall+'.'} ${tight?ceiling:`I’m aiming for ${inch(goal)} from fabric top to hem for ${finish(s.gap)} at the shortest drop. ${s.checkEnds?'From left to right that leaves '+readings.map(v=>finish(n(v-goal))).join(', ')+'. ':''}Please check both ends and the bracket space before we order.`}`,
+        message:tapeNote(s,entered,span,readings,goal,ceiling),
         issues:goal<=0?['The floor gap must be smaller than the shortest drop.']:[],
         recipient:'Share the tape readings',next:tight?[]:[['size','Find panels for this window'],['rod','Check how far to extend the rod'],['eye','Where does an eyelet sit?']],
         carry:{span,drop}
@@ -1999,7 +2027,7 @@ add('living',{
     return {raw:el.value,why}
   }
   function render(active=null) {
-    const r=result=spec.render({...s})
+    const r=result=spec.render({...s},edited)
     const pos=active?.getBoundingClientRect().top
     const open=all('details').filter(d=>d.open).map(d=>d.querySelector('summary')?.textContent)
     const first=window.Curtains.arrival(route,s,r)

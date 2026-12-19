@@ -60,7 +60,7 @@
     return {raw:el.value,why}
   }
   function render(active=null) {
-    const r=result=spec.render({...s})
+    const r=result=spec.render({...s},edited)
     const pos=active?.getBoundingClientRect().top
     const open=all('details').filter(d=>d.open).map(d=>d.querySelector('summary')?.textContent)
     const first=window.Curtains.arrival(route,s,r)

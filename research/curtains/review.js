@@ -10,7 +10,8 @@ if(!location.hash){location.replace('../start.html#curtains');return}
     const [label,base,revision]=data[id]
     const changes=level===2?{...base,...revision}:level===1?base:{}
     const values={...job.defaults,...changes}
-    return {...job.render(values),url:'index.html#'+signature(id,values,Object.keys(changes)),name:job.title,label}
+    const entered=Object.keys(changes)
+    return {...job.render(values,new Set(entered)),url:'index.html#'+signature(id,values,entered),name:job.title,label}
   }
   function gallery(){
     $('gallery').innerHTML=`<div class="kicker">20 searches &nbsp; / &nbsp; 12 working comparisons</div>
