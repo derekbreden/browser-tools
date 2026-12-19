@@ -15,13 +15,30 @@ ARTIFACT = re.compile(r"\b(csv|pdf|jpeg|jpg|images?|photos?|pictures?|videos?|au
                       r"excel|files?|lists?|texts?|print(?:ed|ing|able|s)?|booklets?|labels?|receipts?|invitations?|"
                       r"captions?|schedule\w*|calendars?|reports?|logos?|posters?|maps?|cards?|tickets?|"
                       r"grades?|shifts?|hours?|boxes?|curtains?|tablecloths?|frames?|banners?|books?|"
-                      r"binder|patterns?|yarn|seats?|pack(?:ing)?|charts?|tables?)\b")
+                      r"binder|patterns?|buttonholes?|stitches|yarn|seats?|pack(?:ing)?|charts?|tables?)\b")
 ACTION = re.compile(r"\b(fit|size|split|measure|track|organize|plan|compare|convert|send|calculate|"
                     r"how many|how wide|how long|how tall|how far|how big|what to bring|when to)\b")
 
 
 SPECIALIST = re.compile(r"\b(front seat|booster|dosage|diagnos\w*|plasma|laws?|tax(?:es)?|wiring|"
-                        r"medicine|pregnan\w*|safety|medical|repair|health|password|injur\w*|loan|mortgage)\b")
+                        r"medicine|pregnan\w*|safety|medical|repair|health|password|injur\w*|loan|mortgage|electrical)\b")
+
+
+def contrast(pool, rng):
+    """Pair an observed question with a longer version that might change the task."""
+    variants = defaultdict(list)
+    for q in sorted(pool):
+        if not ARTIFACT.search(q):
+            continue
+        words = q.split()
+        for i in range(len(words) - 1, 3, -1):
+            shorter = " ".join(words[:i])
+            if shorter in pool and words[i-1] not in {"a", "the", "i", "to", "for", "my", "in", "of", "with"}:
+                variants[shorter].append(q)
+                break
+    if variants:
+        base = rng.choice(sorted(variants))
+        return base, rng.choice(variants[base])
 
 
 def candidates(data):
@@ -73,9 +90,11 @@ def candidates(data):
     groups = defaultdict(list)
     new_samples = defaultdict(list)
     for q, group, band, sample, *_ in data["words"]:
-        if sample.startswith("suggestions-") and q not in taken and not SPECIALIST.search(q):
+        if q in taken or SPECIALIST.search(q):
+            continue
+        if sample.startswith("suggestions-"):
             new_samples[sample].append((q, group))
-        if (band and q not in taken and q not in plain and sample != "pricing-ads"
+        if (band and q not in plain and sample != "pricing-ads"
                 and len(q.split()) >= 4 and ARTIFACT.search(q)):
             groups[group].append(q)
     if groups:
@@ -90,6 +109,12 @@ def candidates(data):
             break
     older = [j for j in data["jobs"] if j["id"] not in recent and j["state"] in ("try", "look")]
     retry = rng.choice(older) if older else None
+    pool = {q for group in by_family.values() for q in group}
+    pool.update(q for sample in new_samples.values() for q, _ in sample)
+    pair = contrast(pool.difference(q for _, q, _, _ in picks), rng)
+    if pair:
+        picks.extend([("Compare A", pair[0], "What is the person trying to do?", ""),
+                      ("Compare B", pair[1], "Do the extra words change the input, rule or output?", "")])
     return picks, retry
 
 

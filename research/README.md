@@ -30,7 +30,9 @@ Rebuild the notebook from this directory with `python3 build.py`. It uses the st
 
 ## Search evidence
 
-[All eight samples](index.html#searches) cover 52,299 distinct phrases and 55,422 source rows. A Google suggestion records wording on one collection date. A Keyword Planner row can supply a monthly band. The CSV keeps those observations separate. A blank band belongs to a suggestion.
+[Searches](index.html#searches) counts distinct phrases across all samples. The [sample list](index.html#method) gives source counts and collection methods. A Google suggestion records wording on one collection date. A Keyword Planner row can supply a monthly band. The CSV keeps those observations separate. A blank band belongs to a suggestion.
+
+New searches in `searches/suggestions/` join these collections on build. For example, the [buttonhole suggestions](index.html#searches?set=suggestions-2026-12-18-buttonholes) lead to separate sewing and knitting trials. A case’s “Searches tried” lists queries used in research, which may differ from the phrases Google suggested.
 
 [The first batch](index.html#searches?set=plain) includes all 20,149 distinct suggestions in the [original question map](plain-questions/index.html). Choose any of 80 openings or type one in the search box with the filters cleared. Family cards include the original grouping, interpretation, possible software and next question. The 1,696 families were assigned by model readers. Search frequency cannot be inferred from their size.
 

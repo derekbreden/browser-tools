@@ -45,6 +45,7 @@ function note(title,s){return '<div><b class="caption">'+title+'</b>'+safe(s)+'<
 const sourceLinks=j=>j.sources.map(([n,url])=>link(url,n)).join('')
 function checkGraphic(j){
  const pane=(cap,val,sub)=>'<div><small>'+cap+'</small><strong>'+val+'</strong><small>'+sub+'</small></div>'
+ if(j.check.comparison)return '<div class="preview">'+j.check.comparison.map(row=>pane(...row.map(safe))).join('')+'</div>'
  const compare={
  'blanket-rounds':pane('Same length · 34 g left','33.00 g','Three rounds fit with 10% extra')+pane('Growing rounds · 34 g left','35.64 g','Short by <b class="wrong">1.64 g</b> with 10% extra'),
  'calendar-last-day':pane('Last open date','March 8','Seven days starting March 2')+pane('End date in the ICS','March 9','First day outside the fair'),
@@ -68,6 +69,7 @@ function assign(seed){
 }
 function brief(j){
  const lines=['# '+j.title,'',j.who,'Input — '+j.input,'Useful output — '+j.output,'','What the evidence supports',j.signal,j.rival,...j.sources.map(([s,u])=>'- '+s+' · '+u)]
+ if(j.searchesTried?.length)lines.push('','Searches tried',...j.searchesTried.map(q=>'- '+q))
  if(j.check)lines.push('',j.check.kind,j.check.trial,j.check.next)
  lines.push('','Hypothesis',j.bet,'Trial — '+j.test,'Workload to test — '+j.cost,'Possible next visit — '+j.again,'Possible search wording — '+j.query)
  for(const q of j.phrases||[]) for(const r of queries.get(q)) lines.push('- '+q+' · '+evidence(r))
@@ -87,7 +89,8 @@ function show(j){
  '<div class="actions"><button id="brief" class="primary">Save agent brief ↓</button>'+(pack?'<button id="kit">Test kit · '+pack.files.length+' files ↓</button>':'')+'<button class="plain" id="copy">Copy brief</button></div>'+
  '<div class="flow">'+note('In hand',j.input)+note('Useful result',j.output)+'</div>'+
  '<div class="pair">'+note('What happened',j.signal)+note('What exists',j.rival)+'</div>'+
- '<div class="links">'+sourceLinks(j)+'</div>'+check+
+ '<div class="links">'+sourceLinks(j)+'</div>'+
+ (j.searchesTried?.length?'<details class="trace"><summary>Searches tried · '+j.searchesTried.length+'</summary>'+j.searchesTried.map(q=>'<p>'+google(q)+'</p>').join('')+'</details>':'')+check+
  '<div class="lesson">'+note('Our hypothesis',j.bet)+'<p><b>Test it</b> &nbsp;'+safe(j.test)+'</p></div>'+
  '<div class="pair">'+note('Possible next visit',j.again)+note('Workload to test',j.cost)+'</div>'+
  (pack?'<p class="hint">The synthetic kit includes '+safe(pack.files.join(', '))+'.</p>':'')+

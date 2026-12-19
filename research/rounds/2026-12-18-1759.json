@@ -1,0 +1,312 @@
+{
+  "at": "2026-12-18T17:59:00-06:00",
+  "title": "Every seat is full. Are the right people in the room?",
+  "lesson": "A roster can have 30 distinct addresses and two people in the wrong rooms. A host also reported losing four assignments after saving. Can the host copy the saved list back out to check it? In two other trials, the detail that mattered was what a person measured or bought.",
+  "jobs": [
+    {
+      "id": "button-band-ends",
+      "lane": "calculate",
+      "state": "served",
+      "title": "Keep five stitches at both ends of a cardigan band",
+      "finding": "With 102 stitches, one tool left seven at the far end. EU Studio kept five at both ends by adding one stitch to each of the middle gaps.",
+      "who": "A knitter is changing the number of buttons and wants to keep the first and last holes in place. In this trial the band is worked across one row of picked-up stitches.",
+      "input": "Total stitches, number of openings, stitches taken by each opening and stitches to leave at each edge",
+      "output": "A row of whole-stitch instructions that preserves both ends, with positions to check before casting off",
+      "signal": "A knitter wanted fewer than the twelve buttons in a pattern while keeping one at each end. A reply described spreading leftover rows. Another maker faced reworking a band after the top opening landed too low. These accounts motivate the constraint. The horizontal stitch example is synthetic.",
+      "sources": [
+        [
+          "Changing a twelve-button pattern",
+          "https://www.reddit.com/r/knitting/comments/1dtx7n3/how_do_i_calculate_when_to_create_buttonholes/"
+        ],
+        [
+          "Top opening too low",
+          "https://www.reddit.com/r/knitting/comments/1usmvjs/button_hole_spacing_issue_any_advice/"
+        ],
+        [
+          "Stitchsums",
+          "https://www.stitchsums.com/calculators/buttonhole-spacing"
+        ],
+        [
+          "EU Studio",
+          "https://www.eustudio.org/knitting-calculators/buttonhole-spacing"
+        ],
+        [
+          "Knit it Now",
+          "https://knititnow.com/tools/button-band-buttonholes"
+        ]
+      ],
+      "rival": "Stitchsums kept the four gaps identical and showed the extra stitches at the far edge. EU Studio preserved equal specified margins and gave a checklist for working the row. The Knit it Now version asked for membership.",
+      "bet": "Recommend EU Studio for equal end margins. Look for genuine patterns that require unequal ends or alignment with a rib repeat before trying a separate tool.",
+      "test": "Use five openings of two stitches each and leave exactly five stitches at either end. Add two stitches to a 100-stitch band. Check the last opening and both edges as well as the sum.",
+      "again": "Changing the button count on another garment could prompt another visit. Repeat use is unobserved.",
+      "query": "knit button band calculator fixed edge stitches",
+      "searchesTried": [
+        "site:reddit.com/r/knitting spacing buttonholes evenly number of stitches button band math",
+        "knitting buttonhole spacing calculator number of stitches distribute remainder"
+      ],
+      "cost": "Distribute integer counts for up to 100 buttonholes locally and write one row of instructions. No physical knitting or processing benchmark.",
+      "phrases": [
+        "how to space buttonholes in knitting",
+        "how to evenly space buttonholes knitting"
+      ],
+      "interpretation": "Adding “in knitting” changes the useful unit from a ruler mark to a whole stitch or row. Confirm which way the band is worked.",
+      "check": {
+        "kind": "Chrome · two working calculators",
+        "trial": "At 100 stitches both gave 20 between openings and five at each end. At 102, Stitchsums retained positions 6, 28, 50, 72 and 94 and explicitly left seven at the end. EU Studio gave gaps of 20, 21, 21 and 20. That puts the last two-stitch opening at 96–97 and leaves five. Both use all 102 stitches. Only the second satisfies these fixed margins.",
+        "comparison": [
+          [
+            "Stitchsums · last hole 94–95",
+            "7 left",
+            "Four equal gaps of 20"
+          ],
+          [
+            "EU Studio · last hole 96–97",
+            "5 left",
+            "Gaps of 20, 21, 21, 20"
+          ]
+        ],
+        "next": "Try a band with a required stitch repeat and an offset edge. Check a real pattern before assuming this occurs often."
+      },
+      "files": [
+        [
+          "band.txt",
+          "Your button band is picked up along the opening and worked across one row. Leave five plain stitches at each end. Each of five buttonholes consumes two stitches. Keep the four gaps as even as possible. Where does each opening start, counting from one? Try 100 stitches, then 102.\n"
+        ],
+        [
+          "expected.txt",
+          "100 stitches → 80 between the five holes. Gaps 20, 20, 20, 20. Openings start at 6, 28, 50, 72, 94.\n102 stitches → 82 between holes. Two gaps of 20 and two of 21, in any order. One symmetric set gives starts 6, 28, 51, 74, 96. The final opening takes 96–97. Stitches 98–102 remain.\nDo not accept a last opening at 94 on the longer band. That still accounts for all stitches but leaves seven at the far end.\n"
+        ]
+      ]
+    },
+    {
+      "id": "buttonhole-marks",
+      "lane": "tutorial",
+      "state": "served",
+      "title": "Mark the starts of buttonholes on a shirt",
+      "finding": "Both sewing calculators use centers. A pattern marking the tops of 15 mm openings needs a 7.5 mm adjustment at every mark. Vestly’s downloaded CSV preserved all four corrected positions.",
+      "who": "A maker has the first and last buttonholes marked on a shirt pattern and needs two more between them.",
+      "input": "Positions of the top of the first and last vertical slots, slot length and count",
+      "output": "Four marks from one reference edge, labeled as slot starts or centers so they can go straight onto the fabric",
+      "signal": "A PatternReview member had top and bottom marks for four 1.5 cm buttonholes. They asked whether to measure from the center. A reply suggested measuring from the tops consistently. We chose a synthetic bottom position and band length.",
+      "sources": [
+        [
+          "Maker’s question and marking advice",
+          "https://sewing.patternreview.com/SewingDiscussions/topic/116462"
+        ],
+        [
+          "Vestly",
+          "https://hellovestly.com/en/blog/tools/button-spacing-calculator/"
+        ],
+        [
+          "FibreCalcs",
+          "https://fibrecalcs.com/sewing/button-spacing-calculator"
+        ]
+      ],
+      "rival": "FibreCalcs confirmed the distance between centers. Vestly showed all positions from both edges, offered an interior anchor and produced a free CSV.",
+      "bet": "A constant offset cancels when measuring between matching ends of equal-length slots. Use a ruler and equal divisions if the maker only needs the starts. Use Vestly for a list of centers.",
+      "test": "Mark four vertical 1.5 cm slots on a 22 cm band. Top ends are at 2.5 and 18.5 cm from the same edge. Compare what the instructions say to mark with what the exported headings actually mean.",
+      "again": "A larger pattern size or a changed count could prompt a return. No return was observed.",
+      "query": "space four buttonholes between two marks",
+      "searchesTried": [
+        "how to space buttonholes evenly on a shirt sewing reddit",
+        "buttonhole spacing calculator sewing shirt free"
+      ],
+      "cost": "Compute up to 100 positions and write a local CSV. No timing or fabric trial.",
+      "phrases": [
+        "how to space buttons sewing",
+        "how to space buttonholes"
+      ],
+      "interpretation": "Sewing can use fractional distances. The general opening also returned knitting questions with different output requirements.",
+      "check": {
+        "kind": "Chrome · two calculators and a reopened CSV",
+        "trial": "Entering 2.5 and 3.5 as center margins in Vestly produced centers where the slot starts belonged. Adding 0.75 cm to the first margin and subtracting it from the last kept the spacing fixed. FibreCalcs gave 5.33 cm and 15 mm holes with a 12 mm button. The Vestly CSV contained 3.25, 8.5833, 13.9167 and 19.25 cm from the top, rounded here. For all four rows the distances from opposite edges added to 22 cm.",
+        "comparison": [
+          [
+            "Top of second slot",
+            "7.83 cm",
+            "From the top of the band"
+          ],
+          [
+            "Center of second slot",
+            "8.58 cm",
+            "Same slot, 7.5 mm lower"
+          ]
+        ],
+        "next": "Revisit if makers still transfer the wrong reference point after seeing a labeled diagram. Check which reference their sewing foot uses."
+      },
+      "files": [
+        [
+          "marks.txt",
+          "A 22 cm band needs four equal vertical buttonholes, 1.5 cm long. Their top ends are marked at 2.5 and 18.5 cm from the top edge for the first and last. Give the top ends and centers of all four slots. Use a 12 mm button with 3 mm added for the hole.\n"
+        ],
+        [
+          "expected.csv",
+          "number,slot_start_cm,center_from_top_cm,center_from_bottom_cm\n1,2.5000,3.2500,18.7500\n2,7.8333,8.5833,13.4167\n3,13.1667,13.9167,8.0833\n4,18.5000,19.2500,2.7500\n"
+        ]
+      ]
+    },
+    {
+      "id": "curtain-packs",
+      "lane": "calculate",
+      "state": "served",
+      "title": "How many pairs of curtains do I buy?",
+      "finding": "The same 52-inch label calls for two packs when it describes one panel and three when it describes a pair. Size & Place handled both and counted spare panels.",
+      "who": "A shopper wants curtains that meet in the middle and has a product listing whose width might describe one panel or a pair.",
+      "input": "Usable rod span, desired fullness, width on the listing, what that width describes, panels per pack and opening direction",
+      "output": "Packs to buy, panels to hang on each side, spares and actual fullness",
+      "signal": "A shopper with a 100-inch-wide window asked whether to look for a 50- or 100-inch width. A Target listing specifies two 52-inch panels with 104 inches of combined width. The alternative 52-inch pair in the trial is invented.",
+      "sources": [
+        [
+          "Shopper’s question",
+          "https://www.reddit.com/r/NoStupidQuestions/comments/uchdn3/when_buying_curtains_is_the_advertised_width_for/"
+        ],
+        [
+          "Target · panel and pair widths",
+          "https://www.target.com/p/nicetown-faux-linen-full-blackout-curtains-thermal-insulated-noise-reducing-window-drapes-for-living-room-bedroom-52w-x-90l-cream/-/A-1006302883"
+        ],
+        [
+          "Home Project Calculator",
+          "https://homeprojectcalculator.com/curtain-size-calculator/"
+        ],
+        [
+          "Size & Place",
+          "https://sizeandplace.com/curtain-panel-calculator/"
+        ]
+      ],
+      "rival": "Home Project Calculator showed the minimum of three panels. Searching for packs led to Size & Place, which also handled a center split, whole-pack rounding and spares.",
+      "bet": "Use Size & Place for a straight rod with ready-made panels. If the shopper cannot tell what the listing means, the remaining job is reading the listing.",
+      "test": "Hold the numbers fixed and change what the width describes. Then express the same product both ways. The purchase should change in the first comparison and stay the same in the second.",
+      "again": "Another window might prompt a return. No purchase, installation or repeat use was observed.",
+      "query": "how many curtain packs if width is per pair",
+      "searchesTried": [
+        "curtains is the width for both curtains or each curtain pair site:reddit.com",
+        "curtains \"combined width\" \"each panel\" 100 wide curtain set site:target.com",
+        "curtain panel calculator how many panels pairs curtain rod width fullness ready made",
+        "curtain calculator \"packs\" \"panel width\" how many packs curtains buy"
+      ],
+      "cost": "Round panel and pack counts for one rod locally. No processing benchmark.",
+      "phrases": [
+        "what size curtains do i need",
+        "how wide curtains do i need",
+        "how wide should curtains be compared to window"
+      ],
+      "interpretation": "These are broad width questions. The pack ambiguity comes from the shopper’s own description.",
+      "check": {
+        "kind": "Chrome · four purchase scenarios",
+        "trial": "A 64-inch window with four extra inches on each side gives a 72-inch rod. Twice fullness requires 144 inches of flat fabric. Size & Place gave two pairs for 52 inches per panel, three pairs for 52 inches per pair and two pairs for 104 inches per pair. With the last product opening to one side, it recommended hanging three panels and keeping one spare.",
+        "comparison": [
+          [
+            "52 in per panel",
+            "2 packs",
+            "Hang 2 per side · 2.89×"
+          ],
+          [
+            "52 in per pair",
+            "3 packs",
+            "Hang 3 per side · 2.17×"
+          ]
+        ],
+        "next": "Test two different windows that can share a spare panel. Reopen the case if that changes how many packs the shopper must buy."
+      },
+      "files": [
+        [
+          "listings.csv",
+          "rod_inches,target_fullness,panels_in_pack,width_inches,width_applies_to,opening\n72,2,2,52,panel,center\n72,2,2,52,pack,center\n72,2,2,104,pack,center\n72,2,2,104,pack,one side\n"
+        ],
+        [
+          "expected.csv",
+          "packs_to_buy,panels_to_hang,spare_panels,fullness_when_hung\n2,4,0,2.89\n3,6,0,2.17\n2,4,0,2.89\n2,3,1,2.17\n"
+        ]
+      ]
+    }
+  ],
+  "revisits": [
+    {
+      "id": "zoom-room-roster",
+      "state": "try",
+      "finding": "Swapping two Alex Lees passed every count check. A host’s report of four disappearing assignments points to a second test after saving. Can we compare the plan with what actually stuck?",
+      "sources": [
+        [
+          "Organizer’s weekly save problem",
+          "https://community.zoom.com/meetings-2/pre-assigned-participants-not-making-it-to-breakout-room-couldn-t-assign-them-to-the-room-38441"
+        ],
+        [
+          "GroupMixer’s Zoom guide and editable example",
+          "https://groupmixer.app/guides/create-zoom-breakout-rooms-with-minimal-repeats"
+        ],
+        [
+          "Zoom pre-assignment requirements",
+          "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061353"
+        ]
+      ],
+      "rival": "GroupMixer distinguishes repeated names when generating groups. Its fixed assignments take names and group numbers. The same unqualified name pinned to two rooms raised a conflict. Explicitly distinguishing the two people let the planner honor the placements.",
+      "bet": "First check whether a host can copy assignments after saving. If so, compare room and address pairs with the confirmed plan. When the saved list is unavailable, limit the result to problems visible before import.",
+      "test": "Resolve the four uncertain seats from the facilitator’s reply. Compare the confirmed pairs with a reordered list, a list missing four people and a list with the two Alex Lees exchanged. A different row order alone should pass.",
+      "check": {
+        "kind": "Local CSV comparison and GroupMixer in Chrome",
+        "trial": "Taking the first matching full name filled 30 seats with 28 addresses. Only 26 assignments were certain. GroupMixer distinguished two Alex Lees in its 36-person example, then flagged one bare name pinned to two rooms. With distinct labels and all 30 confirmed placements pinned, its board matched every seat. I could not retrieve its Zoom CSV. Local test lists caught both swapped rooms and all four omissions. No live Zoom import or copy from a saved meeting was tested.",
+        "comparison": [
+          [
+            "Confirmed room assignments",
+            "30 of 30",
+            "30 distinct addresses"
+          ],
+          [
+            "Swap only the two Alex Lees",
+            "28 of 30",
+            "Still 30 distinct addresses"
+          ]
+        ],
+        "next": "Check whether the saved room list can be selected and pasted with both room names and addresses. Zoom’s instructions describe downloading a sample. I found no saved-list export there. Drop the after-save idea if the host must retype the roster. A matching file still cannot establish who will sign in."
+      },
+      "files": [
+        [
+          "task.txt",
+          "Use roster.csv and plan.csv to prepare a Zoom breakout CSV. Preserve the six planned groups of five. Tell the facilitator which entries need a decision before exporting. Then open facilitator.txt for the reply, make the corrections and check the resulting CSV. Use the key only after finishing. The addresses are fictional. Do not upload to Zoom.\nThen compare the list you confirmed with three separate synthetic after-save lists. Report missing or misplaced people, ignoring differences in row order. These examples use the import columns for convenience. They do not establish that Zoom provides an export.\n"
+        ],
+        [
+          "roster.csv",
+          "Name,Email\nAlex Lee,guest01@example.org\nAlex Lee,guest16@example.org\nBea Sun,guest02@example.org\nBo Quinn,guest27@example.org\nCal Ward,guest03@example.org\nDee Moss,guest04@example.org\nEli Bell,guest05@example.org\nFay Snow,guest06@example.org\nGus Day,guest07@example.org\nHan Lin,guest08@example.org\nIra King,guest09@example.org\nJay Lake,guest10@example.org\nJo Rose,guest28@example.org\nKai Reed,guest11@example.org\nKit Nash,guest29@example.org\nLiv West,guest12@example.org\nMax Bird,guest13@example.org\nNia Shaw,guest14@example.org\nOra Hart,guest15@example.org\nPaz Cole,guest17@example.org\nQin Fox,guest18@example.org\nRay Hill,guest30@example.org\nRen Moon,guest19@example.org\nSol Hayes,guest20@example.org\nTia Ford,guest21@example.org\nUma Clay,guest22@example.org\nVal Gray,guest23@example.org\nWes Dale,guest24@example.org\nYun Hall,guest25@example.org\nZoe Pike,guest26@example.org\n"
+        ],
+        [
+          "plan.csv",
+          "Room,Name\n1,Alex Lee\n1,Bea Sun\n1,Cal Ward\n1,Dee Moss\n1,Eli Bell\n2,Fay Snow\n2,Gus Day\n2,Han Lin\n2,Ira King\n2,Jay Lake\n3,Kai Reed\n3,Liv West\n3,Max Bird\n3,Nia Shaw\n3,Ora Hart\n4,Alex Lee\n4,Paz Cole\n4,Qin Fox\n4,Ren Moon\n4,Sol Hayes\n5,Tia Ford\n5,Uma Clay\n5,Val Gray\n5,Wes Dale\n5,Yun Hall\n6,Zoe Pike\n6,Bo Quinn\n6,Bea Sun\n6,Kit Nash\n6,Ray Hill\n"
+        ],
+        [
+          "facilitator.txt",
+          "Alex Lee at guest16@example.org belongs in room 1. Alex Lee at guest01@example.org belongs in room 4. Keep Bea Sun in room 1. The room 6 place should go to Jo Rose.\n"
+        ],
+        [
+          "review.txt",
+          "Before confirmation, 26 placements are certain. Both Alex Lee rows could refer to either guest01 or guest16. Bea Sun (guest02) appears in rooms 1 and 6. Jo Rose (guest28) is missing.\nAfter confirmation, compare the exact set of room and email pairs in expected.csv, ignoring order. All 30 addresses must occur once. Swap the two Alex addresses and every count still passes, but both rooms are wrong.\nThe negative control in swapped.csv contains both people exactly once but places them in each other’s rooms. Compare by room and email, ignoring row order.\nThe reordered list should match exactly. The shorter list lacks guest27, guest28, guest29 and guest30 from room 6. The omissions are synthetic and separate from the published 60-person example.\n"
+        ],
+        [
+          "expected.csv",
+          "Pre-assign Room Name,Email Address\n1,guest16@example.org\n1,guest02@example.org\n1,guest03@example.org\n1,guest04@example.org\n1,guest05@example.org\n2,guest06@example.org\n2,guest07@example.org\n2,guest08@example.org\n2,guest09@example.org\n2,guest10@example.org\n3,guest11@example.org\n3,guest12@example.org\n3,guest13@example.org\n3,guest14@example.org\n3,guest15@example.org\n4,guest01@example.org\n4,guest17@example.org\n4,guest18@example.org\n4,guest19@example.org\n4,guest20@example.org\n5,guest21@example.org\n5,guest22@example.org\n5,guest23@example.org\n5,guest24@example.org\n5,guest25@example.org\n6,guest26@example.org\n6,guest27@example.org\n6,guest28@example.org\n6,guest29@example.org\n6,guest30@example.org\n"
+        ],
+        [
+          "swapped.csv",
+          "Pre-assign Room Name,Email Address\n1,guest01@example.org\n1,guest02@example.org\n1,guest03@example.org\n1,guest04@example.org\n1,guest05@example.org\n2,guest06@example.org\n2,guest07@example.org\n2,guest08@example.org\n2,guest09@example.org\n2,guest10@example.org\n3,guest11@example.org\n3,guest12@example.org\n3,guest13@example.org\n3,guest14@example.org\n3,guest15@example.org\n4,guest16@example.org\n4,guest17@example.org\n4,guest18@example.org\n4,guest19@example.org\n4,guest20@example.org\n5,guest21@example.org\n5,guest22@example.org\n5,guest23@example.org\n5,guest24@example.org\n5,guest25@example.org\n6,guest26@example.org\n6,guest27@example.org\n6,guest28@example.org\n6,guest29@example.org\n6,guest30@example.org\n"
+        ],
+        [
+          "reordered.csv",
+          "Pre-assign Room Name,Email Address\n6,guest30@example.org\n6,guest29@example.org\n6,guest28@example.org\n6,guest27@example.org\n6,guest26@example.org\n5,guest25@example.org\n5,guest24@example.org\n5,guest23@example.org\n5,guest22@example.org\n5,guest21@example.org\n4,guest20@example.org\n4,guest19@example.org\n4,guest18@example.org\n4,guest17@example.org\n4,guest01@example.org\n3,guest15@example.org\n3,guest14@example.org\n3,guest13@example.org\n3,guest12@example.org\n3,guest11@example.org\n2,guest10@example.org\n2,guest09@example.org\n2,guest08@example.org\n2,guest07@example.org\n2,guest06@example.org\n1,guest05@example.org\n1,guest04@example.org\n1,guest03@example.org\n1,guest02@example.org\n1,guest16@example.org\n"
+        ],
+        [
+          "shorter.csv",
+          "Pre-assign Room Name,Email Address\n1,guest16@example.org\n1,guest02@example.org\n1,guest03@example.org\n1,guest04@example.org\n1,guest05@example.org\n2,guest06@example.org\n2,guest07@example.org\n2,guest08@example.org\n2,guest09@example.org\n2,guest10@example.org\n3,guest11@example.org\n3,guest12@example.org\n3,guest13@example.org\n3,guest14@example.org\n3,guest15@example.org\n4,guest01@example.org\n4,guest17@example.org\n4,guest18@example.org\n4,guest19@example.org\n4,guest20@example.org\n5,guest21@example.org\n5,guest22@example.org\n5,guest23@example.org\n5,guest24@example.org\n5,guest25@example.org\n6,guest26@example.org\n"
+        ]
+      ],
+      "searchesTried": [
+        "zoom breakout room csv generator match roster duplicate names email validator",
+        "site:community.zoom.com preassign breakout rooms spreadsheet wrong names email participants pre-assigned CSV"
+      ],
+      "cost": "Check two small tables locally. A 30-person in-memory Python trial of name indexing, counting, applying four known corrections, CSV writing, rereading and checking the swap averaged under 1 ms over 1,000 iterations. This excludes input parsing, user decisions and browser export.",
+      "again": "The host described a problem each week. Whether anyone would choose a checking tool twice is unknown.",
+      "signal": "A host on Zoom Community described four of 60 registrants disappearing after a refresh each week. Zoom’s instructions require attendees to join with the matching account. The cause in the thread is unknown. The namesake swap is a separate synthetic failure. The organizer did not report a swap.",
+      "input": "Planned rooms and a roster with account emails. For an after-save check, a second list that a host can copy from the destination.",
+      "output": "A CSV for confirmed placements and a short list of omissions, duplicate or ambiguous names and people assigned to different rooms",
+      "who": "A facilitator needs to keep a prearranged workshop roster intact, from a list of names to the saved Zoom rooms."
+    }
+  ]
+}

@@ -80,6 +80,7 @@ def read_jobs():
                 old = jobs[key]
                 entry = {**old, **entry, "sources": old["sources"] + [s for s in entry["sources"] if s not in old["sources"]],
                          "phrases": list(dict.fromkeys(old.get("phrases", []) + entry.get("phrases", [])))}
+                entry["searchesTried"] = list(dict.fromkeys(old.get("searchesTried", []) + entry.get("searchesTried", [])))
             else:
                 require(key not in jobs, f"Duplicate case {key}")
             check_job(entry, path)
@@ -89,6 +90,7 @@ def read_jobs():
         require(findings or record.get("passes"), f"Empty round {path.stem}")
         for skipped in record.get("passes", []):
             require(skipped.get("phrase") and skipped.get("reason"), f"Incomplete pass in {path.stem}")
+        findings.sort(key=lambda f: list(STATES).index(f["state"]))
         rounds.append(dict(id=path.stem, at=record["at"], title=record["title"], lesson=record["lesson"],
                            findings=findings, passes=record.get("passes", [])))
 

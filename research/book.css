@@ -58,6 +58,9 @@ article h2{margin-top:13px;max-width:32ch}
 .caption{display:block;margin-bottom:5px;color:var(--brand)}
 .trial{background:#fff1dd;margin:18px 0}
 .trial .caption{color:var(--warm)}
+.trace{font-size:14px;margin:10px 0;overflow-wrap:anywhere}
+.trace summary{cursor:pointer;color:var(--brand);font-weight:600}
+.trace p{margin:8px 0}
 .trial p{margin-top:8px}
 .preview{display:grid;gap:6px;margin:9px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
 .preview>div{background:#fffcf4;border:1px solid #ebdbc2;border-radius:6px;padding:10px;display:grid;gap:3px}
