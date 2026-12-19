@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>The late arrival · Seven-a-side</title>
+  <link rel="stylesheet" href="sideline.css">
+  <script src="rotation.js" defer></script>
+  <script src="sideline.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <svg width="38" height="27" viewBox="0 0 38 27" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="1" y="1" width="36" height="25" rx="2"/><circle cx="19" cy="13.5" r="5"/>
+        <path d="M19 1v25M1 7h7v13H1M37 7h-7v13h7"/>
+      </svg>
+      <b>7-a-side</b><span>2 × 20 min</span>
+      <button class="print" data-print="card">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M4 15H1V6H19V15H16M5 6V1H15V6M4 11H16V19H4ZM14 8.5H16"/>
+        </svg>
+        Print #2 card
+      </button>
+    </header>
+
+    <section class="intro">
+      <div>
+        <h1>#10 arrives at <em>15′.</em></h1>
+        <p>You promised #2 the second half in goal. Can all ten play 25–30 minutes?</p>
+      </div>
+      <div class="choose" role="group" aria-label="Compare second-half keepers in the new rotation">
+        <button data-plan="keep" aria-pressed="true">Keep #2</button>
+        <button data-plan="switch" aria-pressed="false">What if #6?</button>
+      </div>
+    </section>
+
+    <noscript>This experiment needs JavaScript to show the rotations.</noscript>
+    <div class="boards">
+      <section class="call" aria-label="Substitutions">
+        <div class="turf" tabindex="-1" id="call">
+          <div class="clock">
+            <b id="minute">15′</b>
+            <div><strong id="period">First half</strong><small id="status">#2 keeps after halftime</small></div>
+            <button id="prev" aria-label="Previous shift" disabled>‹</button>
+            <button id="next" aria-label="Next shift">›</button>
+          </div>
+          <div id="change" aria-live="polite" aria-atomic="true"></div>
+          <div id="whistles" role="group" aria-label="Go to a substitution"></div>
+        </div>
+        <div class="reason" aria-live="polite">
+          <h2 id="decision"></h2>
+          <p id="why"></p>
+        </div>
+      </section>
+
+      <section class="record">
+        <div class="record-top"><h2>Playing time</h2><span id="version"></span></div>
+        <div id="grid"></div>
+        <div class="key"><span><i class="field"></i>Field</span><span><i class="goal">G</i>Goal</span><span><i class="bench"></i>Bench</span><span><i class="away">–</i>Away</span></div>
+        <p id="rest"></p>
+      </section>
+    </div>
+
+    <section class="compare">
+      <h2>What would you do with a pencil?</h2>
+      <p>A free planner gave us a rotation for ten starting at kickoff. We tried keeping just its last five shifts, then working out two fixes by hand. Compare them at the same whistle.</p>
+      <div id="trials"></div>
+    </section>
+
+    <details>
+      <summary>Try the handoff with another coach</summary>
+      <p>Give a helper the pencil sheet. Have them work out the rest of the game and call the changes at 15, 20 and 25 minutes. Give a different helper the #2 card. Who gets the right seven out, remembers the keeper and spots who goes without a rest? Time each attempt. If the pencil works as well, keep it.</p>
+      <div class="paper-tools"><button class="print" data-print="sheet">Print pencil sheet</button><button class="print" data-print="card">Print #2 card</button></div>
+      <p>The card always keeps #2 in goal after halftime. Trying #6 here only shows what could happen if both players agreed. The plans cover numbers and minutes. Check who can play each position and who needs a break at the field.</p>
+    </details>
+    <footer>A worked example built from <a href="../../research/index.html#job/late-goalkeeper">the late arrival study</a>. The game combines separate coaching accounts. The comparison with a second coach is still open.</footer>
+  </main>
+  <article id="paper"></article>
+</body>
+</html>
