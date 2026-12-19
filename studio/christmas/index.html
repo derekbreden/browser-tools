@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas dinner • Menu, shopping list &amp; schedule</title>
+<link rel="stylesheet" href="card.css">
+<header>
+  <div class="date">25 <i>✦</i> Dec</div>
+  <div class="settings">
+    <label><input type="number" min="1" max="99" id="guests" required> guests</label>
+    <label>at <input type="time" id="table" min="06:00" max="22:00" required></label>
+  </div>
+  <button id="print" onclick="window.print()">Print plan</button>
+</header>
+<main>
+  <nav aria-label="Dinner plan">
+    <button data-view="menu">Menu</button>
+    <button data-view="list">Shopping list</button>
+    <button data-view="days">By day</button>
+  </nav>
+  <article id="menu">
+    <svg viewBox="-120 -52 240 84" aria-hidden="true">
+      <defs>
+        <g id="pine" fill="none" stroke="#275843" stroke-linecap="round">
+          <path d="M0 0Q48 -6 98 15" stroke-width="2"/>
+          <path d="M15 -1l17 -14M21 -1l24 -12M27 0l28 -9M34 0l33 -6M43 1l30 -4M50 2l35 1M60 5l31 2M72 7l28 5M85 11l25 7M10 0l15 12M16 0l18 15M23 0l22 18M30 1l30 20M39 2l34 20M49 4l34 18M60 5l33 16M71 9l30 11" stroke-width="1.8"/>
+        </g>
+        <g id="sprig">
+          <use href="#pine"/>
+          <use href="#pine" transform="rotate(-27) scale(.73)"/>
+          <path fill="#a43029" d="M1 0Q41 -50 43 -23Q46 -4 4 -2Q39 -15 34 -23Q29 -25 1 0M2 0Q18 17 38 17L30 21L33 28Q8 18 2 0"/>
+        </g>
+      </defs>
+      <use href="#sprig"/><use href="#sprig" transform="scale(-1 1)"/>
+      <g fill="#b62e22"><circle cx="-6" cy="-4" r="6"/><circle cx="6" cy="-6" r="6"/><circle cy="4" r="6"/></g>
+    </svg>
+    <h1>Christmas <em>dinner</em></h1>
+    <div id="courses"></div>
+    <button class="next" data-view="list">Shopping list →</button>
+  </article>
+  <section id="list"></section>
+  <section id="days"></section>
+</main>
+<script src="planner.js"></script>
+<script src="card.js"></script>
+</html>
