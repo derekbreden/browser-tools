@@ -34,7 +34,7 @@
 </section>
 <div id="phraseView">
 <div class="tools" id="filters">
-<select id="set" aria-label="Search sample"></select><select id="slice" aria-label="Type of wording"><option value="">All wording</option><option value="long">5+ words</option><option value="instruction">Asking how</option><option value="sequence">One, many or per item</option><option value="limits">Size or format constraints</option><option value="money">Calculate or compare</option><option value="paper">Print and templates</option><option value="studied">Linked to a situation</option><option value="open">No linked situation yet</option></select><select id="band" aria-label="US searches monthly"></select>
+<select id="set" aria-label="Search sample"></select><select id="slice" aria-label="Type of wording"><option value="">All wording</option><option value="long">5+ words</option><option value="instruction">Asking how</option><option value="sequence">One, many or per item</option><option value="limits">Size or format constraints</option><option value="money">Calculate or compare</option><option value="paper">Print and templates</option><option value="opportunity">Linked to a study or idea</option><option value="studied">Linked to a situation</option><option value="open">No linked situation yet</option></select><select id="band" aria-label="US searches monthly"></select>
 </div>
 <div class="row searchmeta"><strong id="num" role="status"></strong><span id="scope"></span></div>
 <div id="search-note"></div>
@@ -43,19 +43,21 @@
 </section>
 <section id="discoveries" hidden>
 <div class="intro">
-<div><h1>Discovery rounds</h1></div>
+<div><h1>Discovery</h1></div>
 <div class="row"><a id="latest" href="#discoveries">Latest</a><label for="whichRound">Chicago time</label><select id="whichRound"></select></div>
 </div>
 <div class="leadRound">
-<span class="caption">What we learned</span>
+<span class="caption" id="roundLabelTop">What we learned</span>
 <h2 id="roundTitle"></h2>
 <p id="roundLesson"></p>
 </div>
+<div id="study"></div>
 <div class="methodGrid" id="findings"></div>
 <div id="passes"></div>
 </section>
 <section id="method" hidden>
-<div class="intro"><div><h1>How we find the next job</h1><p>Start with a real obstacle. Get all the way to a file someone can actually use.</p></div><button class="primary" id="scout">Save six briefs ↓</button></div>
+<div class="intro"><div><h1>How we find the next opportunity</h1><p>Start with an activity people care about. Find the different ways they ask for help along the way.</p></div><button class="primary" id="scout">Save six briefs ↓</button></div>
+<p class="methodLead">Follow the job across searches, tools and people. Try the best available route from what someone actually has in hand. Show how a different experience might work, change a real constraint and inspect the result someone else would receive. <a href="#discoveries">Explore the studies →</a></p>
 <div id="round">
 <div class="row"><h2>Six parallel investigations</h2><button id="rotate">Another six →</button></div>
 <p class="hint" id="roundLabel"></p>

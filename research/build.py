@@ -87,12 +87,13 @@ def read_jobs():
             entry["round"] = path.stem
             jobs[key] = entry
             findings.append({k: entry[k] for k in ("id", "finding", "state")})
-        require(findings or record.get("passes"), f"Empty round {path.stem}")
+        study = record.get("study")
+        require(findings or record.get("passes") or study, f"Empty round {path.stem}")
         for skipped in record.get("passes", []):
             require(skipped.get("phrase") and skipped.get("reason"), f"Incomplete pass in {path.stem}")
         findings.sort(key=lambda f: list(STATES).index(f["state"]))
         rounds.append(dict(id=path.stem, at=record["at"], title=record["title"], lesson=record["lesson"],
-                           findings=findings, passes=record.get("passes", [])))
+                           findings=findings, passes=record.get("passes", []), study=study))
 
     return sorted(jobs.values(), key=lambda j: (FOCUS.index(j["id"]) if j["id"] in FOCUS else 99,
                   list(STATES).index(j["state"]), j["title"])), rounds[::-1]
@@ -149,14 +150,22 @@ def assemble():
     words, meta = keyword_table()
     questions = add_collections(words, meta)
     bank = {q for q, *_ in words}
+    job_ids = {j["id"] for j in jobs}
     for report in rounds:
+        study = report["study"]
+        if study:
+            strands = study["stages"] + study.get("directions", [])
+            for title, phrases, detail in strands:
+                require(title and detail and phrases and set(phrases) <= bank, f"Check wording in {title}")
+            for title, ids in study.get("related", {}).items():
+                require(title in {s[0] for s in strands} and set(ids) <= job_ids, f"Check links in {title}")
         for skipped in report["passes"]:
             require(skipped["phrase"] in bank, f"Unknown phrase in {report['id']}")
     for j in jobs:
         for q in j.get("phrases", []):
             require(q in bank, f"Unmatched search {q}")
     kits = fixture_data(jobs)
-    require(set(kits) <= {item["id"] for item in jobs}, "Orphan examples")
+    require(set(kits) <= job_ids, "Orphan examples")
     inquiries = json.loads((HOME / "inquiries.json").read_text())
     require(set(inquiries) == set(LANES), "Expected one list per research approach")
     for key, group in inquiries.items():
@@ -172,7 +181,14 @@ def build(dest):
     content = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     shell = (HOME / "notebook.html").read_text(encoding="utf8")
     require(shell.count("{{DATA}}") == 1, "Missing template marker")
-    page = shell.replace("{{STYLE}}", (HOME / "book.css").read_text()).replace("{{SCRIPT}}", (HOME / "book.js").read_text()).replace("{{DATA}}", content)
+    pictures = []
+    for report in data["discoveries"]:
+        if report["study"]:
+            key = report["id"]
+            source = (HOME / "pictures" / (key + ".js")).read_text(encoding="utf8")
+            pictures.append(f"'{key}': function(root, save) {{\n{source}\n}}")
+    script = (HOME / "book.js").read_text().replace("/* study pictures */", "const pictures = {\n" + ",\n".join(pictures) + "\n};")
+    page = shell.replace("{{STYLE}}", (HOME / "book.css").read_text()).replace("{{SCRIPT}}", script).replace("{{DATA}}", content)
     dest.write_text(page, encoding="utf8")
     print(dest, len(data["jobs"]), "jobs,", len({w[0] for w in data["words"]}), "distinct phrases")
     print(Counter(j["state"] for j in data["jobs"]))

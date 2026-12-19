@@ -1,4 +1,5 @@
 'use strict';
+/* study pictures */
 const $=id=>document.getElementById(id)
 const {jobs,discoveries,words,states,lanes,bands,sets,kits,inquiries,openings,families,repeats,pricingNames,pricingLabels}=JSON.parse($('data').textContent)
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -58,6 +59,7 @@ function checkGraphic(j){
  return compare[j.id]?'<div class="preview">'+compare[j.id]+'</div>':''
 }
 const instructions=[
+ 'Explore the wider activity first. Look across question openings, find what happens next and see who else needs the result. Sketch different approaches and show a worked example of the one worth trying. Keep the strongest reason to choose an existing solution.',
  'Start with the person who has a browser and a file or clipboard. Find their account and the receiver’s actual requirements. Record what happened five minutes before the search.',
  'Compare the obvious Google result and a strong free specialist. Give both equivalent synthetic inputs. Save a deep link and the date, each detour and time to usable output. Independently open or import what came out.',
  'Try the most plausible silent error. Bound a small job and time reading, transforming and writing on one machine. Aim below 60 seconds with modest resources. No external API dependency. Prefer local handling. Avoid signups, ads and hunting for controls.',
@@ -143,7 +145,7 @@ const categoriesOfPhrase={
  limits:s=>/\b(under|without|named|limit|less than|fit|with|starting|keep|only|by column|from|into|\d+ ?[km]b)\b/.test(s),
  money:s=>/\b(calc|calculator|calculate|compare|cost|how much|how many|price|break even|ratio)\b/.test(s),
  paper:s=>/\b(template|print|printing|printable|label|labels|sheet|pages)\b/.test(s),
- studied:s=>byTerm.has(s),open:s=>!byTerm.has(s)
+ opportunity:s=>studiesByTerm.has(s),studied:s=>byTerm.has(s),open:s=>!byTerm.has(s)
 }
 const kinds={yours:'Depends on their situation',decide:'A choice to weigh',steps:'A string of steps',wrong:'Something is wrong',fact:'One answer for everyone',other:'Other'}
 const byOpening=new Map(Object.entries(openings).map(([id,text])=>[text,{id,text,groups:[],shared:[],total:0}]))
@@ -165,6 +167,18 @@ const firstTotal=[...byOpening.values()].reduce((n,o)=>n+o.total,0)
 $('summary').innerHTML='<a href="#searches?set=plain">First batch · '+fmt(firstTotal)+'</a> &nbsp; / &nbsp; <a href="#searches">All collections · '+fmt(queries.size)+'</a>'
 $('opening').innerHTML=options(Object.fromEntries([...byOpening.values()].sort((a,b)=>a.text.localeCompare(b.text)).map(o=>[o.id,o.text+' … ('+o.total+')'])),'Browse '+byOpening.size+' openings')
 const google=q=>link('https://www.google.com/search?q='+encodeURIComponent(q),q)
+const studiesByTerm=new Map()
+function addStudyLinks(phrases,path,title){
+ for(const q of phrases){
+  if(!studiesByTerm.has(q))studiesByTerm.set(q,new Map())
+  studiesByTerm.get(q).set(path,title)
+ }
+}
+for(const {id,study,title} of discoveries)if(study){
+ for(const [,questions] of study.stages)addStudyLinks(questions,id,title)
+ for(const [i,[heading,questions]] of (study.directions||[]).entries())addStudyLinks(questions,id+'/ideas/'+i,heading)
+}
+const studyLinks=q=>[...(studiesByTerm.get(q)||[])].map(([id,title])=>'<a class="relatedCase" href="#discoveries/'+id+'">'+safe(title)+' →</a>').join('')
 function evidence([q,group,band,id,i]){
  const source=sets[id]
  return [source.label,source.market,source.period,i==null?'':openings[families[i].o],group,band].filter(Boolean).join(' · ')
@@ -260,7 +274,7 @@ function showFamilies(o){
    (f.nx?'<p><b>Next question</b> &nbsp;'+safe(f.nx)+'</p>':'')+
    '<div class="row"><span class="caption">'+n+' suggestions</span><button class="sm" data-family="'+f.index+'">Save family CSV ↓</button></div>'+
    f.rows.map(([q])=>'<div class="exampleQuery">'+google(q)+(q.startsWith(o.text+' ')?'':'<small>Different wording</small>')+
-    (byTerm.get(q)||[]).map(j=>'<a class="relatedCase" href="#job/'+j.id+'">'+safe(j.title)+' →</a>').join('')+'</div>').join('')+
+    (byTerm.get(q)||[]).map(j=>'<a class="relatedCase" href="#job/'+j.id+'">'+safe(j.title)+' →</a>').join('')+studyLinks(q)+'</div>').join('')+
    '</div></details>'
  }).join('')
  expandLabel(false)
@@ -287,7 +301,7 @@ function showPage(){
   const volumes=[...new Set(rows.map(r=>r[2]).filter(Boolean))]
   const family=pricingNames[pricingLabels[q]]
   const title=family && rows.some(r=>['charge','expansion','pricing-ads'].includes(r[3]))?'<small class="pricing">'+safe(family)+'</small>':''
-  return '<div class="phrase"><strong>'+google(q)+title+'</strong><div>'+(volumes.map(badge).join(' ')||'<span class="band na">Suggestion</span>')+'</div><small>'+rows.map(sourceInfo).join('<br>')+'</small><div>'+action+'</div></div>'
+  return '<div class="phrase"><strong>'+google(q)+title+'</strong><div>'+(volumes.map(badge).join(' ')||'<span class="band na">Suggestion</span>')+'</div><small>'+rows.map(sourceInfo).join('<br>')+'</small><div>'+studyLinks(q)+action+'</div></div>'
  }).join('')
  $('termList').innerHTML=head+(body||'<p class="story">No phrase in this selection. Try all samples or fewer words.</p>')
  $('pagen').textContent=filtered.length?'Page '+(p+1)+' of '+Math.ceil(filtered.length/pageSize):'No results'
@@ -301,11 +315,12 @@ $('termList').onclick=e=>{
 for(const [id,d] of [['prev',-1],['more',1]])$(id).onclick=()=>{p+=d;showPage();$('searches').scrollIntoView({block:'start'})}
 const csvCell=x=>'"'+(/^[\s]*[=+@-]/.test(x)?"'":'')+x.replaceAll('"','""')+'"'
 function exportPhrases(selection,filename='keyword-evidence'){
- const rows=[['Phrase','Group','US monthly band','Sample','Period','Setting','Linked jobs','Opening','Also returned under','Area','Kind','May recur','Pricing family']]
+ const rows=[['Phrase','Group','US monthly band','Sample','Period','Setting','Linked jobs','Opening','Also returned under','Area','Kind','May recur','Pricing family','Opportunity links']]
  for(const [q,list] of selection)for(const [,group,b,set,i] of list){
   const f=families[i]
   rows.push([q,group,b,sets[set].label,sets[set].period,sets[set].market,(byTerm.get(q)||[]).map(j=>j.id).join(' '),
-   f?openings[f.o]:'',f?(repeats[q]||[]).join(' | '):'',f?.a||'',f?kinds[f.k]:'',f?String(f.r):'',['charge','expansion','pricing-ads'].includes(set)?pricingNames[pricingLabels[q]]||'':''])
+   f?openings[f.o]:'',f?(repeats[q]||[]).join(' | '):'',f?.a||'',f?kinds[f.k]:'',f?String(f.r):'',['charge','expansion','pricing-ads'].includes(set)?pricingNames[pricingLabels[q]]||'':'',
+   [...(studiesByTerm.get(q)||[])].map(([path,title])=>title+' · #discoveries/'+path).join(' | ')])
  }
  save(filename+'.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')
 }
@@ -361,6 +376,24 @@ function drawRound(){
 $('rotate').onclick=()=>{round=(round+1)%rounds;drawRound()}
 drawRound()
 $('sets').innerHTML=Object.entries(sets).map(([k,s])=>'<div class="researchSet"><h3>'+safe(s.label)+' · '+fmt(words.filter(r=>r[3]===k).length)+'</h3><p>'+safe(s.desc)+'</p><p class="hint">'+safe([s.market,s.period,'Collected '+s.collected].join(' · '))+'</p></div>').join('')
+function drawStudy(report){
+ const host=$('study'),s=report.study
+ host.replaceChildren()
+ $('roundLabelTop').textContent=s?'Opportunity study':'What we learned'
+ if(!s)return
+ const strand=([heading,phrases,detail])=>'<div><h3>'+safe(heading)+'</h3><p>'+safe(detail)+'</p>'+
+   phrases.map(q=>'<a href="#searches?'+new URLSearchParams({q})+'">'+safe(q)+' →</a>').join('')+
+   (s.related?.[heading]||[]).map(id=>'<a class="relatedCase" href="#job/'+id+'">Earlier case · '+safe(mapById.get(id).title)+' →</a>').join('')+'</div>'
+ const notes=rows=>rows.map(([heading,body,url])=>'<div><h3>'+(url?link(url,heading):safe(heading))+'</h3><p>'+safe(body)+'</p></div>').join('')
+ host.innerHTML='<div id="picture"></div><div class="studyText">'+
+   '<h2>'+safe(s.thread)+'</h2><p>'+safe(s.context)+'</p><div class="strands">'+s.stages.map(strand).join('')+'</div>'+
+   '<h2>What people ran into</h2><div class="strands">'+notes(s.people)+'</div>'+
+   '<h2>Where we could help</h2><div class="strands">'+notes(s.options)+'</div>'+
+   '<div class="nextTest"><div>'+note('The experiment',s.experiment)+'</div><div>'+note('A reason to come back',s.return)+'</div></div>'+
+   (s.directions?.length?'<h2 id="studyIdeas">Where else this might work</h2><div class="strands directions">'+s.directions.map(strand).join('')+'</div>':'')+
+   (report.findings.length?'<h2>Trials and evidence</h2>':'')+'</div>'
+ pictures[report.id]($('picture').attachShadow({mode:'open'}),save)
+}
 function showRound(id){
  const selected=discoveries.find(r=>r.id===id)||discoveries[0]
  if(!selected)return
@@ -368,6 +401,7 @@ function showRound(id){
  $('latest').hidden=selected===discoveries[0]
  $('roundTitle').textContent=selected.title
  $('roundLesson').textContent=selected.lesson
+ drawStudy(selected)
  const cards=selected.findings.map(row=>{
   const j=mapById.get(row.id)
   const result='<span class="pill '+row.state+'">'+safe(states[row.state])+'</span>'
@@ -380,7 +414,7 @@ function showRound(id){
  $('findings').innerHTML=cards.join('')
  $('passes').innerHTML=selected.passes.length?'<h3>Set aside</h3>'+selected.passes.map(x=>'<p><b>'+safe(x.phrase)+'</b> · '+safe(x.reason)+'</p>').join(''):''
 }
-$('whichRound').innerHTML=discoveries.map(r=>'<option value="'+safe(r.id)+'">'+safe(r.at.slice(0,10)+' · '+r.at.slice(11,16))+'</option>').join('')
+$('whichRound').innerHTML=discoveries.map(r=>'<option value="'+safe(r.id)+'">'+safe(r.at.slice(0,10)+' · '+r.at.slice(11,16)+' · '+r.title)+'</option>').join('')
 $('whichRound').onchange=()=>location.hash='discoveries/'+$('whichRound').value
 $('findings').onclick=e=>{
  const btn=e.target.closest('[data-download]')
@@ -390,7 +424,7 @@ function saveKit(id){
  save(id+'.zip',Uint8Array.from(atob(kits[id].bytes),c=>c.charCodeAt(0)),'application/zip')
 }
 function route(){
- const [key,id]=location.hash.slice(1).split('?')[0].split('/')
+ const [key,id,part,idea]=location.hash.slice(1).split('?')[0].split('/')
  const tab=['method','searches','discoveries'].includes(key)?key:'jobs'
  for(const s of ['jobs','searches','method','discoveries'])$(s).hidden=tab!==s
  for(const b of document.querySelectorAll('[data-page]'))b.classList.toggle('active',b.dataset.page===tab)
@@ -401,7 +435,12 @@ function route(){
  }
  if(tab==='searches')readSearch()
  if(tab==='discoveries')showRound(id)
- window.scrollTo(0,0)
+ if(tab==='discoveries'&&part==='ideas'&&$('studyIdeas')){
+  const card=idea&&document.querySelector('.directions').children.item(Number(idea))
+  const target=card||$('studyIdeas')
+  target.scrollIntoView()
+ }else window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route)
+if(location.hash.includes('/ideas/'))history.scrollRestoration='manual'
 route()

@@ -2,11 +2,11 @@
 
 Open the [research notebook](index.html) from disk. Only the sibling site directory is for the public host. The notebook works offline and keeps its examples in the file. Links to sources and searches open externally.
 
-**A good lead lets another person try the job and recognize a plausible wrong result without needing the researcher to explain it.**
+**Find a whole activity someone cares about and show what great software could help them finish.** A worked example should let another person see the possibility, try it and recognize a plausible wrong result.
 
 ## Starting a round
 
-Open [Discovery](index.html#discoveries) to see each round. Follow the [independent discovery procedure](DISCOVERY.md) to continue from the latest evidence. Run `python3 research/discovery.py` from the repository root for a changing selection of ordinary questions. A typed search example in a case is a proposal. Linked phrases preserve their actual sources.
+Open [Discovery](index.html#discoveries) for the newest study. Follow the [independent discovery procedure](DISCOVERY.md) to continue from the latest evidence. Run `python3 research/discovery.py` from the repository root for subjects that cross several question openings and leads suggested by previous research. Supply words such as `curtain drape` to look across every collection. See [the window study](index.html#discoveries/2026-12-18-1948) for a shopping question connected to a maker’s pricing problem. The drawing belongs to the study. Supporting trials and test files live with cases.
 
 The [research guide](index.html#method) offers six independent questions at a time. Download a single assignment or a whole round. The sample rounds illustrate the approaches. A new investigation can start with any good source. [Searches](index.html#searches) also turns unassigned wording into a brief.
 
