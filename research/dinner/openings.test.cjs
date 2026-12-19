@@ -106,7 +106,7 @@ test('The opening sizes the meal beside the guest count, before checking equipme
  const dinner=render('host',{heads:17,editDish:5})
  assert.match(dinner.opening,/Slices per pie[\s\S]*id="top-yield5"[^>]*value="8"/)
  assert.match(dinner.opening,/17 × 1 = 17 slices. 3 pies × 8 = 24. 7 extra./)
- assert.match(dinner.message,/Host plan — Turkey · 17 servings · check recipe for weight/)
+ assert.match(dinner.message,/Host plan — Turkey · ≈ 17 lb whole for 17 for dinner/)
  assert.match(dinner.message,/Host plan — Cider · 17 glasses · 3 bottles × 8/)
  assert.match(dinner.message,/Ask for — Rolls · 17 rolls · 3 bags × 8/)
  assert.match(dinner.message,/Ask for — Pie · 17 slices · 3 pies × 8/)
@@ -114,7 +114,7 @@ test('The opening sizes the meal beside the guest count, before checking equipme
  assert.doesNotMatch(dinner.message,/Borrow|Guest confirmed/)
 })
 test('Edited recipe yields, portions and whole packs follow the host home',()=>{
- const plan={heads:12,yield0:6,yield4:12,each4:2,yield5:6,each6:2,yield6:6,request:'plan'}
+ const plan={heads:12,recipe0:true,yield0:6,yield4:12,each4:2,yield5:6,each6:2,yield6:6,request:'plan'}
  const saved=decode(path('host',plan)).s
  const dozen=render('host',saved)
  assert.match(dozen.message,/Turkey · 12 servings · check recipe for weight/)
@@ -176,14 +176,14 @@ test('Thanksgiving portion shortfalls have a cook-at-home route before the text 
  assert.doesNotMatch(render('thanksgiving',{heads:12,serves:12}).opening,/Turkey · 12 ÷/)
 })
 
-test('A turkey weight needs both figures from the host’s recipe and follows a new headcount',()=>{
+test('Scaling a recipe needs both figures from the host’s recipe and follows a new headcount',()=>{
  for(const one of [{},{pounds0:12},{yield0:10}]){
-   const view=render('host',{heads:13,editDish:0,...one})
+   const view=render('host',{heads:13,recipe0:true,editDish:0,...one})
    assert.match(view.opening,/Turkey in your recipe/)
    assert.match(view.message,/Turkey · 13 servings · check recipe for weight/)
    assert.doesNotMatch(view.message,/ lb/)
  }
- const saved=decode(path('host',{heads:13,pounds0:12,yield0:10,editDish:0})).s
+ const saved=decode(path('host',{heads:13,recipe0:true,pounds0:12,yield0:10,editDish:0})).s
  assert.match(render('host',saved).message,/Turkey · 13 servings · ≈ 15.6 lb from 12 lb for 10/)
  assert.match(render('host',{...saved,heads:15}).opening,/≈ 18 lb/)
  const fresh=jobs.host.revise(saved,{dish0:'Pumpkin soup'})

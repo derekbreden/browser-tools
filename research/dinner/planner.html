@@ -5,8 +5,9 @@
 <link rel="stylesheet" href="invites.css">
 <link rel="stylesheet" href="gather.css">
 <link rel="stylesheet" href="shopping.css">
+<link rel="stylesheet" href="turkey.css">
 <body><main>
-<header><button id="menu" aria-haspopup="dialog"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M2 22h26M4 19a11 11 0 0122 0ZM15 7V4m-2 0h4M7 25h16"/></svg><span id="name"></span>⌄</button><button id="keep">Save plan</button></header>
+<header><button id="menu" aria-haspopup="dialog"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M2 22h26M4 19a11 11 0 0122 0ZM15 7V4m-2 0h4M7 25h16"/></svg><span id="name"></span>⌄</button><span id="birdBrand" hidden>At the Table</span><button id="backDinner" hidden data-trip="cancel">← Back to my dinner</button><button id="keep">Save plan</button></header>
 <div id="alert" role="alert" hidden></div>
 <section id="opening"></section>
 <div id="intro" tabindex="-1"><div class="tag" id="state"></div><div aria-live="polite"><h2 id="headline"></h2><p id="sub"></p></div></div>
@@ -34,6 +35,7 @@
 <noscript>Turn on JavaScript to open your dinner plans.</noscript>
 <script type="application/json" id="kept">""</script>
 <script src="core.js"></script>
+<script src="turkey.js"></script>
 <script src="holiday.js"></script>
 <script src="invites.js"></script>
 <script src="gather.js"></script>

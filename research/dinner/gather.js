@@ -1,6 +1,7 @@
 (function(){
   'use strict'
   if(!Dinner.holiday && typeof require==='function')require('./holiday.js')
+  if(!Dinner.bird && typeof require==='function')require('./turkey.js')
   const {register,esc,num,field,select,choices,check,group,time,clock}=Dinner
   const pair=(a,b)=>`<div class="pair">${a}${b}</div>`
   const hint=text=>`<p class="hint">${esc(text)}</p>`
@@ -42,6 +43,7 @@
     const label=piece==='glass'?'Glasses':piece[0].toUpperCase()+piece.slice(1)+'s'
     const data={unit,example:!!example,label,yieldSize,target}
     if(dish.toLowerCase()==='turkey'){
+      if(!s['recipe'+i])return {...data,...Dinner.bird.portion(s,i)}
       const lb=s['pounds'+i],serves=s['yield'+i]
       if(!(lb>0&&serves>0))return {...data,total:target,basis:'Estimate weight',note:target+' · check recipe for weight'}
       const pounds=Math.ceil(Math.round(lb*100)*need/serves)/100
@@ -63,6 +65,7 @@
     for(const key of Object.keys(values)){
       if(!/^dish[0-8]$/.test(key)||values[key].trim().toLowerCase()===s[key].trim().toLowerCase())continue
       const i=key.slice(-1)
+      Object.assign(updated,Dinner.bird.fields(i))
       updated['each'+i]=1
       updated['yield'+i]=0
       updated['pounds'+i]=0
@@ -110,7 +113,7 @@
     place:'our place',pickup:'Wednesday evening',invitees:false,
     supplies:'Ice, drinks, foil, containers for leftovers',editDish:-1,
     ...Object.assign({},...menu.map(([dish,who,kit,name],i)=>({
-      ['dish'+i]:dish,['who'+i]:who,['kit'+i]:kit,['name'+i]:name,['each'+i]:1,['pounds'+i]:0,['yield'+i]:0,['unit'+i]:'recipe'
+      ...Dinner.bird.fields(i),['dish'+i]:dish,['who'+i]:who,['kit'+i]:kit,['name'+i]:name,['each'+i]:1,['pounds'+i]:0,['yield'+i]:0,['unit'+i]:'recipe'
     })))
   }
   function stock(s){

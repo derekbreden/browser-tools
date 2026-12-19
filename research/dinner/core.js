@@ -61,10 +61,11 @@ function decode(hash){
  }
  return {id,s:make(id,data.values),draft:data.draft,prior:data.prior,related}
 }
-function onward(current,to,changes={}){
+function onward(current,to,changes={},keepSource=true){
  const {id,s,draft,prior,related}=current
  const saved=related[to]
- const rest={...related,[id]:snapshot(id,s,{draft,prior})}
+ const rest={...related}
+ if(keepSource)rest[id]=snapshot(id,s,{draft,prior})
  delete rest[to]
  const old=make(to,saved?.values)
  const input={...changes}

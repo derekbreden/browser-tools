@@ -365,8 +365,63 @@ button:disabled{opacity:.55;cursor:default}#warning{margin-top:14px}
 .market-fix.market-ok{background:#d8e7d4;color:#154e3e}
 .spread-party{margin-top:12px}.spread-party button{min-width:70%;border-color:var(--accent);background:var(--accent);color:#fff}
 </style>
+<style>
+#host-menu .bird-link{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--accent);background:#fcf0df;border:none;border-radius:7px;padding:8px 12px;margin-bottom:10px;text-align:left;font-size:14px}
+.bird-link span{font-size:13px;font-weight:500}
+[data-job=turkey]{max-width:950px;--rule:#d0c7b4}
+#birdBrand{font:italic 24px var(--serif);color:var(--accent)}
+#backDinner{border:none;background:transparent;padding:0}
+[data-job=turkey] :is(#follow,#intro,.work,#next){display:none}
+[data-job=turkey] #opening{padding:0;border:none}
+[data-job=turkey] #reply{border-top:1px solid var(--rule);margin-top:20px}
+.roast{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,64px);align-items:center}
+.bird-answer{text-align:center;color:#174e40;padding:34px 14px 22px;background:#f7efdb;border:1px solid #dcc9a2;outline:1px solid #d8bf8d;outline-offset:-6px;border-radius:42% 42% 5px 5px / 11% 11% 5px 5px}
+.bird-answer h1{font-size:clamp(38px,5vw,54px);margin:10px 0 0}
+.bird-art img{display:block;width:100%;height:auto;margin:7px auto}
+.bird-size{font-size:18px;display:grid;gap:4px}
+.bird-size p{color:#743d24;font-weight:650;font-size:14px}
+.bird-size strong{font:normal clamp(70px,9vw,106px)/1 var(--serif);letter-spacing:-.055em}
+.source{font-size:13px;color:#665c4b;margin:18px 0 0}
+.source a{font-size:inherit;text-decoration:underline;text-underline-offset:3px;border:none;padding:0;background:none}
+.bird-options{display:grid;gap:20px}
+.bird-options h2{color:var(--accent);font-size:27px}
+.counter{display:flex;gap:6px;align-items:center}
+.counter label,.bird-store label,.bird-out label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:1}
+.counter input,.bird-out input{max-width:68px;text-align:center;font-size:20px;font-weight:650;padding:5px}
+.roast input::-webkit-inner-spin-button{appearance:none}
+.counter button{font-size:21px;font-weight:400;padding:6px;min-width:44px}
+.roast button:disabled{opacity:.45}
+.bird-choice{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bird-choice button{padding:11px 4px}
+.bird-choice span{display:block;font-weight:450;font-size:14px;margin-top:4px}
+.table-count{font-size:14px;color:#565846;margin-top:-12px}
+.bird-store,.bird-out{display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:18px}
+.bird-store input{max-width:120px;text-align:center}
+.bird-store p{font-size:15px;color:#37594e}
+.bird-store .short{color:#973d20;font-weight:600}
+.bird-out button{font-size:16px}
+.bird-out .cancel{font-weight:500;text-decoration:underline;text-underline-offset:3px;border:none;background:none}
+@media(max-width:720px){
+ [data-job=turkey]{max-width:495px}
+ [data-job=turkey] header{padding:6px 0}
+ .roast{grid-template-columns:1fr;gap:16px}
+ .bird-answer{border-radius:8px;padding:15px 10px 10px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ #opening .bird-answer h1{grid-column:1/-1;font-size:clamp(24px,6.9vw,34px);margin:0 0 8px}
+ .bird-answer h1 br{display:none}
+ .bird-answer h1 br+span:before{content:' '}
+ .bird-size{font-size:14px;gap:2px}
+ .bird-size p{font-size:12px;line-height:1.2}
+ .bird-size strong{font-size:clamp(38px,11.5vw,53px)}
+ .source{grid-column:1/-1;font-size:12px;margin:8px 0 2px}
+ .bird-options{gap:14px}
+ .bird-options h2{font-size:24px}
+ .bird-store,.bird-out{padding-top:12px;gap:8px}
+ .bird-out button{font-size:15px}
+ .table-count{margin-top:-8px}
+}
+</style>
 <body><main>
-<header><button id="menu" aria-haspopup="dialog"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M2 22h26M4 19a11 11 0 0122 0ZM15 7V4m-2 0h4M7 25h16"/></svg><span id="name"></span>⌄</button><button id="keep">Save plan</button></header>
+<header><button id="menu" aria-haspopup="dialog"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M2 22h26M4 19a11 11 0 0122 0ZM15 7V4m-2 0h4M7 25h16"/></svg><span id="name"></span>⌄</button><span id="birdBrand" hidden>At the Table</span><button id="backDinner" hidden data-trip="cancel">← Back to my dinner</button><button id="keep">Save plan</button></header>
 <div id="alert" role="alert" hidden></div>
 <section id="opening"></section>
 <div id="intro" tabindex="-1"><div class="tag" id="state"></div><div aria-live="polite"><h2 id="headline"></h2><p id="sub"></p></div></div>
@@ -457,10 +512,11 @@ function decode(hash){
  }
  return {id,s:make(id,data.values),draft:data.draft,prior:data.prior,related}
 }
-function onward(current,to,changes={}){
+function onward(current,to,changes={},keepSource=true){
  const {id,s,draft,prior,related}=current
  const saved=related[to]
- const rest={...related,[id]:snapshot(id,s,{draft,prior})}
+ const rest={...related}
+ if(keepSource)rest[id]=snapshot(id,s,{draft,prior})
  delete rest[to]
  const old=make(to,saved?.values)
  const input={...changes}
@@ -471,6 +527,101 @@ function onward(current,to,changes={}){
 }
 globalThis.Dinner={jobs,register,esc,num,field,select,choices,check,group,time,clock,make,path,decode,onward}
 if(typeof module!=='undefined')module.exports=globalThis.Dinner
+})();
+</script>
+<script>
+(function(){
+const {register,make,onward,num,esc}=Dinner
+const defaults={eaters:13,table:0,others:0,left:false,weight:0,slot:0}
+const lb=n=>Number(n.toFixed(2))+' lb'
+const serving=left=>left?'1½ lb':'1 lb'
+
+function estimate({eaters,left,weight}){
+ const target=eaters*(left?1.5:1)
+ const short=weight>0&&weight<target,small=weight>0&&weight<eaters
+ const balance=!weight?'':small?lb(eaters-weight)+' short of dinner for '+eaters:
+   short?'Enough for dinner. '+lb(target-weight)+' short of the leftovers goal':
+   weight===target?'Right on target':lb(weight-target)+' above target'
+ const plan=lb(target)+' whole for '+eaters+(left?' with plenty left over':' for dinner')
+ return {target,small,short,balance,plan}
+}
+function fields(i){
+ return {['eaters'+i]:0,['left'+i]:false,['weight'+i]:0,['recipe'+i]:false}
+}
+function fromHost(s,i){
+ return {...defaults,slot:i,eaters:s['eaters'+i]||s.heads,table:s.heads,left:s['left'+i],weight:s['weight'+i]}
+}
+function portion(s,i){
+ const bird=fromHost(s,i),{target,balance,short,plan}=estimate(bird)
+ const {weight,eaters,left}=bird
+ const count=s['eaters'+i]?eaters+' eating':'All '+eaters
+ if(eaters>s.heads)return {total:weight?lb(weight)+' chosen':'Check count',basis:eaters+' eating?',note:`Check ${eaters} turkey eaters for ${s.heads} places${weight?' · '+lb(weight)+' chosen':''}`,check:true}
+ return {
+  total:weight?lb(weight)+' chosen':'≈ '+lb(target),
+  basis:short?'Aim for '+lb(target):count+(left?' + leftovers':' · whole'),
+  note:weight?lb(weight)+' chosen · '+balance+' · target '+plan:'≈ '+plan,
+  target:weight?lb(weight)+' of whole turkey (target '+lb(target)+')':'about '+lb(target)+' of whole turkey for '+eaters,
+  check:short
+ }
+}
+function trip(current,action,slot=0){
+ const {s,related}=current
+ if(action==='size')return onward(current,'turkey',fromHost(s,slot))
+ const i=s.slot
+ const host=related.host?make('host',related.host.values):null
+ if(action==='cancel')return onward(current,'host',{},false)
+ const heads=host?host.heads:s.eaters+s.others
+ if(s.eaters>heads||heads>100||host&&host['dish'+i]?.trim().toLowerCase()!=='turkey')throw Error('Check dinner')
+ const values={
+   ...(!host?{heads,request:'plan'}:{}),
+   ['eaters'+i]:s.eaters===heads?0:s.eaters,
+   ['left'+i]:s.left,['weight'+i]:action==='bird'?s.weight:0,
+   ['recipe'+i]:false,editDish:-1
+ }
+ return onward(current,'host',values,false)
+}
+
+function render(s){
+ const {eaters,table,others,left,weight}=s
+ const {target,small,short,balance,plan}=estimate(s)
+ const seats=table||eaters+others
+ const message=`Whole turkey · ${weight?lb(weight)+' on the label. '+balance+'. ':''}Aim for about ${plan}. ${serving(left)} per person, uncooked weight.`
+ const count=num(s,'eaters','People eating turkey',1,table||100)
+ const label=num({...s,weight:weight||''},'weight','Weight on label (lb)',0.01,500,0.01).replace('required ','placeholder="Optional" ')
+ const submit=(action,txt)=>`<button class="${action==='goal'&&weight?'':'primary'}" data-trip="${action}">${txt} →</button>`
+ const apply=table?' in my plan':''
+ const commitment=weight?submit('bird',table?'Use the '+lb(weight)+' bird'+apply:'Plan for '+seats+' with the '+lb(weight)+' bird'):''
+ const goal=submit('goal',table?'Use the '+lb(target)+' target'+apply:weight?'Plan with the '+lb(target)+' target':'Plan sides & seats for '+seats)
+ const option=(yes,txt)=>`<button id="choose-${yes}" data-pick="left" value="${yes}" aria-pressed="${left===yes}">${txt}<span>${serving(yes)} each</span></button>`
+ const step=(sign,name)=>`<button type="button" id="step-${name}" aria-label="${name}" data-pick="eaters" value="${eaters+sign}" ${eaters+sign<1||eaters+sign>(table||100)?'disabled':''}>${sign===1?'+':'−'}</button>`
+ const opening=`<div class="roast">
+ <section class="bird-answer">
+   <h1>How much turkey <br>per person?</h1>
+   <div class="bird-art" aria-hidden="true"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNTQwIDI0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPGRlZnM+CjxyYWRpYWxHcmFkaWVudCBpZD0idGItcm9hc3QiIGN4PSIuNTciIGN5PSIuMjUiIHI9Ii43MyI+CjxzdG9wIHN0b3AtY29sb3I9IiNmZmMxNWQiLz48c3RvcCBvZmZzZXQ9Ii4yNyIgc3RvcC1jb2xvcj0iI2U1OGEzMCIvPjxzdG9wIG9mZnNldD0iLjU3IiBzdG9wLWNvbG9yPSIjYzM1YjIxIi8+PHN0b3Agb2Zmc2V0PSIuODMiIHN0b3AtY29sb3I9IiM4ZDM4MWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1MjI3MTUiLz4KPC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJ0Yi1sZWciIGN4PSIuNDUiIGN5PSIuMzgiIHI9Ii42NyI+CjxzdG9wIHN0b3AtY29sb3I9IiNmY2I1NGQiLz48c3RvcCBvZmZzZXQ9Ii40IiBzdG9wLWNvbG9yPSIjZDc2ZDI1Ii8+PHN0b3Agb2Zmc2V0PSIuNzYiIHN0b3AtY29sb3I9IiNhMDQzMWIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2MTI3MTUiLz4KPC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJ0Yi1kaXNoIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzY2ODU4OCIvPjxzdG9wIG9mZnNldD0iLjE5IiBzdG9wLWNvbG9yPSIjYWRiZmJhIi8+PHN0b3Agb2Zmc2V0PSIuNDYiIHN0b3AtY29sb3I9IiNlY2VkZGMiLz48c3RvcCBvZmZzZXQ9Ii43NSIgc3RvcC1jb2xvcj0iIzk1YWZiMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ4NjU3MCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9InRiLXJlZCIgY3g9Ii4zNCIgY3k9Ii4yNSIgcj0iLjc4Ij48c3RvcCBzdG9wLWNvbG9yPSIjZjE1ODNhIi8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iI2EzMjQxOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzY2MWUxNSIvPjwvcmFkaWFsR3JhZGllbnQ+CjxnIGlkPSJ0Yi1iZXJyeSI+CjxwYXRoIGZpbGw9InVybCgjdGItcmVkKSIgc3Ryb2tlPSIjNDYyMzE2IiBzdHJva2Utd2lkdGg9IjIuMyIgZD0iTS0xMC0xQy0xMC0xNCAxMC0xNCAxMC0xQzExIDEzLTExIDEyLTEwLTFaIi8+CjxwYXRoIGZpbGw9IiNmZmYzYzYiIGQ9Ik0tNy0zcTMtNiA3LTRsLTQgNFoiLz48cGF0aCBzdHJva2U9IiM1NjFkMGUiIHN0cm9rZS13aWR0aD0iMS44IiBkPSJtMi03IDMgMS0xIDJNNyAxUTYgNSAyIDYiLz4KPC9nPgo8ZyBpZD0idGItb3JhbmdlIiBzdHJva2U9IiM2NzQwMjIiPgo8cGF0aCBmaWxsPSIjZTc5MDIxIiBzdHJva2Utd2lkdGg9IjIuNiIgZD0iTS0zOSAwQy00MS0yNC0yMi00MSAwLTQxUzQwLTIzIDM5IDBMMzQgN1EwIDEzLTM1IDdaIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS40IiBmaWxsPSIjZmZmMWJkIiBkPSJNLTM4IDBDLTM4LTI0LTE5LTM2IDEtMzZTMzctMjEgMzggMFE0IDMtMzggMFoiLz4KPHBhdGggc3Ryb2tlPSJub25lIiBmaWxsPSIjZjU5ZDI3IiBkPSJNLTM0LTRRLTM0LTEyLTI5LTE3TC02LTRaTS0yNi0yMFEtMjEtMjctMTEtMzBMLTMtNlpNLTgtMzFRMi0zNCA5LTMwTDEtNlpNMTMtMjlRMjEtMjYgMjYtMTlMNS01Wk0yOS0xNlEzNC0xMSAzNC00TDctM1oiLz4KPHBhdGggc3Ryb2tlPSIjYmQ1ODFmIiBzdHJva2Utd2lkdGg9IjEuNyIgZD0iTS0zMS02bDItNm02LTcgNS01bTExLTUgMyA3bTEwLTYtMiA5bTEwLTYgMyAybTEyIDEwLTcgNU0tMjYgNmw1IDFtMTAgMCAxNCAxbTI0LTJoMiIvPgo8L2c+CjxnIGlkPSJ0Yi1oZXJiIj4KPHBhdGggc3Ryb2tlPSIjMzAzOTIwIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0wIDBRMzQtMyA4MC0yNCIvPgo8cGF0aCBzdHJva2U9IiMyYzM5MjYiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSIjNjY3MDM0IiBkPSJNMTAtMlEyMS0yMyAzNi0yOVEyNi05IDEwLTJaTTI4LTZRMzUtMjIgNTEtMzRRNDUtMTcgMjgtNlpNNDQtMTBRNDgtMjUgNjUtMzVRNTktMTkgNDQtMTBaTTU4LTE2UTY4LTMxIDc5LTM0UTczLTIzIDU4LTE2Wk03Mi0yMVE4OS0zMiA5OC0yOVE5NC0yMyA3Mi0yMVpNNjUtMTlRODItMjEgOTEtMTZRNzgtMTIgNjUtMTlaTTUwLTEzUTY5LTEzIDc5LTZRNjUtNCA1MC0xM1pNMzQtOFE1Mi04IDY2IDFRNTAgMiAzNC04Wk0xNS0yUTM0LTQgNDcgOFEyOCA3IDE1LTJaIi8+CjxwYXRoIHN0cm9rZT0iI2M0YzE2YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Im0xOS05IDEwLTEybTcgNSAxMC0xMW01IDggOS0xMG0xNiA2IDE0LTRNNDMtNWwxMyAzTTIzIDBsMTQgNCIvPgo8L2c+CjxnIGlkPSJ0Yi1sZWFmIiBzdHJva2U9IiMzMDNhMjEiPgo8cGF0aCBzdHJva2Utd2lkdGg9IjIiIGZpbGw9IiM2OTc3MzkiIGQ9Ik0wIDBRMTEtMjMgMzQtMjFMNDktMTlRMjYgNSAwIDBaIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS40IiBkPSJNMS0xUTE5LTExIDM5LTE2TTEyLTZsNC04bTQgNSAxMCAxIi8+CjxwYXRoIHN0cm9rZT0iI2I5YjY1YyIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0xMS0xMHE5LTExIDIzLTkiLz4KPC9nPgo8cGF0aCBpZD0idGItYm9uZSIgZmlsbD0iI2ZmZThiOCIgc3Ryb2tlPSIjNDkyODE1IiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik05LTdRLTItOS0xMS0xOUMtOS0zMi0yNi0zNi0yOC0yM0MtNDEtMjUtNDMtNy0yNy04US0yMC0xMS03IDZaIi8+CjxwYXRoIGlkPSJ0Yi1wb3JlIiBzdHJva2U9IiM2MDI2MGYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjc0IiBkPSJtMCAwIDEgMW03LTQgMSAxbTUgOSAyIDFtLTEtMTcgMyAxbTIgNSAyIDFtNS0zIDEgMW04IDQgMiAybTUtMTIgMSAxbS0zOCAxOCAxIDFtMTgtNCAxIDFtNCA2IDMgMSIvPgo8L2RlZnM+CjxwYXRoIGZpbGw9IiM3YjU0MzAiIG9wYWNpdHk9Ii4xOCIgZD0iTTI3IDE5OEM3MiAxNTggNTA4IDE3OCA1MTEgMjAxQzUyMCAyMzkgMTQyIDI0NSA0MiAyMTFaIi8+CjxwYXRoIHN0cm9rZT0iIzg3NjEzOSIgb3BhY2l0eT0iLjU4IiBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTM3IDE5OWwxNi0zbS01IDkgMjMtN20tMTAgMTEgMjktOG0tMTQgMTMgMjMtOG0tNyAxMCAyNy05bS0xMCAxMyAyMi03bS01IDkgMzMtOW0tNSAxMSAyMy02bS01IDggMjUtNm0tNCA4IDI5LThtLTYgMTAgMjUtOG0tMSA5IDI4LThtLTUgOCAyOS04bS00IDggMjYtOG0tNSA3IDI4LThtLTUgNiAyNS03bS00IDYgMjMtNm0tNCA1IDI2LTltLTEgNiAyNy05bS02IDcgMzItMTBtLTEgNiAzMS0xMW0tMTEgOSAzMS0xMSIvPgo8ZyBzdHJva2U9IiMyNjNkM2MiIHN0cm9rZS13aWR0aD0iMyI+CjxwYXRoIGZpbGw9InVybCgjdGItZGlzaCkiIGQ9Ik0xMCAxNTZDMTcgMjAwIDEwMiAyMjYgMjY5IDIyNkM0MjggMjI2IDUxNSAyMDIgNTMwIDE1NloiLz4KPHBhdGggZmlsbD0iI2ZhZjNkZSIgZD0iTTkgMTU0QzkgMTIyIDEyNyAxMDAgMjY5IDEwMEM0MjcgMTAwIDUzMCAxMjYgNTMwIDE1NFM0MjMgMjEyIDI2OSAyMTJDMTA1IDIxMiA5IDE4MyA5IDE1NFoiLz4KPHBhdGggc3Ryb2tlPSIjNTI3NzgyIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0xOCAxNTRDMTggMTI1IDE0OCAxMDYgMjY5IDEwNkM0MDggMTA2IDUyMSAxMjcgNTIxIDE1NFM0MDcgMjA1IDI2OSAyMDVDMTMzIDIwNSAxOCAxNzkgMTggMTU0WiIvPgo8cGF0aCBmaWxsPSIjYmJjOWJlIiBzdHJva2Utd2lkdGg9IjEuOCIgZD0iTTMzIDE1NUMzMyAxMzQgMTQ1IDExNCAyNjcgMTE0QzM4OCAxMTQgNTA2IDEzMiA1MDYgMTU1QzUwNiAxNzkgMzc5IDE5OCAyNjggMTk4UzMzIDE3OSAzMyAxNTVaIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS40IiBkPSJNMzQgMTgybDEyIDJtLTUgMyAxNiAxbS03IDMgMTkgMW0tMTIgMiAyMyAybS0xMCA0IDIyIDFtLTEwIDIgMjYgMm0tMTMgMiAyNiAxbS0xMyAzIDMyIDFtLTE1IDIgMzggMW0tMTggMiAzOSAxbS0xOCAyIDQ0IDFtMTY0LTQgMzItOG0tMTQgNiAyOS05bS0xMyA3IDI2LTltLTExIDcgMjQtMTBtLTggNyAyNC0xMW0tMTAgOCAyNC0xMm0tOCA4IDI1LTEzTTQ4MCAxOTZsMjEtMTJNNDkxIDE5MWwxOS0xMiIvPgo8L2c+CjxwYXRoIGZpbGw9IiM0ODUwMzciIGQ9Ik01MCAxNTJRNjEgMTQwIDExMSAxNDRMNDE1IDEzM1E0ODggMTM3IDQ4OSAxNTNDNDkyIDE3MCAzOTAgMTkxIDI3MSAxOTFDMTc4IDE5MSA1MCAxNzUgNTAgMTUyWiIvPgo8dXNlIHhsaW5rOmhyZWY9IiN0Yi1oZXJiIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjYgMTQ4KSBzY2FsZSgtMSAxKSByb3RhdGUoMTUpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWhlcmIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxNCAxMzcpIHJvdGF0ZSgtMTIpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWhlcmIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwNCAxNDEpIHJvdGF0ZSgxNikiLz4KPHVzZSB4bGluazpocmVmPSIjdGItbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODAgMTUzKSBzY2FsZSgtMSAxKSByb3RhdGUoNykiLz4KPHVzZSB4bGluazpocmVmPSIjdGItbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDM3IDE0OCkgcm90YXRlKC00NikiLz4KPHVzZSB4bGluazpocmVmPSIjdGItYmVycnkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ0NCAxMTgpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWJlcnJ5IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NjIgMTI0KSBzY2FsZSguODUpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWJvbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2OCA0Mykgcm90YXRlKDkpIi8+CjxwYXRoIHN0cm9rZT0iIzdlNDQxZiIgc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0xNDggMTZxLTIgNCAwIDZtLTE1IDNxMSA0IDggNGwyMiAxNiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3RiLWxlZykiIHN0cm9rZT0iIzQ3MjMxMiIgc3Ryb2tlLXdpZHRoPSIzLjYiIGQ9Ik0xNTQgNDBRMTU2IDM0IDE2NSAzM1ExNzEgMjkgMTgxIDM5QzIwMSA1NCAyMzcgMzggMjU3IDczUTI4MCAxNDEgMTc5IDEzMVExNjAgMTIxIDE2MSA4N1ExNjQgNjYgMTU0IDU1UTE0OCA0NSAxNTQgNDBaIi8+CjxwYXRoIGZpbGw9IiNmNmEyMzQiIGQ9Ik0xNTUgNDVRMTYxIDMyIDE3MiAzOEwxOTcgNTNRMjExIDU2IDIxMSA2OFExNjQgNjEgMTU1IDQ1WiIvPgo8cGF0aCBmaWxsPSIjZmZlY2I2IiBkPSJNMTYyIDQxcTYtNyAxNCAxbC03LTEtNSA0Wm0xMiA0IDE1IDgtMTItMloiLz4KPHBhdGggc3Ryb2tlPSIjNTIyMzE2IiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xNTUgNTFxMTIgNiAxNSAyNm0tNy0yMiA4IDEybS0yLTEyIDUgN20tMTIgMTUgNiA5bS03LTIgNCA5bS0yLTEgNiAxMiIvPgo8ZyBzdHJva2U9IiM0NjIzMTQiPgo8cGF0aCBmaWxsPSJ1cmwoI3RiLXJvYXN0KSIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTM0IDEzOFExMjUgMTE0IDE0NyA4NlExNjggNjEgMjAyIDU2QzIyMyA1MCAyNDUgMjQgMjg0IDE1UTMzMiAyIDM2OCAyMUM0MDYgMzQgNDMxIDc3IDQyOCAxMDhRNDM0IDE0OCAzOTAgMTYwUTMyMSAxODIgMjYwIDE3OVExNTMgMTgxIDEzNCAxMzhaIi8+CjxwYXRoIGZpbGw9IiM4MTMxMTQiIHN0cm9rZT0ibm9uZSIgZD0iTTE1MiAxMDBRMTgyIDU3IDIyOCA1N1EyNzYgNTQgMzAwIDEwMFEzMjAgMTUyIDM3OSAxNDNRMzcyIDE4MCAyNDkgMTc3TDE1OSAxNTdaIi8+CjxwYXRoIGZpbGw9IiM1OTIzMTEiIHN0cm9rZT0ibm9uZSIgZD0iTTE1MSAxMTlRMTc1IDc0IDIyNSA3N1EyNTggNzggMjc3IDExNEMyOTcgMTU4IDM1NiAxNTIgMzc2IDE0MUw0MDEgMTI4UTM5NCAxODEgMjM4IDE3OEwxODAgMTY1WiIvPgo8cGF0aCBmaWxsPSIjZjdhMzM5IiBzdHJva2U9Im5vbmUiIGQ9Ik0yMzIgNjBRMjQxIDQ0IDI3NiAyN1EzMDYgMTUgMzIzIDIxTDMzOCAyMVEzNTcgMjIgMzY3IDMzTDM0NyAzMUwzNTIgMzhRMzI0IDMyIDMwNSAzOVEyODMgNDAgMjczIDUyTDI4MyA0M1EyNjUgNDYgMjU3IDU2WiIvPgo8cGF0aCBmaWxsPSIjZmZkMjc1IiBzdHJva2U9Im5vbmUiIGQ9Ik0yNTMgNDZRMjY0IDI5IDMwNiAyMUwzMDQgMjRRMzI3IDE4IDM0OSAyOEwzMTIgMjZMMzIxIDI5UTI4NyAzMCAyNjYgNDNMMjY5IDM4Wk0zMDEgMzZsMTUtNCAxMiAyLTE4IDNabS0zOCAxNSAxMy05LTMgNloiLz4KPHBhdGggZmlsbD0iI2ZmZjBiZCIgc3Ryb2tlPSJub25lIiBkPSJNMjcxIDM0UTI4MCAyNiAyOTkgMjVMMjkxIDI5TDI5NCAzMEwyNzYgMzZaTTMwMyAyNXEzLTUgMTctMmwtNyAyWk0yNTYgNDVsOC02LTMgNVptMTYtMyA3LTMtMiAzWm0yMC03IDgtMi00IDRabTM1LTkgMTIgMS01IDJaIi8+CjxwYXRoIHN0cm9rZS13aWR0aD0iMS45IiBkPSJNMjI5IDU1UTI0NyA0MyAyNTEgNDNNMjM3IDU1UTI0OSA0OCAyNTMgNDhNMjQ1IDU2bDYtM203IDUgNS0ybS0xIDYgNS0xTTMyMCAxNXExOC0zIDM5IDdtOSA1IDExIDdtLTQtNnExOSA5IDI4IDI2bS0xMS03cTE2IDE1IDIxIDI5bS04LTdxMTAgMTEgMTMgMjNtLTctMTFxNiAxMSA3IDIxbS05LTEwcTQgNiA1IDEzTTI3NiA5N3E4IDIwIDIzIDI3bS0xNC0yNHE4IDEzIDE4IDE2bS0xMS0xOCA5IDltLTQtMTYgOCA5bS0yLTEzIDYgNU0yNzkgMTE2cTE0IDIwIDMyIDIxbS0yOC0xMXExMCAxMyAyNSAxNW0tMjQtNXExMCA5IDI1IDEwbS0zMS04cTEwIDEyIDMwIDEzbS0zMy05cTExIDE0IDMwIDE1bS0zNi03cTEwIDE0IDMwIDEzbS0zMy05cTkgMTMgMjMgMTUiLz4KPHBhdGggc3Ryb2tlPSIjZjdhMTNjIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0zNzAgMzZxMTAgNCAxMyAxMW0tMTEtNiA1IDZtLTktMyA1IDhtLTktMyA0IDVtLTE3LTE4IDkgNG0tMzEgNCAxMC0xbS01NSAxNyA3LTRtLTYgMTAgNC0ybTExLTExIDExLTNtLTcgOCA2LTIiLz4KPC9nPgo8cGF0aCBmaWxsPSIjYTQ0NzE4IiBkPSJNMTk2IDY0UTIyMCA1MyAyNDQgNTZRMjYyIDU4IDI3NyA3MlEyNTUgNTggMjQxIDYyUTIyNiA1OSAxOTYgNjRaIi8+CjxwYXRoIHN0cm9rZT0iIzVkMjQxMiIgc3Ryb2tlLXdpZHRoPSIxLjQiIGQ9Ik0yNDQgNjlxMTYgNiAyNCAxOG0tMTMtMTcgMTcgMTVtLTEwLTE1IDEzIDEybS02LTExIDEwIDExbS00LTkgNSA2bS0yIDQgNyAxNW0tMy0xNiA3IDExbS0zLTE0IDcgOW0tMS05IDYgNU0zMjkgNzRsNiA0bS0yLTggNyA1bS0xLTggNiA0bS0xLTcgNCAzbTM1IDE1IDQgN20xLTEwIDUgMTFtLTEtMTQgNiAxMW0tMS0xMCA0IDltMi01IDMgNiIvPgo8cGF0aCBzdHJva2U9IiNmYmM3NjkiIHN0cm9rZS13aWR0aD0iMS44IiBkPSJNMTk0IDYycTExLTUgMTktNW0tMTEgNSA3LTJNMzE2IDY2bDctM20tNS0zIDktMm0tNS0zIDgtMW0tNC0zIDYtMW0tMzctMyA0LTJtNDEtMTIgMyAxbS05MCAyOCA1IDNtLTU1IDMzIDUtMm0tMSA2IDctM20tMyA3IDgtNG0tNCA4IDUtM20tMyA4IDQtMm0tMjUgNiAzIDJtLTI2LTE4IDUtMm0tMTMgNCA0LTIiLz4KPHVzZSB4bGluazpocmVmPSIjdGItcG9yZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAxIDc2KSByb3RhdGUoLTkpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLXBvcmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM1MCA1Nikgcm90YXRlKDI3KSBzY2FsZSguOCkiLz4KPHVzZSB4bGluazpocmVmPSIjdGItcG9yZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjY1IDYzKSByb3RhdGUoNDEpIHNjYWxlKC42NCkiLz4KPHVzZSB4bGluazpocmVmPSIjdGItcG9yZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzgzIDQ5KSByb3RhdGUoNTYpIHNjYWxlKC43NSkiLz4KPHBhdGggZmlsbD0idXJsKCN0Yi1sZWcpIiBzdHJva2U9IiM0NDIxMTQiIHN0cm9rZS13aWR0aD0iMy42IiBkPSJNMzIwIDEzMEMzMTQgMTE0IDMyMyA5NCAzNDggOTBRMzY4IDg1IDM4MyA5NkMzOTYgMTA3IDQwOCAxMDQgNDE2IDg5QzQyNCA3NiA0MzcgODkgNDMyIDEwNlE0MzIgMTQyIDQwMiAxNTFRMzg2IDE2MCAzNjMgMTU4UTMzNSAxNTYgMzIwIDEzMFoiLz4KPHBhdGggZmlsbD0iIzc3MzAxNiIgZD0iTTMyNSAxMzNRMzUwIDE0NyAzNjggMTI2UTM4NSAxMTIgNDAwIDExNEw0MjEgMTA2UTQxNCAxNDcgMzc1IDE1NFEzNDMgMTU2IDMyNSAxMzNaIi8+CjxwYXRoIGZpbGw9InVybCgjdGItbGVnKSIgc3Ryb2tlPSIjNDkyNDEzIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0zMTcgMTQ0UTM0OCAxNTAgMzcwIDEzMlEzODAgMTIyIDM4OSAxMTRRNDAwIDEwNSA0MTIgMTEwUTQyMSAxMTQgNDE4IDEyNVE0MDUgMTUyIDM3MSAxNjBRMzM0IDE3MCAzMTYgMTU1UTMwNSAxNDYgMzE3IDE0NFoiLz4KPHBhdGggZmlsbD0iI2Y3YTM0MCIgZD0iTTMyNCAxMjJRMzIyIDEwMiAzNDkgOTVRMzY1IDkwIDM4MSAxMDNRMzcyIDEwMiAzNjQgMTExUTM0MSAxMTAgMzI0IDEyMlpNMzQ0IDE1MlEzNzMgMTQzIDM5MiAxMThMNDA1IDExNFE0MDMgMTIxIDM5NSAxMjRRMzgyIDE0NCAzNDQgMTUyWiIvPgo8cGF0aCBmaWxsPSIjZmZlNWE2IiBkPSJNMzI5IDExMlEzMzUgMTAwIDM0OCA5OUwzNDAgMTA0TDM0MyAxMDVaTTM1MSA5OGwxMS0yIDYgMy0xMyAxWm0zNiAyNSAxMi04LTMgNVptLTE4IDE3IDEyLTExLTQgOFpNNDIyIDk0bDQtNSAyIDUtMyA2WiIvPgo8cGF0aCBzdHJva2U9IiM1YTIzMTEiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTMyNyAxMThxLTkgMTYgMTggMTltLTE1LTEycTggMTAgMjAgOG0tMTQtMTBxNyA3IDE4IDZtLTktNyAxMiAzbS00LTcgOSAzbS00NCAzMXEyMSAxMyA0OCAxbS0xMyA2cTI3LTQgNDQtMjRtLTExIDEzcTE0LTggMjEtMjJtLTkgMTVxMTEtOCAxNC0xN20tNSAxN3EyMC0xMCAyMC0zNG0tNS01IDMtNiIvPgo8dXNlIHhsaW5rOmhyZWY9IiN0Yi1wb3JlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDkgMTA5KSBzY2FsZSguNjQpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWJvbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExOSA4OSkgcm90YXRlKC04KSBzY2FsZSgxLjE3KSIvPgo8cGF0aCBzdHJva2U9IiM3MjQzMjIiIHN0cm9rZS13aWR0aD0iMS44IiBkPSJNODQgNjJxLTUgNCAwIDltLTExIDNxMiA4IDEwIDVsMTMgM20tNS02IDEyIDRtLTktNyA4IDUiLz4KPHBhdGggZmlsbD0idXJsKCN0Yi1sZWcpIiBzdHJva2U9IiM0MTIxMTMiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTEwMSA4OFExMDEgNzcgMTEwIDc1UTExNiA2OSAxMjkgNzZRMTQ5IDg0IDE2OSA3N0MyMDkgNjQgMjQ3IDcyIDI2NyAxMDlDMjgzIDE1MSAyNTAgMTc5IDIwNCAxNzhRMTU2IDE3OSAxNDMgMTQ1UTEzNCAxMTggMTEzIDEwNlE5OSA5OCAxMDEgODhaIi8+CjxwYXRoIGZpbGw9IiNhMDQzMTgiIGQ9Ik0xMDYgOTNRMTIzIDkxIDEzOSAxMDFRMTY1IDExNSAxNzkgMTQ1UTIwMiAxNjcgMjUwIDE1MFEyMjkgMTgxIDE4NCAxNjlRMTUzIDE2MiAxNDkgMTM5UTEzNSAxMTAgMTE1IDEwMloiLz4KPHBhdGggZmlsbD0iIzcwMjkxMSIgZD0iTTE0NiAxNDVRMTY2IDE2OSAyMDggMTY2UTI0NyAxNjUgMjY2IDEyNlEyNTggMTc5IDIwNCAxNzZRMTY0IDE3OCAxNDYgMTQ1WiIvPgo8cGF0aCBmaWxsPSIjZjM5ZTMyIiBkPSJNMTA4IDg4UTExMCA3NyAxMjEgODBMMTQ1IDg2UTE2NCA4NyAxODAgODFRMjExIDcyIDIzMyA4OFEyMTIgODUgMTk5IDkzTDIwNiA5M1ExNzIgOTYgMTcwIDExMFExNTAgOTIgMTI2IDkxWiIvPgo8cGF0aCBmaWxsPSIjZmZjZjY4IiBkPSJNMTEzIDgzUTExNyA3OSAxMjIgODJMMTM0IDg2TDEyMSA4NUwxMTggODlaTTE0OSA4OVExNjIgODkgMTc4IDg0UTE5OSA3NiAyMjAgODVMMTk2IDg0TDIwMiA4NlExODcgODYgMTc0IDkzTDE3NyA4OUwxNjIgOTNaIi8+CjxwYXRoIGZpbGw9IiNmZmYxYmQiIGQ9Ik0xMTMgODNsNi0zIDYgMy04IDEtNCAzWk0xNjQgODlsMTMtNC0yIDMtOSAzWm0xNy00cTctNiAyMS00bC02IDNabTcgNSA3LTMtMyA0Wk0yMDAgODdsMTEtMS0zIDNaIi8+CjxwYXRoIHN0cm9rZT0iIzU3MjAwZiIgc3Ryb2tlLXdpZHRoPSIyLjEiIGQ9Ik0xMDcgODlxLTIgNSA2IDEwbS0xLTcgOSAxMG0wLTcgOCAxMG0wLTggMTIgMTVtLTEtOCA4IDltLTExIDQgMTAgN20tNC04IDE0IDExbS02LTExIDE1IDExbS02LTEwIDkgNW0tMjIgNnE1IDEzIDE5IDIwbS0xNC0xN3E3IDExIDI0IDE3bS0xNS0xNnE4IDExIDIxIDExbS0xMS0xMXE3IDcgMTQgNm0tNS05IDkgNm0tNDQgNHE5IDE2IDI2IDIwbS0xNy0xNHExMSAxMyAyOSAxNG0tMTMtOXExMiA4IDMxIDZtLTE4LTZxMTEgNCAyNCAxbS05LTUgMTMgMW0tMzAgMTZxMzkgNyA2NS0yMG0tMzAgMTBxMjQtNyAzNi0yNG0tMjMgMTFxMTUtNyAyMi0yMm0tMTcgMTNxMTAtNiAxNS0xN20tMTEgOSA3LTE1bS0xMiAxMCA2LTE0bS0xMSAxMCA2LTEybS0xMyA5IDctMTAiLz4KPHVzZSB4bGluazpocmVmPSIjdGItcG9yZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc2IDExNCkgcm90YXRlKC0xMSkgc2NhbGUoLjg1KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiN0Yi1wb3JlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTEgMTI2KSByb3RhdGUoLTI1KSBzY2FsZSguNTkpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWxlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzOCAxNjIpIHJvdGF0ZSgyMTgpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLW9yYW5nZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTcgMTU3KSByb3RhdGUoOCkiLz4KPHVzZSB4bGluazpocmVmPSIjdGItb3JhbmdlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDAgMTYxKSByb3RhdGUoLTEyKSBzY2FsZSguODMpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWhlcmIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMiAxNzUpIHNjYWxlKC0uODYgLjg2KSByb3RhdGUoLTMpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWxlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyOSAxNzEpIHJvdGF0ZSgtMTIpIHNjYWxlKC42MykiLz4KPHVzZSB4bGluazpocmVmPSIjdGItaGVyYiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjMzIDE4OSkgc2NhbGUoLS44OSAuOSkgcm90YXRlKC02KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiN0Yi1sZWFmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTAgMTgyKSBzY2FsZSgtMSAxKSByb3RhdGUoOSkiLz4KPHVzZSB4bGluazpocmVmPSIjdGItbGVhZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQxIDE4Nykgcm90YXRlKDYpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWxlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwOSAxODQpIHJvdGF0ZSgtOCkiLz4KPHVzZSB4bGluazpocmVmPSIjdGItaGVyYiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM5IDE4OCkgc2NhbGUoLS44OSAuOTcpIHJvdGF0ZSgtOSkiLz4KPHVzZSB4bGluazpocmVmPSIjdGItaGVyYiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzM0IDE4Mykgcm90YXRlKDMpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWxlYWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5NCAxNzMpIHJvdGF0ZSgyNSkiLz4KPHVzZSB4bGluazpocmVmPSIjdGItaGVyYiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzk4IDE3NCkgcm90YXRlKDEpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWJlcnJ5IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTYgMTU5KSBzY2FsZSguODcpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RiLWJlcnJ5IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzUgMTYyKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiN0Yi1iZXJyeSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE5IDE3NCkiLz4KPHVzZSB4bGluazpocmVmPSIjdGItYmVycnkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwNSAxODApIHNjYWxlKC44KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiN0Yi1iZXJyeSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQ1IDE2OCkgc2NhbGUoLjk2KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiN0Yi1iZXJyeSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzI5IDE4MCkiLz4KPHVzZSB4bGluazpocmVmPSIjdGItYmVycnkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM1MCAxODQpIHJvdGF0ZSgzOCkgc2NhbGUoMS4wNykiLz4KPHVzZSB4bGluazpocmVmPSIjdGItYmVycnkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQyMiAxNjkpIHNjYWxlKC44NSkiLz4KPC9zdmc+Cg=="></div>
+   <div aria-live="polite" class="bird-size">
+    <p>Whole turkey · raw weight</p>
+    <strong>${lb(target)}</strong>
+    <span>${eaters} × ${serving(left)} per person</span>
+   </div>
+   <p class="source">Estimate from <a href="https://extension.illinois.edu/turkey/choosing-your-turkey" target="_blank" rel="noreferrer">Illinois Extension ↗</a></p>
+ </section>
+ <div class="bird-options">
+   <div class="counter">${count}${step(-1,'Fewer')}${step(1,'More')}</div>
+   ${table?`<p class="table-count">${table} at your table · ${table>=eaters?(table-eaters)+' skipping turkey':'check how many are eating'}</p>`:''}
+   <div class="bird-choice">${option(false,'Dinner only')}${option(true,'Plenty left over')}</div>
+   <div class="bird-store"><h2>Will this bird work?</h2>${label}
+   <p role="status" class="${short?'short':''}">${balance?balance+'.'+(small?' Aim for '+lb(target)+' total.':''):'Compare the package weight with your target.'}</p></div>
+   <div class="bird-out">
+   ${table?'':`<h2>Hosting Thanksgiving?</h2>${num(s,'others','Extra guests skipping turkey',0,100-eaters)}`}
+   ${commitment}${goal}
+   ${table?'<button class="cancel" data-trip="cancel">Back without changing dinner</button>':''}
+   </div>
+ </div></div>`
+ return {opening,headline:lb(target)+' whole turkey',sub:'',caption:'',controls:'',detail:'',art:'',recipient:'Shopping list',message,
+ issues:eaters>seats||seats>100?['Check the guest count before using this size.']:[]}
+}
+Dinner.bird={fields,estimate,portion,trip,fromHost}
+register('turkey',{title:'How much turkey per person?',color:'#174e40',paper:'#fbf6e9',defaults,render})
 })();
 </script>
 <script>
@@ -606,7 +757,8 @@ function portionRow(s,item,gear){
  <svg aria-hidden="true" viewBox="-65 -65 130 130">${plate(0,0,picture)}</svg>
  <span><b>${esc(dish)}</b><small class="${owner==='open'?'warn':''}">${esc(who)}</small></span>
  <span><strong>${esc(a.total)}</strong><small>${esc(a.basis)}</small></span><i aria-hidden="true">✎</i></button>`
- return row+(expanded?portionEdit(s,i,item,gear):'')
+ const size=dish.toLowerCase()==='turkey'?`<button class="bird-link" data-trip="size" data-slot="${i}">${a.check?'Check turkey size':s['weight'+i]?'Check my bird':'Size a whole turkey'} <span>${a.check?'Review count & weight':s['left'+i]?'With leftovers':'People & leftovers'} →</span></button>`:''
+ return row+size+(expanded?portionEdit(s,i,item,gear):'')
 }
 function portionEdit(s,i,item,gear){
  const a=item?.amount,key='yield'+i
@@ -615,7 +767,8 @@ function portionEdit(s,i,item,gear){
    a.unit==='recipe'?'Check your pan size and cooking time.':a.total+' × '+a.yieldSize+' = '+(Number(s.heads)*s['each'+i]+a.spare)+'. '+(a.spare?a.spare+' extra.':'Exact fit.')
  const turkey=item?.dish.toLowerCase()==='turkey'
  const optional=(k,label,max,step=1)=>num({...s,[k]:s[k]||''},k,label,step,max,step).replace('required ','')
- const turkeyFields=()=>`<div class="pair">${optional('pounds'+i,'Turkey in your recipe (lb)',500,0.01)}${optional(key,'Recipe serves',500)}</div>
+ const turkeyFields=()=>!s['recipe'+i]?set('Scale my own recipe instead',{['recipe'+i]:true}):`
+   ${set('Use whole turkey estimate',{['recipe'+i]:false})}<div class="pair">${optional('pounds'+i,'Turkey in your recipe (lb)',500,0.01)}${optional(key,'Recipe serves',500)}</div>
    ${num(s,'each'+i,'Servings per person',1,20)}
    <p class="hint" aria-live="polite">${esc(a.ratio?a.ratio+' scaled to '+a.target+' gives '+a.total+'.':'Enter the weight and servings from the same recipe to estimate pounds for '+a.target+'.')}</p>`
  const amountField=a?num({...s,[key]:a.yieldSize||''},key,a.label+' per '+a.unit,1,500):''
@@ -1152,6 +1305,7 @@ Dinner.holiday={xmas,thanksgiving,hosting,oven,grocery,revise}
 (function(){
   'use strict'
   if(!Dinner.holiday && typeof require==='function')require('./holiday.js')
+  if(!Dinner.bird && typeof require==='function')require('./turkey.js')
   const {register,esc,num,field,select,choices,check,group,time,clock}=Dinner
   const pair=(a,b)=>`<div class="pair">${a}${b}</div>`
   const hint=text=>`<p class="hint">${esc(text)}</p>`
@@ -1193,6 +1347,7 @@ Dinner.holiday={xmas,thanksgiving,hosting,oven,grocery,revise}
     const label=piece==='glass'?'Glasses':piece[0].toUpperCase()+piece.slice(1)+'s'
     const data={unit,example:!!example,label,yieldSize,target}
     if(dish.toLowerCase()==='turkey'){
+      if(!s['recipe'+i])return {...data,...Dinner.bird.portion(s,i)}
       const lb=s['pounds'+i],serves=s['yield'+i]
       if(!(lb>0&&serves>0))return {...data,total:target,basis:'Estimate weight',note:target+' · check recipe for weight'}
       const pounds=Math.ceil(Math.round(lb*100)*need/serves)/100
@@ -1214,6 +1369,7 @@ Dinner.holiday={xmas,thanksgiving,hosting,oven,grocery,revise}
     for(const key of Object.keys(values)){
       if(!/^dish[0-8]$/.test(key)||values[key].trim().toLowerCase()===s[key].trim().toLowerCase())continue
       const i=key.slice(-1)
+      Object.assign(updated,Dinner.bird.fields(i))
       updated['each'+i]=1
       updated['yield'+i]=0
       updated['pounds'+i]=0
@@ -1261,7 +1417,7 @@ Dinner.holiday={xmas,thanksgiving,hosting,oven,grocery,revise}
     place:'our place',pickup:'Wednesday evening',invitees:false,
     supplies:'Ice, drinks, foil, containers for leftovers',editDish:-1,
     ...Object.assign({},...menu.map(([dish,who,kit,name],i)=>({
-      ['dish'+i]:dish,['who'+i]:who,['kit'+i]:kit,['name'+i]:name,['each'+i]:1,['pounds'+i]:0,['yield'+i]:0,['unit'+i]:'recipe'
+      ...Dinner.bird.fields(i),['dish'+i]:dish,['who'+i]:who,['kit'+i]:kit,['name'+i]:name,['each'+i]:1,['pounds'+i]:0,['yield'+i]:0,['unit'+i]:'recipe'
     })))
   }
   function stock(s){
@@ -2430,6 +2586,7 @@ function warn(value){
  $('keep').disabled=blocked
  $('reply').hidden=$('next').hidden=blocked
  $('warning').hidden=!blocked
+ for(const option of document.querySelectorAll('[data-trip]:not([data-trip=cancel])'))option.disabled=blocked
  text('warning',value)
  $('follow').textContent=blocked?value:result.headline+' ↑'
 }
@@ -2446,6 +2603,10 @@ function paint(edit=false){
  const {headline,sub,art,caption,detail,controls,message,recipient,next=[]}=result
  document.title=job.title+' · At the table'
  $('name').textContent='At the Table'
+ $('menu').hidden=id==='turkey'
+ $('backDinner').hidden=!(id==='turkey'&&s.table)
+ $('birdBrand').hidden=!(id==='turkey'&&!s.table)
+ $('keep').textContent=id==='turkey'?'Save sizing':'Save plan'
  $('state').textContent=changed?'Your plan · check example values':'Example · make it yours'
  text('headline',headline);text('sub',sub)
  $('visual').innerHTML=art;text('caption',caption)
@@ -2492,7 +2653,15 @@ function begin(target){
  window.scrollTo(0,0)
 }
 function open(){
- try{begin(location.hash||initial||'#oven')}catch{
+ const backTo=id==='turkey'&&related.host?s.slot:null
+ try{
+  begin(location.hash||initial||'#oven')
+  if(id==='host'&&backTo!=null){
+   const row=$('portion-'+backTo)
+   row?.focus({preventScroll:true})
+   if(row&&row.getBoundingClientRect().bottom>innerHeight-65)row.scrollIntoView({block:'center'})
+  }
+ }catch{
   begin('#oven');$('alert').hidden=false;text('alert','This plan couldn’t open. Showing an example instead.')
  }
 }
@@ -2526,6 +2695,14 @@ for(const part of ['opening','controls']){
  $(part).addEventListener('change',read)
 }
 document.addEventListener('click',e=>{
+ const trip=e.target.closest('[data-trip]')
+ if(trip){
+  if(trip.dataset.trip!=='cancel'&&invalid()){document.querySelector('input:invalid').reportValidity();return}
+  const url=Dinner.bird.trip({id,s,related,draft,prior},trip.dataset.trip,Number(trip.dataset.slot||0))
+  try{history.replaceState(null,'',hash())}catch{}
+  location.hash=url
+  return
+ }
  const targetId=e.target.closest('[data-go]')?.dataset.go
  const el=e.target.closest('[data-pick],[data-set]')
  if(el){
@@ -2592,6 +2769,11 @@ $('menu').onclick=()=>{
  $('plans').showModal()
 }
 $('reset').onclick=()=>{
+ if(id==='turkey'&&related.host){
+  const host=make('host',related.host.values)
+  begin(path(id,Dinner.bird.fromHost(host,s.slot),{related}))
+  return
+ }
  if(changed||draft!=null){if(!confirm('Start over with the example and discard these changes?'))return}
  try{history.replaceState(null,'','#'+id)}catch{}
  begin('#'+id)

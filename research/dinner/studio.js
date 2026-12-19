@@ -15,6 +15,7 @@ function warn(value){
  $('keep').disabled=blocked
  $('reply').hidden=$('next').hidden=blocked
  $('warning').hidden=!blocked
+ for(const option of document.querySelectorAll('[data-trip]:not([data-trip=cancel])'))option.disabled=blocked
  text('warning',value)
  $('follow').textContent=blocked?value:result.headline+' ↑'
 }
@@ -31,6 +32,10 @@ function paint(edit=false){
  const {headline,sub,art,caption,detail,controls,message,recipient,next=[]}=result
  document.title=job.title+' · At the table'
  $('name').textContent='At the Table'
+ $('menu').hidden=id==='turkey'
+ $('backDinner').hidden=!(id==='turkey'&&s.table)
+ $('birdBrand').hidden=!(id==='turkey'&&!s.table)
+ $('keep').textContent=id==='turkey'?'Save sizing':'Save plan'
  $('state').textContent=changed?'Your plan · check example values':'Example · make it yours'
  text('headline',headline);text('sub',sub)
  $('visual').innerHTML=art;text('caption',caption)
@@ -77,7 +82,15 @@ function begin(target){
  window.scrollTo(0,0)
 }
 function open(){
- try{begin(location.hash||initial||'#oven')}catch{
+ const backTo=id==='turkey'&&related.host?s.slot:null
+ try{
+  begin(location.hash||initial||'#oven')
+  if(id==='host'&&backTo!=null){
+   const row=$('portion-'+backTo)
+   row?.focus({preventScroll:true})
+   if(row&&row.getBoundingClientRect().bottom>innerHeight-65)row.scrollIntoView({block:'center'})
+  }
+ }catch{
   begin('#oven');$('alert').hidden=false;text('alert','This plan couldn’t open. Showing an example instead.')
  }
 }
@@ -111,6 +124,14 @@ for(const part of ['opening','controls']){
  $(part).addEventListener('change',read)
 }
 document.addEventListener('click',e=>{
+ const trip=e.target.closest('[data-trip]')
+ if(trip){
+  if(trip.dataset.trip!=='cancel'&&invalid()){document.querySelector('input:invalid').reportValidity();return}
+  const url=Dinner.bird.trip({id,s,related,draft,prior},trip.dataset.trip,Number(trip.dataset.slot||0))
+  try{history.replaceState(null,'',hash())}catch{}
+  location.hash=url
+  return
+ }
  const targetId=e.target.closest('[data-go]')?.dataset.go
  const el=e.target.closest('[data-pick],[data-set]')
  if(el){
@@ -177,6 +198,11 @@ $('menu').onclick=()=>{
  $('plans').showModal()
 }
 $('reset').onclick=()=>{
+ if(id==='turkey'&&related.host){
+  const host=make('host',related.host.values)
+  begin(path(id,Dinner.bird.fromHost(host,s.slot),{related}))
+  return
+ }
  if(changed||draft!=null){if(!confirm('Start over with the example and discard these changes?'))return}
  try{history.replaceState(null,'','#'+id)}catch{}
  begin('#'+id)

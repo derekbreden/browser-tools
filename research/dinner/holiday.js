@@ -130,7 +130,8 @@ function portionRow(s,item,gear){
  <svg aria-hidden="true" viewBox="-65 -65 130 130">${plate(0,0,picture)}</svg>
  <span><b>${esc(dish)}</b><small class="${owner==='open'?'warn':''}">${esc(who)}</small></span>
  <span><strong>${esc(a.total)}</strong><small>${esc(a.basis)}</small></span><i aria-hidden="true">✎</i></button>`
- return row+(expanded?portionEdit(s,i,item,gear):'')
+ const size=dish.toLowerCase()==='turkey'?`<button class="bird-link" data-trip="size" data-slot="${i}">${a.check?'Check turkey size':s['weight'+i]?'Check my bird':'Size a whole turkey'} <span>${a.check?'Review count & weight':s['left'+i]?'With leftovers':'People & leftovers'} →</span></button>`:''
+ return row+size+(expanded?portionEdit(s,i,item,gear):'')
 }
 function portionEdit(s,i,item,gear){
  const a=item?.amount,key='yield'+i
@@ -139,7 +140,8 @@ function portionEdit(s,i,item,gear){
    a.unit==='recipe'?'Check your pan size and cooking time.':a.total+' × '+a.yieldSize+' = '+(Number(s.heads)*s['each'+i]+a.spare)+'. '+(a.spare?a.spare+' extra.':'Exact fit.')
  const turkey=item?.dish.toLowerCase()==='turkey'
  const optional=(k,label,max,step=1)=>num({...s,[k]:s[k]||''},k,label,step,max,step).replace('required ','')
- const turkeyFields=()=>`<div class="pair">${optional('pounds'+i,'Turkey in your recipe (lb)',500,0.01)}${optional(key,'Recipe serves',500)}</div>
+ const turkeyFields=()=>!s['recipe'+i]?set('Scale my own recipe instead',{['recipe'+i]:true}):`
+   ${set('Use whole turkey estimate',{['recipe'+i]:false})}<div class="pair">${optional('pounds'+i,'Turkey in your recipe (lb)',500,0.01)}${optional(key,'Recipe serves',500)}</div>
    ${num(s,'each'+i,'Servings per person',1,20)}
    <p class="hint" aria-live="polite">${esc(a.ratio?a.ratio+' scaled to '+a.target+' gives '+a.total+'.':'Enter the weight and servings from the same recipe to estimate pounds for '+a.target+'.')}</p>`
  const amountField=a?num({...s,[key]:a.yieldSize||''},key,a.label+' per '+a.unit,1,500):''

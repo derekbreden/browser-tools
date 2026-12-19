@@ -1,0 +1,53 @@
+#host-menu .bird-link{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--accent);background:#fcf0df;border:none;border-radius:7px;padding:8px 12px;margin-bottom:10px;text-align:left;font-size:14px}
+.bird-link span{font-size:13px;font-weight:500}
+[data-job=turkey]{max-width:950px;--rule:#d0c7b4}
+#birdBrand{font:italic 24px var(--serif);color:var(--accent)}
+#backDinner{border:none;background:transparent;padding:0}
+[data-job=turkey] :is(#follow,#intro,.work,#next){display:none}
+[data-job=turkey] #opening{padding:0;border:none}
+[data-job=turkey] #reply{border-top:1px solid var(--rule);margin-top:20px}
+.roast{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,64px);align-items:center}
+.bird-answer{text-align:center;color:#174e40;padding:34px 14px 22px;background:#f7efdb;border:1px solid #dcc9a2;outline:1px solid #d8bf8d;outline-offset:-6px;border-radius:42% 42% 5px 5px / 11% 11% 5px 5px}
+.bird-answer h1{font-size:clamp(38px,5vw,54px);margin:10px 0 0}
+.bird-art img{display:block;width:100%;height:auto;margin:7px auto}
+.bird-size{font-size:18px;display:grid;gap:4px}
+.bird-size p{color:#743d24;font-weight:650;font-size:14px}
+.bird-size strong{font:normal clamp(70px,9vw,106px)/1 var(--serif);letter-spacing:-.055em}
+.source{font-size:13px;color:#665c4b;margin:18px 0 0}
+.source a{font-size:inherit;text-decoration:underline;text-underline-offset:3px;border:none;padding:0;background:none}
+.bird-options{display:grid;gap:20px}
+.bird-options h2{color:var(--accent);font-size:27px}
+.counter{display:flex;gap:6px;align-items:center}
+.counter label,.bird-store label,.bird-out label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:1}
+.counter input,.bird-out input{max-width:68px;text-align:center;font-size:20px;font-weight:650;padding:5px}
+.roast input::-webkit-inner-spin-button{appearance:none}
+.counter button{font-size:21px;font-weight:400;padding:6px;min-width:44px}
+.roast button:disabled{opacity:.45}
+.bird-choice{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bird-choice button{padding:11px 4px}
+.bird-choice span{display:block;font-weight:450;font-size:14px;margin-top:4px}
+.table-count{font-size:14px;color:#565846;margin-top:-12px}
+.bird-store,.bird-out{display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:18px}
+.bird-store input{max-width:120px;text-align:center}
+.bird-store p{font-size:15px;color:#37594e}
+.bird-store .short{color:#973d20;font-weight:600}
+.bird-out button{font-size:16px}
+.bird-out .cancel{font-weight:500;text-decoration:underline;text-underline-offset:3px;border:none;background:none}
+@media(max-width:720px){
+ [data-job=turkey]{max-width:495px}
+ [data-job=turkey] header{padding:6px 0}
+ .roast{grid-template-columns:1fr;gap:16px}
+ .bird-answer{border-radius:8px;padding:15px 10px 10px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ #opening .bird-answer h1{grid-column:1/-1;font-size:clamp(24px,6.9vw,34px);margin:0 0 8px}
+ .bird-answer h1 br{display:none}
+ .bird-answer h1 br+span:before{content:' '}
+ .bird-size{font-size:14px;gap:2px}
+ .bird-size p{font-size:12px;line-height:1.2}
+ .bird-size strong{font-size:clamp(38px,11.5vw,53px)}
+ .source{grid-column:1/-1;font-size:12px;margin:8px 0 2px}
+ .bird-options{gap:14px}
+ .bird-options h2{font-size:24px}
+ .bird-store,.bird-out{padding-top:12px;gap:8px}
+ .bird-out button{font-size:15px}
+ .table-count{margin-top:-8px}
+}

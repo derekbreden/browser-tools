@@ -11,7 +11,7 @@ test('each question from the original dinner study opens one tool',()=>{
  require('node:vm').runInNewContext(fs.readFileSync(__dirname+'/searches.js','utf8'),{window})
  const study=require('../rounds/2026-12-18-2157.json').study
  assert.deepEqual(Object.values(window.dinnerSearches),study.stages.flatMap(stage=>stage[1]))
- assert.deepEqual(Object.keys(jobs).sort(),[...Object.keys(window.dinnerSearches),'oven'].sort())
+ assert.deepEqual(Object.keys(jobs).sort(),[...Object.keys(window.dinnerSearches),'oven','turkey'].sort())
 })
 for(const [id,[,context,base,changed,returning]] of Object.entries(dinnerCases)){
  test(id+' · '+changed,()=>{
