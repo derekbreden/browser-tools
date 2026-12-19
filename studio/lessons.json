@@ -183,5 +183,37 @@
       "dinner/host": "page/1",
       "album/group": "page/0"
     }
+  },
+  {
+    "title": "Two people need different copies.",
+    "question": "What must change for one person and stay the same for the other?",
+    "limit": "Follow both outputs. A correct total or a clean picture can hide work assigned to the wrong person.",
+    "cases": [
+      [
+        "album/group",
+        "Pat corrects Nell to Jo",
+        "The keeper needs the correction, including who was unsure. The next question about P1 stayed byte-identical. Asking about the hat instead must change the marker, face and code."
+      ],
+      [
+        "pricing/brownies",
+        "Same sign, different margin",
+        "Change a private ingredient cost and hold the price. Then alter the quantity in the bag. The buyer needs only the second change."
+      ],
+      [
+        "album/pictures",
+        "Same name, different photo",
+        "A tentative Jo for Garden 1 does not settle the guess at the pier. The reply needs a scene, even when both photos have the same filename."
+      ]
+    ],
+    "next": "Try returning only the numeral after two separate uploads. Does the keeper ask which picture? Never use the last open picture as evidence.",
+    "discovery": {
+      "job": "shirt-tally",
+      "task": "Trading a youth medium for an adult medium between 0012 and 12 kept the supplier totals at five adult and one youth. Both pickup slips changed. Now try two orders from one household. Can the volunteer tell which slip changes when one item is canceled?"
+    },
+    "try": {
+      "album/group": "compare/1",
+      "pricing/brownies": "compare/2",
+      "album/pictures": "compare/2"
+    }
   }
 ]

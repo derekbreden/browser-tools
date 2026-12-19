@@ -15,7 +15,17 @@
     "change": "Enter Jo for P1, give Lee as the source and choose Maybe. Adding the name puts “Maybe Jo” under P1 and switches the question to P2. Select P1 again to ask about the guess.",
     "leave": "Download the P1 question for Pat. The picture singles out the stripes without mentioning Lee or Jo. Save the editable file. Reopen it and add Nell from Pat to P1. The labeled photo keeps both accounts under “Different names · still open”.",
     "swap": "Try the photos ad here. The numbered key fits, but the first download gives me a flat image. I need the separate editable file to revise a guess.",
-    "next": "Ask someone to get a second opinion on Jo right after adding the guess. If they download the question about the hat, try keeping P1 selected."
+    "next": "Ask someone to get a second opinion on Jo right after adding the guess. If they download the question about the hat, try keeping P1 selected.",
+    "observations": [
+      [
+        "First touch · AI phone visit",
+        "Typing two names with Return attached both to P1. Advancing to the next blank face kept Betty and George apart. The next reader had to hunt for a question. The selected design puts the preview in each row."
+      ],
+      [
+        "Keeper and recipient · Chrome",
+        "Pat changed Nell to Jo. The keeper’s image kept Lee’s uncertainty. The P1 questions exported before and after the correction were byte-identical. Switching to P2 changed the close-up, marker and requested reply."
+      ]
+    ]
   },
   {
     "id": "photos",
@@ -33,7 +43,21 @@
     "change": "Choose a photo of two people. Tap below the first face and add Mara. Choose “Add a number”, tap below the second face and add Tim as Maybe. The preview lists Mara and maybe Tim under the same photo code, ending in -1 and -2.",
     "leave": "Keep the labeled PNG and save the editable file. Open that file, remove the guess for number 2 and add Tom. Download a fresh copy. Number 1 still says Mara and the earlier picture still says maybe Tim.",
     "swap": "Try the pictures ad. The preview includes guesses and sources. A relative who should see just one question needs the separate “Ask about” button.",
-    "next": "Ask about number 1 in two different uploads. Does a relative reply with the full photo code or just “1 is Mara”? If the number comes back alone, try a scene name in the question."
+    "next": "Ask about number 1 in two different uploads. Does a relative reply with the full photo code or just “1 is Mara”? If the number comes back alone, try a scene name in the question.",
+    "observations": [
+      [
+        "Ad visit · AI reader",
+        "A reader expected to reopen the labeled image for corrections. The PNG preview now explains the separate editable file. Choosing the right one on a later visit remains an open test."
+      ],
+      [
+        "Two projects · Chrome",
+        "The same local illustration opened twice produced different short codes. Opening the first editable file restored the original code and name. A bare “1” could still refer to either."
+      ],
+      [
+        "Return · wide to phone",
+        "On the selected photo key I used a local drawing, placed a second marker with the arrow keys and saved Mara and maybe Tim. At phone width I opened that file, edited Tim to Tom and cleared the guess. The new preview kept Mara and the same photo reference."
+      ]
+    ]
   },
   {
     "id": "pictures",
@@ -51,6 +75,20 @@
     "change": "Choose Garden and select G2, the person with a flower. Add Bea from Lee. The key keeps Bea under G2 and the question switches to G1, the person in glasses.",
     "leave": "Download the G1 question for Pat. Both people stay in view, with only G1 marked and no mention of Lee or Bea. Save and reopen the editable file. Add Pat’s “Maybe Jo” at G1. G2 keeps Bea and P1 stays blank.",
     "swap": "Try the group photo ad. The numbered key fits. The first shortcut previews a question about one face, so someone looking for the whole group needs the photo button below.",
-    "next": "Give a reader just the G1 question. Can someone else match their reply to the right picture? “On the left” fits both scenes. If “in glasses” is enough, try a plain caption."
+    "next": "Give a reader just the G1 question. Can someone else match their reply to the right picture? “On the left” fits both scenes. If “in glasses” is enough, try a plain caption.",
+    "observations": [
+      [
+        "Picture first · AI reading",
+        "A reader understood the close-up and full scene, but expected the envelope to start an email. Each name now offers a preview. The PNG stays with the visitor."
+      ],
+      [
+        "Conflicting controls · phone",
+        "G2 had a guess and G1 was blank. A reader inside G2 got a G1 question because the tool favored the only unnamed person. Both preview controls in the selected design follow the person they belong to."
+      ],
+      [
+        "Retest · phone",
+        "With “Maybe June” saved for the flower, a new AI reader got the correct face but saw the guess through the overlay. I checked both G2 controls at phone width after making the backdrop opaque. It now hides the underlying name even when handing over the phone."
+      ]
+    ]
   }
 ]

@@ -6,7 +6,7 @@
   "archive": "album",
   "first": "group",
   "checkpoint": "1fddf4de68ff8396741a0b82b687d353306847fe",
-  "revision": "61aec15c5322fdaf06c50b54ec8191f87e65f919",
+  "revision": "4f73a644fb31c3cd0be49183a6309234e5f31814",
   "paths": [
     "research/album/index.html",
     "research/album/editor.js",
@@ -30,45 +30,54 @@
     "research/atelier",
     "research/charge/first-screens/designed",
     "bars/top-of-the-pole",
-    "research/pictures/2026-12-18-2157.js"
+    "research/pictures/2026-12-18-2157.js",
+    "research/album/folio.html",
+    "research/album/folio.css",
+    "research/album/folio.js"
   ],
   "source": "research/index.html#discoveries/2026-12-19-0158",
   "experiments": {
     "group": {
       "views": {
         "The print": "research/album/proof.html#{id}",
-        "Postcard": "research/album/letter.html#{id}"
+        "Postcard": "research/album/letter.html#{id}",
+        "Photo key": "research/album/folio.html#{id}"
       },
       "question": "Can the first tap on a face put a name in the right place?",
       "preserve": "Keep every face visible. Attach a number to the person and a name to that number. Return with the source and uncertainty intact.",
       "risk": "A second name for a second person can look like a dispute about the first. A dispute can disappear if the last speaker wins.",
-      "decision": "Use the writable print for the group. Its key is also the editor. Keep the checkpoint for the person’s own photo. The postcard helps after someone asks for help. Both alternatives use fixed examples.",
+      "decision": "Open the photo key. The print gave the clearest first gesture. Keep its writable rows, offer the question beside the chosen person and accept an actual photo. A crowded print could still favor an outline. Hold release pending that test.",
       "retry": "Enter two names in succession, save and reopen. Give only the question to a relative. Try a crowded print and a hand-drawn outline next.",
-      "evidence": "research/album/review.html#{id}"
+      "evidence": "research/album/review.html#{id}",
+      "entry": "Photo key"
     },
     "photos": {
       "views": {
         "The print": "research/album/proof.html#{id}",
-        "Postcard": "research/album/letter.html#{id}"
+        "Postcard": "research/album/letter.html#{id}",
+        "Photo key": "research/album/folio.html#{id}"
       },
       "question": "Can I correct a guess tomorrow without starting over?",
       "preserve": "Keep the labeled picture separate from the editable file. Changing the guess must leave the other face alone.",
       "risk": "A downloaded image looks like a way back into the editor. Two separate uploads could prompt the same short reply.",
-      "decision": "Keep the checkpoint for personal photos. It previews a flat copy and saves a second, editable file. The print reduces the distance to the first edit but handles only the samples.",
+      "decision": "Use the photo key with a labeled preview. A flat picture works for sharing and a separate file keeps the original editable choices. Try an unprompted correction tomorrow. If people keep only the PNG, redesign the save step before release.",
       "retry": "Choose two pictures separately. Ask about number 1 in each. Compare the codes, then reopen one editable file. Try a reply containing only “1”.",
-      "evidence": "research/album/review.html#{id}"
+      "evidence": "research/album/review.html#{id}",
+      "entry": "Photo key"
     },
     "pictures": {
       "views": {
         "The print": "research/album/proof.html#{id}",
-        "Postcard": "research/album/letter.html#{id}"
+        "Postcard": "research/album/letter.html#{id}",
+        "Photo key": "research/album/folio.html#{id}"
       },
       "question": "Can I label one person and ask about the other?",
       "preserve": "Keep the scene and face together, even in a reply that comes back alone. Leave existing names, sources and doubts out of the question.",
       "risk": "A close-up without context can make two different people look like the same person. Someone who knows both names may never need a question.",
-      "decision": "Use the postcard for a one-person question. The full picture beside the portrait makes the target clear. Keep labeling first. The wording alone cannot justify a separate product.",
+      "decision": "Use the photo key with a question preview. Show both the selected face and the scene. A postcard alone buried labeling. Hold a separate campaign until evidence distinguishes “pictures” from “photos”.",
       "retry": "Name the person with the flower. Ask about the person in glasses. Add a new guess for that person. The private record should change while the question stays put.",
-      "evidence": "research/album/review.html#{id}"
+      "evidence": "research/album/review.html#{id}",
+      "entry": "Photo key"
     }
   },
   "replays": {
@@ -79,7 +88,8 @@
         {
           "Checkpoint": "research/album/index.html?case=conflict#{id}",
           "The print": "research/album/proof.html?case=conflict#{id}",
-          "Postcard": "research/album/letter.html?case=conflict#{id}"
+          "Postcard": "research/album/letter.html?case=conflict#{id}",
+          "Photo key": "research/album/folio.html?case=conflict#{id}"
         }
       ],
       [
@@ -88,7 +98,8 @@
         {
           "Checkpoint": "research/album/index.html?case=move#{id}",
           "The print": "research/album/proof.html?case=move#{id}",
-          "Postcard": "research/album/letter.html?case=move#{id}"
+          "Postcard": "research/album/letter.html?case=move#{id}",
+          "Photo key": "research/album/folio.html?case=move#{id}"
         }
       ]
     ],
@@ -99,7 +110,8 @@
         {
           "Checkpoint": "research/album/index.html?case=conflict#{id}",
           "The print": "research/album/proof.html?case=conflict#{id}",
-          "Postcard": "research/album/letter.html?case=conflict#{id}"
+          "Postcard": "research/album/letter.html?case=conflict#{id}",
+          "Photo key": "research/album/folio.html?case=conflict#{id}"
         }
       ],
       [
@@ -108,7 +120,8 @@
         {
           "Checkpoint": "research/album/index.html?case=move#{id}",
           "The print": "research/album/proof.html?case=move#{id}",
-          "Postcard": "research/album/letter.html?case=move#{id}"
+          "Postcard": "research/album/letter.html?case=move#{id}",
+          "Photo key": "research/album/folio.html?case=move#{id}"
         }
       ]
     ],
@@ -119,7 +132,8 @@
         {
           "Checkpoint": "research/album/index.html?case=conflict#{id}",
           "The print": "research/album/proof.html?case=conflict#{id}",
-          "Postcard": "research/album/letter.html?case=conflict#{id}"
+          "Postcard": "research/album/letter.html?case=conflict#{id}",
+          "Photo key": "research/album/folio.html?case=conflict#{id}"
         }
       ],
       [
@@ -128,7 +142,8 @@
         {
           "Checkpoint": "research/album/index.html?case=move#{id}",
           "The print": "research/album/proof.html?case=move#{id}",
-          "Postcard": "research/album/letter.html?case=move#{id}"
+          "Postcard": "research/album/letter.html?case=move#{id}",
+          "Photo key": "research/album/folio.html?case=move#{id}"
         }
       ]
     ]
