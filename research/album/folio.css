@@ -50,3 +50,4 @@ dialog{background:var(--paper);color:var(--ink)}
 @media (max-height:630px){#preview canvas{max-height:36vh}}
 .row span{flex:1}.row button{margin-left:6px}
 #correction label{margin:12px 0}#correction label:last-of-type{display:flex;align-items:center}#correction input[type=checkbox]{width:24px}
+dialog:has(#preview)::backdrop{background:#163942}
