@@ -24,7 +24,25 @@
 .when button{padding:4px 0 0;background:none;border:none;text-decoration:underline;text-underline-offset:4px;min-height:36px;text-align:left}
 .gear-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;margin:16px 0}
 .gear-list span{border-bottom:1px solid var(--rule);padding:6px 0}
-[data-job=host] .page .when{grid-template-columns:32px minmax(0,1fr);padding-block:10px}
+.host-title{display:grid;grid-template-columns:minmax(0,1fr) 335px;align-items:center;gap:14px;margin-bottom:22px}
+.host-title h1{color:var(--accent);margin:0}
+.host-title .moves{margin:0}
+.host-title button{font-size:15px;padding-inline:8px}
+[data-job=host] .when{grid-template-columns:45px minmax(0,1fr);padding-block:10px}
+[data-job=host] .when .field{margin-block:7px}
+#host-menu{gap:0;border-top:6px solid var(--accent);font-variant-numeric:tabular-nums}
+#host-menu>.pair{margin-bottom:20px}
+#host-menu h2{margin-bottom:3px}
+#host-menu>.hint{margin-bottom:10px}
+#host-menu .portion{display:grid;grid-template-columns:46px minmax(0,1fr) auto 16px;align-items:center;gap:10px;color:var(--ink);border:0;border-top:1px solid var(--rule);border-radius:0;padding:7px 0;background:transparent;line-height:1.2;text-align:left}
+#host-menu .portion:hover,#host-menu .portion[aria-expanded=true]{background:var(--paper)}
+.portion svg{width:100%;height:auto;display:block}
+.portion b{font:normal 20px/1.1 var(--serif)}
+.portion small{display:block;font-size:13px;font-weight:450;margin-top:3px}
+.portion span+span{text-align:right}
+.portion strong,.portion i{font-size:16px;font-style:normal;color:var(--accent)}
+#host-menu .write{margin-bottom:8px}
+#host-menu .moves button{flex:auto}
 .guest-check{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:10px}
 @media(max-width:760px){
  .occasion,.holiday{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -32,7 +50,23 @@
  .holiday .dish{font-size:20px}.holiday .when{padding:10px 0;grid-template-columns:68px minmax(0,1fr)}
  .holiday .moves button,.holiday .paper-tabs button{font-size:14px}
  .guest-check{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .host-title{grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+ .host-title button{font-size:14px}
+ #host-menu>.pair{margin-bottom:14px}
+ #host-menu .portion{grid-template-columns:38px minmax(0,1fr) auto 13px;gap:7px}
+ .portion b{font-size:18px}
  .holiday h2{font-size:27px}
  .holiday .dishes{height:clamp(78px,26vw,132px);object-fit:cover}
 }
+@media(max-width:400px),(min-width:761px) and (max-width:900px){
+ .host-title button{padding-inline:4px}
+ #host-menu .portion{grid-template-columns:32px minmax(0,1fr) minmax(0,41%) 13px;gap:5px}
+ .portion small{font-size:12px;text-wrap:balance}
+ .portion strong{font-size:15px}
+}
+@media(max-width:330px){
+ .host-title button{font-size:13px;padding-inline:2px}
+ #host-menu .portion{grid-template-columns:29px minmax(0,1fr) minmax(0,43%) 11px;gap:4px}
+}
+@media print{#host-menu .portion{display:grid}.portion i,#host-menu .write,#host-menu>.hint{display:none}}
 @media print{.holiday .dish{display:grid}.holiday .dish b,.dishes{display:none}}

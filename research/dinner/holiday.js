@@ -1,5 +1,5 @@
 (function(){
-const {esc,num,time,field,check,clock}=Dinner
+const {esc,num,time,field,check,clock,select}=Dinner
 const here=html=>html.replaceAll('id="f-','id="top-')
 const set=(label,state={},go='',attr='')=>`<button ${attr} data-set="${esc(JSON.stringify(state))}" ${go?'data-go="'+go+'"':''}>${esc(label)}</button>`
 const jump=(label,go)=>`<button data-go="${go}">${esc(label)} ↓</button>`
@@ -114,19 +114,64 @@ function thanksgiving(s,r){
  ${when('Thursday',ok?'Start at '+clock(beginning):'Check oven space',ok?(s.main?'Prep '+s.mainName+'. ':'')+r.slots.toSorted((a,b)=>a.a-b.a).map(t=>clock(t.a)+' · '+t.name).join(', ')+'. Dinner at '+clock(s.dinner)+'.':r.headline,jump('See the full oven plan','intro'))}`
  return wrap(lead('Plan Thanksgiving dinner',s,'Choose your menu, check portions and work back from dinner. Use your recipe times.'),panel,side)
 }
-function hosting(s,items,gaps,inventory,loans){
+const plateIcons=new Map([
+ ['turkey',`<g transform="scale(.51)">${turkey}</g>`],['green beans',beans],['pie',pie],
+ ['rolls',[[0,-22],[-22,14],[22,14]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="23" fill="#a85322"/><circle cy="-3" r="21" fill="#e39744"/><path d="M-16-6Q-7-16 4-17M-4-1L12-11" stroke="#ffe3a2" stroke-width="7" stroke-linecap="round"/></g>`).join('')],
+ ['stuffing',many(18,i=>`<g transform="rotate(${i*139}) translate(0 ${Math.sqrt(i)*9}) rotate(${i*17})"><rect x="-14" y="-11" width="25" height="21" rx="5" fill="${['#955123','#da8838','#f0bb72'][i%3]}" stroke="#8e572d" stroke-width="2"/><path d="M-8-6L5-3" stroke="#ffe2a3" stroke-width="4"/><path d="M8 9L14 1" stroke="#58702f" stroke-width="6"/></g>`)],
+ ['mashed potatoes',many(7,i=>`<circle transform="rotate(${i*60})" cy="${i===6?0:-21}" r="24" fill="#ffefbe" stroke="#e1bf7a" stroke-width="2"/>`)+'<rect x="-15" y="-12" width="30" height="23" fill="#ffbf33" transform="rotate(18)"/>'],
+ ['cider','<rect x="-12" y="-46" width="24" height="28" rx="4" fill="#b0661b"/><rect x="-14" y="-46" width="28" height="10" rx="4" fill="#3d6440"/><rect x="-27" y="-27" width="54" height="70" rx="14" fill="#bc5a18"/><rect x="-24" y="-10" width="48" height="36" rx="5" fill="#fff4cc"/><circle cy="9" r="11" fill="#b73920"/><path d="M-2-1Q0-13 12-7Q10 0-2-1" fill="#496328"/>']
+])
+function portionRow(s,item,gear){
+ const {dish,i,amount:a,owner,name}=item
+ const expanded=s.editDish===i
+ const who=owner==='me'?'Host plan':owner==='open'?'Still open':(name||'Guest')+' · check amount'
+ const picture=plateIcons.get(dish.toLowerCase())||napkin
+ const row=`<button class="portion" id="portion-${i}" data-pick="editDish" value="${expanded?-1:i}" aria-expanded="${expanded}">
+ <svg aria-hidden="true" viewBox="-65 -65 130 130">${plate(0,0,picture)}</svg>
+ <span><b>${esc(dish)}</b><small class="${owner==='open'?'warn':''}">${esc(who)}</small></span>
+ <span><strong>${esc(a.total)}</strong><small>${esc(a.basis)}</small></span><i aria-hidden="true">✎</i></button>`
+ return row+(expanded?portionEdit(s,i,item,gear):'')
+}
+function portionEdit(s,i,item,gear){
+ const a=item?.amount,key='yield'+i
+ const target=a?`${s.heads} × ${s['each'+i]} = ${a.target}. `:''
+ const advice=!a?'':!a.yieldSize?'Enter your yield to size the '+a.unit+'.':
+   a.unit==='recipe'?'Check your pan size and cooking time.':a.total+' × '+a.yieldSize+' = '+(Number(s.heads)*s['each'+i]+a.spare)+'. '+(a.spare?a.spare+' extra.':'Exact fit.')
+ const amountField=a?num({...s,[key]:a.yieldSize||''},key,a.label+' per '+a.unit,1,500):''
+ const editor=field(s,'dish'+i,'Dish or drink',45,false)+(a?
+   (!a.example?select(s,'unit'+i,'Measure by',[['recipe','Recipe'],['pack','Pack']]):'')+
+   `<div class="pair">${num(s,'each'+i,a.label+' per person',1,20)}${a.example?amountField:amountField.replace('required ','')}</div>
+   <p class="hint" aria-live="polite">${esc(target+advice)}</p>`+
+   select(s,'who'+i,'Who’s covering it?',[['me','Host plan'],['open','Still open'],['yes','Guest confirmed']])+
+   (item.owner==='yes'?field(s,'name'+i,'Guest name',32,false)+'<p class="hint">The guest agreed to the dish. Check the amount with them.</p>':'')+
+   select(s,'kit'+i,'Serving gear you’ll supply',gear):'')
+ return `<div class="write">${here(editor)}<div class="moves">${set('Done',{editDish:-1},item?'portion-'+i:'host-menu','class="primary"')}${item?set('Remove dish',{['dish'+i]:'',['who'+i]:'me',['kit'+i]:'none',editDish:-1},'host-menu'):''}</div></div>`
+}
+function hosting(s,items,gaps,inventory,loans,gear){
  const needs=gaps.map(g=>g.missing).join(', ')
- const mine=items.filter(i=>i.owner==='open').map(i=>i.dish)
- const flow=`<div class="page"><h2>Hosting checklist</h2>
- ${when('01','Guests & dietary needs',s.arrival>s.dinner?'Set arrival at or before '+clock(s.dinner)+'.':'',here(time(s,'arrival','Guests arrive')+check(s,'invitees','Confirmed headcount & food needs')))}
- ${when('02','Food & drinks',items.map(i=>i.dish).join(', ')+'.',jump('Assign dishes','f-dish0'))}
- ${when('03','Seats & serving gear',!s.counted?'Count '+s.heads+' seats and place settings, plus a serving utensil for each shared dish.':needs?'Check for '+needs+'.':'Every item is covered.',jump('Count what I have','intro'))}
- ${when('04','Shopping & cleanup',s.supplies,jump('Edit supplies','f-supplies'))}</div>`
- const side=`<h2>Set a table for ${s.heads}</h2><p class="hint">One of each per guest, plus serving gear for the menu.</p>
+ const open=items.filter(i=>i.owner==='open').map(i=>i.dish)
+ const ready=s.arrival<=s.dinner
+ const free=Array.from({length:9},(_,i)=>i).find(i=>!s['dish'+i].trim())
+ const adding=s.editDish>=0&&!s['dish'+s.editDish]?.trim()
+ const head=`<div class="host-title"><h1>What you need to host Thanksgiving</h1>
+ <div class="moves">${ready?set('My full checklist',{request:'plan'},'reply','class="primary"'):''}${jump('Seats & supplies','host-table')}</div></div>`
+ const food=`<div class="page" id="host-menu" tabindex="-1">
+ <div class="pair">${here(num(s,'heads','People, including you',1,100)+time(s,'dinner','Dinner at'))}</div>
+ <h2>Food &amp; drinks for ${s.heads}</h2>
+ <p class="hint">Tap a dish to edit the example portions or choose who’s bringing it.</p>
+ ${items.map(m=>portionRow(s,m,gear)).join('')}
+ ${adding?portionEdit(s,s.editDish,null,gear):''}
+ <div class="moves">${free!==undefined&&!adding?set('Add a dish',{editDish:free},'top-dish'+free):''}${open.length&&ready?set('Ask for a dish',{request:'help'},'reply'):''}</div>
+ </div>`
+ const side=`<h2>Hosting checklist</h2>
+ ${when('01','Guests & dietary needs',ready?'':'Set arrival at or before '+clock(s.dinner)+'.',here(time(s,'arrival','Guests arrive')+check(s,'invitees','Confirmed headcount & food needs'))+(ready?set('Draft invitation',{request:'invite'},'reply'):''))}
+ <div id="host-table" tabindex="-1">
+ ${when('02','Seats & serving gear for '+s.heads,!s.counted?'Set a place for each guest and plan serving pieces for shared dishes.':needs?'Check for '+needs+'.':'Every item is covered.',jump('Count what I have','intro'))}
  <div class="gear-list">${inventory.map(g=>`<span>${g.need} × ${g.label.toLowerCase()}</span>`).join('')}</div>
- ${s.arrival>s.dinner?'<p class="warn">Set arrival before dinner to finish your checklist.</p>':'<div class="moves">'+set('My full checklist',{request:'plan'},'reply','class="primary"')+set('Draft invitation',{request:'invite'},'reply')+'</div>'}
- ${mine.length&&s.arrival<=s.dinner?when('Help','Still open',mine.join(', '),set('Ask for a dish',{request:'help'},'reply')):''}${loans.length?when('Loans','Pickups & returns',loans.map(l=>l.text).join(', ')):''}`
- return wrap(lead('What you need to host Thanksgiving',s,'Start with your guest count. Check the menu, place settings, serving pieces and supplies.'),flow,side)
+ ${loans.length?when('Loans','Pickups & returns',loans.map(l=>l.text).join(', ')):''}
+ ${when('03','Shopping & cleanup',s.supplies,jump('Edit supplies','f-supplies'))}</div>
+ ${open.length&&ready?when('Help','Still open',open.join(', '),set('Ask for a dish',{request:'help'},'reply')):''}`
+ return wrap(head,food,side)
 }
 function oven(s,r){
  return lead(s.sampleHost?'Will my dish fit the host’s oven?':'Can a guest use my oven?',s,'Check the pan, arrival time and other dishes before promising a rack.')+`<div class="guest-check">${s.bring?here(field(s,'dish','Guest dish',50)+time(s,'arrival',s.unload?'Parking at':'Ready at')+num(s,'unload','Unload (min)',0,180)+num(s,'duration','Bake (min)',1,300)):jump('Add a guest pan','f-bring')}</div>`

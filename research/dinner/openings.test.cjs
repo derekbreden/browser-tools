@@ -96,6 +96,63 @@ test('The host needs place settings. Borrowing waits for an inventory.',()=>{
  assert.match(early.opening,/Set arrival at or before 2:00 pm/)
  assert.doesNotMatch(early.opening,/data-go="reply"/)
 })
+test('The opening sizes the meal beside the guest count, before checking equipment',()=>{
+ const ten=render('host')
+ assert.match(ten.opening,/data-go="host-table">Seats &amp; supplies ↓[\s\S]*id="top-heads"/)
+ assert.match(ten.opening,/id="host-table"[\s\S]*Seats &amp; serving gear for 10[\s\S]*10 × chairs[\s\S]*Shopping &amp; cleanup/)
+ assert.match(ten.opening,/id="top-heads"[\s\S]*Food &amp; drinks for 10[\s\S]*10 servings[\s\S]*Hosting checklist/)
+ assert.match(ten.opening,/id="portion-5" data-pick="editDish" value="5"/)
+ assert.match(ten.opening,/data-go="intro">Count what I have/)
+ const dinner=render('host',{heads:17,editDish:5})
+ assert.match(dinner.opening,/Slices per pie[\s\S]*id="top-yield5"[^>]*value="8"/)
+ assert.match(dinner.opening,/17 × 1 = 17 slices. 3 pies × 8 = 24. 7 extra./)
+ assert.match(dinner.message,/Host plan — Turkey · 17 servings · 1.7× recipe for 10/)
+ assert.match(dinner.message,/Host plan — Cider · 17 glasses · 3 bottles × 8/)
+ assert.match(dinner.message,/Ask for — Rolls · 17 rolls · 3 bags × 8/)
+ assert.match(dinner.message,/Ask for — Pie · 17 slices · 3 pies × 8/)
+ assert.match(dinner.message,/17 chairs/)
+ assert.doesNotMatch(dinner.message,/Borrow|Guest confirmed/)
+})
+test('Edited recipe yields, portions and whole packs follow the host home',()=>{
+ const plan={heads:12,yield0:6,yield4:12,each4:2,yield5:6,each6:2,yield6:6,request:'plan'}
+ const saved=decode(path('host',plan)).s
+ const dozen=render('host',saved)
+ assert.match(dozen.message,/Turkey · 12 servings · 2× recipe for 6/)
+ assert.match(dozen.message,/Rolls · 24 rolls · 2 bags × 12/)
+ assert.match(dozen.message,/Pie · 12 slices · 2 pies × 6/)
+ assert.match(dozen.message,/Cider · 24 glasses · 4 bottles × 6/)
+ const another=render('host',{...saved,heads:13,counted:true})
+ assert.match(another.opening,/3 pies[\s\S]*13 slices · 6\/pie/)
+ assert.match(another.message,/Pie · 13 slices · 3 pies × 6/)
+ assert.match(another.message,/Rolls · 26 rolls · 3 bags × 12/)
+ assert.match(another.message,/Cider · 26 glasses · 5 bottles × 6/)
+ assert.match(another.message,/Borrow — .*5 chairs/)
+})
+test('Asking for a dish leaves it open. A guest’s yes still needs a quantity check.',()=>{
+ const plan={heads:13,focus:'5',request:'help',helper:'Pat',each5:2}
+ const ask=render('host',plan)
+ assert.match(ask.message,/Could you bring Pie.*Could you cover 26 slices/)
+ assert.doesNotMatch(ask.message,/Green beans|Rolls/)
+ assert.match(render('host',{...plan,request:'plan'}).message,/Ask for — Pie/)
+ const agreed={...plan,request:'plan',who5:'yes',name5:'Pat'}
+ const more=render('host',{...agreed,heads:17})
+ assert.match(more.message,/Guest confirmed — Pat · Pie.*Check amount.*34 slices/)
+ assert.doesNotMatch(more.message,/Ask for — Pie|Host plan — Pie/)
+})
+test('A replacement dish starts without the old pack size, portions or promise',()=>{
+ const old=make('host',{heads:13,editDish:5,who5:'yes',name5:'Pat',each5:2,yield5:6})
+ const changed={...old,...jobs.host.revise(old,{dish5:'Pear & almond tart'})}
+ const custom=render('host',changed)
+ assert.match(custom.opening,/Pear &amp; almond tart[\s\S]*Add a yield/)
+ assert.match(custom.message,/Ask for — Pear & almond tart · 13 servings · check recipe size/)
+ assert.doesNotMatch(custom.message,/Pat|slices|pies/)
+ const sized=render('host',{...changed,unit5:'pack',yield5:5})
+ assert.match(sized.message,/13 servings · 3 packs × 5/)
+ const data=sized.opening.match(/data-set="([^"]+)"[^>]*>Remove dish/)[1]
+ const drop=JSON.parse(data.replaceAll('&quot;','"'))
+ const removed=render('host',{...changed,...jobs.host.revise(changed,drop)})
+ assert.doesNotMatch(removed.message+removed.opening,/almond tart/)
+})
 test('Place cards count guests without claiming the sample inventory is complete',()=>{
  const plan=render('host')
  assert.match(plan.art,/Table for 10 people. Inventory unchecked/)

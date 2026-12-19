@@ -82,7 +82,7 @@ function open(){
  }
 }
 function apply(values){
- if(id==='xmas')values=Dinner.holiday.revise(s,values)
+ if(jobs[id].revise)values=jobs[id].revise(s,values)
  s=make(id,{...s,...values});changed=true;paint(true)
 }
 function invalid(){
