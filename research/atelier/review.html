@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>At the Window · Which design would we take back?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17372f;--red:#a44124;--rule:#c8cbbb;--cream:#f7f2e5;--book:Georgia,serif}
+body{margin:0 auto;max-width:1130px;padding:0 clamp(17px,4vw,55px);color:var(--ink);background:#fffdf7;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#13594a;font-weight:620;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--red)}
+header,footer,.choices,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+header,footer{font-size:15px;padding:16px 0;border-bottom:2px solid}
+footer{margin-top:28px;border-top:2px solid;border-bottom:none;padding-bottom:36px}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{font:normal clamp(35px,5.3vw,63px)/1.08 var(--book);letter-spacing:-.045em;text-wrap:balance}
+h1{margin:12px 0 16px}
+h2{font-size:clamp(28px,4vw,42px);margin:7px 0 15px}
+h3{font-size:28px;margin:7px 0 13px}
+p+p{margin-top:12px}
+small,.tag{display:block;text-transform:uppercase;font-weight:660;letter-spacing:.11em;font-size:12px;color:var(--red)}
+.lead{font-size:clamp(17px,2.3vw,21px);max-width:48em;line-height:1.45}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+section:last-child{border:none;padding-bottom:0}
+.choices{align-items:end;padding-top:22px}
+button,select{font:inherit;color:inherit;cursor:pointer;padding:11px 13px;background:white;border:1px solid #acb7ac;border-radius:5px}
+select{display:block;font-weight:600;max-width:100%;margin:6px 0 0}
+label{min-width:0;max-width:100%}
+:focus-visible{outline:3px solid #ad5013;outline-offset:4px}
+nav{justify-content:start;gap:15px;margin-top:14px}
+nav a{font-size:15px;min-height:32px}
+.primary,button[aria-pressed=true]{background:var(--ink);color:white;text-decoration:none}
+.primary{padding:12px 18px;border-radius:5px}
+.primary:hover{background:var(--red);color:white}
+#caseLink{display:inline-block;margin:12px 0 0}
+.byline{font-size:15px;color:#52615a}
+#ad{padding:12px 0 0;font-family:var(--book);font-size:19px}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.columns article{border-top:4px solid #bf692d;padding-top:14px}
+.columns article:nth-child(2){border-color:#14897b}
+.columns article:last-child{border-color:#8a4534}
+article p{font-size:16px}
+.trigger{margin-top:15px}
+.sample{display:block;position:relative;aspect-ratio:390/812;overflow:hidden;margin:0 auto 20px;cursor:zoom-in;background:var(--cream);box-shadow:0 3px 15px #493d2420}
+.sample iframe{display:block;position:absolute;inset:0;width:390px;height:812px;border:none;transform-origin:top left;pointer-events:none}
+.sample:hover{outline:2px solid var(--red)}
+.roll img+img{display:none}
+figure{margin:21px 0 18px}
+img{display:block;width:100%;height:auto}
+figcaption{margin-top:6px;font-size:14px;color:#586159}
+.buttons{display:flex;flex-wrap:wrap;gap:6px}
+.buttons button{font-size:15px;padding:10px}
+blockquote{border-left:4px solid #b58453;margin:12px 0 0;background:#f6f5ee;padding:14px 18px;font:17px/1.48 var(--book);white-space:pre-line}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+details{padding:14px 0;border-top:1px solid var(--rule)}
+summary{font-size:18px;font-weight:650;cursor:pointer}
+details p{max-width:50em;margin-top:12px}
+@media(max-width:760px){
+.columns,.pair{grid-template-columns:1fr;gap:20px}
+section{padding:23px 0}
+.choices{gap:14px}
+.choices .primary{flex:1;text-align:center}
+nav{gap:5px 15px}
+header{font-size:14px}
+header span{display:none}
+figure{overflow:hidden}
+.roll img{width:100%;aspect-ratio:510/285;object-fit:cover;object-position:left}
+.roll img+img{display:block;object-position:right}
+.sample{max-width:365px}
+select{font-size:16px;padding:9px 6px}
+}
+</style>
+<header><a href="index.html">← The four searches</a><span>At the Window · Design review</span><a href="../curtains/review.html#comparisons">All twelve tools ↗</a></header>
+<main>
+<section>
+<small>One window · Three experiments</small>
+<h1>What’s in your other hand?</h1>
+<p class="lead">If it’s the end of a tape, give me the fraction keys. If it’s a curtain packet and I have a bare wall, help me find the first pencil mark. I’d start the broad search with the room, where you can put each number exactly where you measured it.</p>
+<div class="choices">
+<label><span class="tag">Hold the search and ad constant</span><select id="term" aria-label="Which search?"></select></label>
+<a class="primary" id="compare" href="index.html?design=compare#measure">Try the ad, then compare all four →</a>
+</div>
+<p id="ad" aria-live="polite"></p>
+<nav aria-label="Start at the same ad and open one design">
+<a data-view="base">Checkpoint</a><a data-view="room">The room</a><a data-view="hand">Tape deck</a><a data-view="fold">Field guide</a>
+</nav>
+<p class="byline">Choose a design to enter through the same proposed ad. For four live phones, leave “Compare all four” selected. First visit keeps each design’s own example. “Three drops” gives them identical measurements.</p>
+</section>
+<section>
+<div class="columns">
+<article><small>Find the tape ends</small><h3>The room</h3>
+<a class="sample" data-view="room" aria-label="Try The room from this ad"><iframe title="The room preview" tabindex="-1" inert aria-hidden="true"></iframe></a>
+<p><b>Lead for the broad question.</b> The picture doubles as the form. Switch from trim to rod. Then close the curtains and see where the hem lands.</p>
+<p>I could read the right answer while the picture suggested both ends touched. The three close-ups magnify small gaps. The room limits steep slopes.</p>
+<p class="trigger"><a href="index.html?design=room#measure-c">Try switching the starting point →</a></p>
+</article>
+<article><small>Hold a tape and a phone</small><h3>Tape deck</h3>
+<a class="sample" data-view="hand" aria-label="Try Tape deck from this ad"><iframe title="Tape deck preview" tabindex="-1" inert aria-hidden="true"></iframe></a>
+<p><b>Keep for repeated measurements.</b> Enter 94¼, 94½ and 93¾. Leave half an inch off the floor. An AI reader said they’d take the keypad back to the window. They got 93¼″ but had to hunt for the gap.</p>
+<p>I’d keep the fractions, Undo and a running answer above the keys. I’d skip this layout for someone still deciding where to start the tape.</p>
+<p class="trigger"><a href="index.html?design=hand#measure-b">Try the drapes ad →</a></p>
+</article>
+<article><small>Mark a bare wall</small><h3>Field guide</h3>
+<a class="sample" data-view="fold" aria-label="Try Field guide from this ad"><iframe title="Field guide preview" tabindex="-1" inert aria-hidden="true"></iframe></a>
+<p><b>Lead when there’s no rod.</b> A packet says 96″. The top of the trim is 85″ from the floor, there’s 10″ above it and the hardware takes 2″. A reader ruled it out by 3″, then found a mark 5″ up for a 90″ panel.</p>
+<p>Keep the ceiling cutaway and blank worksheet. A proposed mark stays separate from all three measured drops.</p>
+<p class="trigger"><a href="index.html?design=fold#measure-a">Try the bare window ad →</a></p>
+</article>
+</div>
+<p class="byline" style="margin-top:20px">These are choices to test. The ad can offer a particular way in. The word “drapes” alone tells us very little about who has a rod.</p>
+</section>
+<section>
+<small>Read the result as the person helping</small>
+<h2>Same cut. Which side do you check?</h2>
+<p class="lead">Both windows take a straight 89″ panel. A helper who sees only the length could check the wrong corner.</p>
+<figure><div class="roll"><img src="hem.svg" width="1020" height="285" alt="At 90, 91 and 89 inches the right edge touches. Reverse the ends and the left touches instead."><img src="hem.svg" alt=""></div><figcaption>Three floor readings, left to right. The gaps are enlarged. Check all the way across before ordering.</figcaption></figure>
+<div class="buttons" role="group" aria-label="Read the note for a different window">
+<button data-case="read">90″ · 91″ · 89″</button><button data-case="flip">89″ · 91″ · 90″</button><button data-case="new">Return with 88½″ at right</button>
+</div>
+<blockquote id="note" aria-live="polite"></blockquote>
+<a id="caseLink">Try this window from the selected ad →</a>
+</section>
+<section>
+<small>Where the first attempts broke</small>
+<h2>The mark was missing from every design.</h2>
+<div class="pair">
+<div><p>A <a href="../curtains/review.html#comparisons">reader of the original</a> had already wondered how high to mount the rod. All three teams still assumed there was somewhere to put the tape. An independent reader caught the shared assumption. That’s why the field guide lets you test a length against the ceiling.</p>
+<p>Another reader tapped “Left” to see where to measure. The page scrolled the illustration away. The position buttons now move the tape in place. Tap the reading itself to write it down.</p></div>
+<div><p>A helper found a different trap. A rod can span exactly the planned 68″ while the rings start the cloth 2″ lower. Reusing 89″ would put two inches on the floor. In each experiment, switch to installed hardware. The note waits for new drops. Try 88″, 89″ and 87″, then switch back. Each set survives separately.</p>
+<p>Keep the original for sill lengths and pooling. Reject the temptation to put a form, a keypad and a worksheet on the same screen. The extra choices would crowd out the window again.</p></div>
+</div>
+</section>
+<section>
+<small>The lead’s decision</small>
+<h2>What we should carry into the next round</h2>
+<details open><summary>Save the result we trust. Give the next designer room to disagree.</summary>
+<p>At <a href="index.html?design=base#measure">checkpoint 804afc2</a> we could follow the search, ad, first action, answer, handoff and return. The comparison keeps an exact copy of that planner. The study leaves the regular search journeys in place. A new attempt can begin with the same search, promise, known failures and example window, without inheriting the last attempt’s layout.</p>
+<p>Our discovery instructions ask us to show a promising experience. The review asks if it works. The lead also has to decide when the first design has taught us enough to try an entirely different way to do the job. A working draft deserves that decision even when no one has a specific complaint.</p></details>
+<details><summary>Give independent teams different questions. Challenge what they all assumed.</summary>
+<p>Which part of the room should I touch? Can I record a fraction with one hand? What do I put on the wall before there’s hardware? Those questions produced different interactions. Requiring a scene, keypad and printed sheet on every job would turn this experiment into another template.</p>
+<p>The lead tries each one, then fresh readers enter through the ad without coaching. Someone else reads just the output. Try a changed job, including one that leaves the headline intact. Reopen a kept result. Assign the lead the choice to advance an idea, send it back or stick with the checkpoint. Save the failed prediction beside the decision.</p>
+<p>For a precedent outside windows, compare the <a href="../charge/first-screens/designed/index.html">photography experiments</a>. The enduring question in our <a href="../../bars/top-of-the-pole/index.html">design standard</a> is what a person can actually do next.</p></details>
+<details><summary>What would change the decision?</summary>
+<p>Watch a first-time shopper with an actual wall, package and hardware. Where do they put the hook without a prompt? If the room leads them to the pole instead of the cloth, try the guide first. If they can’t choose an extension, investigate the stack of fabric they want clear of the glass. That question remains open.</p>
+<p>Can a helper act on the note? After installation, can the shopper revise their saved measurements? Later, given another room and no reminder, what do they reach for? That last choice is the evidence of repeat attention we want.</p></details>
+<p class="byline">Local research with invented dimensions, proposed ads and AI readers. Checked in Mac Chrome, including phone-sized views and a downloaded text file reopened in a different design. Physical tape placement, a paper print, human preference and voluntary return remain untested.</p>
+</section>
+</main>
+<footer><a href="index.html">Start a fresh visit →</a><a href="../index.html#discoveries/2026-12-18-1948">Window research ↗</a></footer>
+<script src="../curtains/searches.js"></script><script src="../curtains/ads.js"></script>
+<script src="measure.js" data-model></script>
+<script>
+const el=id=>document.getElementById(id)
+const ids=['measure','measure-a','measure-b','measure-c']
+const query=new URLSearchParams(location.search).get('term')
+for(const k of ids)el('term').add(new Option(curtainSearches[k],k))
+el('term').value=ids.includes(query)?query:ids[0]
+const wanted=new URLSearchParams(location.search).get('case')
+let selected=['flip','new'].includes(wanted)?wanted:'read'
+function choose(){
+  const id=el('term').value
+  try{history.replaceState(null,'','?term='+id+'&case='+selected)}catch{}
+  const [headline,body]=curtainAds[id]
+  el('ad').textContent=headline+' — '+body
+  const link=(v,extra='')=>'index.html?design='+v+extra+'#'+id
+  el('compare').href=link('compare')
+  for(const a of document.querySelectorAll('[data-view]')){
+    a.href=link(a.dataset.view)
+    const phone=a.querySelector('iframe')
+    if(phone&&phone.dataset.term!==id){
+      const frame=phone.cloneNode()
+      frame.dataset.term=id
+      frame.src=a.dataset.view+'.html#'+id
+      phone.replaceWith(frame)
+    }
+  }
+  document.querySelectorAll('.sample').forEach(fit)
+  const plan=createWindowPlan(id)
+  plan.set({...(plan.s.fromRod?{span:68}:{width:60,extra:4}),leftDrop:selected==='flip'?89:90,drop:91,rightDrop:selected==='new'?88.5:selected==='flip'?90:89,gap:0})
+  el('note').textContent=plan.note()
+  el('caseLink').href=link('compare','&case='+selected)
+  for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',b.dataset.case===selected)
+}
+const fit=box=>box.firstElementChild.style.transform='scale('+box.clientWidth/390+')'
+const resize=new ResizeObserver(changes=>changes.forEach(c=>fit(c.target)))
+for(const box of document.querySelectorAll('.sample'))resize.observe(box)
+el('term').onchange=choose
+for(const b of document.querySelectorAll('[data-case]'))b.onclick=()=>{selected=b.dataset.case;choose()}
+choose()
+</script>
+</html>

@@ -1,0 +1,42 @@
+.studio{--bar:52px;background:#e4e4dc}
+.studio main{width:100%;height:calc(100dvh - var(--bar));margin:0;display:flex;flex-direction:column}
+.studio header{font-size:14px;padding:0 16px;gap:16px;height:var(--bar)}
+.studio header nav{gap:2px;flex-wrap:nowrap}
+.studio header button{white-space:nowrap}
+.studio nav button{padding:0 13px;min-height:36px;color:#42564b;line-height:1.1}
+.studio [aria-pressed=true]{background:#183b31;border-radius:5px;color:white}
+#bench [hidden],.studio [hidden]{display:none}
+#bench{display:flex;justify-content:center;min-height:0;flex:auto}
+#bench section{width:100%;min-width:0;display:flex;flex-direction:column}
+.screen{width:100%;min-height:0;flex:1;position:relative}
+iframe{display:block;position:absolute;top:0;left:0;transform-origin:top left}
+.phone section{max-width:390px;max-height:844px;box-shadow:0 8px 40px #232b2326}
+#actions,section button{display:none}
+.grid #bench{gap:12px;justify-content:safe center;padding:0 16px 18px;overflow-x:auto}
+.grid #bench section{max-width:390px;min-width:226px}
+.grid iframe{width:390px;height:812px;box-shadow:0 6px 18px #1b2d201c}
+.grid #actions,.grid section button{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.grid section button{font-weight:650;min-height:44px}
+.grid section button span{font-size:13px;color:#476255;font-weight:500}
+.grid #actions{padding:12px 16px;background:#f4f4ee;gap:12px}
+select{font:inherit;color:inherit;background:white;border:1px solid #b7c4b8;border-radius:4px;padding:6px}
+@media(max-width:950px){
+ .studio header{gap:10px;font-size:13px;padding:0 10px}
+ .studio nav button{padding:0 8px}
+ .studio header .label{display:none}
+ .studio header .home{margin-right:auto}
+ .grid #actions{font-size:13px}
+}
+@media(max-width:720px){
+ .studio{--bar:82px}
+ .studio header{flex-wrap:wrap;justify-content:space-between;align-content:start;gap:0 18px}
+ .studio header .label{display:block;flex:1}
+ .studio header .home{margin:0}
+ .studio header nav{order:1;width:100%;justify-content:space-between}
+ .studio header nav button{padding:0 5px}
+ .grid #bench section{min-width:min(78vw,365px)}
+ .grid #actions{padding:5px 12px}
+ #phone,#summary{display:none}
+}
+@media(max-width:410px){.studio header{gap:0 9px;font-size:12px}.directory header span{display:none}.grid select{max-width:55vw}}
+@media print{.studio header,#actions,#bench section button{display:none!important}.studio main,#bench,.screen,iframe{height:100vh;max-height:none;width:100%;max-width:none} }

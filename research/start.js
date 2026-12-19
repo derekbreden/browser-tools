@@ -28,7 +28,7 @@ function show(){
     <nav>${Object.entries(families).map(([k,v])=>`<a href="#${k}" aria-current="${k===type}">${v.name} <small>${Object.keys(v.terms).length}</small></a>`).join('')}</nav>
     <div class="queries">${ids.map(k=>`<a class="query" href="#${type}/${k}">${glass}<span>${terms[k]}</span><span>↗</span></a>`).join('')}</div>
     <footer><a href="${type}/review.html#comparisons">Compare ${type==='dinner'?'dinner plans':'curtain tools'} →</a>
-    ${type==='dinner'?'<a href="dinner/review.html#oven">Guest request · Can I use your oven? →</a>':''}</footer>`
+    ${type==='dinner'?'<a href="dinner/review.html#oven">Guest request · Can I use your oven? →</a>':'<a href="atelier/index.html">Try three measuring designs →</a>'}</footer>`
    $('info').onclick=()=>{
     $('audit').innerHTML=`${close}<h2 id="audit-title">How to try it</h2><p>These phrases come from the search archive. The sponsored results are our proposed copy, shown locally on placeholder domains. No ads are running.</p><p>Read the promise. Before scrolling, see if you can point to what you came for. Try one change. Open “Review” afterward to see what we checked.</p><a href="index.html#discoveries/${study}">See the underlying study →</a>`
     $('audit').showModal()

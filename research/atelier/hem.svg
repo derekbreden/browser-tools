@@ -1,0 +1,104 @@
+<svg width="1020" height="285" viewBox="0 0 1020 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">Two straight hems cut to 89 inches</title><desc id="d">At the first window 90, 91 and 89 inches to the floor leave gaps of 1, 2 and 0 inches. At the second the order of the ends reverses. The hem touches on the left.</desc>
+<defs>
+<linearGradient id="board" x2="1" y2="1">
+ <stop stop-color="#bb8254"/><stop offset=".6" stop-color="#d09d6d"/><stop offset="1" stop-color="#d9ac7c"/>
+</linearGradient>
+<pattern id="boards" width="80" height="19" patternUnits="userSpaceOnUse"><rect width="80" height="19" fill="url(#board)"/><path d="M0 3q33 4 80 0M0 13q45 -6 80 0" stroke-opacity=".18" fill="none" stroke="#734821"/></pattern>
+<linearGradient id="fold" x2="1" y2="0"><stop stop-color="#7a3526"/><stop offset=".18" stop-color="#9d4931"/><stop offset=".45" stop-color="#d58158"/><stop offset=".65" stop-color="#da8b61"/><stop offset=".84" stop-color="#b66441"/><stop offset="1" stop-color="#7a3526"/></linearGradient>
+<pattern id="velvet" width="52" height="90" patternUnits="userSpaceOnUse">
+<rect width="52" height="90" fill="url(#fold)"/>
+<path d="M11 0V90M21 0V90M25 0V90M30 0V90M38 0V90M51 0V90" stroke="#f2be94" stroke-opacity=".2"/>
+<path d="M18 0V90M31 0V90M3 0V90M49 0V90M46 0V90" stroke="#551413" stroke-opacity=".12"/>
+</pattern>
+</defs>
+<rect width="1020" height="285" fill="#f7f2e5"/>
+<g transform="translate(30 25)">
+  <text x="0" y="21" font-family="Georgia" font-size="24" fill="#2a3a34">89″ finished  ·  check the right</text>
+  <svg x="0" y="38" width="465" height="187" viewBox="0 0 465 187">
+    <rect width="465" height="187" fill="#e9dfca"/>
+    <path d="M0 81H465V135H0" fill="#ded3bd"/>
+    <path d="M0 86H465V90H0" fill="#f9edd4"/>
+    <path d="M0 96H465V99H0" fill="#a98d72"/>
+    <g >
+    <path d="M0 116H26L232.5 143L439 89H465V187H0Z" fill="url(#boards)"/>
+    <path d="M0 116H26L232.5 143L439 89H465" fill="none" stroke="#87583a" stroke-width="2"/>
+    <path d="M0 140L232.5 167L465 113M0 164L232.5 191L465 137M258 185L465 161M12 118L-4 148M102 127L55 195M196 139L174 189M281 133L301 194M370 111L424 188M428 98L468 130" stroke="#704425" opacity=".42" stroke-width="1.5" fill="none"/>
+    </g>
+    <path d="M0 10H465V99H0Z" fill="#532d16" opacity=".24"/>
+    <path d="M0 0H465V89H0Z" fill="url(#velvet)"/>
+    <path d="M0 73H465M0 83H465" stroke="#5d291c" stroke-opacity=".5" stroke-dasharray="3,2"/>
+    <path d="M0 75H465M0 85H465" stroke="#fff2cb" stroke-opacity=".48" stroke-dasharray="3,2"/>
+    <g transform="translate(26,0)">
+      <rect x="-24" y="15" width="48" height="31" rx="3" fill="#fff8df"/>
+      <text y="37" text-anchor="middle" font-family="Georgia" fill="#35251b" font-size="21">90″</text>
+      <path d="M0 46V89" stroke="#fff6df" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <path d="M-6 89H6M0 89v27m-6 0h12" fill="none" stroke="#1f4237" stroke-width="2"/>
+      </g>
+<g transform="translate(232.5,0)">
+      <rect x="-24" y="15" width="48" height="31" rx="3" fill="#fff8df"/>
+      <text y="37" text-anchor="middle" font-family="Georgia" fill="#35251b" font-size="21">91″</text>
+      <path d="M0 46V89" stroke="#fff6df" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <path d="M-6 89H6M0 89v54m-6 0h12" fill="none" stroke="#1f4237" stroke-width="2"/>
+      </g>
+<g transform="translate(439,0)">
+      <rect x="-24" y="15" width="48" height="31" rx="3" fill="#fff8df"/>
+      <text y="37" text-anchor="middle" font-family="Georgia" fill="#35251b" font-size="21">89″</text>
+      <path d="M0 46V89" stroke="#fff6df" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <circle cy="89" r="8" stroke="#fff9e5" stroke-width="3" fill="#1f4237"/>
+      </g>
+    <g transform="translate(51,163)">
+      <rect x="-43" y="-15" width="86" height="30" rx="15" fill="#fff6e1"/>
+      <text text-anchor="middle" y="6" font-family="Arial" font-size="17" font-weight="bold" fill="#16382e">1″ gap</text></g>
+<g transform="translate(232.5,163)">
+      <rect x="-43" y="-15" width="86" height="30" rx="15" fill="#fff6e1"/>
+      <text text-anchor="middle" y="6" font-family="Arial" font-size="17" font-weight="bold" fill="#16382e">2″ gap</text></g>
+<g transform="translate(414,163)">
+      <rect x="-43" y="-15" width="86" height="30" rx="15" fill="#16382e"/>
+      <text text-anchor="middle" y="6" font-family="Arial" font-size="17" font-weight="bold" fill="#fff9e5">Touches</text></g>
+  </svg></g>
+<g transform="translate(525 25)">
+  <text x="0" y="21" font-family="Georgia" font-size="24" fill="#2a3a34">89″ finished  ·  check the left</text>
+  <svg x="0" y="38" width="465" height="187" viewBox="0 0 465 187">
+    <rect width="465" height="187" fill="#e9dfca"/>
+    <path d="M0 81H465V135H0" fill="#ded3bd"/>
+    <path d="M0 86H465V90H0" fill="#f9edd4"/>
+    <path d="M0 96H465V99H0" fill="#a98d72"/>
+    <g transform="translate(465,0) scale(-1,1)">
+    <path d="M0 116H26L232.5 143L439 89H465V187H0Z" fill="url(#boards)"/>
+    <path d="M0 116H26L232.5 143L439 89H465" fill="none" stroke="#87583a" stroke-width="2"/>
+    <path d="M0 140L232.5 167L465 113M0 164L232.5 191L465 137M258 185L465 161M12 118L-4 148M102 127L55 195M196 139L174 189M281 133L301 194M370 111L424 188M428 98L468 130" stroke="#704425" opacity=".42" stroke-width="1.5" fill="none"/>
+    </g>
+    <path d="M0 10H465V99H0Z" fill="#532d16" opacity=".24"/>
+    <path d="M0 0H465V89H0Z" fill="url(#velvet)"/>
+    <path d="M0 73H465M0 83H465" stroke="#5d291c" stroke-opacity=".5" stroke-dasharray="3,2"/>
+    <path d="M0 75H465M0 85H465" stroke="#fff2cb" stroke-opacity=".48" stroke-dasharray="3,2"/>
+    <g transform="translate(26,0)">
+      <rect x="-24" y="15" width="48" height="31" rx="3" fill="#fff8df"/>
+      <text y="37" text-anchor="middle" font-family="Georgia" fill="#35251b" font-size="21">89″</text>
+      <path d="M0 46V89" stroke="#fff6df" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <circle cy="89" r="8" stroke="#fff9e5" stroke-width="3" fill="#1f4237"/>
+      </g>
+<g transform="translate(232.5,0)">
+      <rect x="-24" y="15" width="48" height="31" rx="3" fill="#fff8df"/>
+      <text y="37" text-anchor="middle" font-family="Georgia" fill="#35251b" font-size="21">91″</text>
+      <path d="M0 46V89" stroke="#fff6df" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <path d="M-6 89H6M0 89v54m-6 0h12" fill="none" stroke="#1f4237" stroke-width="2"/>
+      </g>
+<g transform="translate(439,0)">
+      <rect x="-24" y="15" width="48" height="31" rx="3" fill="#fff8df"/>
+      <text y="37" text-anchor="middle" font-family="Georgia" fill="#35251b" font-size="21">90″</text>
+      <path d="M0 46V89" stroke="#fff6df" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <path d="M-6 89H6M0 89v27m-6 0h12" fill="none" stroke="#1f4237" stroke-width="2"/>
+      </g>
+    <g transform="translate(51,163)">
+      <rect x="-43" y="-15" width="86" height="30" rx="15" fill="#16382e"/>
+      <text text-anchor="middle" y="6" font-family="Arial" font-size="17" font-weight="bold" fill="#fff9e5">Touches</text></g>
+<g transform="translate(232.5,163)">
+      <rect x="-43" y="-15" width="86" height="30" rx="15" fill="#fff6e1"/>
+      <text text-anchor="middle" y="6" font-family="Arial" font-size="17" font-weight="bold" fill="#16382e">2″ gap</text></g>
+<g transform="translate(414,163)">
+      <rect x="-43" y="-15" width="86" height="30" rx="15" fill="#fff6e1"/>
+      <text text-anchor="middle" y="6" font-family="Arial" font-size="17" font-weight="bold" fill="#16382e">1″ gap</text></g>
+  </svg></g>
+</svg>

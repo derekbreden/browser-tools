@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to measure for curtains</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182e2d;--a:#ffcb38;--b:#81e3d6;--case:#ecebe3;--panel:#1c3231}
+body{margin:0;font:16px/1.25 "Helvetica Neue",Arial,sans-serif;background:radial-gradient(ellipse at top left,#e7e6de,#c0c2b8);color:var(--ink);min-height:100svh;display:grid;align-items:center}
+button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #d2481c;outline-offset:3px}
+.hand{width:min(1096px,96%);margin:3vh auto;padding:24px;border-radius:31px;background:linear-gradient(135deg,#f8f7f1 0%,var(--case) 47%,#e7e6dd);box-shadow:inset 1px 2px 2px white,inset -1px -1px 2px #9c9d92,0 3px #babbb2,0 6px #a1a396,0 8px 4px #21242042,0 30px 42px -16px #373c3575;display:grid;grid-template-columns:minmax(0,1.47fr) minmax(364px,1fr);grid-template-areas:"head switch" "scene control" "output control";gap:18px 24px;align-items:stretch;position:relative}
+header{display:flex;align-items:center;gap:12px;grid-area:head;padding:0 5px}
+header svg{width:40px;flex-shrink:0}
+h1{font-size:clamp(21px,2.67vw,33px);letter-spacing:-.049em;margin:0;font-weight:680;line-height:1.04}
+#mount{grid-area:switch;display:grid;grid-template-columns:1fr 1fr;border-radius:12px;background:#caccc1;box-shadow:inset 0 2px 3px #17292155,0 1px 1px white;padding:4px;min-height:48px}
+#mount button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;letter-spacing:-.02em;font-weight:600}
+#mount svg{width:29px}
+#mount [aria-pressed=true]{border-radius:9px;background:linear-gradient(#fffef8,#eeeee8);box-shadow:0 1px 1px #6b7065,0 2px 4px #303d3544}
+#mount [aria-pressed=false]:hover{background:#ffffff30;border-radius:9px}
+#scene{grid-area:scene;display:flex;flex-direction:column;border-radius:17px;border:4px solid var(--panel);background:var(--panel);box-shadow:0 1px 0 white,0 -1px 0 #0d1a18;overflow:hidden}
+#picture{flex:auto;display:flex;align-items:stretch;position:relative;aspect-ratio:570/336}
+#picture svg{width:100%;height:100%;position:absolute;inset:0}
+#picture:after{content:"";position:absolute;inset:0;box-shadow:inset 0 3px 8px #19282845;pointer-events:none}
+#instruction{color:#fbf7e8;display:flex;gap:12px;align-items:center;padding:11px 16px;min-height:73px;font-size:16px;line-height:1.35;letter-spacing:-.012em}
+#instruction strong{font-weight:600}
+.tag{font:bold 14px/1 Arial;display:inline-grid;place-content:center;background:var(--a);color:#112625;width:24px;height:24px;flex-shrink:0;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+.b{background:var(--b)}
+#instruction .tag{width:32px;height:32px;font-size:18px}
+#controls{grid-area:control;display:flex;flex-direction:column}
+h2{display:flex;align-items:center;margin:0 0 7px;gap:7px;font-size:16px;font-weight:500;letter-spacing:-.018em}
+h2 strong{font-weight:720}
+h2:nth-of-type(2){margin-top:13px}
+.fields{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}
+.reading{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;line-height:1.05;color:#465554;min-height:67px;border:1px solid #959b91;border-radius:9px;box-shadow:inset 0 1px 3px #26332819,0 1px 1px white;background:#e3e4db}
+.reading:hover{border-color:var(--ink)}
+.reading[aria-pressed=true]{border-color:var(--ink);background:var(--panel);color:var(--a);box-shadow:inset 0 1px 4px #0008,0 1px 1px white}
+#downs .reading[aria-pressed=true]{color:var(--b)}
+.reading small{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:580;line-height:1.1;letter-spacing:-.01em}
+.reading b{font-size:30px;letter-spacing:-.03em;font-weight:620;font-variant-numeric:tabular-nums lining-nums}
+.reading b.long,.output b.long{font-size:22px}
+.reading .dot{width:6px;height:6px;border-radius:100%;box-shadow:0 0 0 1.2px currentColor;opacity:.73}
+.reading .dot.done{background:currentColor;opacity:1}
+#status{display:flex;align-items:center;gap:4px;justify-content:space-between;min-height:40px;font-size:13px;font-weight:550}
+#status .issue{color:#a1330f}
+#status button{font-size:13px;font-weight:620;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+#pad{flex:auto;display:grid;grid-template-columns:repeat(3,1fr) 1.18fr;grid-template-rows:repeat(4,minmax(56px,1fr));gap:10px 9px;padding:11px 10px 14px;border-radius:16px;background:linear-gradient(#c7c9bf,#d6d6cb);box-shadow:inset 0 2px 3px #162c2347,0 1px 1px white}
+#pad button,.keep{--lo:#172827;--hi:#344644;--base:#0f1919;--dim:#192624;--label:#fffef4;border-radius:10px;background:linear-gradient(var(--hi),var(--lo));border:1px solid var(--dim);box-shadow:inset 0 1px 1px #ffffff40,0 3px var(--base),0 4px 4px #151f1b5c;color:var(--label);font-size:25px;font-weight:560;display:grid;place-items:center;user-select:none}
+#pad .frac{--lo:#fff9db;--hi:#fffef2;--base:#a7a394;--dim:#b2b2a5;--label:var(--ink);font-weight:600;font-size:26px}
+#pad #next,.keep{--lo:#ffbd22;--hi:#ffdc5f;--base:#a56b08;--dim:#cc9116;--label:#192d2b;font-size:17px;letter-spacing:-.03em;font-weight:720}
+#pad button:hover,.keep:hover{filter:brightness(1.09)}
+#pad button:active,.keep:active,#pad button.held{transform:translateY(3px);box-shadow:inset 0 1px 2px #0003}
+#pad svg{width:25px}
+.output{grid-area:output;display:grid;grid-template-columns:repeat(3,1fr) 1.22fr;align-content:center;align-items:stretch;gap:8px;align-self:center}
+.output span{display:flex;flex-direction:column;justify-content:center;padding-left:6px}
+.output small{font-weight:570;font-size:14px;letter-spacing:-.015em}
+.output b{font-size:30px;letter-spacing:-.045em;line-height:1.18;white-space:nowrap}
+.output .reading{min-height:60px}
+.output .reading small:after{content:"✎";font-size:16px}
+.keep{font-size:15px;gap:5px;display:flex;justify-content:center}
+#math{grid-column:1/-1;font-size:14px;line-height:1.38;margin:5px 4px 0;font-weight:500}
+@media(max-width:965px) and (min-width:801px){.hand{padding:18px;gap:16px}.output{gap:4px}.output small,.keep{font-size:13px}.output b{font-size:23px}.output span{padding-left:0}.output .reading small:after{display:none}}
+@media(max-width:800px){
+ body{background:#eeede6;align-items:start}
+ .hand{display:grid;grid-template-areas:none;grid-template-columns:repeat(3,minmax(0,1fr)) 1.14fr;width:min(100%,492px);gap:0 5px;box-shadow:none;margin:0 auto;padding:6px 12px 18px;border-radius:0}
+ #controls,.output{display:contents}
+ header,#mount,#scene,#controls>*,#math{grid-area:auto;grid-column:1/-1}
+ header,#mount,#scene,#downs{margin-bottom:6px}
+ .output>*{order:1}
+ #status{order:2;margin-top:3px}
+ #pad{order:3}
+ #math{order:4}
+ header{min-height:28px;padding:0 1px;gap:8px}
+ h1{font-size:clamp(18px,5.9vw,25px)}
+ header svg{width:29px}
+ #mount{min-height:39px;padding:3px}
+ #mount button{font-size:14px;gap:6px}
+ #mount svg{width:23px}
+ #scene{border-width:2px;border-radius:12px}
+ #picture{aspect-ratio:auto;height:clamp(156px,calc(100svh - 594px),225px)}
+ #instruction{font-size:13px;min-height:39px;padding:4px 8px;line-height:1.18;gap:8px}
+ #instruction .tag{display:none}
+ #instruction #explain{width:100%;text-align:center}
+ #controls h2{font-size:clamp(13px,3.7vw,16px);margin-bottom:4px;gap:5px}
+ h2:nth-of-type(2){margin-top:5px}
+ .tag{height:20px;width:20px;font-size:12px}
+ .reading{min-height:46px;border-radius:7px;gap:1px}
+ .reading small{font-size:12px}
+ .reading b{font-size:23px}
+ .reading b.long,.output b.long{font-size:18px}
+ #status{min-height:28px;font-size:12px}
+ #status button{padding:5px}
+ #pad{padding:7px 7px 10px;border-radius:12px;gap:8px 7px;grid-template-rows:repeat(4,clamp(44px,calc(25svh - 161px),62px))}
+ #pad button{font-size:22px;border-radius:8px}
+ #pad .frac{font-size:22px}
+ #pad #next{font-size:15px}
+ .output span{padding-left:2px}
+ .output .reading{min-height:46px}
+ .output small{font-size:12px}
+ .output b{font-size:22px}
+ .output .reading small:after{display:none}
+ .keep{font-size:14px;line-height:1.12;padding:2px 8px}
+ #math{font-size:14px;margin:12px 0 0}
+ header:has(.long-title) h1{font-size:clamp(15px,4.66vw,22px)}
+}
+@media(max-width:800px) and (max-height:747px){
+ #pad{padding:4px 5px 7px;gap:6px 7px}
+ .hand{padding-top:3px}
+ #picture{height:clamp(144px,calc(100svh - 578px),178px)}
+ header,#mount,#scene,#downs{margin-bottom:4px}
+}
+@media(max-width:355px){.hand{padding:8px}.output small{font-size:11px}#status{font-size:11px}.output b{font-size:20px}}
+</style>
+<main class="hand">
+<header>
+<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#1a3332" d="M3 4h33v31H3z"/><path fill="#ffcb38" d="M3 4h33v10H3z"/><path stroke="#1a3332" stroke-width="1.6" d="M8 4v7m6-7v4m6-4v7m6-7v4m6-4v7"/><path fill="#81e3d6" d="M3 14h10v21H3z"/><path stroke="#1a3332" stroke-width="1.6" d="M3 19h5m-5 6h7m-7 6h5"/><path fill="#faf9ed" d="M13 14h23v21H13z"/><path fill="#1a3332" d="M16 17h8l-3 9 3 9h-8zm21 0h-8l3 9-3 9h8z"/></svg>
+<h1>How to measure for curtains</h1>
+</header>
+<div id="mount" role="group" aria-label="Is the rod installed?">
+<button data-rod="no"><svg viewBox="0 0 31 23" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V2h21v19M2 21h27M5 11h21M15.5 2v19"/></svg>No rod yet</button>
+<button data-rod="yes"><svg viewBox="0 0 31 23" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h27M7 1v8m17-8v8M8 21V11h15v10"/><circle cx="2.5" cy="5" r="1.5"/><circle cx="28.5" cy="5" r="1.5"/></svg>Rod installed</button>
+</div>
+<section id="scene" aria-label="Tape placement">
+<div id="picture"></div>
+<div id="instruction"><i class="tag" id="focusletter"></i><div id="explain"></div></div>
+</section>
+<section id="controls" aria-label="Record in inches">
+<h2><i class="tag">A</i><strong>Across</strong><span id="across"></span></h2>
+<div class="fields" id="widths"></div>
+<h2><i class="tag b">B</i><strong>Down</strong>From the fabric’s top edge to the floor</h2>
+<div class="fields" id="downs"></div>
+<div id="status"><span role="status" id="message"></span><button id="undo">Undo</button></div>
+<div id="pad" role="group" aria-label="Measurements in inches">
+<button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button class="frac" data-key="¼">¼</button>
+<button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button class="frac" data-key="½">½</button>
+<button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button class="frac" data-key="¾">¾</button>
+<button data-key=".">.</button><button data-key="0">0</button><button data-key="Backspace" aria-label="Delete last digit"><svg viewBox="0 0 24 18" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M1 9 8 1h13q2 0 2 2v12q0 2-2 2H8Z"/><path d="m11 6 6 6m0-6-6 6"/></svg></button><button id="next" data-key="Enter">Next →</button>
+</div>
+</section>
+<section class="output" aria-label="Result">
+<span><small>Usable rod</small><b id="span"></b></span>
+<button class="reading" data-field="gap"><small>Floor gap</small><b></b></button>
+<span><small>Finished drop</small><b id="length"></b></span>
+<button class="keep">Keep readings</button>
+<p id="math"></p>
+</section>
+</main>
+<script src="measure.js"></script>
+<script>
+'use strict'
+const $=q=>document.querySelector(q)
+const state=Tape.s
+const drops=['leftDrop','drop','rightDrop']
+const label={width:'Outside trim', extra:'Add each side', span:'Between stops',leftDrop:'Left',drop:'Center',rightDrop:'Right',gap:'Floor gap'}
+const order=()=>[...(state.fromRod?['span']:['width','extra']),...drops,'gap']
+const titles={measure:'How to measure for curtains','measure-a':'How to measure a window for curtains','measure-b':'How to measure for drapes','measure-c':'How to measure for window curtains'}
+document.title=$('h1').textContent=titles[Tape.route]||titles.measure
+$('h1').classList.toggle('long-title',document.title.length>30)
+</script>
+<script>
+const room=`
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="1" y2=".55"><stop stop-color="#f6e4b9"/><stop offset="1" stop-color="#d7b486"/></linearGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#59b6bd"/><stop offset=".72" stop-color="#bee4cd"/><stop offset="1" stop-color="#ffebbf"/></linearGradient>
+ <linearGradient id="pot"><stop stop-color="#993b23"/><stop offset=".42" stop-color="#d25a32"/><stop offset=".95" stop-color="#fe9957"/></linearGradient>
+ <pattern id="grain" patternUnits="userSpaceOnUse" width="163" height="163"><filter id="noise"><feTurbulence baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/></filter><rect width="163" height="163" filter="url(#noise)" opacity=".26"/></pattern>
+ <pattern id="floor" width="80" height="30" patternUnits="userSpaceOnUse" patternTransform="matrix(1 0 -1.3 .5 0 0)"><rect width="80" height="30" fill="#c48c59"/><path d="M0 30V0H80" fill="none" stroke="#765239" stroke-width="1.3"/></pattern>
+ <pattern id="ticks" width="24" height="18" patternUnits="userSpaceOnUse"><path fill="none" stroke="#122925" stroke-width="1.55" d="M1 0v10m6-10v4m6-4v6m6-6v4"/></pattern>
+ <clipPath id="glass"><rect x="183" y="91" width="204" height="147"/></clipPath>
+</defs>
+<rect width="570" height="336" fill="url(#wall)"/>
+<path fill="#fff3c4" d="M514 0h60v104L311 310H160z" opacity=".54"/>
+<path fill="#ffffdf" d="M570 128v115l-83 68H336z" opacity=".37"/>
+<path fill="#bd855d" opacity=".44" d="M0 178 165 72v179L75 310H0z"/>
+<path fill="#efe1c1" stroke="#af8661" d="M0 291h570v24H0"/><path stroke="#ffefce" stroke-width="3" d="M0 293h570"/>
+<rect y="311" width="570" height="25" fill="url(#floor)"/><path fill="#ffe4a6" opacity=".62" d="M160 311h152l-65 25H92zm178 0h148l-62 25H273z"/>
+<path fill="#936f52" opacity=".55" d="m148 244 17-4 247 10-34 24H143Z"/>
+<path fill="#966444" d="M165 74h240v181H165z"/><path fill="#fff9df" d="M165 74h240v169H165z"/>
+<path fill="#d7c29e" d="M172 81h226v161H172z"/><path fill="#f8edd4" d="M174 83h222v159H174z"/>
+<g clip-path="url(#glass)">
+<rect x="183" y="91" width="204" height="147" fill="url(#sky)"/>
+<circle cx="329" cy="132" r="22" fill="#fff5ba"/>
+<path fill="#fff9da" d="M179 128q7-8 16-7 12-18 31-4 9-2 14 5l27 6Zm171 18 12-6q12-14 26-2l12 8z" opacity=".88"/>
+<path fill="#71aaa3" d="m179 169 44-15 35 10 64-14 29 13 29-4 15 26H180z"/>
+<path fill="#257a7a" d="m179 138 47 19 18 1 30 16 39 9h-140z"/>
+<path fill="#377c78" d="m300 181 28-6 33-18 40-10v37z"/>
+<path fill="#48a9ac" d="M170 181h230v60H170z"/>
+<path stroke="#ffedb4" stroke-width="2" d="M310 182h34m-21 4h28m-46 3h31m-16 6h22m-37 3h27m-7 4h23m-45 6h31m-5 7h21m-54 4h31m-10 8h23" opacity=".83"/>
+<path fill="none" stroke="#244e4e" stroke-width="1.7" d="M249 138q6-3 10 1 1-6 8-6m-22 16q4-2 7 1 1-4 5-4m102-30q3-3 7 0 0-4 4-4"/>
+<path fill="#185a56" d="M181 154q22 16 27 32l28 5 29 18 55 12 62-20v44H170z"/>
+<path fill="#e58653" d="m207 201 17-11 25 12-4 16h-36z"/><path fill="#fff3cf" d="M209 202h34v22h-34z"/><path stroke="#3b695e" stroke-width="5" d="M217 206v7m12-7v7m8-7v7"/>
+<path d="M176 246v-29q24-13 36 0 8-7 19 3 35-12 54 14 24-12 48-10 16-12 24-6 14-24 45-26v54Z" fill="#113f3d"/>
+<path fill="#1d5044" d="M196 241c-3-33 0-92 7-99 6 10 10 65 7 99zm156 0q0-72 8-84 7 9 6 84zm12 0q3-94 10-100 5 5 4 100z"/>
+<path fill="#326553" opacity=".48" d="M183 91h204v10H194v142h-11z"/>
+</g>
+<path stroke="#806946" stroke-width="12" d="M183 166h204M285 90v150"/><path stroke="#fff6dc" stroke-width="9" d="M183 165h204M286 90v150"/>
+<path stroke="#815d3d" stroke-width="2" d="M154 252h262"/><path fill="#e2c9a0" d="M154 241h262v10H154z"/><path fill="#fff8dd" d="M154 240h262v5H154z"/>
+<ellipse cx="62" cy="313" rx="58" ry="7" fill="#4e4027" opacity=".3"/>
+<g fill="none" stroke="#604430" stroke-width="3"><path d="M80 255Q67 191 86 95M74 207Q56 153 33 141M78 188q20-34 50-45M79 138q3-10-21-31M83 115l26-24M70 218l-30-29"/></g>
+`+[[83,98,-5],[80,122,-55],[80,135,48],[79,157,-34],[71,184,-67],[95,165,7],[117,150,65],[118,150,25],[105,160,88],[51,162,-18],[53,166,-73],[40,147,-68],[36,144,-8],[62,114,-65],[60,110,-12],[97,101,14],[106,94,55],[48,193,-78],[50,196,-28],[56,211,-86],[88,185,81]].map(([x,y,a],i)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0Q-14-14 1-32Q11-14 0 0Z" fill="${['#43653b','#235240','#77843c','#1c493e'][i%4]}"/>`).join('')+`
+<path fill="url(#pot)" d="M58 225h34v17q38 34 4 70H52q-29-42 6-70z"/><path fill="#8c4226" d="M55 222h40v7H55z"/><path fill="none" stroke="#feaa69" d="M42 262q31 11 65 0m-66 5q31 11 68 0"/>
+<rect width="570" height="336" fill="url(#grain)" style="mix-blend-mode:multiply"/>`
+function scene(){
+ const rod=state.fromRod
+ const ext=rod?31:Math.min(56,240*state.extra/state.width)
+ const l=165-ext,r=405+ext
+ const a=rod?l:165,z=rod?r:405,y=rod?14:74
+ const start=rod?68:21
+ const isB=drops.includes(active)||active==='gap'
+ const tape=(x,y,len,down=false)=>`<g transform="translate(${x} ${y}) rotate(${down?90:0})">
+ <rect width="${len}" height="17" y="-8.5" fill="${down?'#81e3d6':'#ffcb38'}" stroke="#162d2b" stroke-width="1.8"/>
+ <rect width="${len}" height="17" transform="translate(0 -8)" fill="url(#ticks)"/>
+ <path d="M0-14v27m${len} 0v-27" stroke="#192e2b" stroke-width="4"/>
+ </g>`
+ const badge=(x,y,letter)=>`<circle cx="${x}" cy="${y}" r="18" fill="${letter==='A'?'#ffcb38':'#81e3d6'}" stroke="#182e2d" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" fill="#182e2d" font-family="Arial" font-size="22" font-weight="700">${letter}</text>`
+ const bx=isB?([l,285,r][drops.indexOf(active)]||r):r
+ $('#picture').innerHTML=`<svg viewBox="0 0 570 336" preserveAspectRatio="none" role="img" aria-label="A runs between the ${rod?'rod stops':'outside edges of the trim'}. B runs from the fabric top mark to the floor. ${rod?'In this example clips hold the fabric below the rod. Check your own heading.':'Mark your planned cloth top.'}">${room}
+ <g fill="#302d25" stroke="#302d25" opacity="${rod?1:.63}"><path d="M${l-14} 42H${r+14}" stroke-width="6" ${rod?'':'stroke-dasharray="9 4"'}/><circle cx="${l-15}" cy="42" r="9"/><circle cx="${r+15}" cy="42" r="9"/><path d="M${l} 29v26M${r} 29v26" stroke-width="6"/></g>
+ ${rod?`<path d="M${l} 14v20M${r} 14v20" stroke="#152d2b" stroke-width="2"/>
+ <g transform="translate(${r-64} 0)">
+ <path fill="#ac4828" stroke="#883d25" stroke-width="1.2" d="M0 68h64l4 238q-6 4-17 0t-17 0q-10 3-19 0t-18 0Z"/>
+ ${[10,32,54].map((cx,i)=>`<g transform="translate(${cx} 0)">
+ <path fill="#df6f45" d="M-6 68h12l4 238q-10 3-18 0Z"/>
+ <path fill="#f19363" d="M-3 68h4l3 236-6 2Z"/>
+ <ellipse cy="45" rx="8.5" ry="13.5" fill="none" stroke="#382718" stroke-width="4"/>
+ <path d="M-7 41a7 10 0 0 1 14-1" fill="none" stroke="#ebbd6e" stroke-width="1.6"/>
+ <path d="M0 58v8" stroke="#382718" stroke-width="3.5"/><rect x="-5" y="64" width="10" height="10" rx="2" fill="#614323" stroke="#302d25"/>
+ </g>`).join('')}
+ </g>`:''}
+ <path fill="none" stroke="#203d37" stroke-width="2" stroke-dasharray="5 4" d="M${l-8} ${start}H545M${r} 311H545"/>
+ <path fill="none" stroke="#203d37" stroke-width="3" d="M${l} ${start-5}v10M${r} ${start-5}v10"/>
+ <g fill="#203633" font-size="18" font-family="Arial" font-weight="bold" text-anchor="middle"><g transform="translate(0 ${start-21})"><rect x="448" y="7" width="114" height="26" rx="5" fill="#fff6dc"/><text x="505" y="26">Fabric top</text></g><rect x="476" y="297" width="67" height="26" rx="5" fill="#fff6dc"/><text x="509" y="316">Floor</text></g>
+ ${!rod?`<path stroke="#293832" opacity=".7" stroke-dasharray="4" stroke-width="2" d="M165 42v22m240-22v22"/>`:''}
+ ${drops.map((d,i)=>`<path d="M${[l,285,r][i]} ${start}V311" stroke="#183b36" opacity=".65" stroke-dasharray="4 6" stroke-width="2"/>`).join('')}
+ ${isB?tape(a,y,z-a)+tape(bx,start,311-start,true):tape(bx,start,311-start,true)+tape(a,y,z-a)}
+ ${badge(a-25,Math.max(21,y),'A')}${badge(bx+24,180,'B')}
+ </svg>`
+}
+</script>
+<script>
+let active=Tape.result().pending[0]||order()[0], buffer=null, issue='', undo=null
+const fractions={'¼':.25,'½':.5,'¾':.75}
+function show(n){
+ const part=Object.keys(fractions).find(k=>fractions[k]===n%1)
+ return part?(Math.trunc(n)||'')+part+'″':Tape.inch(n)
+}
+function init(){
+ const reading=k=>`<button class="reading" data-field="${k}"><small><i class="dot"></i>${label[k]}</small><b></b></button>`
+ $('#widths').innerHTML=order().slice(0,-4).map(reading).join('')
+ $('#downs').innerHTML=drops.map(reading).join('')
+ $('#across').textContent=state.fromRod?'Between rod stops, excluding the ends':'Outside edge to outside edge of trim'
+ document.querySelectorAll('[data-rod]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.rod==='yes')===state.fromRod))
+}
+const tips={
+ width:'Hook one outside edge. Read the opposite edge.',
+ extra:'Choose how far to extend the rod on each side. Leave room for both decorative ends.',
+ span:'Clip rings shown here hold the cloth below the rod. Check where your fabric starts.',
+ gap:'Set the smallest gap under the hem. Enter 0 to touch the floor.'
+}
+function draw(){
+ const out=Tape.result()
+ const b=drops.includes(active)||active==='gap'
+ $('#focusletter').textContent=b?'B':'A'
+ $('#focusletter').classList.toggle('b',b)
+ $('#explain').textContent=tips[active]||('At the '+label[active].toLowerCase()+', mark the top of your cloth. Clip rings hang it below the rod. Eyelets put it above.')
+ scene()
+ document.querySelectorAll('[data-field]').forEach(el=>{
+  const k=el.dataset.field,here=active===k
+  el.setAttribute('aria-pressed',here)
+  const val=here&&buffer!==null?(buffer||'–')+'″':show(state[k])
+  el.querySelector('b').textContent=val
+  el.querySelector('b').classList.toggle('long',val.length>5)
+  el.querySelector('i')?.classList.toggle('done',Tape.edited(k))
+  el.setAttribute('aria-label',label[k]+' '+val+(out.pending.includes(k)?' example':''))
+ })
+ for(const k of ['span','length']){
+  $('#'+k).textContent=issue?'–':show(out[k])
+  $('#'+k).classList.toggle('long',show(out[k]).length>5)
+ }
+ const text=out.sample?'Example · Key in your inches to begin':out.pending.length?'○ Example   ·   ● Entered   ·   Inches':'All readings entered · Inches'
+ $('#message').textContent=issue||text
+ $('#message').classList.toggle('issue',!!issue)
+ $('#undo').textContent=undo?'Undo':'Clear'
+ $('#next').textContent=active==='gap'?'Keep ✓':(!Tape.edited(active)&&buffer===null?'Use '+show(state[active]):'Next →')
+ $('#math').textContent=issue?'Correct the selected reading to see the result.':(out.pending.length?'Example · ':'')+(state.fromRod?'':show(state.width)+' + '+show(state.extra)+' each side = '+show(out.span)+' usable. ')+'Shortest drop '+show(out.shortest)+' − '+show(state.gap)+' gap = '+show(out.length)+' finished. Gaps from left to right are '+out.gaps.map(show).join(', ')+'.'
+}
+function revealKeys(){
+ if(!matchMedia('(max-width:800px)').matches)return
+ const bottom=$('#pad').getBoundingClientRect().bottom
+ const reading=$('[data-field="'+active+'"]').getBoundingClientRect()
+ if(bottom>innerHeight||reading.top<0)window.scrollBy(0,Math.min(reading.top-4,bottom-innerHeight+4))
+}
+function choose(k){
+ if(issue)return
+ active=k;buffer=null;draw();revealKeys()
+}
+function capture(){
+ if(buffer===null)undo={active,values:Tape.serialize()}
+}
+function commit(){
+ const last=buffer?.slice(-1)
+ const n=fractions[last]?(Number(buffer.slice(0,-1))+fractions[last]):Number(buffer)
+ issue=buffer===''?'Finish the reading or undo.':Tape.set({[active]:n})?'':active==='gap'?'Use 0–24″, below the shortest drop.':active==='extra'?'Use 0–100″ per side.':drops.includes(active)&&n<=state.gap?'Drop must exceed the floor gap.':'Use 1–500″.'
+}
+function enter(k){
+ if(k==='Enter'){
+  if(issue)return
+  if(active==='gap'){Tape.keep();return}
+  if(buffer===null){capture();Tape.set({[active]:state[active]})}
+  choose(order()[order().indexOf(active)+1])
+  return
+ }
+ capture()
+ let v=buffer??''
+ if(k==='Backspace')v=(buffer??String(state[active])).slice(0,-1)
+ else if(fractions[k])v=(v.includes('.')?v.split('.')[0]:v.replace(/[¼½¾]/,''))+k
+ else{
+  if(fractions[v.slice(-1)])v=''
+  if(k==='.'&&v.includes('.'))return
+  if((v.split('.')[1]?.length||0)>=6)return
+  if(!v.includes('.')&&v.length>=3&&k!=='.')return
+  v=(!v&&k==='.')?'0.':v==='0'&&k!=='.'?k:v+k
+ }
+ buffer=v;commit();draw();revealKeys()
+}
+$('#undo').onclick=()=>{
+ if(undo){
+  Tape.rewind(undo.values)
+  active=undo.active;issue='';buffer=null;undo=null;init()
+ }else{
+  capture();buffer='';commit()
+ }
+ draw()
+}
+document.querySelector('.hand').addEventListener('click',e=>{
+ const el=e.target.closest('button')
+ if(!el)return
+ const {key,field,rod}=el.dataset
+ if(key)enter(key)
+ if(field)choose(field)
+ if(rod&&!issue&&state.fromRod!==(rod==='yes')){
+  Tape.set({fromRod:rod==='yes'});undo=null;init();choose(order()[0])
+ }
+ if(el.matches('.keep')&&!issue)Tape.keep()
+})
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey||document.querySelector('body>div')?.shadowRoot)return
+ if(e.key==='Escape'&&undo){$('#undo').click();return}
+ if(!/^(?:[0-9.]|Backspace|Enter|¼|½|¾)$/.test(e.key))return
+ if(e.key==='Enter'&&e.target.matches('button:focus-visible')&&buffer===null)return
+ e.preventDefault()
+ enter(e.key)
+})
+init();draw()
+</script>
+</html>
