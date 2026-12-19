@@ -106,6 +106,16 @@
     const setting=i=>{
       const k=start+i, bottom=i%2, row=Math.floor(i/2)
       const x=250+(row-(cols-1)/2)*pitch+(bottom&&n%2?pitch/2:0)
+      if(!s.counted)return `<g transform="translate(${x} ${bottom?214:86}) scale(${scale})">
+        <circle r="32" fill="#fff9ec" fill-opacity=".7" stroke="#916138" stroke-width="2" stroke-dasharray="5 4"/>
+        <g transform="rotate(${i%3*4-4})">
+          <path d="M-24-14H24L30 12H-18Z" fill="#b17950"/>
+          <rect x="-26" y="-15" width="50" height="32" rx="2" fill="#794b29" opacity=".25"/>
+          <rect x="-27" y="-17" width="51" height="32" rx="2" fill="#fffbee" stroke="#c19047" stroke-width="1.5"/>
+          <text x="-1" y="8" font-family="Georgia,serif" font-size="26" fill="#663724" text-anchor="middle">${k+1}</text>
+          <use href="#gaLeaf" transform="translate(17 -10) scale(.65)"/>
+          <circle cx="17" cy="-10" r="3.5" fill="#ac3e2b"/>
+        </g></g>`
       const chair=k<s.chairs, space=k<s.places
       return `<g transform="translate(${x} ${bottom?214:86}) rotate(${bottom?0:180}) scale(${scale})">
         <g transform="translate(0 ${42/scale-42})">
@@ -129,7 +139,9 @@
         ${k>=full?`<g transform="translate(0 ${42/scale+13}) rotate(${bottom?0:180})"><circle r="12" fill="#a03924"/>
          <path d="M-6 0H6M0-6V6" stroke="white" stroke-width="3.3" stroke-linecap="round"/></g>`:''}</g>`
     }
-    return `<svg class="ga-art" role="img" aria-label="${full} of ${s.heads} complete settings. Plus signs mark places with something missing." viewBox="0 0 500 300">
+    const description=!s.counted?`Table for ${people(s.heads)}. Inventory unchecked.`:
+      `${full} of ${s.heads} complete settings.`+(full<s.heads?' Plus signs mark places with something missing.':'')
+    return `<svg class="ga-art" role="img" aria-label="${description}" viewBox="0 0 500 300">
       <defs><pattern id="gaWood" width="58" height="300" patternUnits="userSpaceOnUse">
         <rect width="58" height="300" fill="#efdabc"/><path d="M0 0V300M8-10Q20 40 9 135T12 300M41 0Q55 44 42 97T39 300" fill="none" stroke="#d8b686" opacity=".52"/>
       </pattern><pattern id="gaCloth" width="18" height="18" patternUnits="userSpaceOnUse">
@@ -240,7 +252,9 @@
           ${s['dish'+i].trim()?'<div class="'+(s['who'+i]==='yes'?'pair':'')+'">'+select(s,'kit'+i,'Serving gear',gear)+
             (s['who'+i]==='yes'?field(s,'name'+i,'Guest name',32,false):'')+'</div>':''}</div>`))+
       group('Before guests arrive',field(s,'supplies','Drinks, cleanup & extras to buy',200,false))
-    return {opening:Dinner.holiday.hosting(s,items,gaps,inventory,loans),headline,sub,art:feast(totals,s.counted?full:s.heads),caption:!s.counted?'Place settings needed for '+count+'.':(s.heads>14?'Last 14 places shown. ':'')+(full<s.heads?'A + marks a place missing at least one item.':'Every place has a seat and a full setting.')+(open.length?` ${qty(open.length,'menu item')} still open.`:''),
+    const caption=(s.heads>14?'Last 14 places shown. ':'')+(!s.counted?`${qty(s.heads,'place')} to check.`:
+      (full<s.heads?'A + marks a place missing at least one item.':'Every place has a seat and a full setting.')+(open.length?` ${qty(open.length,'menu item')} still open.`:''))
+    return {opening:Dinner.holiday.hosting(s,items,gaps,inventory,loans),headline,sub,art:feast(totals,full),caption,
       controls,detail,recipient:role[request],message,issues,
       next:early?ovenLink(s,hostJobs):[]}
   }
