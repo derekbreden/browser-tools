@@ -32,6 +32,7 @@ iframe{display:block;width:100%;height:790px;background:white;border:1px solid #
 #result small{text-transform:none;letter-spacing:0;color:#53675e;font-weight:500;font-size:14px}
 #query{margin:9px 0 14px;width:100%;font-weight:500}
 #lesson{font:23px/1.32 Georgia,serif;max-width:42ch}
+#tools{grid-template-columns:repeat(auto-fit,minmax(min(100%,435px),1fr))}
 #try[hidden]{display:none}
 .actions{margin:14px 0}
 [role=status]{color:#39544b}
@@ -47,7 +48,7 @@ blockquote{border-left:3px solid #b54c29;padding-left:14px;margin:20px 0;font:24
 <small>Design review · Family photos</small>
 <h1>Who gets which picture?</h1>
 <p id="lesson"></p>
-<p>Choose the words the visitor typed. Open the proposed result to put all three working designs on that same search. Only the checkpoint accepts a new photo. Both experiments use the same two illustrated scans.</p>
+<p>Choose the words the visitor typed. Open the proposed result to put all four working designs on that same search. The selected design and checkpoint accept your own picture. The two experiments use the illustrated scans.</p>
 </div>
 <div>
 <label for="query">Search</label>
@@ -58,13 +59,23 @@ blockquote{border-left:3px solid #b54c29;padding-left:14px;margin:20px 0;font:24
 </div>
 </div>
 <section id="try" hidden>
-<small>Same search · Three approaches</small>
+<small>Same search · Four approaches</small>
 <h2>Try the same change in each</h2>
 <div id="cases" class="actions"><button>Start with no names</button><button>Two names for P1</button><button>Same replies for G1</button></div>
 <p id="task" role="status"></p>
 <div id="tools" class="board"></div>
 </section>
 <section id="handoff">
+<small>The selected design · Two private replies, one question</small>
+<h2>Pat changed Nell to Jo. Should the picture change?</h2>
+<div class="board">
+<figure><img src="outputs/labels-P.jpg" alt="P1 with two replies. Lee says maybe Jo. Pat says Jo. P2 unnamed."><figcaption><b>Private record.</b> Both now suggest Jo. Only Lee is unsure. The first guess and the new answer keep their sources.</figcaption></figure>
+<figure><img src="outputs/ask-P1.jpg" alt="A close-up of the striped shirt and the entire pier scene asking about P1."><figcaption><b>Ask a third person.</b> The P1 downloads before and after the correction were byte-for-byte identical. A private correction has no place in the next question.</figcaption></figure>
+<figure><img src="outputs/ask-P2.jpg" alt="The face in the hat, the full scene and a question about P2."><figcaption><b>Switch faces.</b> A separate AI reader answered “P2 might be Jo, but I’m not sure.” Looking at the private record later, they kept that clue separate from the two Jo replies for P1.</figcaption></figure>
+</div>
+<p>Try a picture of your own. Tap below a face. The question starts with the whole photo. Turn on the close-up only when it helps and check the crop. An uploaded picture gets a short reference. Two copies of the same test picture got different references and the saved file restored the first one. The code is a reminder for a conversation. Two people can still send back the same number.</p>
+</section>
+<section>
 <small>Images from the downloads · Reduced for comparison</small>
 <h2>Two relatives disagree. What should the next one see?</h2>
 <div class="board">
@@ -75,7 +86,7 @@ blockquote{border-left:3px solid #b54c29;padding-left:14px;margin:20px 0;font:24
 </section>
 <section class="evidence">
 <article><small>The decision</small><h2>Start with a writable print.</h2>
-<p>For the group search I’d give someone the numbered print first. Its name rows sit on the picture they will keep. For a person who only wants a quick caption, the checkpoint can already open their own file. Retain that capability and its editable record. The two sample designs cannot replace it yet.</p>
+<p>The selected photo key brings the print’s writable rows, postcard preview and editable file together. Tap a number to add a name. Each row has its own question. On a phone, the second copy of the controls sits farther down than I’d like. The standalone print is simpler for one quick caption.</p>
 <p>Bring in the postcard when the keeper needs help. A close-up makes the face easy to see and the inset keeps the group in sight. Asking first made a reader hunt for a way to add a name. Keep the close-up off the opening.</p>
 <p><b>When the simple option wins.</b> Phone markup and “Maybe Jo, in stripes” are enough for this pier picture. Make Contact Sheet recovered both scans when we reversed the order of two files called 0001.png and returned its feedback file. Prefer it when the reviewer will use that file. A detached text is the harder case. <a href="../index.html#job/album-replies">See the comparison and test inputs →</a></p>
 <p><b>What would change my mind.</b> Give a keeper two photos from the same event with the same clothes. If a message with a plain description is as easy to place the next day, keep the simple caption. A reference helps only if the relative returns it. Test a crowded print against a paper outline before relying on pins.</p>
@@ -87,6 +98,7 @@ blockquote{border-left:3px solid #b54c29;padding-left:14px;margin:20px 0;font:24
 <p>I saw a numbered key, picked the striped shirt and checked that asking hid my guess. I noticed the first tap seemed inert and an unfinished entry could disappear from a download. A cold reader found the larger mistake. Typing two names with Return put both on P1. Another expected to reopen the picture to edit it.</p>
 <p>The checkpoint advances to the next blank person, separates PNG from editable work and checks for unfinished names. A fresh reader entered Betty and George correctly, then had to hunt for the question. Selecting a named person now puts a preview beside the key.</p>
 <p>A visual critic preferred the print. Another reader found that both experiments could ask about the person just named. They now choose the sole unnamed face first. A challenger found false disputes between two encodings of José, accidental replacement of recent answers and a second tab overwriting the first. Matching now recognizes equivalent spellings. The postcard keeps notes in an explicit file and the print checks before replacing answers.</p>
+<p>A fresh reader marked G2 as a guess and the editor suggested asking about G1. Automatically picking the only unknown made sense for a general request, but inside G2 it contradicted the selected person. The selected design keeps both question controls on G2. Another reader mistook the envelope for email. The row now offers a preview explicitly.</p>
 <p>These were AI readings, local Chrome visits and synthetic examples. A real phone keyboard, recognition by relatives, repeated visits and preference remain untested.</p>
 </article>
 </section>
@@ -108,8 +120,8 @@ const decisions={
  photos:'Let me save a picture with names and keep a separate file for corrections. Test a preview before the form.',
  pictures:'Can I name one person and ask about another? Test an early shortcut to the question. “Pictures” alone gives little reason to expect that need.'
 }
-const names=['Checkpoint','The print','Postcard']
-const files=['index','proof','letter']
+const names=['Selected · Photo key','Checkpoint','The print','Postcard']
+const files=['folio','index','proof','letter']
 const scenarios=['','conflict','move']
 const tasks=['Name the person in stripes, then ask about the one in the hat. Save the editable file. Reopen it and add a suggestion for the hat.','Lee thinks P1 might be Jo. Pat says Nell. Save the labeled picture, then ask about P1. Check that the question omits both names.','The same replies belong to the person in glasses. Ask about Garden 1. Check that the question has the right face and no guesses.']
 const tabs=Array.from($('cases').children)

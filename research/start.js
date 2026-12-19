@@ -17,7 +17,7 @@ function show(){
  const landing=stage==='page',phone=size==='phone'
  const path='#'+type+'/'+id
  const next=ids[(i+1)%ids.length]
- const frameSrc=type+'/index.html#'+id
+ const frameSrc=(type==='album'?'album/folio.html#':type+'/index.html#')+id
  const crumb=`<a href="#${type}" class="home">← ${name} searches</a>`
  const end=`<a class="next" href="#${type}/${next}">Next search →</a>`
  document.body.className=i<0?'directory':landing?'landing':'preview'
@@ -28,7 +28,7 @@ function show(){
    page.innerHTML=`<h1>Start with a search</h1><p>Pick the words you’d type. Read the proposed ad and click its headline to try the page.</p>
     <nav>${Object.entries(families).map(([k,v])=>`<a href="#${k}" aria-current="${k===type}">${v.name} <small>${Object.keys(v.terms).length}</small></a>`).join('')}</nav>
     <div class="queries">${ids.map(k=>`<a class="query" href="#${type}/${k}">${glass}<span>${terms[k]}</span><span>↗</span></a>`).join('')}</div>
-    <footer><a href="${type}/review.html#comparisons">Compare ${type==='dinner'?'dinner plans':type==='album'?'three photo tools':'curtain tools'} →</a>
+    <footer><a href="${type}/review.html#comparisons">Compare ${type==='dinner'?'dinner plans':type==='album'?'four photo designs':'curtain tools'} →</a>
     ${type==='dinner'?'<a href="dinner/review.html#oven">Guest request · Can I use your oven? →</a>':type==='album'?'<a href="index.html#job/album-replies">Try the two-album case →</a>':'<a href="atelier/index.html">Try three measuring designs →</a>'}</footer>`
    $('info').onclick=()=>{
     $('audit').innerHTML=`${close}<h2 id="audit-title">How to try it</h2><p>These phrases come from the search archive. The sponsored results are our proposed copy, shown locally on placeholder domains. No ads are running.</p><p>Read the promise. Before scrolling, see if you can point to what you came for. Try one change. Open “Review” afterward to see what we checked.</p><a href="index.html#discoveries/${study}">See the underlying study →</a>`
