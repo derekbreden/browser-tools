@@ -10,9 +10,9 @@ Start from exact search wording and real accounts (never invented backstories). 
 Keep the exact search wording, rival workaround, and opening promise with the family. Never stall a build to exhaustively tag every tangential regex match — record real decisions and leave the rest unassigned until needed.
 
 ## 02 · Working checkpoint & genuinely different spikes
-Builder / Lead
+Designer + Engineer + Insider-User triad (led by Lead)
 
-Build one working end-to-end checkpoint first: real math, real inputs, clean progressive disclosure (secondary capabilities revealed when reached for, never bolted onto Screen 1), and a real outgoing output or next step. Once that slice works, preserve it and commission 2–3 genuinely different opening or interaction spikes — varying what the visitor sees and manipulates first, not just cosmetic styling.
+Build one working end-to-end checkpoint (an engineering draft) first: real math, real inputs, clean progressive disclosure (secondary capabilities revealed when reached for, never bolted onto Screen 1), and a real outgoing output or next step. Preserve that checkpoint, then let a blank-canvas **Designer + Engineer + Insider-User** triad (where the Insider-User *is* the user with the product literacy to steer high polish toward the right UX for the job at hand) build 2–3 genuinely different opening or interaction spikes — varying what the visitor sees and manipulates first, not just cosmetic styling.
 
 Try each spike personally on realistic inputs and edge cases (zero, missing, changed scope, buyer vs. seller view). Pick the winner on first-sight clarity, speed to a trustworthy outcome, and honesty — or keep the checkpoint if none beats it.
 
