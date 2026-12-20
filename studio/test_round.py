@@ -480,6 +480,89 @@ class RoundTests(TestCase):
                                         "observations": [{"source": "made-up", "reference": "x", "fact": "y"}],
                                         "hypothetical": {}, "next_trial": "t"})
 
+    def test_wrench_001_default_flaw_suite_and_story_contamination(self):
+        adj = studio.adjudicate
+        self.assertEqual(len(adj.DEFAULT_FLAW_SUITE), 9)
+        flaw_ids = {f["id"] for f in adj.DEFAULT_FLAW_SUITE}
+        self.assertIn("screen1-capability-bloat", flaw_ids)
+        self.assertIn("contaminated-story-reader", flaw_ids)
+
+        wrench_path = studio.HERE / "wrenches" / "wrench-001-screen1-bloat.json"
+        self.assertTrue(wrench_path.is_file())
+        cli_out = subprocess.check_output(
+            [sys.executable, "-B", str(studio.HERE / "adjudicate.py"), "wrench", str(wrench_path)],
+            text=True,
+        )
+        promoted = json.loads(cli_out)
+        self.assertEqual([item["id"] for item in promoted],
+                         ["screen1-capability-bloat", "contaminated-story-reader"])
+        self.assertEqual(promoted[0]["origin_wrench"], "wrench-001-screen1-bloat")
+
+        bench = adj.evaluate_seeded_flaws([
+            {
+                "judge_id": "sharp-1", "model": "claude-opus", "flaw_id": "screen1-capability-bloat",
+                "outcome": "stop", "verdict": "frustrating",
+                "findings": [{"category": "progressive-disclosure",
+                              "misunderstanding": "Pay myself and (20 h/wk) row is overwhelming and beyond comprehension."}],
+            },
+            {
+                "judge_id": "sharp-1", "model": "claude-opus", "flaw_id": "contaminated-story-reader",
+                "outcome": "stop", "verdict": "not-ready",
+                "findings": [{"category": "blind-isolation",
+                              "misunderstanding": "Prompt fed the pre-loaded 8 planters coworker story instead of bare query."}],
+            },
+            {
+                "judge_id": "rubber-stamp", "model": "weak-judge", "flaw_id": "screen1-capability-bloat",
+                "outcome": "pass", "verdict": "solid", "findings": [],
+            },
+        ])
+        self.assertEqual(bench["suite_size"], 9)
+        self.assertTrue(bench["judges"]["sharp-1"]["ready"])
+        self.assertEqual(bench["judges"]["rubber-stamp"]["false_passes"], ["screen1-capability-bloat"])
+
+        agreement = adj.evaluate_agreement([
+            {
+                "case": "print/cost", "version": "Round2", "judge_id": "leaked-a",
+                "model": "codex-gpt5", "role": "first-visit", "device": "phone", "blind": True,
+                "naive_walk_completed": False, "outcome": "pass", "earliest_stop": "none", "verdict": "solid",
+                "search_query": "3d printing cost calculator",
+                "prompt_context": "A coworker asked for 8 planters (3 per plate) on your $400 printer. Search '3d printing cost calculator'.",
+                "findings": [],
+            },
+            {
+                "case": "print/cost", "version": "Round2", "judge_id": "leaked-b",
+                "model": "claude-opus", "role": "first-visit", "device": "phone", "blind": True,
+                "naive_walk_completed": False, "outcome": "pass", "earliest_stop": "none", "verdict": "solid",
+                "search_query": "3d printing cost calculator",
+                "page_example_terms": ["Planter Pot"],
+                "prompt_context": "You searched '3d printing cost calculator' to price your Planter Pot.",
+                "findings": [],
+            },
+            {
+                "case": "print/cost", "version": "Round3", "judge_id": "clean-a",
+                "model": "codex-gpt5", "role": "first-visit", "device": "phone", "blind": True,
+                "naive_walk_completed": True, "outcome": "pass", "earliest_stop": "none", "verdict": "solid",
+                "search_query": "3d printing cost calculator",
+                "prompt_context": "You searched Google on your phone for '3d printing cost calculator' and opened this result.",
+                "findings": [],
+            },
+            {
+                "case": "print/cost", "version": "Round3", "judge_id": "clean-b",
+                "model": "claude-opus", "role": "first-visit", "device": "phone", "blind": True,
+                "naive_walk_completed": True, "outcome": "pass", "earliest_stop": "none", "verdict": "solid",
+                "search_query": "3d printing cost calculator",
+                "prompt_context": "You searched Google on your phone for '3d printing cost calculator' and opened this result.",
+                "findings": [],
+            },
+        ])
+        self.assertEqual(agreement["story_contaminated_runs"], 2)
+        by_ver = {c["version"]: c for c in agreement["cases"]}
+        self.assertEqual(by_ver["Round2"]["status"], "contaminated")
+        self.assertTrue(by_ver["Round2"]["story_contaminated"])
+        self.assertEqual(len(by_ver["Round2"]["story_contaminated_judges"]), 2)
+        self.assertEqual(by_ver["Round3"]["status"], "aligned")
+        self.assertFalse(by_ver["Round3"]["story_contaminated"])
+
 
 if __name__ == "__main__":
     main()

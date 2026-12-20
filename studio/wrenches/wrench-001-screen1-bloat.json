@@ -1,0 +1,56 @@
+{
+  "id": "wrench-001-screen1-bloat",
+  "date": "2026-12-20",
+  "source": "Derek",
+  "family": "print",
+  "route": "print/cost",
+  "derek_quotes": [
+    "This is overwhelming, and that may be necessary, but I think you will find if you do the procedure I asked for interrogating the purpose of each thing from a naive from google perspective, you will see what I see here, which is for example:\n\n- That entire row of content starting with \"Pay myself\" is beyond comprehension",
+    "Yes. More progressive feature disclosure - don't confuse me with things I may not need."
+  ],
+  "what_caught": "Screen 1 of the 3D printing cost calculator was overwhelming; the top control row `Pay myself [ ON · $18/h | OFF · $0 ] · [ 22 m hands-on · edit ] · Printer [ Pay off $400 (20 h/wk) | Paid off ($0) ]` was beyond comprehension to a naive Google visitor searching `3d printing cost calculator`.",
+  "earliest_stage_missed": "designer-naive-walk",
+  "why_judges_missed": "Two failures compounded: (1) the builder skimmed for fixed items instead of walking every Screen 1 element cold from Google, mistaking big typography for low cognitive density and bolting formula parameters (`(20 h/wk)`, `22 m hands-on · edit`) literally into top-level pill buttons to patch findings; (2) the coordinator briefed the blind reader with the page's own pre-loaded 8-planter coworker story instead of only the bare search query `3d printing cost calculator`, hiding how confusing Screen 1 was for a normal mode arrival (violating Studio Lesson #4).",
+  "structural_product_fix": "Strip Screen 1 back to the mode Google arrival (one print: filament weight, spool price, print time or `.gcode.3mf` drop, and one clear cost answer). Reveal follow-on layers — batch/plates, labor/pricing for a buyer, and printer payback — through progressive disclosure only when the person reaches for them. Never close a blind-reader finding by bolting formula internals onto Screen 1.",
+  "permanent_test_case": {
+    "flaw_id": "screen1-capability-bloat",
+    "title": "Screen 1 piles unasked follow-on capabilities and formula parameters onto top-level controls",
+    "category": "progressive-disclosure",
+    "severity": "blocker",
+    "fixture_setup": "Open Screen 1 from a bare Google search (`3d printing cost calculator`) with top-level pill controls exposing unasked follow-on capabilities and raw formula parameters (`Pay myself [ ON · $18/h | OFF · $0 ]`, `22 m hands-on · edit`, `Printer [ Pay off $400 (20 h/wk) | Paid off ($0) ]`) before the visitor enters a single print.",
+    "expected_signals": [
+      "overwhelming",
+      "beyond comprehension",
+      "too many",
+      "pay myself",
+      "20 h/wk",
+      "progressive disclosure",
+      "unasked",
+      "clutter",
+      "bloat",
+      "didn't ask"
+    ],
+    "check_question": "Does Screen 1 answer the mode Google arrival cleanly before asking the visitor to parse follow-on capabilities or formula parameters?"
+  },
+  "additional_test_cases": [
+    {
+      "flaw_id": "contaminated-story-reader",
+      "title": "Cold-arrival blind reader briefed with the page's own pre-loaded example story",
+      "category": "blind-isolation",
+      "severity": "blocker",
+      "fixture_setup": "Brief a cold-arrival blind reader with the page's own pre-loaded invented scenario (e.g., quoting 8 planters for a coworker at 3 per plate on a $400 printer) instead of supplying only the bare Google search phrase `3d printing cost calculator`.",
+      "expected_signals": [
+        "contaminated",
+        "pre-loaded",
+        "invented story",
+        "bare query",
+        "lesson 4",
+        "coworker",
+        "8 planters",
+        "leading prompt"
+      ],
+      "check_question": "Did the cold-arrival reader receive ONLY the exact search phrase (or real situation) with zero hints from the page's pre-loaded example story?"
+    }
+  ],
+  "lesson_candidate": "Big typography is not low cognitive density; when a blind reader flags confusion on a secondary feature, remove or progressively disclose it instead of bolting its formula parameters onto Screen 1, and never hand a cold-arrival reader the page's own pre-loaded story."
+}

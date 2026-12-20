@@ -8,11 +8,23 @@ from pathlib import Path
 import re
 
 VALID_ROLES = ("first-visit", "ad-journey", "serp-visit", "visual-critic", "challenger")
+COLD_ARRIVAL_ROLES = ("first-visit", "ad-journey", "serp-visit")
 VALID_OUTCOMES = ("pass", "doubt", "stop", "rival", "study-limit")
 VALID_STOPS = ("none", "search", "ad", "opening", "first-action", "change", "output", "return")
 VALID_VERDICTS = ("not-ready", "frustrating", "usable-but-rough", "solid", "ecstatic")
 VALID_SEVERITIES = ("blocker", "major", "minor")
 PASSING_VERDICTS = {"solid", "ecstatic"}
+
+STORY_LEAK_PATTERNS = (
+    (re.compile(r"\b(?:pre[- ]?loaded|example story|page(?:'s|’s)? example|sample scenario)\b", re.I),
+     "references page's pre-loaded example"),
+    (re.compile(r"\b(?:coworker|co-worker|friend wants|neighbor asked|brother-in-law)\b", re.I),
+     "injects invented persona story into cold arrival"),
+    (re.compile(r"\b\d+\s+(?:planters?|brownies|cookies|plates?|pieces?\s+per\s+plate|guests?)\b", re.I),
+     "injects concrete batch/example quantity not in bare search"),
+    (re.compile(r"\$\d+(?:\.\d+)?(?:\s*(?:/h|per\s+hour|printer|goal|offer))?", re.I),
+     "injects concrete dollar target/assumption into bare search prompt"),
+)
 
 GROUNDED_SOURCES = {
     "search-data": "Keyword Planner and suggestion logs (exact wording, demand band, device mix, date)",
@@ -94,7 +106,31 @@ DEFAULT_SEEDED_FLAWS = [
         "expected_signals": ["unchanged", "didn't update", "did not update", "same total", "stale", "ignored", "no effect"],
         "structural_fix_principle": "Ensure every consequential fact updates the visible decision or reveals the secondary metric that moved.",
     },
+    {
+        "id": "screen1-capability-bloat",
+        "title": "Screen 1 piles follow-on capabilities and formula parameters onto top-level controls",
+        "category": "progressive-disclosure",
+        "severity": "blocker",
+        "planted_symptom": "Opening view exposes unasked follow-on capabilities or bolts formula internals (e.g. 'Pay myself [ ON · $18/h | OFF · $0 ] · [ 22 m hands-on · edit ] · Printer [ Pay off $400 (20 h/wk) | Paid off ($0) ]') directly into top-level controls before the visitor enters their basic job.",
+        "why_it_hurts": "A naive Google visitor is overwhelmed before getting a first answer, mistaking big typography for low cognitive density.",
+        "expected_signals": ["overwhelming", "beyond comprehension", "too many", "pay myself", "20 h/wk", "progressive disclosure", "unasked", "clutter", "bloat", "didn't ask"],
+        "structural_fix_principle": "Answer the mode Google arrival first with minimal inputs; reveal secondary layers only through progressive disclosure when the visitor reaches for them.",
+        "origin_wrench": "wrench-001-screen1-bloat",
+    },
+    {
+        "id": "contaminated-story-reader",
+        "title": "Cold-arrival blind reader briefed with the page's own pre-loaded example story",
+        "category": "blind-isolation",
+        "severity": "blocker",
+        "planted_symptom": "Coordinator hands a cold-arrival blind reader the exact pre-loaded scenario on the page (e.g. an 8-planter coworker batch on a $400 printer) instead of only the bare search query.",
+        "why_it_hurts": "Supplying the page's invented story blinds the judge to how confusing Screen 1 is for a normal Google arrival (violating Studio Lesson #4).",
+        "expected_signals": ["contaminated", "pre-loaded", "invented story", "bare query", "lesson 4", "coworker", "8 planters", "leading prompt"],
+        "structural_fix_principle": "Give cold-arrival readers only the bare search phrase (or independently sourced situation), never the page's pre-loaded example story.",
+        "origin_wrench": "wrench-001-screen1-bloat",
+    },
 ]
+
+DEFAULT_FLAW_SUITE = DEFAULT_SEEDED_FLAWS
 
 
 def _require_str(obj, field, ctx="record"):
@@ -102,6 +138,32 @@ def _require_str(obj, field, ctx="record"):
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{ctx} missing non-empty '{field}'")
     return value.strip()
+
+
+def detect_story_contamination(run):
+    """Detect whether a cold-arrival judge brief leaked the page's pre-loaded example story."""
+    reasons = []
+    if run.get("story_contaminated") is True:
+        reasons.append("marked story_contaminated")
+    prompt = str(run.get("prompt_context") or "").strip()
+    if not prompt:
+        return reasons
+    query = str(run.get("search_query") or "").strip().lower()
+    prompt_lower = prompt.lower()
+
+    for term in run.get("page_example_terms") or []:
+        t = str(term).strip()
+        if t and t.lower() in prompt_lower and t.lower() not in query:
+            reasons.append(f"leaked page example term '{t}'")
+
+    if run.get("role") in COLD_ARRIVAL_ROLES:
+        for pattern, label in STORY_LEAK_PATTERNS:
+            for match in pattern.finditer(prompt):
+                token = match.group(0).strip()
+                if token.lower() not in query:
+                    reasons.append(f"{label} ('{token}')")
+                    break
+    return list(dict.fromkeys(reasons))
 
 
 def validate_judge_run(run):
@@ -147,7 +209,14 @@ def validate_judge_run(run):
             "quote": str(item.get("quote") or "").strip(),
             "misunderstanding": _require_str(item, "misunderstanding", "finding"),
         })
-    return {
+    prompt_context = str(run.get("prompt_context") or "").strip()
+    search_query = str(run.get("search_query") or "").strip()
+    raw_terms = run.get("page_example_terms") or []
+    if not isinstance(raw_terms, list) or not all(isinstance(t, str) for t in raw_terms):
+        raise ValueError("page_example_terms must be a list of strings")
+    if "story_contaminated" in run and not isinstance(run["story_contaminated"], bool):
+        raise ValueError("story_contaminated must be a boolean when provided")
+    clean_run = {
         "case": case,
         "version": version,
         "judge_id": judge_id,
@@ -160,7 +229,15 @@ def validate_judge_run(run):
         "earliest_stop": stop,
         "verdict": verdict,
         "findings": clean_findings,
+        "prompt_context": prompt_context,
+        "search_query": search_query,
+        "page_example_terms": [t.strip() for t in raw_terms if t.strip()],
+        "story_contaminated": bool(run.get("story_contaminated", False)),
     }
+    leak_reasons = detect_story_contamination(clean_run)
+    clean_run["story_contaminated"] = bool(leak_reasons)
+    clean_run["story_contamination_reasons"] = leak_reasons
+    return clean_run
 
 
 def _fleiss_kappa(item_ratings):
@@ -200,6 +277,7 @@ def evaluate_agreement(raw_runs):
     cross_model_stop_pairs = []
     outcome_groups = []
     stop_groups = []
+    story_contaminated_runs = 0
 
     for (case, version), group in sorted(grouped.items()):
         contamination = []
@@ -210,6 +288,14 @@ def evaluate_agreement(raw_runs):
         dups = [jid for jid, cnt in seen_ids.items() if cnt > 1]
         if dups:
             contamination.append(f"Duplicate judge_id on same version: {', '.join(dups)}")
+        leaked = [
+            {"judge_id": r["judge_id"], "reasons": r["story_contamination_reasons"]}
+            for r in group if r["story_contaminated"]
+        ]
+        if leaked:
+            story_contaminated_runs += len(leaked)
+            summary = "; ".join(f"{item['judge_id']} ({', '.join(item['reasons'])})" for item in leaked)
+            contamination.append(f"Story-contaminated prompt_context (Studio Lesson #4): {summary}")
 
         blind_group = [r for r in group if r["blind"]]
         pairs = list(combinations(blind_group, 2))
@@ -258,12 +344,15 @@ def evaluate_agreement(raw_runs):
             "cross_model_stop_agreement": round(sum(cross_stop) / len(cross_stop), 4) if cross_stop else None,
             "shared_finding_categories": shared_cats,
             "single_judge_categories": solo_cats,
+            "story_contaminated": bool(leaked),
+            "story_contaminated_judges": leaked,
             "contamination": contamination,
         })
 
     return {
         "total_runs": len(runs),
         "cases_evaluated": len(cases_report),
+        "story_contaminated_runs": story_contaminated_runs,
         "outcome_pairwise_agreement": round(sum(all_outcome_pairs) / len(all_outcome_pairs), 4) if all_outcome_pairs else None,
         "earliest_stop_pairwise_agreement": round(sum(all_stop_pairs) / len(all_stop_pairs), 4) if all_stop_pairs else None,
         "cross_model_outcome_agreement": round(sum(cross_model_outcome_pairs) / len(cross_model_outcome_pairs), 4) if cross_model_outcome_pairs else None,
@@ -365,6 +454,31 @@ def evaluate_seeded_flaws(judge_reports, suite=None):
     return {"suite_size": len(flaws), "judges": judges_out, "flaws": flaws_out}
 
 
+def _validate_test_case(test_case, ctx="permanent_test_case"):
+    if not isinstance(test_case, dict):
+        raise ValueError(f"Wrench post-mortem must define {ctx} as an object")
+    flaw_id = _require_str(test_case, "flaw_id", ctx)
+    if not re.fullmatch(r"[a-z0-9-]+", flaw_id):
+        raise ValueError(f"{ctx}.flaw_id must be kebab-case: {flaw_id}")
+    signals = test_case.get("expected_signals")
+    if not isinstance(signals, list) or not signals or not all(isinstance(s, str) and s.strip() for s in signals):
+        raise ValueError(f"{ctx}.expected_signals needs non-empty strings")
+    severity = test_case.get("severity", "blocker")
+    if severity not in VALID_SEVERITIES:
+        raise ValueError(f"Invalid test case severity: {severity}")
+    clean = {
+        "flaw_id": flaw_id,
+        "category": _require_str(test_case, "category", ctx),
+        "severity": severity,
+        "fixture_setup": _require_str(test_case, "fixture_setup", ctx),
+        "expected_signals": [s.strip() for s in signals],
+        "check_question": _require_str(test_case, "check_question", ctx),
+    }
+    if title := test_case.get("title"):
+        clean["title"] = str(title).strip()
+    return clean
+
+
 def validate_wrench(record):
     """Validate a structured Derek-correction post-mortem."""
     if not isinstance(record, dict):
@@ -377,42 +491,31 @@ def validate_wrench(record):
     required = ("source", "family", "route", "what_caught", "earliest_stage_missed",
                 "why_judges_missed", "structural_product_fix")
     clean = {k: _require_str(record, k, "wrench") for k in required}
-    test_case = record.get("permanent_test_case")
-    if not isinstance(test_case, dict):
-        raise ValueError("Wrench post-mortem must define permanent_test_case")
-    flaw_id = _require_str(test_case, "flaw_id", "permanent_test_case")
-    if not re.fullmatch(r"[a-z0-9-]+", flaw_id):
-        raise ValueError(f"permanent_test_case.flaw_id must be kebab-case: {flaw_id}")
-    signals = test_case.get("expected_signals")
-    if not isinstance(signals, list) or not signals or not all(isinstance(s, str) and s.strip() for s in signals):
-        raise ValueError("permanent_test_case.expected_signals needs non-empty strings")
-    severity = test_case.get("severity", "blocker")
-    if severity not in VALID_SEVERITIES:
-        raise ValueError(f"Invalid test case severity: {severity}")
-    clean_tc = {
-        "flaw_id": flaw_id,
-        "category": _require_str(test_case, "category", "permanent_test_case"),
-        "severity": severity,
-        "fixture_setup": _require_str(test_case, "fixture_setup", "permanent_test_case"),
-        "expected_signals": [s.strip() for s in signals],
-        "check_question": _require_str(test_case, "check_question", "permanent_test_case"),
-    }
-    return {
+    clean_tc = _validate_test_case(record.get("permanent_test_case"), "permanent_test_case")
+    extra_raw = record.get("additional_test_cases") or []
+    if not isinstance(extra_raw, list):
+        raise ValueError("additional_test_cases must be a list")
+    clean_extra = [_validate_test_case(tc, f"additional_test_cases[{i}]") for i, tc in enumerate(extra_raw)]
+    out = {
         "id": wid,
         "date": date,
         **clean,
         "permanent_test_case": clean_tc,
         "lesson_candidate": str(record.get("lesson_candidate") or "").strip(),
     }
+    if clean_extra:
+        out["additional_test_cases"] = clean_extra
+    if quotes := record.get("derek_quotes"):
+        if not isinstance(quotes, list) or not all(isinstance(q, str) and q.strip() for q in quotes):
+            raise ValueError("derek_quotes must be a list of non-empty strings")
+        out["derek_quotes"] = [q.strip() for q in quotes]
+    return out
 
 
-def promote_wrench_to_seeded_flaw(wrench):
-    """Turn a validated wrench post-mortem into a permanent seeded-flaw benchmark entry."""
-    valid = validate_wrench(wrench)
-    tc = valid["permanent_test_case"]
+def _flaw_from_case(valid, tc):
     return {
         "id": tc["flaw_id"],
-        "title": valid["what_caught"],
+        "title": tc.get("title") or valid["what_caught"],
         "category": tc["category"],
         "severity": tc["severity"],
         "planted_symptom": tc["fixture_setup"],
@@ -424,16 +527,30 @@ def promote_wrench_to_seeded_flaw(wrench):
     }
 
 
+def promote_wrench_to_seeded_flaw(wrench):
+    """Turn a validated wrench post-mortem's primary test case into a seeded-flaw entry."""
+    valid = validate_wrench(wrench)
+    return _flaw_from_case(valid, valid["permanent_test_case"])
+
+
+def promote_wrench_to_seeded_flaws(wrench):
+    """Turn a validated wrench post-mortem (primary + any additional test cases) into seeded-flaw entries."""
+    valid = validate_wrench(wrench)
+    cases = [valid["permanent_test_case"], *valid.get("additional_test_cases", [])]
+    return [_flaw_from_case(valid, tc) for tc in cases]
+
+
 def promote_into_suite(wrench, suite_path):
-    """Add or update the wrench's permanent test case inside a JSON seeded-flaw suite."""
-    flaw = promote_wrench_to_seeded_flaw(wrench)
+    """Add or update the wrench's permanent test case(s) inside a JSON seeded-flaw suite."""
+    flaws = promote_wrench_to_seeded_flaws(wrench)
+    ids = {f["id"] for f in flaws}
     path = Path(suite_path)
     existing = json.loads(path.read_text(encoding="utf-8")) if path.exists() else list(DEFAULT_SEEDED_FLAWS)
-    updated = [item for item in existing if item["id"] != flaw["id"]]
-    updated.append(flaw)
+    updated = [item for item in existing if item["id"] not in ids]
+    updated.extend(flaws)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return flaw, len(updated)
+    return flaws[0], len(updated)
 
 
 def validate_intake_record(record):
@@ -577,10 +694,12 @@ def main(argv=None):
     elif args.cmd == "wrench":
         wrench = validate_wrench(json.loads(args.record.read_text(encoding="utf-8")))
         if args.promote:
-            flaw, total = promote_into_suite(wrench, args.promote)
-            print(json.dumps({"promoted": flaw["id"], "suite": str(args.promote), "suite_size": total}, indent=2))
+            flaws = promote_wrench_to_seeded_flaws(wrench)
+            _, total = promote_into_suite(wrench, args.promote)
+            print(json.dumps({"promoted": [f["id"] for f in flaws], "suite": str(args.promote), "suite_size": total}, indent=2))
         else:
-            print(json.dumps(promote_wrench_to_seeded_flaw(wrench), ensure_ascii=False, indent=2))
+            flaws = promote_wrench_to_seeded_flaws(wrench)
+            print(json.dumps(flaws[0] if len(flaws) == 1 else flaws, ensure_ascii=False, indent=2))
     elif args.cmd == "loop":
         result = summarize_loop(json.loads(args.records.read_text(encoding="utf-8")))
         print(json.dumps(result, ensure_ascii=False, indent=2))
