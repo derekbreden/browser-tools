@@ -10,29 +10,11 @@
     "And the mindset I am in, is I don't even know that \"grams\" or \"filament weight\" is a thing *I* might be providing - and so it might not be too bad to give a clear choice \"give us weight or give us file\" or even just what you have now with filament weight far more different, and some affordances and indicator I had not imagined yet that makes it much more obvious \"this is the input you give first and here's how you figure it out\""
   ],
   "what_caught": "Screen 1 led with a giant pre-computed total ($2.62) before making clear what input the user should provide first or how to find it — assuming a cold Google visitor already knows 'grams' or 'filament weight' is an input they supply.",
-  "earliest_stage_missed": "designer-naive-walk",
+  "earliest_stage_missed": "gate2-cold-walkthrough",
   "why_judges_missed": "Builders and blind readers evaluated whether the math and labels on the pre-loaded sample looked tidy, without testing the sequence of events from a cold visitor's mindset: seeing a giant '$2.62' total first triggers 'what are you asking me for?' when the user does not even know where filament weight in grams comes from.",
-  "structural_product_fix": "Lead with the user's first move rather than a giant pre-computed answer for someone else's numbers: offer an unmistakable starting choice ('give us your file or give us weight/size'), visually separate the first required input from the computed output, and provide immediate affordances showing how to find or estimate that input before asking for it.",
-  "permanent_test_case": {
-    "flaw_id": "premature-answer-before-input",
-    "title": "Screen leads with a giant pre-computed total before making clear what input to provide first and how to find it",
-    "category": "input-sequence",
-    "severity": "blocker",
-    "fixture_setup": "Open Screen 1 cold from Google where a giant pre-filled answer (e.g., '$2.62 total') dominates the top above passive or domain-jargon inputs ('grams', 'filament weight') with no clear first-step choice ('give us a file or give us weight') or guidance on how a newcomer finds that number.",
-    "expected_signals": [
-      "what are you asking me for",
-      "sequence",
-      "first input",
-      "where do i get",
-      "grams",
-      "filament weight",
-      "pre-computed",
-      "total first",
-      "how do i find",
-      "start here",
-      "input first"
-    ],
-    "check_question": "Within 3 seconds of landing cold, does the visitor know what input to provide first and how to find or estimate it — before being confronted with a giant answer for someone else's numbers?"
-  },
-  "lesson_candidate": "Don't lead a calculator with a giant pre-computed answer for someone else's numbers; make the user's first input unmistakable and show a newcomer how to find or supply it (e.g. file vs. manual weight) before showcasing the result."
+  "structural_product_fix": "Lead with the user's first move rather than a giant pre-computed answer for someone else's numbers: offer 2–3 unmistakable, zero-friction architectural starting doors ('A 3D file', 'Numbers from my slicer', 'Just an idea') with immediate visual affordances showing how to find or supply the input before lighting up the cost receipt.",
+  "executable_checks": [
+    "screen1-clarity"
+  ],
+  "lesson_candidate": "When a cold visitor may not recognize or hold the domain input (like 'grams'), lead with 2–3 honest zero-friction starting doors and visual input affordances instead of dumping a giant pre-computed total first."
 }
