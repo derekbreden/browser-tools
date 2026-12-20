@@ -112,7 +112,7 @@ function detail(f,r){
  const t=r.trial,key=f.id+'/'+r.id
  notes.querySelector('div').innerHTML=`<small>${esc(f.title)} · Review</small><h3>${esc(t?.question||r.words)}</h3><p>${esc(r.challenge)}</p>
  ${t?['preserve','risk','decision','retry'].map((item,i)=>'<p><b>'+['Hold fixed','Watch for','Design judgment','Try next'][i]+'</b><br>'+esc(t[item])+'</p>').join('')+link(t.evidence,'Study and comparisons'):''}
- ${r.brief?'<b>Checkpoint · in sight order</b><ol>'+r.brief.scan.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p>'+esc(r.brief.next)+'</p><a href="#flow/'+key+'/case">Follow this search →</a>':''}
+ ${r.brief?'<b>Checkpoint · in sight order</b><ol>'+(r.brief.scan||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><p>'+esc(r.brief.next||'')+'</p><a href="#flow/'+key+'/case">Follow this search →</a>':''}
  ${link(r.evidence,'Original evidence')}${link(f.source,'Where the job came from')}
  ${Object.entries(r.related).map(([name,url])=>link(url,name)).join('')}
  <a href="#round/${key}">Run another round →</a><small>Offline study · AI reviews and examples</small>`
@@ -234,7 +234,6 @@ function commission(f,r,i){
     if(role==='Visual critic') $('text').textContent=words+'\n'+url.href+'\nRead the picture on '+onDevice+' before scrolling. What does it suggest you can do? Predict the effect of your first gesture. Try it, then inspect the same work on '+altDevice+'. Show the first misleading detail.'
     if(role==='Challenge the revision') $('text').textContent=ask+'\n'+url.href+'\nFind an assumption this team may have made about the person or the situation. Construct a different case that exposes it. Reopen a saved result after a change. Who would trust the wrong thing, and what actually happened?'
   }
-  $('text').textContent+='\nOnly the main agent spawns subagents. Report directly to the main agent.'
   $('copy').textContent='Copy brief'
  }
  brief()

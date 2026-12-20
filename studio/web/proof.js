@@ -19,19 +19,19 @@ function proof(f,r,n){
  <div class="tools"><a href="${root}">← Search map</a><select aria-label="Search to review" id="review-query">${queryOptions}</select></div>
  <div class="controls">${examples.length>1?`<select aria-label="Example" id="example">${examples.map(([name],i)=>opt(i,name,i===index)).join('')}</select>`:''}
  ${(r.connections||[]).map(c=>`<a href="${esc(c.study)}">Both searches ↗</a>`).join('')}
- <a href="${root}/case">Decision notes</a><a href="${root}/method">14 steps →</a></div></div>
+ <a href="${root}/case">Decision notes</a><a href="${root}/method">${round.method.length} stages →</a></div></div>
  <div class="bench compare proof">
  <section class="pane">
  <div class="frame-top"><b>01 &nbsp; ${useSerp?'Competing SERP':'Their search & ad'}</b><div class="serp-actions">${r.serpVisits?'<button id="toggle-serp">Isolated ad</button>':''}<button id="reset">${useSerp?'Reset ↺':'Show ad ↺'}</button></div></div>
  <div class="cut"><iframe id="result" title="Proposed ad" src="${esc(initialEntrance)}"></iframe></div>
  <div class="reasoning"><small>${observation?'First reading · '+esc(observation[0]):'Expected on arrival'}</small>
- <p>${esc(observation?.[1]||r.brief.promise)}</p>
+ <p>${esc(observation?.[1]||r.brief?.promise||r.challenge||'')}</p>
  <small>${index?'Changed case':'Next test'}</small>
- <p>${esc(index?examples[index][1]:r.brief.next)}</p>
+ <p>${esc(index?examples[index][1]:(r.brief?.next||''))}</p>
  ${link(initialEntrance,useSerp?'Start a competing-SERP visit':'Start a clean visit')}</div></section>
  ${panel(0,'02 &nbsp; Checkpoint')}
  ${designs.length>1?panel(second,'03 &nbsp; Alternative'):`<section class="pane"><div class="frame-top"><b>03 &nbsp; Read the opening</b></div>
- <div class="reasoning"><ol>${r.brief.scan.map(v=>'<li>'+esc(v)+'</li>').join('')}</ol><p>${esc(r.brief.change)}</p><a href="#round/${key}/2">Commission alternatives →</a></div></section>`}
+ <div class="reasoning"><ol>${(r.brief?.scan||[]).map(v=>'<li>'+esc(v)+'</li>').join('')}</ol><p>${esc(r.brief?.change||'')}</p><a href="#round/${key}/2">Commission alternatives →</a></div></section>`}
  </div>`
  $('review-query').onchange=()=>location.hash='flow/'+$('review-query').value+'/proof'
  if($('example'))$('example').onchange=()=>location.hash=root+'/proof/'+$('example').value

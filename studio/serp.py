@@ -1,12 +1,29 @@
 """Competing-SERP previews, offer matching, and blind-visitor replay for any studio family."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 from html import escape
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 from urllib.parse import urlsplit
+
+HERE = Path(__file__).resolve().parent
+SERP_CAPTURE_MJS = HERE / "serp_capture.mjs"
+
+
+def to_local_url(path):
+    """Map a local file path to a live http://localhost:4777/... URL via local-url (never file://)."""
+    resolved = Path(path).resolve()
+    if shutil.which("local-url"):
+        proc = subprocess.run(["local-url", "--no-check", str(resolved)], capture_output=True, text=True)
+        if proc.returncode == 0 and proc.stdout.strip():
+            return proc.stdout.strip().splitlines()[0]
+    dev_root = (Path.home() / "Developer").resolve()
+    if resolved.is_relative_to(dev_root):
+        return "http://localhost:4777/dev/" + resolved.relative_to(dev_root).as_posix()
+    return str(resolved)
 
 WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
 
@@ -519,33 +536,30 @@ VISIBLE_RESULTS_JS = """(() => {
 })()"""
 
 
-def capture_live(query, browser, device="desktop"):
-    """Capture live Google results on demand via Derek's Mac Chrome (`browse` CLI)."""
-    from urllib.parse import urlencode
-    url = "https://www.google.com/search?" + urlencode({"q": query})
-    tab = None
-    try:
-        params = json.dumps({"url": url, "browser": browser, "readOnly": True,
-                             "allowedOrigins": ["https://www.google.com"], "timeout": 8000})
-        opened = json.loads(subprocess.check_output(["browse", "navigate", "--json", params], text=True, timeout=15))
-        tab = opened.get("tab")
-        if not tab or opened.get("challenge"):
-            raise RuntimeError("Browser did not return clean search results (challenge or missing tab)")
-        out = json.loads(subprocess.check_output(["browse", "eval", str(tab), VISIBLE_RESULTS_JS, "--timeout", "4000"],
-                                                 text=True, timeout=10))
-        items = out.get("list") or []
-        if not items:
-            raise RuntimeError("No visible organic results captured")
-        return validate_capture({
-            "query": query,
-            "capturedAt": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "device": device,
-            "source": "Live Google capture via Mac Chrome",
-            "list": items,
-        })
-    finally:
-        if tab:
-            subprocess.run(["browse", "tabs", "close", "--tab", str(tab)], check=False, timeout=5)
+def capture_live(query, browser=None, device="desktop"):
+    """Capture live Google results on demand via Playwright (never bypassing CAPTCHAs)."""
+    del browser  # Legacy parameter kept optional for compatibility
+    proc = subprocess.run(
+        ["node", str(SERP_CAPTURE_MJS), query, "--device", device],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"Playwright SERP capture failed: {proc.stderr.strip() or proc.stdout.strip()}")
+    out = json.loads(proc.stdout)
+    if out.get("challenge"):
+        raise RuntimeError("Search engine returned a bot/CAPTCHA challenge; stopping without bypassing")
+    items = out.get("list") or []
+    if not items:
+        raise RuntimeError("No visible organic results captured")
+    return validate_capture({
+        "query": query,
+        "capturedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "device": device,
+        "source": "Live Google capture via Playwright",
+        "list": items,
+    })
 
 
 def main(argv=None):
@@ -564,9 +578,9 @@ def main(argv=None):
     chk.add_argument("offer", type=Path)
     chk.add_argument("query")
 
-    cap = sub.add_parser("capture", help="Capture live Google results via Mac Chrome (`browse`)")
+    cap = sub.add_parser("capture", help="Capture live Google results via Playwright")
     cap.add_argument("query")
-    cap.add_argument("--browser", required=True)
+    cap.add_argument("--browser", default=None, help="Deprecated no-op flag kept for compatibility")
     cap.add_argument("--device", choices=("desktop", "phone"), default="desktop")
     cap.add_argument("--out", type=Path, required=True)
 
@@ -579,7 +593,7 @@ def main(argv=None):
     elif args.cmd == "replay":
         record = json.loads(args.trace.read_text(encoding="utf-8"))
         out = render_replay(record, args.out)
-        print(out.resolve().as_uri())
+        print(to_local_url(out))
     elif args.cmd == "check-offer":
         offer = validate_offer(json.loads(args.offer.read_text(encoding="utf-8")))
         matched = matches_offer(offer, args.query)

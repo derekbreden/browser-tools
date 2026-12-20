@@ -62,4 +62,4 @@ The search tabs use explicit word filters to find promising questions. A phrase 
 
 On December 17 the CertFusion run used its ten-page sample with the first two names exchanged, then inspected each downloaded PDF’s text against its filename. Its page explicitly requires matching order. The downloadable school example here is an independently drawn reproduction of that challenge. Simple Label Template used 500 synthetic guests, Avery 5164, starting at label three. Reading the output showed 84 pages, four guests on the first page and all 500 in sequence. This leaves the requested stock and physical print open. The DataHacks run used the two-column shirt example with no pivot columns, then repeated with an empty quantity. No other competitor behavior is implied by those trials.
 
-The notebook makes no network requests on its own. The research schedule runs separately on Derek’s Mac.
+The notebook makes no network requests on its own. Run discovery rounds on demand with `python3 research/discovery.py`.

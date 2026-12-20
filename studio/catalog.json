@@ -5,8 +5,7 @@
   },
   {
     "repo": "../howmuchshouldichargefor.com",
-    "file": "research/studio/pricing.json",
-    "revision": "02e69ebef2908edc130bf97798d5dab302412f2e"
+    "file": "research/studio/pricing.json"
   },
   {
     "repo": ".",
@@ -14,8 +13,7 @@
   },
   {
     "repo": "../howmuchshouldichargefor.com",
-    "file": "research/print-studio/print.json",
-    "revision": "9364e253908ffb5d8f916a87b7aca83eccebe04a"
+    "file": "research/print-studio/print.json"
   },
   {
     "repo": "../bomcad",

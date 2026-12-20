@@ -1,7 +1,7 @@
 'use strict'
 
 function provenance(t,words){
- return t.sources[words].map(s=>[s.source,s.date,s.market,s.band].filter(Boolean).map(esc).join(' · ')).join('<br>')
+ return (t.sources?.[words]||[]).map(s=>[s.source,s.date,s.market,s.band].filter(Boolean).map(esc).join(' · ')).join('<br>')
 }
 function flow(id,route,part,number){
  const themes=round.families.filter(f=>f.theme)
@@ -9,10 +9,11 @@ function flow(id,route,part,number){
  if(!f)return directory()
  const t=f.theme, rows=f.rows.filter(x=>x.brief)
  const r=rows.find(x=>x.id===route)||rows.find(x=>x.id===f.first)||rows[0]
+ if(!r)return directory()
  const key=f.id+'/'+r.id, root='#flow/'+key
  const nav=`<div class="row selector"><div class="choices">${themes.map(g=>
-   `<a href="#flow/${g.id}" aria-current="${g===f}">${esc(g.title)} <span>${Object.keys(g.theme.sources).length}</span></a>`).join('')}</div>
- <a class="how" href="${part==='method'?root:root+'/method'}">${part==='method'?'See the search map':'Follow all '+round.method.length+' steps'} →</a></div>`
+   `<a href="#flow/${g.id}" aria-current="${g===f}">${esc(g.title)} <span>${Object.keys(g.theme.sources||{}).length}</span></a>`).join('')}</div>
+ <a class="how" href="${part==='method'?root:root+'/method'}">${part==='method'?'See the search map':'Follow the '+round.method.length+'-stage flow'} →</a></div>`
  document.title=(part?r.words:t.title)+' · Search to landing'
  if(part==='method')return method(f,r,nav,Number(number)||0)
  if(part==='case')return termCase(f,r,nav)
@@ -99,14 +100,14 @@ function termCase(f,r,nav){
  ${serpPreview(r,versions)}
  ${blindVisitSummary(r)}
  <div class="split read">
- <section><small>Read the checkpoint in sight order</small><ol>${b.scan.map(v=>'<li>'+esc(v)+'</li>').join('')}</ol></section>
- <section><small>Make a consequential change</small><p>${esc(b.change)}</p>
- <small>Hand it off and return</small><p>${esc(b.leave)}</p></section></div>
+ <section><small>Read the checkpoint in sight order</small><ol>${(b.scan||[]).map(v=>'<li>'+esc(v)+'</li>').join('')}</ol></section>
+ <section><small>Make a consequential change</small><p>${esc(b.change||'')}</p>
+ <small>Hand it off and return</small><p>${esc(b.leave||'')}</p></section></div>
  ${b.observations?.length?`<div class="take"><small>What happened on the visit</small>
  <div class="columns">${b.observations.map(([label, finding])=>`<section><h3>${esc(label)}</h3><p>${esc(finding)}</p></section>`).join('')}</div></div>`:''}
  ${(r.connections||[]).map(c=>`<section class="take"><small>Another search in this decision</small><h3>${link(c.visit,esc(c.words))}</h3><p>${esc(c.carry)}</p>${link(c.study,'Try the trip both ways')} &nbsp; <a href="#flow/${c.key}/case">Read the other decision →</a></section>`).join('')}
- <div class="split read"><section><small>Next test</small><p>${esc(b.next)}</p>
- <a href="#flow/${key}/method/5">Run the visit step by step →</a></section>
+ <div class="split read"><section><small>Next test</small><p>${esc(b.next||'')}</p>
+ <a href="#flow/${key}/method/${Math.min(2,round.method.length-1)}">Run the 3-gate check →</a></section>
  <section><small>${r.trial?'Design judgment':'Open design question'}</small><p>${esc(r.trial?.decision||r.challenge)}</p>
  ${r.trial?`<a class="cta" href="#${key}/compare/0">Compare ${versions.length} working designs →</a>`:`<a href="#round/${key}/2">Commission alternatives →</a>`}</section></div>
  <p class="hint">These are team interpretations and proposed tests. Record the unprompted visit separately. No release decision is implied.</p>
@@ -117,28 +118,30 @@ function termCase(f,r,nav){
 }
 
 function method(f,r,nav,index){
- const b=r.brief,t=f.theme,key=f.id+'/'+r.id, root='#flow/'+key
+ const b=r.brief||{},t=f.theme||{},key=f.id+'/'+r.id, root='#flow/'+key
  const n=round.method[index]?index:0, [title,owner,work,decision]=round.method[n]
- const cases=[t.scope,t.shared,t.split,r.ad[0]+' · '+r.ad[1],b.promise,b.need,b.scan.join(' '),b.change+' '+b.leave,
- r.trial?.preserve||r.challenge,r.trial?.question||b.alternative,b.swap,b.next,r.trial?.decision||b.leave,t.rival]
- for(const c of r.connections||[])cases[7]+=' Test the trip through “'+c.words+'”. '+c.carry
- const role=[0,0,0,0,2,3,3,3,1,2,4,2,4,5][n]
+ const stageNotes=[
+   [t.scope,t.shared,t.split,r.ad[0]+' · '+r.ad[1]].filter(Boolean).join(' '),
+   [r.trial?.question||b.promise||r.challenge,r.trial?.preserve||b.alternative].filter(Boolean).join(' '),
+   [b.next,r.trial?.decision||b.leave,t.rival].filter(Boolean).join(' '),
+ ]
+ const note=stageNotes[n]||r.challenge||''
+ const role=[0,2,3][n]??0
  main.innerHTML=`<div class="wrap study">${nav}${journey(f,r)}
- <select aria-label="Procedure step" id="phase">${round.method.map(([heading],i)=>opt(i,heading,n===i)).join('')}</select>
+ <select aria-label="Procedure stage" id="phase">${round.method.map(([heading],i)=>opt(i,heading,n===i)).join('')}</select>
  <div class="steps method"><nav>${round.method.map(([heading],i)=>`<a aria-current="${i===n}" href="${root}/method/${i}">${esc(heading)}</a>`).join('')}</nav>
- <section class="sheet"><small>${esc(owner)}</small><h2>${esc(title.split(' · ')[1])}</h2><p>${esc(work)}</p>
+ <section class="sheet"><small>${esc(owner)}</small><h2>${esc(title.split(' · ')[1]||title)}</h2><p>${esc(work)}</p>
  <small>Decision and handoff</small><p>${esc(decision)}</p>
- <div class="brief"><small>${esc(r.words)}</small><p>${esc(cases[n])}</p>
- <a href="${root}/case">Trace the decision →</a> &nbsp; <a href="#round/${key}/${role}">${n===5?'Prepare clean visits':'Team assignments'} →</a></div>
- ${n===5?'':'<button id="commission-step">Copy this step for the team</button>'}
+ <div class="brief"><small>${esc(r.words)}</small><p>${esc(note)}</p>
+ <a href="${root}/case">Trace the decision →</a> &nbsp; <a href="#round/${key}/${role}">${n===2?'Prepare Gate 3 blind visit':'Team brief'} →</a></div>
+ <button id="commission-step">Copy this stage</button>
  <footer>${link(r.visits[r.entry],'Clean ad visit')}<a href="${n+1<round.method.length?root+'/method/'+(n+1):root}">${esc(round.method[n+1]?.[0]||'Return to the map')} →</a></footer></section></div></div>`
  if($('commission-step'))$('commission-step').onclick=async()=>{
    const items=[title,owner,'Search · '+r.words]
-   if(n>=3)items.push([f.brand,f.host,r.ad[2],...r.ad.slice(0,2)].join(' · '))
-   if(n!==9)items.push(cases[n],new URL(n<3?f.source:r.visits[r.entry],location.href).href)
-   else items.push(b.need,b.promise,'Use the same facts and outcome. Start with no existing screens.')
-   if(n===7)for(const c of r.connections||[])items.push(new URL(c.visit,location.href).href)
-   items.push(work,decision,'Only the main agent spawns subagents. Report directly to the main agent.')
+   items.push([f.brand,f.host,r.ad[2],...r.ad.slice(0,2)].join(' · '))
+   items.push(note,new URL(n===0?f.source:r.visits[r.entry],location.href).href)
+   for(const c of r.connections||[])if(n===2)items.push(new URL(c.visit,location.href).href)
+   items.push(work,decision)
    const text=items.join('\n\n')
    try{await navigator.clipboard.writeText(text);$('commission-step').textContent='Copied'}
    catch{notes.querySelector('div').innerHTML='<p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(text)+'</p>';notes.showModal();getSelection().selectAllChildren(notes.querySelector('div'))}
