@@ -482,10 +482,11 @@ class RoundTests(TestCase):
 
     def test_wrench_001_default_flaw_suite_and_story_contamination(self):
         adj = studio.adjudicate
-        self.assertEqual(len(adj.DEFAULT_FLAW_SUITE), 9)
+        self.assertEqual(len(adj.DEFAULT_FLAW_SUITE), 10)
         flaw_ids = {f["id"] for f in adj.DEFAULT_FLAW_SUITE}
         self.assertIn("screen1-capability-bloat", flaw_ids)
         self.assertIn("contaminated-story-reader", flaw_ids)
+        self.assertIn("premature-answer-before-input", flaw_ids)
 
         wrench_path = studio.HERE / "wrenches" / "wrench-001-screen1-bloat.json"
         self.assertTrue(wrench_path.is_file())
@@ -516,7 +517,7 @@ class RoundTests(TestCase):
                 "outcome": "pass", "verdict": "solid", "findings": [],
             },
         ])
-        self.assertEqual(bench["suite_size"], 9)
+        self.assertEqual(bench["suite_size"], 10)
         self.assertTrue(bench["judges"]["sharp-1"]["ready"])
         self.assertEqual(bench["judges"]["rubber-stamp"]["false_passes"], ["screen1-capability-bloat"])
 
@@ -562,6 +563,36 @@ class RoundTests(TestCase):
         self.assertEqual(len(by_ver["Round2"]["story_contaminated_judges"]), 2)
         self.assertEqual(by_ver["Round3"]["status"], "aligned")
         self.assertFalse(by_ver["Round3"]["story_contaminated"])
+
+    def test_wrench_002_premature_answer_before_input(self):
+        adj = studio.adjudicate
+        wrench_path = studio.HERE / "wrenches" / "wrench-002-sequence-input-first.json"
+        self.assertTrue(wrench_path.is_file())
+        cli_out = subprocess.check_output(
+            [sys.executable, "-B", str(studio.HERE / "adjudicate.py"), "wrench", str(wrench_path)],
+            text=True,
+        )
+        promoted = json.loads(cli_out)
+        self.assertEqual(promoted["id"], "premature-answer-before-input")
+        self.assertEqual(promoted["origin_wrench"], "wrench-002-sequence-input-first")
+        self.assertEqual(promoted["category"], "input-sequence")
+
+        bench = adj.evaluate_seeded_flaws([
+            {
+                "judge_id": "sharp-seq", "model": "claude-opus", "flaw_id": "premature-answer-before-input",
+                "outcome": "stop", "verdict": "frustrating",
+                "findings": [{"category": "input-sequence",
+                              "misunderstanding": "Saw $2.62 total first and asked what are you asking me for; no guidance on where to get filament weight in grams."}],
+            },
+            {
+                "judge_id": "rubber-seq", "model": "weak-judge", "flaw_id": "premature-answer-before-input",
+                "outcome": "pass", "verdict": "solid", "findings": [],
+            },
+        ])
+        self.assertEqual(bench["suite_size"], 10)
+        self.assertTrue(bench["judges"]["sharp-seq"]["ready"])
+        self.assertFalse(bench["judges"]["rubber-seq"]["ready"])
+        self.assertEqual(bench["judges"]["rubber-seq"]["false_passes"], ["premature-answer-before-input"])
 
 
 if __name__ == "__main__":

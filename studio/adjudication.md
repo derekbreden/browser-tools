@@ -4,11 +4,12 @@ Run on demand with `python3 studio/adjudicate.py`. Nothing here hooks into commi
 
 ## Two-stage design review bar
 
-1. **Stage A — Designer's naive-reader element walk.** Before inviting blind readers, the builder walks every visible element in sight order at target width (`desktop` or `phone`) and asks three questions:
+1. **Stage A — Designer's naive-reader element walk.** Before inviting blind readers, the builder walks every visible element in sight order at target width (`desktop` or `phone`) and asks:
    - *What does a stranger think this means?*
+   - *Within 3 seconds, do they know what input to provide first and how to find or estimate it — before seeing a giant pre-computed total?*
    - *What happens on their first move?*
    - *Where could they confidently leave with the wrong answer?*
-   Fix bogus labels, unlabeled visuals, and LLM verbal-tic disclaimers structurally in the interface before handing off.
+   Fix bogus labels, backwards input-vs-answer sequences, unlabeled visuals, and LLM verbal-tic disclaimers structurally in the interface before handing off.
 2. **Stage B — Strictly blind independent judges.** Separate sessions for first visit, competing-SERP visit, visual critique, and adversarial challenge. Keep builder context, prior reports, and team reasoning out of every blind run. Record `"blind": true` only when that isolation held.
 
 ## 1. Multi-judge blind agreement
@@ -31,7 +32,7 @@ python3 studio/adjudicate.py init-suite /tmp/flaws.json
 python3 studio/adjudicate.py seeded judge-reports.json --suite /tmp/flaws.json
 ```
 
-Measures whether a judge catches 9 built-in planted defects before calling a screen `solid` or `ecstatic`:
+Measures whether a judge catches 10 built-in planted defects before calling a screen `solid` or `ecstatic`:
 - `bogus-zero-qualifier` — sublabel says `"after costs and fees"` when entered costs and fees are `$0`,
 - `unlabeled-bar` — colored breakdown bar with no label, value, or unit,
 - `stale-quote-leak` — new price trial overwrites an earlier agreement or leaks private margin into customer copy,
@@ -40,7 +41,8 @@ Measures whether a judge catches 9 built-in planted defects before calling a scr
 - `silent-unit-mismatch` — mm/inch or per-piece/batch scope mismatch on a headline number,
 - `orphan-change-dead-headline` — consequential input change leaves the headline answer and action unchanged,
 - `screen1-capability-bloat` — Screen 1 piles unasked follow-on capabilities or formula parameters into top-level controls instead of progressive disclosure ([Wrench #1](wrenches/wrench-001-screen1-bloat.json)),
-- `contaminated-story-reader` — cold-arrival blind reader briefed with the page's own pre-loaded example story instead of only the bare search query ([Wrench #1](wrenches/wrench-001-screen1-bloat.json)).
+- `contaminated-story-reader` — cold-arrival blind reader briefed with the page's own pre-loaded example story instead of only the bare search query ([Wrench #1](wrenches/wrench-001-screen1-bloat.json)),
+- `premature-answer-before-input` — Screen 1 leads with a giant pre-computed total before making clear what input to provide first and how to find or estimate it ([Wrench #2](wrenches/wrench-002-sequence-input-first.json)).
 
 Reports per-judge recall, false-pass rate on planted blockers, clean-control false-alarm rate, and which flaws escaped which model.
 
@@ -50,6 +52,7 @@ When Derek spots a defect that builders and blind judges missed, record a post-m
 
 ```sh
 python3 studio/adjudicate.py wrench studio/wrenches/wrench-001-screen1-bloat.json --promote /tmp/flaws.json
+python3 studio/adjudicate.py wrench studio/wrenches/wrench-002-sequence-input-first.json --promote /tmp/flaws.json
 ```
 
 Each post-mortem captures `what_caught`, `earliest_stage_missed`, `why_judges_missed`, `structural_product_fix` (never prose hedging), a primary `permanent_test_case` (plus optional `additional_test_cases`), and an optional `lesson_candidate` for **What travels**.

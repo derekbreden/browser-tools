@@ -128,6 +128,29 @@ DEFAULT_SEEDED_FLAWS = [
         "structural_fix_principle": "Give cold-arrival readers only the bare search phrase (or independently sourced situation), never the page's pre-loaded example story.",
         "origin_wrench": "wrench-001-screen1-bloat",
     },
+    {
+        "id": "premature-answer-before-input",
+        "title": "Screen leads with a giant pre-computed total before making clear what input to provide first and how to find it",
+        "category": "input-sequence",
+        "severity": "blocker",
+        "planted_symptom": "Opening view confronts a cold visitor with a giant pre-computed answer (e.g. '$2.62 total') for someone else's numbers while burying or assuming domain inputs (like 'grams' or 'filament weight') without showing what to provide first or how to find it.",
+        "why_it_hurts": "A naive visitor asks 'what are you asking me for?' and does not know whether to drop a file, weigh a part, or read a slicer before trusting the tool.",
+        "expected_signals": [
+            "what are you asking me for",
+            "sequence",
+            "first input",
+            "where do i get",
+            "grams",
+            "filament weight",
+            "pre-computed",
+            "total first",
+            "how do i find",
+            "start here",
+            "input first",
+        ],
+        "structural_fix_principle": "Lead with an unmistakable first-input choice (e.g. file vs. weight) and affordances showing how to get that input before presenting a giant computed total.",
+        "origin_wrench": "wrench-002-sequence-input-first",
+    },
 ]
 
 DEFAULT_FLAW_SUITE = DEFAULT_SEEDED_FLAWS
