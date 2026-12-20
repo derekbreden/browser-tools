@@ -277,13 +277,13 @@
     } else if (w.offer && !typed) {
       const ph = (w.offer.amount * F - c.total) / h.total;
       why = `${against(state.job, w, m)} ` + (w.offer.covers
-        ? `Their ${money(w.offer.amount)} pays you ${cents(ph)} an hour after costs. ${work} It covers your time, so you can say yes.`
-        : `Their ${money(w.offer.amount)} pays you ${cents(Math.max(0, ph))} an hour after costs. ${work} Covering it takes ${money(w.floor)}.${w.offer.buys ? ` For ${money(w.offer.amount)} you could fairly do ${lengthWords(w.offer.buys.minutes)} with ${w.offer.buys.photos} photos.` : ''}`);
+        ? `Their ${money(w.offer.amount)} pays you ${cents(ph)} an hour${c.total > 0 ? ' after costs' : ''}. ${work} It covers your time, so you can say yes.`
+        : `Their ${money(w.offer.amount)} pays you ${cents(Math.max(0, ph))} an hour${c.total > 0 ? ' after costs' : ''}. ${work} Covering it takes ${money(w.floor)}.${w.offer.buys ? ` For ${money(w.offer.amount)} you could fairly do ${lengthWords(w.offer.buys.minutes)} with ${w.offer.buys.photos} photos.` : ''}`);
     } else if (job.stand === 'mine' && job.amount && !typed) {
-      why = `${against(state.job, w, m)} ${work} ${money(w.price)}${F > 1 ? ' a session' : ''} pays you ${cents(w.hour)} an hour after ${money(c.total)} of costs.${state.job.amountHigh ? ` The message uses ${money(w.price)}; type the other end in the price box to use it instead.` : ''}`;
+      why = `${against(state.job, w, m)} ${work} ${money(w.price)}${F > 1 ? ' a session' : ''} pays you ${cents(w.hour)} an hour${c.total > 0 ? ` after ${money(c.total)} of costs` : ''}.${state.job.amountHigh ? ` The message uses ${money(w.price)}; type the other end in the price box to use it instead.` : ''}`;
     } else if ((job.stand === 'mine' && job.amount) || typed) {
       why = w.price === 0 ? `A gift: ${duration(h.total)} of your time${c.total ? ` and ${money(c.total)} you spend` : ''}.`
-        : `${work} Your ${money(w.price)}${F > 1 ? ' a session' : ''} pays you ${cents(w.hour)} an hour after ${money(c.total)} of costs. Covering your time at ${cents(w.basis.hour)} would be ${money(w.floor)}.`;
+        : `${work} Your ${money(w.price)}${F > 1 ? ' a session' : ''} pays you ${cents(w.hour)} an hour${c.total > 0 ? ` after ${money(c.total)} of costs` : ''}. Covering your time at ${cents(w.basis.hour)} would be ${money(w.floor)}.`;
     } else if (w.inLine && w.price === w.inLine.price && w.inLine.price > w.floor) {
       why = w.inLine.from === 'usual'
         ? `In line with your own price: pages that list a mini session ask a middle ${money(R.published.mini.mid)} against ${money(R.published.all.mid)} for a full one, so ${Math.round(w.inLine.ratio * 100)}% of your ${money(job.usual)} is ${money(w.inLine.price)}. ${work} It pays ${cents(w.hour)} an hour; covering your time would be ${money(w.floor)}.`
@@ -325,9 +325,10 @@
       : job.state === 'XX' ? 'Tax where you live is not counted here.' : `At under $${D.tax.seFloor} a year from this work, no self-employment tax is owed.`;
     $('pays').textContent = w.total <= 0 ? `This pays you nothing for ${duration(h.total)} of work.`
       : o.earned < 0 ? `At ${money(w.total)} you lose ${money(-o.earned)}: the costs alone are ${money(c.total)}.`
-      : `${F > 1 ? `The ${money(w.total)} for all ${F}` : 'It'} pays you ${cents(w.hour)} for each real hour (${duration(h.total)} in all), after ${money(c.total)} of costs${c.extra ? `, ${job.extraFor} included` : ''}${w.cover.use ? `, with ${money(w.total - c.total - w.hour * h.total)} more for the right to use the photos` : ''}. ${tax}`;
+      : `${F > 1 ? `The ${money(w.total)} for all ${F}` : 'It'} pays you ${cents(w.hour)} for each real hour (${duration(h.total)} in all)${c.total > 0 ? `, after ${money(c.total)} of costs${c.extra ? `, ${job.extraFor} included` : ''}` : ''}${w.cover.use ? `, with ${money(w.total - c.total - w.hour * h.total)} more for the right to use the photos` : ''}. ${tax}`;
+    const deductions = [c.total > 0 ? 'costs' : '', o.taxed ? 'that tax' : ''].filter(Boolean).join(' and ');
     $('often-says').textContent = job.oftenUnit === 'once' ? `That is ${money(o.keep)} in your pocket.`
-      : `That is ${money(o.week)} a week and ${money(o.year)} a year after costs and that tax.`;
+      : `That is ${money(o.week)} a week and ${money(o.year)} a year${deductions ? ` after ${deductions}` : ''}.`;
   }
 
   function renderClose(job, w, m) {

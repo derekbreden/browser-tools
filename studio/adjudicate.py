@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 CHECK_PAGE_MJS = HERE / "check_page.mjs"
 
-VALID_MODES = ("working-tool", "door-first")
+VALID_MODES = ("working-tool", "door-first", "page")
 BARE_QUERY_BRIEF_KEYS = frozenset({"query", "url"})
 MAX_BARE_QUERY_LEN = 120
 

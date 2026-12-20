@@ -14,7 +14,7 @@
  *   - interactive behavioral invariants (via --spec)
  *
  * Usage:
- *   node studio/check_page.mjs <url-or-file> [--mode working-tool|door-first]
+ *   node studio/check_page.mjs <url-or-file> [--mode working-tool|door-first|page]
  *                              [--root <dir>] [--spec <spec.json>]
  *                              [--viewports 375x812,1280x800] [--json]
  */
@@ -397,6 +397,18 @@ async function auditDom(page, { mode, checkScreen1 = true }) {
           screen1.passed = false;
           screen1.details.push(`door-first mode expects at least ${minDoors} visible opening door(s) above the fold, found ${doors.length}`);
         }
+      } else if (mode === 'page') {
+        // page mode (directory, reference, viewer, or 404): verify a visible link or control is reachable near the top
+        const allInteractive = [...document.querySelectorAll('a[href], summary, button, input:not([type=hidden]), select, textarea')]
+          .filter(el => !isInsideSvg(el) && isVisuallyVisible(el));
+        const firstInteractive = allInteractive[0];
+        if (!firstInteractive) {
+          screen1.passed = false;
+          screen1.details.push('page mode found no visible interactive links or controls');
+        } else if (firstInteractive.getBoundingClientRect().top > vh * 1.25) {
+          screen1.passed = false;
+          screen1.details.push(`First interactive link/control (${shortSelector(firstInteractive)}) is buried below the fold at y=${Math.round(firstInteractive.getBoundingClientRect().top)}px`);
+        }
       } else {
         // working-tool mode: ensure primary interactive input is near the top (not buried under article filler)
         const allInputs = [...document.querySelectorAll('input:not([type=hidden]), select, textarea, button')]
@@ -451,16 +463,17 @@ async function auditDom(page, { mode, checkScreen1 = true }) {
 
     const visibleText = (document.body.innerText || '').replace(/\s+/g, ' ');
     const positiveMoney = '(?:\\$(?:[1-9]\\d*(?:\\.\\d+)?|0\\.(?:0[1-9]|[1-9]\\d*)))';
-    const hasPositiveCostLine = new RegExp(`\\b(?:costs?(?:\\s+before[^$\\n]{0,20})?|expenses?|ingredients?|filament|plastic|supplies|materials?|power|electricity)\\s*[:=]?\\s*${positiveMoney}`, 'i').test(visibleText);
+    const hasPositiveCostLine = new RegExp(`(?:\\b(?:costs?(?:\\s+before[^$\\n]{0,20})?|expenses?|ingredients?|filament|plastic|supplies|materials?|power|electricity)\\s*[:=]?\\s*${positiveMoney}|${positiveMoney}\\s+(?:of|in|for)\\s+(?:costs?|expenses?|gas|car\\s+wear|mileage|supplies|materials?|ingredients?|filament|plastic|power))`, 'i').test(visibleText);
     const hasPositiveFeeLine = new RegExp(`\\b(?:fees?|table\\s+fees?|platform\\s+fees?)\\s*[:=]?\\s*${positiveMoney}`, 'i').test(visibleText);
     const explicitZeroCostLine = /\b(?:total\s+)?(?:costs?|expenses?)\s*[:=]?\s*\$0(?:\.00)?\b/i.test(visibleText);
     const explicitZeroFeeLine = /\b(?:fees?|table\s+fees?|platform\s+fees?)\s*[:=]?\s*\$0(?:\.00)?\b/i.test(visibleText);
 
+    const totalCalcInputs = document.querySelectorAll('input:not([type=hidden]):not([type=file]), select').length;
     const allCostInputsZero = costInputs.length > 0 && costInputs.every(c => c.value === 0);
     const allFeeInputsZero = feeInputs.length > 0 && feeInputs.every(c => c.value === 0);
 
-    const costsAreZero = (!hasPositiveCostLine) && (allCostInputsZero || explicitZeroCostLine || costInputs.length === 0);
-    const feesAreZero = (!hasPositiveFeeLine) && (allFeeInputsZero || explicitZeroFeeLine || feeInputs.length === 0);
+    const costsAreZero = mode !== 'page' && (!hasPositiveCostLine) && (allCostInputsZero || explicitZeroCostLine || (costInputs.length === 0 && totalCalcInputs > 0));
+    const feesAreZero = mode !== 'page' && (!hasPositiveFeeLine) && (allFeeInputsZero || explicitZeroFeeLine || (feeInputs.length === 0 && totalCalcInputs > 0));
 
     for (const el of document.querySelectorAll('body *')) {
       if (isInsideSvg(el) || !isVisuallyVisible(el)) continue;
@@ -548,9 +561,37 @@ async function auditDom(page, { mode, checkScreen1 = true }) {
       return false;
     }
 
+    function clipRectToAncestors(el, r) {
+      let left = r.left, top = r.top, right = r.right, bottom = r.bottom;
+      let cur = el.parentElement;
+      while (cur && cur.nodeType === 1 && cur !== document.body && cur !== document.documentElement) {
+        const st = getComputedStyle(cur);
+        const clipX = ['hidden', 'auto', 'scroll', 'clip'].includes(st.overflowX);
+        const clipY = ['hidden', 'auto', 'scroll', 'clip'].includes(st.overflowY);
+        if (clipX || clipY) {
+          const cr = cur.getBoundingClientRect();
+          if (clipX) { left = Math.max(left, cr.left); right = Math.min(right, cr.right); }
+          if (clipY) { top = Math.max(top, cr.top); bottom = Math.min(bottom, cr.bottom); }
+          if (right <= left || bottom <= top) return null;
+        }
+        cur = cur.parentElement;
+      }
+      return { left, top, right, bottom, width: right - left, height: bottom - top };
+    }
+
+    function clippedClientRects(el) {
+      const out = [];
+      for (const r of el.getClientRects()) {
+        if (r.width <= 2 || r.height <= 2) continue;
+        const c = clipRectToAncestors(el, r);
+        if (c && c.width > 2 && c.height > 2) out.push(c);
+      }
+      return out;
+    }
+
     function boxesOverlap(aEl, bEl) {
-      const aRects = [...aEl.getClientRects()].filter(r => r.width > 2 && r.height > 2);
-      const bRects = [...bEl.getClientRects()].filter(r => r.width > 2 && r.height > 2);
+      const aRects = clippedClientRects(aEl);
+      const bRects = clippedClientRects(bEl);
       for (const ar of aRects) {
         for (const br of bRects) {
           const ix = Math.min(ar.right, br.right) - Math.max(ar.left, br.left);
@@ -571,7 +612,8 @@ async function auditDom(page, { mode, checkScreen1 = true }) {
       ...interactive,
       ...[...document.querySelectorAll('h1, h2, h3, label, p, strong, output')]
         .filter(el => !isInsideSvg(el) && isVisuallyVisible(el) && directText(el).length > 0),
-    ])].map(el => ({ el, rect: el.getBoundingClientRect(), fixed: isStickyOrFixed(el) }));
+    ])].map(el => ({ el, rect: clipRectToAncestors(el, el.getBoundingClientRect()), fixed: isStickyOrFixed(el) }))
+      .filter(item => item.rect && item.rect.width > 2 && item.rect.height > 2);
 
     for (let i = 0; i < boxEls.length; i++) {
       for (let j = i + 1; j < boxEls.length; j++) {
@@ -787,8 +829,8 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const spec = opts.spec ? JSON.parse(fs.readFileSync(opts.spec, 'utf8')) : null;
   const mode = opts.mode || (spec && spec.mode) || 'working-tool';
-  if (!['working-tool', 'door-first'].includes(mode)) {
-    throw new Error(`Invalid mode '${mode}' (expected 'working-tool' or 'door-first')`);
+  if (!['working-tool', 'door-first', 'page'].includes(mode)) {
+    throw new Error(`Invalid mode '${mode}' (expected 'working-tool', 'door-first', or 'page')`);
   }
 
   const pw = loadPlaywright();
